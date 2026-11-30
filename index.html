@@ -1,0 +1,156 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#333333" />
+    <meta
+      name="description"
+      content="EvalMate — play chess against Stockfish-powered bots in your browser."
+    />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>evalmate</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('evalmate-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+        window.__lmBootStart = performance.now();
+        window.__lmBootProgress = 0;
+      })();
+    </script>
+    <style>
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #f7f7f8;
+        color: #111113;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      html.dark #boot-splash {
+        background: #09090b;
+        color: #ededef;
+      }
+      #boot-splash .bs-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: min(260px, 76vw);
+        text-align: center;
+      }
+      #boot-splash .bs-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(5, 150, 105, 0.25);
+        color: #059669;
+        margin-bottom: 16px;
+      }
+      html.dark #boot-splash .bs-icon {
+        border-color: rgba(52, 211, 153, 0.25);
+        color: #34d399;
+      }
+      #boot-splash .bs-logo {
+        width: 38px;
+        height: 38px;
+        background-color: #059669;
+        -webkit-mask-image: url('/logo.png');
+        -webkit-mask-position: center;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-size: contain;
+        mask-image: url('/logo.png');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+      }
+      html.dark #boot-splash .bs-logo {
+        background-color: #34d399;
+      }
+      #boot-splash .bs-brand {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        margin-bottom: 24px;
+      }
+      #boot-splash .bs-bar {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: #efeff1;
+        overflow: hidden;
+      }
+      html.dark #boot-splash .bs-bar {
+        background: #17171b;
+      }
+      #boot-splash .bs-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: #059669;
+        transition: width 120ms linear;
+      }
+      html.dark #boot-splash .bs-fill {
+        background: #34d399;
+      }
+      #boot-splash .bs-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 10px;
+        font-size: 12px;
+        font-weight: 550;
+        color: #6b6b76;
+      }
+      html.dark #boot-splash .bs-meta {
+        color: #9a9aa3;
+      }
+      #boot-splash .bs-pct {
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-splash" aria-busy="true">
+      <div class="bs-card">
+        <div class="bs-icon" aria-hidden="true">
+          <div class="bs-logo"></div>
+        </div>
+        <div class="bs-brand">evalmate</div>
+        <div class="bs-bar">
+          <div id="boot-splash-fill" class="bs-fill"></div>
+        </div>
+        <div class="bs-meta">
+          <span>Loading...</span>
+          <span id="boot-splash-pct" class="bs-pct">0%</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var fill = document.getElementById('boot-splash-fill');
+        var pct = document.getElementById('boot-splash-pct');
+        window.__lmBootTimer = setInterval(function () {
+          if (window.__lmBootProgress >= 14) return;
+          window.__lmBootProgress = Math.min(14, window.__lmBootProgress + 1);
+          if (fill) fill.style.width = window.__lmBootProgress + '%';
+          if (pct) pct.textContent = window.__lmBootProgress + '%';
+        }, 45);
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

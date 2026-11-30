@@ -1,0 +1,155 @@
+﻿import { Home, Menu, Puzzle, Settings, User } from 'lucide-react';
+
+export type AppView = 'home' | 'bots' | 'game' | 'puzzles' | 'more' | 'settings';
+
+interface TopNavProps {
+  activeView: AppView;
+  onSelectView: (view: AppView) => void;
+  hasActiveGame: boolean;
+  isEngineReady: boolean;
+  currentBotName: string;
+}
+
+export function TopNav({
+  activeView,
+  onSelectView,
+  hasActiveGame,
+  isEngineReady,
+  currentBotName,
+}: TopNavProps) {
+  const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game';
+  const isPuzzlesTab = activeView === 'puzzles';
+  const isMoreTab = activeView === 'more' || activeView === 'settings';
+
+  return (
+    <>
+      <header className="lm-header">
+        <div className="lm-header-inner">
+          <div className="flex min-w-0 items-center">
+            <button
+              type="button"
+              onClick={() => onSelectView('home')}
+              className="lm-logo"
+              aria-label="EvalMate home"
+            >
+              <span className="lm-logo-mark" aria-hidden="true" />
+              <span>eval</span>
+              <span className="lm-logo-mate">mate</span>
+            </button>
+
+            <nav className="lm-nav" aria-label="Main navigation">
+              <button
+                type="button"
+                onClick={() => onSelectView('home')}
+                className={`lm-nav-link ${activeView === 'home' ? 'active' : ''}`}
+              >
+                Home
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectView('bots')}
+                className={`lm-nav-link ${activeView === 'bots' ? 'active' : ''}`}
+              >
+                Play
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectView('puzzles')}
+                className={`lm-nav-link ${activeView === 'puzzles' ? 'active' : ''}`}
+              >
+                Puzzles
+              </button>
+
+              {hasActiveGame && (
+                <button
+                  type="button"
+                  onClick={() => onSelectView('game')}
+                  className={`lm-nav-link lm-nav-game ${activeView === 'game' ? 'active' : ''}`}
+                >
+                  vs {currentBotName}
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => onSelectView('more')}
+                className={`lm-nav-link ${activeView === 'more' ? 'active' : ''}`}
+              >
+                More
+              </button>
+            </nav>
+          </div>
+
+          <div className="lm-header-actions">
+            {!isEngineReady && (
+              <span className="lm-engine-status" title="Loading Stockfish">
+                <span className="lm-engine-dot" />
+                <span>Loading engine…</span>
+              </span>
+            )}
+
+            <button
+              type="button"
+              onClick={() => onSelectView('settings')}
+              title="Settings"
+              aria-label="Open settings"
+              className={`lm-header-btn lm-header-settings ${
+                activeView === 'settings' ? 'active' : ''
+              }`}
+            >
+              <Settings className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onSelectView('more')}
+              title="Profile & menu"
+              aria-label="Profile"
+              className={`lm-profile-btn ${activeView === 'more' ? 'active' : ''}`}
+            >
+              <User className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav className="lm-bottom-nav" aria-label="Bottom navigation">
+        <button
+          type="button"
+          onClick={() => onSelectView('home')}
+          className={`lm-bottom-link ${isHomeTab ? 'active' : ''}`}
+          aria-current={isHomeTab ? 'page' : undefined}
+        >
+          <span className="lm-bottom-pill">
+            <Home className="h-5 w-5" />
+          </span>
+          <span>Home</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onSelectView('puzzles')}
+          className={`lm-bottom-link ${isPuzzlesTab ? 'active' : ''}`}
+          aria-current={isPuzzlesTab ? 'page' : undefined}
+        >
+          <span className="lm-bottom-pill">
+            <Puzzle className="h-5 w-5" />
+          </span>
+          <span>Puzzles</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onSelectView('more')}
+          className={`lm-bottom-link ${isMoreTab ? 'active' : ''}`}
+          aria-current={isMoreTab ? 'page' : undefined}
+        >
+          <span className="lm-bottom-pill">
+            <Menu className="h-5 w-5" />
+          </span>
+          <span>More</span>
+        </button>
+      </nav>
+    </>
+  );
+}

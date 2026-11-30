@@ -1,0 +1,85 @@
+import { Bot, ChevronRight, Play, Puzzle, Sparkles } from 'lucide-react';
+import type { BotPreset } from '../types/chess';
+
+interface HomePageProps {
+  hasActiveGame: boolean;
+  currentBot: BotPreset;
+  isEngineReady: boolean;
+  onPlayBots: () => void;
+  onResumeGame: () => void;
+  onOpenPuzzles: () => void;
+  onOpenMore: () => void;
+}
+
+export function HomePage({
+  hasActiveGame,
+  currentBot,
+  isEngineReady,
+  onPlayBots,
+  onResumeGame,
+  onOpenPuzzles,
+  onOpenMore,
+}: HomePageProps) {
+  return (
+    <div className="lm-home">
+      <section className="lm-panel lm-home-hero">
+        {!isEngineReady && (
+          <div className="lm-home-hero-top">
+            <span className="lm-home-badge">
+              <span className="lm-home-dot" />
+              Loading engine…
+            </span>
+          </div>
+        )}
+
+        <h1 className="lm-home-title">Play Chess</h1>
+        <p className="lm-home-sub">
+          Challenge computer opponents with distinct playstyles or sharpen your tactics with
+          puzzles.
+        </p>
+
+        <div className="lm-home-cta">
+          <button
+            type="button"
+            onClick={onPlayBots}
+            className="lm-btn lm-btn-primary lm-home-play-btn"
+          >
+            <Play className="h-4 w-4 fill-current" />
+            <span>Play vs Computer</span>
+          </button>
+
+          {hasActiveGame && (
+            <button type="button" onClick={onResumeGame} className="lm-btn lm-home-play-btn">
+              <Bot className="h-4 w-4" />
+              <span>Resume vs {currentBot.name}</span>
+            </button>
+          )}
+        </div>
+      </section>
+
+      <div className="lm-home-grid">
+        <button type="button" onClick={onOpenPuzzles} className="lm-panel lm-home-card">
+          <div className="lm-home-card-icon lm-home-card-icon--green">
+            <Puzzle className="h-5 w-5" />
+          </div>
+          <div className="lm-home-card-body">
+            <div className="lm-home-card-title">Puzzles</div>
+            <div className="lm-home-card-sub">Adaptive tactics and motifs</div>
+          </div>
+          <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
+        </button>
+
+        <button type="button" onClick={onOpenMore} className="lm-panel lm-home-card">
+          <div className="lm-home-card-icon">
+            <Sparkles className="h-5 w-5" />
+          </div>
+          <div className="lm-home-card-body">
+            <div className="lm-home-card-title">Tools & Settings</div>
+            <div className="lm-home-card-sub">Board appearance, PGN tools & more</div>
+          </div>
+          <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
+        </button>
+      </div>
+    </div>
+  );
+}

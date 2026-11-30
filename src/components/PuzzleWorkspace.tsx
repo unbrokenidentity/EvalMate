@@ -1,0 +1,833 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Chess, type Move } from 'chess.js';
+import {
+  ArrowUpDown,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Cpu,
+  Eye,
+  Flame,
+  Lightbulb,
+  Puzzle,
+  RefreshCw,
+  RotateCcw,
+  SkipForward,
+  Trophy,
+  X,
+} from 'lucide-react';
+import type { GameSettings } from '../hooks/useGameSettings';
+import { usePuzzleProgress } from '../hooks/usePuzzleProgress';
+import {
+  BOARD_THEMES,
+  type ChessPuzzle,
+  type EvalInfo,
+  type HintState,
+  type MoveClassification,
+  type PuzzleDifficultyId,
+} from '../types/chess';
+import {
+  formatThemeLabel,
+  pickNextPuzzle,
+  PUZZLE_DIFFICULTIES,
+  PUZZLE_THEMES,
+} from '../utils/puzzleBank';
+import { ChessBoardPanel } from './ChessBoardPanel';
+import { EvalBar } from './EvalBar';
+import { playChessMoveSound, playSound } from '../utils/sound';
+
+interface PuzzleSnapshot {
+  fen: string;
+  san: string | null;
+  from: string | null;
+  to: string | null;
+}
+
+type PuzzleStatus = 'loading' | 'setup' | 'playing' | 'solved' | 'solution' | 'error';
+
+interface PuzzleWorkspaceProps {
+  settings: GameSettings;
+  isEngineReady: boolean;
+  evalInfo: EvalInfo | null;
+  evaluatePosition: (fen: string, immediate?: boolean) => void;
+}
+
+function parseUci(uci: string): { from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' } {
+  const from = uci.slice(0, 2);
+  const to = uci.slice(2, 4);
+  const promo = uci.length > 4 ? (uci[4] as 'q' | 'r' | 'b' | 'n') : undefined;
+  return { from, to, promotion: promo };
+}
+
+export function PuzzleWorkspace({
+  settings,
+  isEngineReady,
+  evalInfo,
+  evaluatePosition,
+}: PuzzleWorkspaceProps) {
+  const { progress, setDifficulty, setTheme, recordOutcome } = usePuzzleProgress();
+
+  const [puzzle, setPuzzle] = useState<ChessPuzzle | null>(null);
+  const [status, setStatus] = useState<PuzzleStatus>('loading');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [snapshots, setSnapshots] = useState<PuzzleSnapshot[]>([]);
+  const [viewIndex, setViewIndex] = useState(0);
+  const [moveIndex, setMoveIndex] = useState(0);
+  const [playerColor, setPlayerColor] = useState<'w' | 'b'>('w');
+  const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>('white');
+  const [hadMistake, setHadMistake] = useState(false);
+  const [lastFeedback, setLastFeedback] = useState<'none' | 'correct' | 'wrong'>('none');
+  const [ratingDelta, setRatingDelta] = useState<number | null>(null);
+  const [hintState, setHintState] = useState<HintState | null>(null);
+  const [showEngineAnalysis, setShowEngineAnalysis] = useState(false);
+
+  const sessionRef = useRef(0);
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = useCallback(() => {
+    for (const id of timersRef.current) {
+      window.clearTimeout(id);
+    }
+    timersRef.current = [];
+  }, []);
+
+  const scheduleTimer = useCallback((fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    timersRef.current.push(id);
+    return id;
+  }, []);
+
+  useEffect(() => clearTimers, [clearTimers]);
+
+  const startPuzzleInstance = useCallback(
+    (nextPuzzle: ChessPuzzle) => {
+      clearTimers();
+      const sessionId = ++sessionRef.current;
+
+      const initialChess = new Chess(nextPuzzle.fen);
+      const afterSetupSide: 'w' | 'b' = initialChess.turn() === 'w' ? 'b' : 'w';
+
+      setPuzzle(nextPuzzle);
+      setStatus('setup');
+      setErrorMessage(null);
+      setSnapshots([{ fen: nextPuzzle.fen, san: null, from: null, to: null }]);
+      setViewIndex(0);
+      setMoveIndex(0);
+      setPlayerColor(afterSetupSide);
+      setBoardOrientation(afterSetupSide === 'w' ? 'white' : 'black');
+      setHadMistake(false);
+      setLastFeedback('none');
+      setRatingDelta(null);
+      setHintState(null);
+      setShowEngineAnalysis(false);
+
+      scheduleTimer(() => {
+        if (sessionRef.current !== sessionId) return;
+        const chess = new Chess(nextPuzzle.fen);
+        const setupUci = parseUci(nextPuzzle.moves[0]);
+        try {
+          const mv = chess.move(setupUci);
+          const nextFen = chess.fen();
+          playChessMoveSound(chess, mv, settings.soundEnabled);
+          setSnapshots([
+            { fen: nextPuzzle.fen, san: null, from: null, to: null },
+            { fen: nextFen, san: mv.san, from: mv.from, to: mv.to },
+          ]);
+          setViewIndex(1);
+          setMoveIndex(1);
+          setStatus('playing');
+        } catch {
+          setStatus('error');
+          setErrorMessage('Invalid puzzle data');
+        }
+      }, 360);
+    },
+    [clearTimers, scheduleTimer, settings.soundEnabled]
+  );
+
+  const loadPuzzle = useCallback(
+    async (difficultyOverride?: PuzzleDifficultyId, themeOverride?: string) => {
+      clearTimers();
+      const sessionId = ++sessionRef.current;
+      setStatus('loading');
+      setErrorMessage(null);
+      setHintState(null);
+      setShowEngineAnalysis(false);
+
+      const diff = difficultyOverride ?? progress.difficulty;
+      const theme = themeOverride ?? progress.theme;
+
+      try {
+        const picked = await pickNextPuzzle({
+          difficulty: diff,
+          userRating: progress.rating,
+          theme,
+          excludeIds: progress.solvedIds,
+        });
+
+        if (sessionRef.current !== sessionId) return;
+
+        if (!picked) {
+          setStatus('error');
+          setErrorMessage('No puzzles found for the selected filter.');
+          return;
+        }
+
+        startPuzzleInstance(picked);
+      } catch {
+        if (sessionRef.current !== sessionId) return;
+        setStatus('error');
+        setErrorMessage('Could not load puzzles. Make sure puzzle files exist in public/puzzles.');
+      }
+    },
+    [clearTimers, progress.difficulty, progress.rating, progress.solvedIds, progress.theme, startPuzzleInstance]
+  );
+
+  useEffect(() => {
+    void loadPuzzle();
+    return () => {
+      sessionRef.current += 1;
+      clearTimers();
+    };
+  }, []);
+
+  const handleDifficultyChange = (nextDiff: PuzzleDifficultyId) => {
+    setDifficulty(nextDiff);
+    void loadPuzzle(nextDiff, progress.theme);
+  };
+
+  const handleThemeChange = (nextTheme: string) => {
+    setTheme(nextTheme);
+    void loadPuzzle(progress.difficulty, nextTheme);
+  };
+
+  const isFinished = status === 'solved' || status === 'solution';
+  const analysisActive = isFinished && showEngineAnalysis;
+  const displayedSnap = snapshots[viewIndex] ?? snapshots[snapshots.length - 1];
+  const displayedFen = displayedSnap?.fen ?? puzzle?.fen ?? new Chess().fen();
+  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
+
+  useEffect(() => {
+    if (isEngineReady && analysisActive) {
+      evaluatePosition(displayedFen, true);
+    }
+  }, [analysisActive, displayedFen, evaluatePosition, isEngineReady]);
+
+  const effectiveEvalInfo = useMemo<EvalInfo | null>(() => {
+    if (!analysisActive) return null;
+    if (displayedChess.isCheckmate()) {
+      return { type: 'mate', value: displayedChess.turn() === 'w' ? -1 : 1 };
+    }
+    if (displayedChess.isStalemate() || displayedChess.isDraw()) {
+      return { type: 'cp', value: 0 };
+    }
+    return evalInfo;
+  }, [analysisActive, displayedChess, evalInfo]);
+
+  const handlePuzzleMove = useCallback(
+    (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
+      if (!puzzle || status !== 'playing') return false;
+      if (viewIndex !== snapshots.length - 1) return false;
+
+      const currentSnap = snapshots[snapshots.length - 1];
+      if (!currentSnap) return false;
+
+      const chess = new Chess(currentSnap.fen);
+      let mv: Move;
+      try {
+        mv = chess.move({ from, to, promotion });
+      } catch {
+        return false;
+      }
+
+      const expectedUci = puzzle.moves[moveIndex];
+      if (!expectedUci) return false;
+
+      const playedUci = `${mv.from}${mv.to}${mv.promotion ?? ''}`;
+      const isMateMove = chess.isCheckmate();
+      const isCorrect = playedUci === expectedUci || isMateMove;
+      const nextFen = chess.fen();
+      const sessionId = sessionRef.current;
+
+      if (!isCorrect) {
+        const beforeRating = progress.rating;
+        if (!hadMistake) {
+          setHadMistake(true);
+          recordOutcome(puzzle.id, puzzle.rating, false);
+          const expectedDelta = Math.min(
+            -4,
+            Math.round(28 * (0 - 1 / (1 + Math.pow(10, (puzzle.rating - beforeRating) / 400))))
+          );
+          setRatingDelta(expectedDelta);
+        }
+
+        setHintState(null);
+        setLastFeedback('wrong');
+        setSnapshots((prev) => [...prev, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }]);
+        setViewIndex((prev) => prev + 1);
+        playSound('wrong', settings.soundEnabled);
+
+        scheduleTimer(() => {
+          if (sessionRef.current !== sessionId) return;
+          setSnapshots((prev) => {
+            if (prev.length <= 1) return prev;
+            const rollback = prev.slice(0, -1);
+            setViewIndex(rollback.length - 1);
+            return rollback;
+          });
+          setLastFeedback('none');
+        }, 550);
+
+        return true;
+      }
+
+      setHintState(null);
+      setLastFeedback('correct');
+      const nextSnapshots = [...snapshots, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }];
+      setSnapshots(nextSnapshots);
+      setViewIndex(nextSnapshots.length - 1);
+
+      const nextIndex = moveIndex + 1;
+      if (isMateMove || nextIndex >= puzzle.moves.length) {
+        if (!hadMistake) {
+          const expectedDelta = Math.max(
+            4,
+            Math.round(28 * (1 - 1 / (1 + Math.pow(10, (puzzle.rating - progress.rating) / 400))))
+          );
+          setRatingDelta(expectedDelta);
+          recordOutcome(puzzle.id, puzzle.rating, true);
+        }
+        setMoveIndex(nextIndex);
+        setStatus('solved');
+        setShowEngineAnalysis(true);
+        scheduleTimer(() => {
+          playSound(hadMistake ? 'game-end' : 'solved', settings.soundEnabled);
+        }, 180);
+        return true;
+      }
+      playChessMoveSound(chess, mv, settings.soundEnabled);
+
+      setMoveIndex(nextIndex);
+      scheduleTimer(() => {
+        if (sessionRef.current !== sessionId) return;
+        const replyChess = new Chess(nextFen);
+        const replyUci = parseUci(puzzle.moves[nextIndex]);
+        try {
+          const replyMove = replyChess.move(replyUci);
+          const afterReplyFen = replyChess.fen();
+          playChessMoveSound(replyChess, replyMove, settings.soundEnabled);
+          const updated = [
+            ...nextSnapshots,
+            { fen: afterReplyFen, san: replyMove.san, from: replyMove.from, to: replyMove.to },
+          ];
+          setSnapshots(updated);
+          setViewIndex(updated.length - 1);
+          setMoveIndex(nextIndex + 1);
+          setLastFeedback('none');
+        } catch {
+          setStatus('solved');
+        }
+      }, 280);
+
+      return true;
+    },
+    [
+      hadMistake,
+      moveIndex,
+      progress.rating,
+      puzzle,
+      recordOutcome,
+      scheduleTimer,
+      settings.soundEnabled,
+      snapshots,
+      status,
+      viewIndex,
+    ]
+  );
+
+  const handleAnalysisMove = useCallback(
+    (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
+      if (!analysisActive) return false;
+      const baseSnap = snapshots[viewIndex];
+      if (!baseSnap) return false;
+
+      const chess = new Chess(baseSnap.fen);
+      let mv: Move;
+      try {
+        mv = chess.move({ from, to, promotion });
+      } catch {
+        return false;
+      }
+
+      const nextFen = chess.fen();
+      playChessMoveSound(chess, mv, settings.soundEnabled);
+      const existingNext = snapshots[viewIndex + 1];
+      if (existingNext && existingNext.fen === nextFen) {
+        setViewIndex(viewIndex + 1);
+        return true;
+      }
+
+      const kept = snapshots.slice(0, viewIndex + 1);
+      setSnapshots([...kept, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }]);
+      setViewIndex(kept.length);
+      return true;
+    },
+    [analysisActive, settings.soundEnabled, snapshots, viewIndex]
+  );
+
+  const handleHint = () => {
+    if (!puzzle || status !== 'playing' || viewIndex !== snapshots.length - 1) return;
+    const expectedUci = puzzle.moves[moveIndex];
+    if (!expectedUci) return;
+    const { from, to } = parseUci(expectedUci);
+
+    if (hintState && hintState.fen === displayedFen) {
+      if (hintState.stage === 1) {
+        setHintState({ ...hintState, stage: 2 });
+      }
+      return;
+    }
+
+    setHintState({ fen: displayedFen, from, to, stage: 1 });
+  };
+
+  const handleShowSolution = () => {
+    if (!puzzle || status !== 'playing') return;
+    clearTimers();
+
+    if (!hadMistake) {
+      const expectedDelta = Math.min(
+        -4,
+        Math.round(28 * (0 - 1 / (1 + Math.pow(10, (puzzle.rating - progress.rating) / 400))))
+      );
+      setRatingDelta(expectedDelta);
+      setHadMistake(true);
+      recordOutcome(puzzle.id, puzzle.rating, false);
+    }
+
+    const baseChess = new Chess(puzzle.fen);
+    const built: PuzzleSnapshot[] = [{ fen: puzzle.fen, san: null, from: null, to: null }];
+
+    for (const uci of puzzle.moves) {
+      try {
+        const mv = baseChess.move(parseUci(uci));
+        built.push({ fen: baseChess.fen(), san: mv.san, from: mv.from, to: mv.to });
+      } catch {
+        break;
+      }
+    }
+
+    setHintState(null);
+    setLastFeedback('none');
+    setSnapshots(built);
+    setViewIndex(built.length - 1);
+    setMoveIndex(puzzle.moves.length);
+    setStatus('solution');
+    setShowEngineAnalysis(true);
+    playSound('game-end', settings.soundEnabled);
+  };
+
+  const handleRetry = () => {
+    if (!puzzle) return;
+    startPuzzleInstance(puzzle);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA')
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setViewIndex((prev) => Math.max(0, prev - 1));
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [snapshots.length]);
+
+  const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
+
+  const lastMove =
+    displayedSnap && displayedSnap.from && displayedSnap.to
+      ? { from: displayedSnap.from, to: displayedSnap.to }
+      : null;
+
+  const lastMoveClassification: MoveClassification | null =
+    lastFeedback === 'wrong'
+      ? 'blunder'
+      : lastFeedback === 'correct' || (status === 'solved' && viewIndex === snapshots.length - 1)
+        ? 'best'
+        : null;
+
+  const isAtLatest = viewIndex === snapshots.length - 1;
+  const boardDisabled =
+    status === 'loading' ||
+    status === 'setup' ||
+    status === 'error' ||
+    (!analysisActive && status === 'playing' && lastFeedback === 'wrong') ||
+    (!analysisActive && (status !== 'playing' || !isAtLatest));
+
+  const accuracyPct =
+    progress.solved + progress.failed > 0
+      ? Math.round((progress.solved / (progress.solved + progress.failed)) * 100)
+      : null;
+
+  const sideToMoveLabel = playerColor === 'w' ? 'White' : 'Black';
+
+  return (
+    <div className={`lm-game ${analysisActive && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+      <div className="lm-game-main">
+        <div className="lm-player">
+          <div className="lm-player-left">
+            <div className="lm-player-avatar">
+              <Puzzle className="h-4 w-4 text-[var(--text-muted)]" />
+            </div>
+            <div className="lm-player-info">
+              <div className="lm-player-name-row">
+                <span className="lm-player-name">
+                  {puzzle ? `Puzzle #${puzzle.id}` : 'Tactical puzzle'}
+                </span>
+                {puzzle && <span className="lm-rating">{puzzle.rating}</span>}
+              </div>
+              <div className="lm-player-sub">
+                {status === 'loading'
+                  ? 'Loading puzzle…'
+                  : status === 'setup'
+                    ? 'Watch the opponent’s move…'
+                    : status === 'solved'
+                      ? 'Solved!'
+                      : status === 'solution'
+                        ? 'Solution shown'
+                        : status === 'error'
+                          ? 'Unavailable'
+                          : `Find the best move for ${sideToMoveLabel}`}
+              </div>
+            </div>
+          </div>
+
+          <div className="lm-player-right">
+            {status === 'playing' && (
+              <span className="lm-player-status lm-player-status--turn">
+                <span className="lm-dot" />
+                {sideToMoveLabel} to move
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="lm-board-row">
+          {analysisActive && settings.showEvalBar && (
+            <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
+          )}
+
+          <div className="lm-board-holder">
+            <ChessBoardPanel
+              fen={displayedFen}
+              playerColor={playerColor}
+              boardOrientation={boardOrientation}
+              disabled={boardDisabled}
+              lastMove={lastMove}
+              lastMoveClassification={lastMoveClassification}
+              hint={hintState}
+              onMove={analysisActive ? handleAnalysisMove : handlePuzzleMove}
+              boardTheme={boardTheme}
+              premovesEnabled={false}
+              analysisMode={analysisActive}
+              showCoordinates={settings.showCoordinates}
+              pieceAnimation={settings.pieceAnimation}
+              highlightLastMove={settings.highlightLastMove}
+              autoQueen={settings.autoQueen}
+            />
+          </div>
+        </div>
+
+        <div className="lm-panel lm-toolbar">
+          <div className="lm-toolbar-actions">
+            <button
+              type="button"
+              onClick={handleHint}
+              disabled={status !== 'playing' || !isAtLatest}
+              className="lm-btn lm-btn-sm"
+              title="Hint: highlight piece, then show arrow"
+            >
+              <Lightbulb className="h-3.5 w-3.5" />
+              <span>{hintState?.stage === 1 ? 'Arrow' : 'Hint'}</span>
+            </button>
+
+            {isFinished ? (
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="lm-btn lm-btn-sm"
+                title="Try this puzzle again"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Retry</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleShowSolution}
+                disabled={status !== 'playing'}
+                className="lm-btn lm-btn-sm"
+                title="Reveal solution"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                <span>Solution</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))}
+              className="lm-btn lm-btn-sm"
+              title="Flip the board"
+            >
+              <ArrowUpDown className="h-3.5 w-3.5" />
+              <span>Flip</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void loadPuzzle()}
+              disabled={status === 'loading'}
+              className="lm-btn lm-btn-primary lm-btn-sm"
+              title="Load next puzzle"
+            >
+              <SkipForward className="h-3.5 w-3.5" />
+              <span>Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside className="lm-game-side">
+        <section className="lm-panel">
+          <div className="lm-panel-header">
+            <span>Puzzle status</span>
+            <span className="lm-rating normal-case tracking-normal">
+              Your rating: {progress.rating}
+            </span>
+          </div>
+
+          <div className="lm-panel-body lm-puzzle-status-body">
+            {status === 'error' && (
+              <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                <X className="h-4 w-4 shrink-0" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+
+            {status === 'playing' && lastFeedback === 'wrong' && (
+              <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                <X className="h-4 w-4 shrink-0" />
+                <span>Not the best move. Try again or view the solution.</span>
+              </div>
+            )}
+
+            {status === 'playing' && lastFeedback !== 'wrong' && (
+              <div className="lm-puzzle-banner">
+                <span
+                  className="lm-puzzle-turn-swatch"
+                  style={{ backgroundColor: playerColor === 'w' ? '#ffffff' : '#1f1f1f' }}
+                />
+                <span>
+                  {hadMistake
+                    ? `Keep trying - find the best move for ${sideToMoveLabel}.`
+                    : `Your turn - find the best move for ${sideToMoveLabel}.`}
+                </span>
+              </div>
+            )}
+
+            {status === 'solved' && (
+              <div className="lm-puzzle-banner lm-puzzle-banner--success">
+                <Check className="h-4 w-4 shrink-0" />
+                <span>
+                  {hadMistake ? 'Puzzle completed!' : 'Puzzle solved!'}
+                  {ratingDelta !== null && (
+                    <strong className="ml-1.5">
+                      {ratingDelta > 0 ? `+${ratingDelta}` : ratingDelta}
+                    </strong>
+                  )}
+                </span>
+              </div>
+            )}
+
+            {status === 'solution' && (
+              <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                <Eye className="h-4 w-4 shrink-0" />
+                <span>
+                  Solution revealed
+                  {ratingDelta !== null && <strong className="ml-1.5">{ratingDelta}</strong>}
+                </span>
+              </div>
+            )}
+
+            <div className="lm-puzzle-stats">
+              <div className="lm-puzzle-stat">
+                <span className="lm-puzzle-stat-label">Streak</span>
+                <span className="lm-puzzle-stat-val">
+                  <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
+                  {progress.streak}
+                </span>
+              </div>
+              <div className="lm-puzzle-stat">
+                <span className="lm-puzzle-stat-label">Best</span>
+                <span className="lm-puzzle-stat-val">
+                  <Trophy className="h-3.5 w-3.5 text-[var(--green)]" />
+                  {progress.bestStreak}
+                </span>
+              </div>
+              <div className="lm-puzzle-stat">
+                <span className="lm-puzzle-stat-label">Solved</span>
+                <span className="lm-puzzle-stat-val">{progress.solved}</span>
+              </div>
+              <div className="lm-puzzle-stat">
+                <span className="lm-puzzle-stat-label">Accuracy</span>
+                <span className="lm-puzzle-stat-val">
+                  {accuracyPct === null ? '-' : `${accuracyPct}%`}
+                </span>
+              </div>
+            </div>
+
+            {isFinished && (
+              <div className="lm-puzzle-post-actions">
+                <button
+                  type="button"
+                  onClick={() => setShowEngineAnalysis((prev) => !prev)}
+                  className={`lm-btn lm-btn-sm lm-btn-block ${
+                    analysisActive ? 'lm-btn-primary' : ''
+                  }`}
+                >
+                  <Cpu className="h-3.5 w-3.5" />
+                  <span>{analysisActive ? 'Engine analysis: On' : 'Analyze with Stockfish'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void loadPuzzle()}
+                  className="lm-btn lm-btn-primary lm-btn-block"
+                >
+                  <RefreshCw className="h-4 w-4" />
+                  <span>Next puzzle</span>
+                </button>
+              </div>
+            )}
+
+            {isFinished && puzzle && puzzle.themes.length > 0 && (
+              <div className="lm-puzzle-tags">
+                {puzzle.themes.slice(0, 5).map((t) => (
+                  <span key={t} className="lm-puzzle-tag">
+                    {formatThemeLabel(t)}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="lm-panel">
+          <div className="lm-panel-header">
+            <span>Filters</span>
+          </div>
+
+          <div className="lm-panel-body lm-puzzle-filters">
+            <div>
+              <span className="lm-field-label">Difficulty</span>
+              <div className="lm-puzzle-diff-grid">
+                {PUZZLE_DIFFICULTIES.map((diff) => {
+                  const active = progress.difficulty === diff.id;
+                  return (
+                    <button
+                      key={diff.id}
+                      type="button"
+                      onClick={() => handleDifficultyChange(diff.id)}
+                      className={`lm-puzzle-diff-btn ${active ? 'active' : ''}`}
+                      aria-pressed={active}
+                    >
+                      <span>{diff.label}</span>
+                      <small>{diff.range}</small>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label className="lm-field-label" htmlFor="puzzle-theme-select">
+                Theme
+              </label>
+              <select
+                id="puzzle-theme-select"
+                value={progress.theme}
+                onChange={(e) => handleThemeChange(e.target.value)}
+                className="lm-select"
+              >
+                {PUZZLE_THEMES.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section className="lm-panel">
+          <div className="lm-panel-header">
+            <span>Moves</span>
+            <div className="lm-move-nav">
+              <button
+                type="button"
+                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+                disabled={viewIndex <= 0}
+                className="lm-icon-btn"
+                title="Previous move"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+                disabled={viewIndex >= snapshots.length - 1}
+                className="lm-icon-btn"
+                title="Next move"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="lm-puzzle-line">
+            {snapshots.length <= 1 ? (
+              <span className="lm-muted">Waiting for setup move…</span>
+            ) : (
+              snapshots.slice(1).map((snap, idx) => {
+                const ply = idx + 1;
+                const active = viewIndex === ply;
+                return (
+                  <button
+                    key={`${ply}-${snap.fen}`}
+                    type="button"
+                    onClick={() => setViewIndex(ply)}
+                    className={`lm-var-move ${active ? 'active' : ''}`}
+                  >
+                    {snap.san}
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </section>
+      </aside>
+    </div>
+  );
+}

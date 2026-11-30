@@ -1,0 +1,140 @@
+import { Chess } from 'chess.js';
+import type { EvalInfo, PositionSnapshot } from '../types/chess';
+
+export interface PgnOptions {
+  includeTime: boolean;
+  includeEval: boolean;
+}
+
+export interface PgnMeta {
+  whiteName: string;
+  blackName: string;
+  whiteElo?: string;
+  blackElo?: string;
+  date: Date;
+  resignedSide?: 'w' | 'b' | null;
+}
+
+function formatClock(ms: number): string {
+  const totalTenths = Math.max(0, Math.round(ms / 100));
+  const tenths = totalTenths % 10;
+  const totalSeconds = Math.floor(totalTenths / 10);
+  const seconds = totalSeconds % 60;
+  const minutes = Math.floor(totalSeconds / 60) % 60;
+  const hours = Math.floor(totalSeconds / 3600);
+  const base = `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  return tenths > 0 ? `${base}.${tenths}` : base;
+}
+
+function formatEval(info: EvalInfo): string {
+  if (info.type === 'mate') return `#${info.value}`;
+  return (info.value / 100).toFixed(2);
+}
+
+function getResult(snapshots: PositionSnapshot[], resignedSide?: 'w' | 'b' | null): string {
+  if (resignedSide === 'w') return '0-1';
+  if (resignedSide === 'b') return '1-0';
+  const last = snapshots[snapshots.length - 1];
+  const chess = new Chess();
+  for (let i = 1; i < snapshots.length; i++) {
+    const snap = snapshots[i];
+    if (!snap.from || !snap.to) continue;
+    try {
+      chess.move({ from: snap.from, to: snap.to, promotion: snap.san?.includes('=') ? (snap.san.split('=')[1]?.[0]?.toLowerCase() as 'q' | 'r' | 'b' | 'n' | undefined) : undefined });
+    } catch {
+      try {
+        chess.load(last.fen);
+      } catch {
+        // ignore
+      }
+      break;
+    }
+  }
+  if (chess.isCheckmate()) return chess.turn() === 'w' ? '0-1' : '1-0';
+  if (chess.isDraw() || chess.isStalemate()) return '1/2-1/2';
+  return '*';
+}
+
+function parseElo(label?: string): string | null {
+  if (!label) return null;
+  const value = parseInt(label, 10);
+  return Number.isNaN(value) ? null : String(value);
+}
+
+export function buildPgn(
+  snapshots: PositionSnapshot[],
+  evalTimeline: EvalInfo[] | null,
+  options: PgnOptions,
+  meta: PgnMeta
+): string {
+  const result = getResult(snapshots, meta.resignedSide);
+  const year = meta.date.getFullYear();
+  const month = String(meta.date.getMonth() + 1).padStart(2, '0');
+  const day = String(meta.date.getDate()).padStart(2, '0');
+
+  const headers: Array<[string, string]> = [
+    ['Event', 'EvalMate game'],
+    ['Site', 'EvalMate'],
+    ['Date', `${year}.${month}.${day}`],
+    ['Round', '-'],
+    ['White', meta.whiteName],
+    ['Black', meta.blackName],
+    ['Result', result],
+  ];
+
+  const whiteElo = parseElo(meta.whiteElo);
+  const blackElo = parseElo(meta.blackElo);
+  if (whiteElo) headers.push(['WhiteElo', whiteElo]);
+  if (blackElo) headers.push(['BlackElo', blackElo]);
+
+  const tokens: string[] = [];
+  let previousHadComment = false;
+
+  for (let i = 1; i < snapshots.length; i++) {
+    const snap = snapshots[i];
+    if (!snap.san) continue;
+
+    const isWhite = i % 2 === 1;
+    const moveNumber = Math.ceil(i / 2);
+
+    if (isWhite) {
+      tokens.push(`${moveNumber}.`);
+    } else if (previousHadComment) {
+      tokens.push(`${moveNumber}...`);
+    }
+
+    tokens.push(snap.san);
+
+    const parts: string[] = [];
+    if (options.includeEval && evalTimeline && evalTimeline[i]) {
+      parts.push(`[%eval ${formatEval(evalTimeline[i])}]`);
+    }
+    if (options.includeTime && typeof snap.timeMs === 'number') {
+      parts.push(`[%emt ${formatClock(snap.timeMs)}]`);
+    }
+
+    if (parts.length > 0) {
+      tokens.push(`{ ${parts.join(' ')} }`);
+      previousHadComment = true;
+    } else {
+      previousHadComment = false;
+    }
+  }
+
+  tokens.push(result);
+
+  const lines: string[] = [];
+  let line = '';
+  for (const token of tokens) {
+    if (line && line.length + token.length + 1 > 80) {
+      lines.push(line);
+      line = token;
+    } else {
+      line = line ? `${line} ${token}` : token;
+    }
+  }
+  if (line) lines.push(line);
+
+  const headerText = headers.map(([key, value]) => `[${key} "${value}"]`).join('\n');
+  return `${headerText}\n\n${lines.join('\n')}\n`;
+}
