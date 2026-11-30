@@ -1,4 +1,4 @@
-import { BarChart3, Eye, RotateCcw, X } from 'lucide-react';
+﻿import { BarChart3, Eye, RotateCcw, X } from 'lucide-react';
 import { useMemo } from 'react';
 import type { EvalInfo, GameReviewReport, MoveClassification } from '../types/chess';
 import { getClassificationMeta } from '../utils/moveEvaluation';
@@ -16,6 +16,7 @@ interface GameReviewModalProps {
   whiteElo?: string;
   blackName: string;
   blackElo?: string;
+  secondaryActionLabel?: string;
   onClose: () => void;
   onPlayAgain: () => void;
 }
@@ -108,6 +109,7 @@ export function GameReviewModal({
   whiteElo,
   blackName,
   blackElo,
+  secondaryActionLabel = 'Play again',
   onClose,
   onPlayAgain,
 }: GameReviewModalProps) {
@@ -251,7 +253,7 @@ export function GameReviewModal({
               </button>
               <button type="button" onClick={onPlayAgain} className="lm-btn lm-btn-secondary">
                 <RotateCcw className="h-4 w-4" />
-                <span>Play again</span>
+                <span>{secondaryActionLabel}</span>
               </button>
             </div>
           </div>

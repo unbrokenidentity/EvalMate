@@ -1,6 +1,6 @@
 ﻿import { Home, Menu, Puzzle, Settings, User } from 'lucide-react';
 
-export type AppView = 'home' | 'bots' | 'game' | 'puzzles' | 'more' | 'settings';
+export type AppView = 'home' | 'bots' | 'game' | 'puzzles' | 'import' | 'more' | 'settings';
 
 interface TopNavProps {
   activeView: AppView;
@@ -19,7 +19,7 @@ export function TopNav({
 }: TopNavProps) {
   const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game';
   const isPuzzlesTab = activeView === 'puzzles';
-  const isMoreTab = activeView === 'more' || activeView === 'settings';
+  const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import';
 
   return (
     <>
@@ -58,6 +58,13 @@ export function TopNav({
                 className={`lm-nav-link ${activeView === 'puzzles' ? 'active' : ''}`}
               >
                 Puzzles
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectView('import')}
+                className={`lm-nav-link ${activeView === 'import' ? 'active' : ''}`}
+              >
+                Import
               </button>
 
               {hasActiveGame && (

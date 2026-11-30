@@ -312,7 +312,7 @@ export function useBotGame({
 
           if (gameRef.current.isGameOver()) {
             const resultKind = gameRef.current.isCheckmate()
-              ? latestRef.current.playerColor === 'w'
+              ? gameRef.current.turn() === latestRef.current.playerColor
                 ? 'loss'
                 : 'win'
               : 'draw';

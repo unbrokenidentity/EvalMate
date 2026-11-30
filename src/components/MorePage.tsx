@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import {
   BarChart3,
   Clock,
@@ -14,6 +14,7 @@ import {
 
 interface MorePageProps {
   onOpenSettings: () => void;
+  onOpenImport: () => void;
 }
 
 interface MoreItem {
@@ -28,7 +29,7 @@ interface MoreGroup {
   items: MoreItem[];
 }
 
-export function MorePage({ onOpenSettings }: MorePageProps) {
+export function MorePage({ onOpenSettings, onOpenImport }: MorePageProps) {
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export function MorePage({ onOpenSettings }: MorePageProps) {
     {
       title: 'Tools',
       items: [
-        { id: 'import-pgn', label: 'Import PGN', icon: Upload },
+        { id: 'import-pgn', label: 'Import PGN', icon: Upload, action: onOpenImport },
         { id: 'analysis-board', label: 'Analysis board', icon: BarChart3 },
         { id: 'opening-explorer', label: 'Opening explorer', icon: Compass },
         { id: 'board-editor', label: 'Board editor', icon: Pencil },

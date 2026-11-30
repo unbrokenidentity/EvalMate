@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import type { AppView } from '../components/TopNav';
 
 const VIEW_ORDER: Record<AppView, number> = {
@@ -6,16 +6,26 @@ const VIEW_ORDER: Record<AppView, number> = {
   bots: 1,
   game: 2,
   puzzles: 3,
-  more: 4,
-  settings: 5,
+  import: 4,
+  more: 5,
+  settings: 6,
 };
 
-function parseHash(hash: string, hasActiveGame: boolean, fallbackForGame: AppView): AppView {
-  const value = hash.replace(/^#\/?/, '');
+function parseHash(
+  hash: string,
+  pathname: string,
+  hasActiveGame: boolean,
+  fallbackForGame: AppView
+): AppView {
+  const hashValue = hash.replace(/^#\/?/, '').replace(/^\//, '');
+  const pathValue = pathname.replace(/^\/+|\/+$/g, '');
+  const value = hashValue || pathValue;
+
   if (value === 'settings') return 'settings';
   if (value === 'puzzles') return 'puzzles';
   if (value === 'bots') return 'bots';
   if (value === 'more') return 'more';
+  if (value === 'import') return 'import';
   if (value === 'game') return hasActiveGame ? 'game' : fallbackForGame;
   return 'home';
 }
@@ -27,7 +37,7 @@ export function useHashRoute(hasActiveGame: boolean) {
   }>(() => {
     if (typeof window === 'undefined') return { view: 'home', dir: 'none' };
     return {
-      view: parseHash(window.location.hash, false, 'home'),
+      view: parseHash(window.location.hash, window.location.pathname, false, 'home'),
       dir: 'none',
     };
   });
@@ -50,7 +60,7 @@ export function useHashRoute(hasActiveGame: boolean) {
 
   useEffect(() => {
     const onHashChange = () => {
-      const nextView = parseHash(window.location.hash, hasActiveGame, 'bots');
+      const nextView = parseHash(window.location.hash, window.location.pathname, hasActiveGame, 'bots');
       setNavState((prev) => {
         if (prev.view === nextView) return prev;
         return {

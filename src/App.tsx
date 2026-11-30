@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { BotLobby } from './components/BotLobby';
 import { GameWorkspace } from './components/GameWorkspace';
 import { HomePage } from './components/HomePage';
+import { ImportPgnWorkspace } from './components/ImportPgnWorkspace';
 import { MorePage } from './components/MorePage';
 import { PuzzleWorkspace } from './components/PuzzleWorkspace';
 import { SettingsPage } from './components/SettingsPage';
@@ -62,7 +63,15 @@ export function App() {
         currentBotName={game.currentBot.name}
       />
 
-      <main className={`lm-main ${activeView === 'game' ? 'lm-main--game' : 'lm-main--lobby'}`}>
+      <main
+        className={`lm-main ${
+          activeView === 'game'
+            ? 'lm-main--game'
+            : activeView === 'puzzles' || activeView === 'import'
+              ? ''
+              : 'lm-main--lobby'
+        }`.trim()}
+      >
         <div key={activeView} className={`lm-view lm-view--${navDir}`}>
           {activeView === 'home' ? (
             <HomePage
@@ -75,7 +84,7 @@ export function App() {
               onOpenMore={() => navigateTo('more')}
             />
           ) : activeView === 'more' ? (
-            <MorePage onOpenSettings={() => navigateTo('settings')} />
+            <MorePage onOpenSettings={() => navigateTo('settings')} onOpenImport={() => navigateTo('import')} />
           ) : activeView === 'settings' ? (
             <SettingsPage
               theme={theme}
@@ -94,6 +103,8 @@ export function App() {
               evalInfo={engine.evalInfo}
               evaluatePosition={engine.evaluatePosition}
             />
+          ) : activeView === 'import' ? (
+            <ImportPgnWorkspace settings={settings} engine={engine} isEngineReady={engine.isEngineReady} />
           ) : activeView === 'bots' ? (
             <BotLobby
               colorChoice={game.colorChoice}

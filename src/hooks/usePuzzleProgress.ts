@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import type { PuzzleDifficultyId, PuzzleProgress } from '../types/chess';
 import { calculateNewPuzzleRating } from '../utils/puzzleBank';
 
@@ -62,25 +62,30 @@ export function usePuzzleProgress() {
     setProgress((prev) => ({ ...prev, theme }));
   }, []);
 
-  const recordOutcome = useCallback((puzzleId: string, puzzleRating: number, solved: boolean) => {
-    setProgress((prev) => {
-      const nextRating = calculateNewPuzzleRating(prev.rating, puzzleRating, solved);
-      const nextStreak = solved ? prev.streak + 1 : 0;
-      const nextIds = prev.solvedIds.includes(puzzleId)
-        ? prev.solvedIds
-        : [...prev.solvedIds, puzzleId].slice(-MAX_STORED_IDS);
+  const recordOutcome = useCallback(
+    (puzzleId: string, puzzleRating: number, solved: boolean, rated = true) => {
+      setProgress((prev) => {
+        const nextRating = rated
+          ? calculateNewPuzzleRating(prev.rating, puzzleRating, solved)
+          : prev.rating;
+        const nextStreak = rated ? (solved ? prev.streak + 1 : 0) : prev.streak;
+        const nextIds = prev.solvedIds.includes(puzzleId)
+          ? prev.solvedIds
+          : [...prev.solvedIds, puzzleId].slice(-MAX_STORED_IDS);
 
-      return {
-        ...prev,
-        rating: nextRating,
-        solved: prev.solved + (solved ? 1 : 0),
-        failed: prev.failed + (solved ? 0 : 1),
-        streak: nextStreak,
-        bestStreak: Math.max(prev.bestStreak, nextStreak),
-        solvedIds: nextIds,
-      };
-    });
-  }, []);
+        return {
+          ...prev,
+          rating: nextRating,
+          solved: prev.solved + (solved ? 1 : 0),
+          failed: prev.failed + (solved ? 0 : 1),
+          streak: nextStreak,
+          bestStreak: Math.max(prev.bestStreak, nextStreak),
+          solvedIds: nextIds,
+        };
+      });
+    },
+    []
+  );
 
   return {
     progress,

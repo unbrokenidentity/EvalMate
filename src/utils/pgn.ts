@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+﻿import { Chess } from 'chess.js';
 import type { EvalInfo, PositionSnapshot } from '../types/chess';
 
 export interface PgnOptions {
@@ -13,6 +13,22 @@ export interface PgnMeta {
   blackElo?: string;
   date: Date;
   resignedSide?: 'w' | 'b' | null;
+}
+
+export interface ParsedPgn {
+  ok: boolean;
+  error?: string;
+  headers: Record<string, string>;
+  movesSan: string[];
+  snapshots: PositionSnapshot[];
+  startFen: string;
+  result: string;
+  whiteName: string;
+  blackName: string;
+  whiteElo?: string;
+  blackElo?: string;
+  event?: string;
+  date?: string;
 }
 
 function formatClock(ms: number): string {
@@ -45,7 +61,6 @@ function getResult(snapshots: PositionSnapshot[], resignedSide?: 'w' | 'b' | nul
       try {
         chess.load(last.fen);
       } catch {
-        // ignore
       }
       break;
     }
@@ -137,4 +152,127 @@ export function buildPgn(
 
   const headerText = headers.map(([key, value]) => `[${key} "${value}"]`).join('\n');
   return `${headerText}\n\n${lines.join('\n')}\n`;
+}
+
+function parseHeaders(text: string): Record<string, string> {
+  const headers: Record<string, string> = {};
+  const re = /^\s*\[([A-Za-z0-9_]+)\s+"((?:[^\\"]|\\.)*)"\]/gm;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    headers[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+  }
+  return headers;
+}
+
+export function parsePgn(input: string): ParsedPgn {
+  const trimmed = input.replace(/^\uFEFF/, '').trim();
+  if (!trimmed) {
+    return {
+      ok: false,
+      error: 'Paste a PGN to import.',
+      headers: {},
+      movesSan: [],
+      snapshots: [],
+      startFen: new Chess().fen(),
+      result: '*',
+      whiteName: 'White',
+      blackName: 'Black',
+    };
+  }
+
+  const headers = parseHeaders(trimmed);
+  const whiteName = headers.White && headers.White !== '?' ? headers.White : 'White';
+  const blackName = headers.Black && headers.Black !== '?' ? headers.Black : 'Black';
+  const whiteElo =
+    headers.WhiteElo && headers.WhiteElo !== '?' && parseInt(headers.WhiteElo, 10) > 0
+      ? headers.WhiteElo
+      : undefined;
+  const blackElo =
+    headers.BlackElo && headers.BlackElo !== '?' && parseInt(headers.BlackElo, 10) > 0
+      ? headers.BlackElo
+      : undefined;
+
+  const chess = new Chess();
+  try {
+    chess.loadPgn(trimmed);
+  } catch {
+    return {
+      ok: false,
+      error: 'Could not parse PGN. Check the notation and try again.',
+      headers,
+      movesSan: [],
+      snapshots: [],
+      startFen: new Chess().fen(),
+      result: headers.Result ?? '*',
+      whiteName,
+      blackName,
+      whiteElo,
+      blackElo,
+      event: headers.Event,
+      date: headers.Date,
+    };
+  }
+
+  const verboseMoves = chess.history({ verbose: true });
+  if (verboseMoves.length === 0) {
+    return {
+      ok: false,
+      error: 'No moves found in PGN.',
+      headers,
+      movesSan: [],
+      snapshots: [],
+      startFen: new Chess().fen(),
+      result: headers.Result ?? '*',
+      whiteName,
+      blackName,
+      whiteElo,
+      blackElo,
+      event: headers.Event,
+      date: headers.Date,
+    };
+  }
+
+  const startFen = verboseMoves[0].before;
+  const replay = new Chess(startFen);
+  const snapshots: PositionSnapshot[] = [{ fen: startFen, san: null, from: null, to: null }];
+  const movesSan: string[] = [];
+
+  for (const m of verboseMoves) {
+    try {
+      const mv = replay.move({ from: m.from, to: m.to, promotion: m.promotion });
+      movesSan.push(mv.san);
+      snapshots.push({ fen: replay.fen(), san: mv.san, from: mv.from, to: mv.to });
+    } catch {
+      return {
+        ok: false,
+        error: 'PGN contains an illegal move sequence.',
+        headers,
+        movesSan,
+        snapshots,
+        startFen,
+        result: headers.Result ?? '*',
+        whiteName,
+        blackName,
+        whiteElo,
+        blackElo,
+        event: headers.Event,
+        date: headers.Date,
+      };
+    }
+  }
+
+  return {
+    ok: true,
+    headers,
+    movesSan,
+    snapshots,
+    startFen,
+    result: headers.Result ?? '*',
+    whiteName,
+    blackName,
+    whiteElo,
+    blackElo,
+    event: headers.Event && headers.Event !== '?' ? headers.Event : undefined,
+    date: headers.Date,
+  };
 }

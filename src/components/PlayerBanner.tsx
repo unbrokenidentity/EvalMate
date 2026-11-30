@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+﻿import { createElement } from 'react';
 import { User } from 'lucide-react';
 import type { BotPreset } from '../types/chess';
 import { BotIcon } from './BotIcon';
@@ -6,12 +6,14 @@ import { BotIcon } from './BotIcon';
 interface PlayerBannerProps {
   side: 'w' | 'b';
   isBot: boolean;
-  bot: BotPreset;
+  bot?: BotPreset;
   fen: string;
   isTurn: boolean;
   isThinking: boolean;
   isGameOver: boolean;
   compact?: boolean;
+  playerName?: string;
+  playerElo?: string;
 }
 
 type PieceName = 'queen' | 'rook' | 'bishop' | 'knight' | 'pawn';
@@ -89,13 +91,17 @@ export function PlayerBanner({
   isThinking,
   isGameOver,
   compact = false,
+  playerName,
+  playerElo,
 }: PlayerBannerProps) {
-  const name = isBot ? bot.name : 'You';
+  const name = playerName ?? (isBot ? (bot?.name ?? 'Bot') : 'You');
   const subtitle = isBot
-    ? `${bot.styleLabel} · ${bot.title}`
-    : side === 'w'
-      ? 'White'
-      : 'Black';
+    ? `${bot?.styleLabel ?? 'Engine'} · ${bot?.title ?? 'BOT'}`
+    : playerElo
+      ? `${side === 'w' ? 'White' : 'Black'} · ${playerElo}`
+      : side === 'w'
+        ? 'White'
+        : 'Black';
   const capturedColor: 'w' | 'b' = side === 'w' ? 'b' : 'w';
   const { groups, advantage } = getMaterialImbalance(fen, side);
   const active = isTurn && !isGameOver;
@@ -110,7 +116,7 @@ export function PlayerBanner({
       <div className="lm-player-left">
         {!compact && (
           <div className="lm-player-avatar">
-            {isBot ? (
+            {isBot && bot ? (
               <BotIcon botId={bot.id} className="h-full w-full" />
             ) : (
               <User className="h-4 w-4 text-[var(--text-muted)]" />
@@ -121,7 +127,8 @@ export function PlayerBanner({
         <div className="lm-player-info">
           <div className="lm-player-name-row">
             <span className="lm-player-name">{name}</span>
-            {isBot && <span className="lm-rating">{bot.eloLabel}</span>}
+            {isBot && bot && <span className="lm-rating">{bot.eloLabel}</span>}
+            {!isBot && playerElo && <span className="lm-rating">{playerElo}</span>}
           </div>
           {!compact && <div className="lm-player-sub">{subtitle}</div>}
         </div>

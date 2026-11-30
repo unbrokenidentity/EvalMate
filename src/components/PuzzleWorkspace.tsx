@@ -8,10 +8,12 @@ import {
   Cpu,
   Eye,
   Flame,
+  Info,
   Lightbulb,
   Puzzle,
   RefreshCw,
   RotateCcw,
+  Settings,
   SkipForward,
   Trophy,
   X,
@@ -34,6 +36,7 @@ import {
 } from '../utils/puzzleBank';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
+import { Modal } from './Modal';
 import { playChessMoveSound, playSound } from '../utils/sound';
 
 interface PuzzleSnapshot {
@@ -76,10 +79,13 @@ export function PuzzleWorkspace({
   const [playerColor, setPlayerColor] = useState<'w' | 'b'>('w');
   const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>('white');
   const [hadMistake, setHadMistake] = useState(false);
+  const [usedHint, setUsedHint] = useState(false);
   const [lastFeedback, setLastFeedback] = useState<'none' | 'correct' | 'wrong'>('none');
   const [ratingDelta, setRatingDelta] = useState<number | null>(null);
   const [hintState, setHintState] = useState<HintState | null>(null);
   const [showEngineAnalysis, setShowEngineAnalysis] = useState(false);
+  const [isPlayingSolution, setIsPlayingSolution] = useState(false);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
   const sessionRef = useRef(0);
   const timersRef = useRef<number[]>([]);
@@ -116,10 +122,12 @@ export function PuzzleWorkspace({
       setPlayerColor(afterSetupSide);
       setBoardOrientation(afterSetupSide === 'w' ? 'white' : 'black');
       setHadMistake(false);
+      setUsedHint(false);
       setLastFeedback('none');
       setRatingDelta(null);
       setHintState(null);
       setShowEngineAnalysis(false);
+      setIsPlayingSolution(false);
 
       scheduleTimer(() => {
         if (sessionRef.current !== sessionId) return;
@@ -153,6 +161,7 @@ export function PuzzleWorkspace({
       setErrorMessage(null);
       setHintState(null);
       setShowEngineAnalysis(false);
+      setIsPlayingSolution(false);
 
       const diff = difficultyOverride ?? progress.difficulty;
       const theme = themeOverride ?? progress.theme;
@@ -201,8 +210,9 @@ export function PuzzleWorkspace({
     void loadPuzzle(progress.difficulty, nextTheme);
   };
 
+  const isAdaptive = progress.difficulty === 'adaptive';
   const isFinished = status === 'solved' || status === 'solution';
-  const analysisActive = isFinished && showEngineAnalysis;
+  const analysisActive = isFinished && !isPlayingSolution && showEngineAnalysis;
   const displayedSnap = snapshots[viewIndex] ?? snapshots[snapshots.length - 1];
   const displayedFen = displayedSnap?.fen ?? puzzle?.fen ?? new Chess().fen();
   const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
@@ -248,17 +258,22 @@ export function PuzzleWorkspace({
       const isCorrect = playedUci === expectedUci || isMateMove;
       const nextFen = chess.fen();
       const sessionId = sessionRef.current;
+      const isRated = isAdaptive && !usedHint;
 
       if (!isCorrect) {
         const beforeRating = progress.rating;
         if (!hadMistake) {
           setHadMistake(true);
-          recordOutcome(puzzle.id, puzzle.rating, false);
-          const expectedDelta = Math.min(
-            -4,
-            Math.round(28 * (0 - 1 / (1 + Math.pow(10, (puzzle.rating - beforeRating) / 400))))
-          );
-          setRatingDelta(expectedDelta);
+          recordOutcome(puzzle.id, puzzle.rating, false, isRated);
+          if (isRated) {
+            const expectedDelta = Math.min(
+              -4,
+              Math.round(28 * (0 - 1 / (1 + Math.pow(10, (puzzle.rating - beforeRating) / 400))))
+            );
+            setRatingDelta(expectedDelta);
+          } else {
+            setRatingDelta(null);
+          }
         }
 
         setHintState(null);
@@ -290,12 +305,16 @@ export function PuzzleWorkspace({
       const nextIndex = moveIndex + 1;
       if (isMateMove || nextIndex >= puzzle.moves.length) {
         if (!hadMistake) {
-          const expectedDelta = Math.max(
-            4,
-            Math.round(28 * (1 - 1 / (1 + Math.pow(10, (puzzle.rating - progress.rating) / 400))))
-          );
-          setRatingDelta(expectedDelta);
-          recordOutcome(puzzle.id, puzzle.rating, true);
+          if (isRated) {
+            const expectedDelta = Math.max(
+              4,
+              Math.round(28 * (1 - 1 / (1 + Math.pow(10, (puzzle.rating - progress.rating) / 400))))
+            );
+            setRatingDelta(expectedDelta);
+          } else {
+            setRatingDelta(null);
+          }
+          recordOutcome(puzzle.id, puzzle.rating, true, isRated);
         }
         setMoveIndex(nextIndex);
         setStatus('solved');
@@ -333,6 +352,7 @@ export function PuzzleWorkspace({
     },
     [
       hadMistake,
+      isAdaptive,
       moveIndex,
       progress.rating,
       puzzle,
@@ -341,6 +361,7 @@ export function PuzzleWorkspace({
       settings.soundEnabled,
       snapshots,
       status,
+      usedHint,
       viewIndex,
     ]
   );
@@ -381,6 +402,8 @@ export function PuzzleWorkspace({
     if (!expectedUci) return;
     const { from, to } = parseUci(expectedUci);
 
+    setUsedHint(true);
+
     if (hintState && hintState.fen === displayedFen) {
       if (hintState.stage === 1) {
         setHintState({ ...hintState, stage: 2 });
@@ -394,45 +417,99 @@ export function PuzzleWorkspace({
   const handleShowSolution = () => {
     if (!puzzle || status !== 'playing') return;
     clearTimers();
+    const sessionId = sessionRef.current;
+    const isRated = isAdaptive && !usedHint;
 
     if (!hadMistake) {
-      const expectedDelta = Math.min(
-        -4,
-        Math.round(28 * (0 - 1 / (1 + Math.pow(10, (puzzle.rating - progress.rating) / 400))))
-      );
-      setRatingDelta(expectedDelta);
+      if (isRated) {
+        const expectedDelta = Math.min(
+          -4,
+          Math.round(28 * (0 - 1 / (1 + Math.pow(10, (puzzle.rating - progress.rating) / 400))))
+        );
+        setRatingDelta(expectedDelta);
+      } else {
+        setRatingDelta(null);
+      }
       setHadMistake(true);
-      recordOutcome(puzzle.id, puzzle.rating, false);
+      recordOutcome(puzzle.id, puzzle.rating, false, isRated);
     }
 
     const baseChess = new Chess(puzzle.fen);
-    const built: PuzzleSnapshot[] = [{ fen: puzzle.fen, san: null, from: null, to: null }];
+    const startSnapshots: PuzzleSnapshot[] = [{ fen: puzzle.fen, san: null, from: null, to: null }];
+    const startCount = Math.max(1, Math.min(moveIndex, puzzle.moves.length));
 
-    for (const uci of puzzle.moves) {
+    for (let i = 0; i < startCount; i++) {
       try {
-        const mv = baseChess.move(parseUci(uci));
-        built.push({ fen: baseChess.fen(), san: mv.san, from: mv.from, to: mv.to });
+        const mv = baseChess.move(parseUci(puzzle.moves[i]));
+        startSnapshots.push({ fen: baseChess.fen(), san: mv.san, from: mv.from, to: mv.to });
       } catch {
         break;
       }
     }
 
+    const basePlies = startSnapshots.length - 1;
+    const remainingMoves = puzzle.moves.slice(basePlies);
+
     setHintState(null);
     setLastFeedback('none');
-    setSnapshots(built);
-    setViewIndex(built.length - 1);
-    setMoveIndex(puzzle.moves.length);
+    setSnapshots(startSnapshots);
+    setViewIndex(startSnapshots.length - 1);
+    setMoveIndex(basePlies);
     setStatus('solution');
-    setShowEngineAnalysis(true);
-    playSound('game-end', settings.soundEnabled);
+    setShowEngineAnalysis(false);
+
+    if (remainingMoves.length === 0) {
+      setIsPlayingSolution(false);
+      setShowEngineAnalysis(true);
+      playSound('game-end', settings.soundEnabled);
+      return;
+    }
+
+    setIsPlayingSolution(true);
+    const animChess = new Chess(baseChess.fen());
+    let runningSnapshots = [...startSnapshots];
+
+    remainingMoves.forEach((uci, idx) => {
+      const delay = idx === 0 ? 250 : 250 + idx * 1000;
+      scheduleTimer(() => {
+        if (sessionRef.current !== sessionId) return;
+        try {
+          const mv = animChess.move(parseUci(uci));
+          const nextFen = animChess.fen();
+          const isLast = idx === remainingMoves.length - 1;
+          playChessMoveSound(animChess, mv, settings.soundEnabled);
+          runningSnapshots = [
+            ...runningSnapshots,
+            { fen: nextFen, san: mv.san, from: mv.from, to: mv.to },
+          ];
+          setSnapshots(runningSnapshots);
+          setViewIndex(runningSnapshots.length - 1);
+          setMoveIndex(basePlies + idx + 1);
+          if (isLast) {
+            setIsPlayingSolution(false);
+            setShowEngineAnalysis(true);
+            scheduleTimer(() => {
+              if (sessionRef.current === sessionId) {
+                playSound('game-end', settings.soundEnabled);
+              }
+            }, 220);
+          }
+        } catch {
+          setIsPlayingSolution(false);
+          setShowEngineAnalysis(true);
+        }
+      }, delay);
+    });
   };
 
   const handleRetry = () => {
-    if (!puzzle) return;
+    if (!puzzle || isPlayingSolution) return;
     startPuzzleInstance(puzzle);
   };
 
   useEffect(() => {
+    if (isFiltersOpen || isPlayingSolution) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
@@ -452,7 +529,7 @@ export function PuzzleWorkspace({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [snapshots.length]);
+  }, [isFiltersOpen, isPlayingSolution, snapshots.length]);
 
   const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
 
@@ -473,361 +550,406 @@ export function PuzzleWorkspace({
     status === 'loading' ||
     status === 'setup' ||
     status === 'error' ||
+    isPlayingSolution ||
     (!analysisActive && status === 'playing' && lastFeedback === 'wrong') ||
     (!analysisActive && (status !== 'playing' || !isAtLatest));
-
-  const accuracyPct =
-    progress.solved + progress.failed > 0
-      ? Math.round((progress.solved / (progress.solved + progress.failed)) * 100)
-      : null;
 
   const sideToMoveLabel = playerColor === 'w' ? 'White' : 'Black';
 
   return (
-    <div className={`lm-game ${analysisActive && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
-      <div className="lm-game-main">
-        <div className="lm-player">
-          <div className="lm-player-left">
-            <div className="lm-player-avatar">
-              <Puzzle className="h-4 w-4 text-[var(--text-muted)]" />
+    <>
+      <div className={`lm-game ${analysisActive && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+        <div className="lm-game-main">
+          <div className="lm-player">
+            <div className="lm-player-left">
+              <div className="lm-player-avatar">
+                <Puzzle className="h-4 w-4 text-[var(--text-muted)]" />
+              </div>
+              <div className="lm-player-info">
+                <div className="lm-player-name-row">
+                  <span className="lm-player-name">
+                    {puzzle ? `Puzzle #${puzzle.id}` : 'Tactical puzzle'}
+                  </span>
+                  {puzzle && <span className="lm-rating">{puzzle.rating}</span>}
+                </div>
+                <div className="lm-player-sub">
+                  {status === 'loading'
+                    ? 'Loading puzzle…'
+                    : status === 'setup'
+                      ? 'Watch the opponent’s move…'
+                      : status === 'solved'
+                        ? 'Solved!'
+                        : isPlayingSolution
+                          ? 'Playing solution…'
+                          : status === 'solution'
+                            ? 'Solution shown'
+                            : status === 'error'
+                              ? 'Unavailable'
+                              : `Find the best move for ${sideToMoveLabel}`}
+                </div>
+              </div>
             </div>
-            <div className="lm-player-info">
-              <div className="lm-player-name-row">
-                <span className="lm-player-name">
-                  {puzzle ? `Puzzle #${puzzle.id}` : 'Tactical puzzle'}
+
+            <div className="lm-player-right">
+              {status === 'playing' && (
+                <span className="lm-player-status lm-player-status--turn">
+                  <span className="lm-dot" />
+                  {sideToMoveLabel} to move
                 </span>
-                {puzzle && <span className="lm-rating">{puzzle.rating}</span>}
-              </div>
-              <div className="lm-player-sub">
-                {status === 'loading'
-                  ? 'Loading puzzle…'
-                  : status === 'setup'
-                    ? 'Watch the opponent’s move…'
-                    : status === 'solved'
-                      ? 'Solved!'
-                      : status === 'solution'
-                        ? 'Solution shown'
-                        : status === 'error'
-                          ? 'Unavailable'
-                          : `Find the best move for ${sideToMoveLabel}`}
-              </div>
+              )}
             </div>
           </div>
 
-          <div className="lm-player-right">
-            {status === 'playing' && (
-              <span className="lm-player-status lm-player-status--turn">
-                <span className="lm-dot" />
-                {sideToMoveLabel} to move
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="lm-board-row">
-          {analysisActive && settings.showEvalBar && (
-            <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
-          )}
-
-          <div className="lm-board-holder">
-            <ChessBoardPanel
-              fen={displayedFen}
-              playerColor={playerColor}
-              boardOrientation={boardOrientation}
-              disabled={boardDisabled}
-              lastMove={lastMove}
-              lastMoveClassification={lastMoveClassification}
-              hint={hintState}
-              onMove={analysisActive ? handleAnalysisMove : handlePuzzleMove}
-              boardTheme={boardTheme}
-              premovesEnabled={false}
-              analysisMode={analysisActive}
-              showCoordinates={settings.showCoordinates}
-              pieceAnimation={settings.pieceAnimation}
-              highlightLastMove={settings.highlightLastMove}
-              autoQueen={settings.autoQueen}
-            />
-          </div>
-        </div>
-
-        <div className="lm-panel lm-toolbar">
-          <div className="lm-toolbar-actions">
-            <button
-              type="button"
-              onClick={handleHint}
-              disabled={status !== 'playing' || !isAtLatest}
-              className="lm-btn lm-btn-sm"
-              title="Hint: highlight piece, then show arrow"
-            >
-              <Lightbulb className="h-3.5 w-3.5" />
-              <span>{hintState?.stage === 1 ? 'Arrow' : 'Hint'}</span>
-            </button>
-
-            {isFinished ? (
-              <button
-                type="button"
-                onClick={handleRetry}
-                className="lm-btn lm-btn-sm"
-                title="Try this puzzle again"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Retry</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleShowSolution}
-                disabled={status !== 'playing'}
-                className="lm-btn lm-btn-sm"
-                title="Reveal solution"
-              >
-                <Eye className="h-3.5 w-3.5" />
-                <span>Solution</span>
-              </button>
+          <div className="lm-board-row">
+            {analysisActive && settings.showEvalBar && (
+              <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
             )}
 
-            <button
-              type="button"
-              onClick={() => setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))}
-              className="lm-btn lm-btn-sm"
-              title="Flip the board"
-            >
-              <ArrowUpDown className="h-3.5 w-3.5" />
-              <span>Flip</span>
-            </button>
+            <div className="lm-board-holder">
+              <ChessBoardPanel
+                fen={displayedFen}
+                playerColor={playerColor}
+                boardOrientation={boardOrientation}
+                disabled={boardDisabled}
+                lastMove={lastMove}
+                lastMoveClassification={lastMoveClassification}
+                hint={hintState}
+                onMove={analysisActive ? handleAnalysisMove : handlePuzzleMove}
+                boardTheme={boardTheme}
+                premovesEnabled={false}
+                analysisMode={analysisActive}
+                showCoordinates={settings.showCoordinates}
+                pieceAnimation={settings.pieceAnimation}
+                highlightLastMove={settings.highlightLastMove}
+                autoQueen={settings.autoQueen}
+              />
+            </div>
+          </div>
 
-            <button
-              type="button"
-              onClick={() => void loadPuzzle()}
-              disabled={status === 'loading'}
-              className="lm-btn lm-btn-primary lm-btn-sm"
-              title="Load next puzzle"
-            >
-              <SkipForward className="h-3.5 w-3.5" />
-              <span>Next</span>
-            </button>
+          <div className="lm-panel lm-toolbar">
+            <div className="lm-toolbar-actions">
+              <button
+                type="button"
+                onClick={handleHint}
+                disabled={status !== 'playing' || !isAtLatest}
+                className="lm-btn lm-btn-sm"
+                title="Hint: highlight piece, then show arrow"
+              >
+                <Lightbulb className="h-3.5 w-3.5" />
+                <span>{hintState?.stage === 1 ? 'Arrow' : 'Hint'}</span>
+              </button>
+
+              {isFinished ? (
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  disabled={isPlayingSolution}
+                  className="lm-btn lm-btn-sm"
+                  title="Try this puzzle again"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Retry</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleShowSolution}
+                  disabled={status !== 'playing'}
+                  className="lm-btn lm-btn-sm"
+                  title="Reveal solution move by move"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>Solution</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))}
+                className="lm-btn lm-btn-sm"
+                title="Flip the board"
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+                <span>Flip</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void loadPuzzle()}
+                disabled={status === 'loading'}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+                title="Load next puzzle"
+              >
+                <SkipForward className="h-3.5 w-3.5" />
+                <span>Next</span>
+              </button>
+            </div>
           </div>
         </div>
+
+        <aside className="lm-game-side">
+          <section className="lm-panel">
+            <div className="lm-panel-header">
+              <span>Puzzle status</span>
+              <div className="lm-panel-header-actions">
+                <span className="lm-rating normal-case tracking-normal">
+                  {isAdaptive ? `Rating: ${progress.rating}` : `${progress.rating} · Unrated`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsFiltersOpen(true)}
+                  className="lm-icon-btn"
+                  aria-label="Puzzle filters"
+                  title="Puzzle filters"
+                >
+                  <Settings className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lm-panel-body lm-puzzle-status-body">
+              {status === 'error' && (
+                <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                  <X className="h-4 w-4 shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
+              {status === 'playing' && lastFeedback === 'wrong' && (
+                <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                  <X className="h-4 w-4 shrink-0" />
+                  <span>Not the best move. Try again or view the solution.</span>
+                </div>
+              )}
+
+              {status === 'playing' && lastFeedback !== 'wrong' && (
+                <div className="lm-puzzle-banner">
+                  <span
+                    className="lm-puzzle-turn-swatch"
+                    style={{ backgroundColor: playerColor === 'w' ? '#ffffff' : '#1f1f1f' }}
+                  />
+                  <span>
+                    {hadMistake
+                      ? `Keep trying - find the best move for ${sideToMoveLabel}.`
+                      : usedHint
+                        ? `Hint used (unrated) - find the best move for ${sideToMoveLabel}.`
+                        : !isAdaptive
+                          ? `Unrated mode - find the best move for ${sideToMoveLabel}.`
+                          : `Your turn - find the best move for ${sideToMoveLabel}.`}
+                  </span>
+                </div>
+              )}
+
+              {status === 'solved' && (
+                <div className="lm-puzzle-banner lm-puzzle-banner--success">
+                  <Check className="h-4 w-4 shrink-0" />
+                  <span>
+                    {hadMistake ? 'Puzzle completed!' : 'Puzzle solved!'}
+                    {ratingDelta !== null ? (
+                      <strong className="ml-1.5">
+                        {ratingDelta > 0 ? `+${ratingDelta}` : ratingDelta}
+                      </strong>
+                    ) : !hadMistake ? (
+                      <span className="ml-1.5 opacity-80">
+                        · {usedHint ? 'Hint used (no ELO)' : 'Unrated'}
+                      </span>
+                    ) : null}
+                  </span>
+                </div>
+              )}
+
+              {status === 'solution' && (
+                <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                  <Eye className="h-4 w-4 shrink-0" />
+                  <span>
+                    {isPlayingSolution ? 'Showing solution…' : 'Solution revealed'}
+                    {ratingDelta !== null && <strong className="ml-1.5">{ratingDelta}</strong>}
+                  </span>
+                </div>
+              )}
+
+              <div className="lm-puzzle-stats">
+                <div className="lm-puzzle-stat">
+                  <span className="lm-puzzle-stat-label">Solved</span>
+                  <span className="lm-puzzle-stat-val text-[var(--green)]">{progress.solved}</span>
+                </div>
+                <div className="lm-puzzle-stat">
+                  <span className="lm-puzzle-stat-label">Wrong</span>
+                  <span className="lm-puzzle-stat-val text-[var(--red)]">{progress.failed}</span>
+                </div>
+                <div className="lm-puzzle-stat">
+                  <span className="lm-puzzle-stat-label">Streak</span>
+                  <span className="lm-puzzle-stat-val">
+                    <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
+                    {progress.streak}
+                  </span>
+                </div>
+                <div className="lm-puzzle-stat">
+                  <span className="lm-puzzle-stat-label">Best</span>
+                  <span className="lm-puzzle-stat-val">
+                    <Trophy className="h-3.5 w-3.5 text-[var(--green)]" />
+                    {progress.bestStreak}
+                  </span>
+                </div>
+              </div>
+
+              {isFinished && !isPlayingSolution && (
+                <div className="lm-puzzle-post-actions">
+                  <button
+                    type="button"
+                    onClick={() => setShowEngineAnalysis((prev) => !prev)}
+                    className={`lm-btn lm-btn-sm lm-btn-block ${
+                      analysisActive ? 'lm-btn-primary' : ''
+                    }`}
+                  >
+                    <Cpu className="h-3.5 w-3.5" />
+                    <span>{analysisActive ? 'Engine analysis: On' : 'Analyze with Stockfish'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void loadPuzzle()}
+                    className="lm-btn lm-btn-primary lm-btn-block"
+                  >
+                    <RefreshCw className="h-4 w-4" />
+                    <span>Next puzzle</span>
+                  </button>
+                </div>
+              )}
+
+              {isFinished && !isPlayingSolution && puzzle && puzzle.themes.length > 0 && (
+                <div className="lm-puzzle-tags">
+                  {puzzle.themes.slice(0, 5).map((t) => (
+                    <span key={t} className="lm-puzzle-tag">
+                      {formatThemeLabel(t)}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="lm-panel">
+            <div className="lm-panel-header">
+              <span>Moves</span>
+              <div className="lm-move-nav">
+                <button
+                  type="button"
+                  onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+                  disabled={viewIndex <= 0 || isPlayingSolution}
+                  className="lm-icon-btn"
+                  title="Previous move"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+                  disabled={viewIndex >= snapshots.length - 1 || isPlayingSolution}
+                  className="lm-icon-btn"
+                  title="Next move"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lm-puzzle-line">
+              {snapshots.length <= 1 ? (
+                <span className="lm-muted">Waiting for setup move…</span>
+              ) : (
+                snapshots.slice(1).map((snap, idx) => {
+                  const ply = idx + 1;
+                  const active = viewIndex === ply;
+                  return (
+                    <button
+                      key={`${ply}-${snap.fen}`}
+                      type="button"
+                      disabled={isPlayingSolution}
+                      onClick={() => setViewIndex(ply)}
+                      className={`lm-var-move ${active ? 'active' : ''}`}
+                    >
+                      {snap.san}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </section>
+        </aside>
       </div>
 
-      <aside className="lm-game-side">
-        <section className="lm-panel">
-          <div className="lm-panel-header">
-            <span>Puzzle status</span>
-            <span className="lm-rating normal-case tracking-normal">
-              Your rating: {progress.rating}
+      <Modal open={isFiltersOpen} onClose={() => setIsFiltersOpen(false)} label="Puzzle filters">
+        <div className="lm-dialog-header">
+          <h2 className="lm-dialog-title">Puzzle filters</h2>
+          <button
+            type="button"
+            onClick={() => setIsFiltersOpen(false)}
+            className="lm-icon-btn"
+            aria-label="Close"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="lm-dialog-body lm-puzzle-filters">
+          <div>
+            <span className="lm-field-label">Difficulty</span>
+            <div className="lm-puzzle-diff-grid">
+              {PUZZLE_DIFFICULTIES.map((diff) => {
+                const active = progress.difficulty === diff.id;
+                return (
+                  <button
+                    key={diff.id}
+                    type="button"
+                    onClick={() => handleDifficultyChange(diff.id)}
+                    className={`lm-puzzle-diff-btn ${active ? 'active' : ''}`}
+                    aria-pressed={active}
+                  >
+                    <span>{diff.label}</span>
+                    <small>{diff.range}</small>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lm-puzzle-note">
+            <Info className="h-4 w-4 shrink-0" />
+            <span>
+              Rated ELO mode is only active in <strong>Adaptive</strong> difficulty. Choosing any
+              fixed difficulty plays unrated puzzles without changing your rating.
             </span>
           </div>
 
-          <div className="lm-panel-body lm-puzzle-status-body">
-            {status === 'error' && (
-              <div className="lm-puzzle-banner lm-puzzle-banner--error">
-                <X className="h-4 w-4 shrink-0" />
-                <span>{errorMessage}</span>
-              </div>
-            )}
-
-            {status === 'playing' && lastFeedback === 'wrong' && (
-              <div className="lm-puzzle-banner lm-puzzle-banner--error">
-                <X className="h-4 w-4 shrink-0" />
-                <span>Not the best move. Try again or view the solution.</span>
-              </div>
-            )}
-
-            {status === 'playing' && lastFeedback !== 'wrong' && (
-              <div className="lm-puzzle-banner">
-                <span
-                  className="lm-puzzle-turn-swatch"
-                  style={{ backgroundColor: playerColor === 'w' ? '#ffffff' : '#1f1f1f' }}
-                />
-                <span>
-                  {hadMistake
-                    ? `Keep trying - find the best move for ${sideToMoveLabel}.`
-                    : `Your turn - find the best move for ${sideToMoveLabel}.`}
-                </span>
-              </div>
-            )}
-
-            {status === 'solved' && (
-              <div className="lm-puzzle-banner lm-puzzle-banner--success">
-                <Check className="h-4 w-4 shrink-0" />
-                <span>
-                  {hadMistake ? 'Puzzle completed!' : 'Puzzle solved!'}
-                  {ratingDelta !== null && (
-                    <strong className="ml-1.5">
-                      {ratingDelta > 0 ? `+${ratingDelta}` : ratingDelta}
-                    </strong>
-                  )}
-                </span>
-              </div>
-            )}
-
-            {status === 'solution' && (
-              <div className="lm-puzzle-banner lm-puzzle-banner--error">
-                <Eye className="h-4 w-4 shrink-0" />
-                <span>
-                  Solution revealed
-                  {ratingDelta !== null && <strong className="ml-1.5">{ratingDelta}</strong>}
-                </span>
-              </div>
-            )}
-
-            <div className="lm-puzzle-stats">
-              <div className="lm-puzzle-stat">
-                <span className="lm-puzzle-stat-label">Streak</span>
-                <span className="lm-puzzle-stat-val">
-                  <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
-                  {progress.streak}
-                </span>
-              </div>
-              <div className="lm-puzzle-stat">
-                <span className="lm-puzzle-stat-label">Best</span>
-                <span className="lm-puzzle-stat-val">
-                  <Trophy className="h-3.5 w-3.5 text-[var(--green)]" />
-                  {progress.bestStreak}
-                </span>
-              </div>
-              <div className="lm-puzzle-stat">
-                <span className="lm-puzzle-stat-label">Solved</span>
-                <span className="lm-puzzle-stat-val">{progress.solved}</span>
-              </div>
-              <div className="lm-puzzle-stat">
-                <span className="lm-puzzle-stat-label">Accuracy</span>
-                <span className="lm-puzzle-stat-val">
-                  {accuracyPct === null ? '-' : `${accuracyPct}%`}
-                </span>
-              </div>
-            </div>
-
-            {isFinished && (
-              <div className="lm-puzzle-post-actions">
-                <button
-                  type="button"
-                  onClick={() => setShowEngineAnalysis((prev) => !prev)}
-                  className={`lm-btn lm-btn-sm lm-btn-block ${
-                    analysisActive ? 'lm-btn-primary' : ''
-                  }`}
-                >
-                  <Cpu className="h-3.5 w-3.5" />
-                  <span>{analysisActive ? 'Engine analysis: On' : 'Analyze with Stockfish'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void loadPuzzle()}
-                  className="lm-btn lm-btn-primary lm-btn-block"
-                >
-                  <RefreshCw className="h-4 w-4" />
-                  <span>Next puzzle</span>
-                </button>
-              </div>
-            )}
-
-            {isFinished && puzzle && puzzle.themes.length > 0 && (
-              <div className="lm-puzzle-tags">
-                {puzzle.themes.slice(0, 5).map((t) => (
-                  <span key={t} className="lm-puzzle-tag">
-                    {formatThemeLabel(t)}
-                  </span>
-                ))}
-              </div>
-            )}
+          <div>
+            <label className="lm-field-label" htmlFor="puzzle-theme-select">
+              Theme
+            </label>
+            <select
+              id="puzzle-theme-select"
+              value={progress.theme}
+              onChange={(e) => handleThemeChange(e.target.value)}
+              className="lm-select"
+            >
+              {PUZZLE_THEMES.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
           </div>
-        </section>
+        </div>
 
-        <section className="lm-panel">
-          <div className="lm-panel-header">
-            <span>Filters</span>
-          </div>
-
-          <div className="lm-panel-body lm-puzzle-filters">
-            <div>
-              <span className="lm-field-label">Difficulty</span>
-              <div className="lm-puzzle-diff-grid">
-                {PUZZLE_DIFFICULTIES.map((diff) => {
-                  const active = progress.difficulty === diff.id;
-                  return (
-                    <button
-                      key={diff.id}
-                      type="button"
-                      onClick={() => handleDifficultyChange(diff.id)}
-                      className={`lm-puzzle-diff-btn ${active ? 'active' : ''}`}
-                      aria-pressed={active}
-                    >
-                      <span>{diff.label}</span>
-                      <small>{diff.range}</small>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <label className="lm-field-label" htmlFor="puzzle-theme-select">
-                Theme
-              </label>
-              <select
-                id="puzzle-theme-select"
-                value={progress.theme}
-                onChange={(e) => handleThemeChange(e.target.value)}
-                className="lm-select"
-              >
-                {PUZZLE_THEMES.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </section>
-
-        <section className="lm-panel">
-          <div className="lm-panel-header">
-            <span>Moves</span>
-            <div className="lm-move-nav">
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
-                disabled={viewIndex <= 0}
-                className="lm-icon-btn"
-                title="Previous move"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
-                disabled={viewIndex >= snapshots.length - 1}
-                className="lm-icon-btn"
-                title="Next move"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="lm-puzzle-line">
-            {snapshots.length <= 1 ? (
-              <span className="lm-muted">Waiting for setup move…</span>
-            ) : (
-              snapshots.slice(1).map((snap, idx) => {
-                const ply = idx + 1;
-                const active = viewIndex === ply;
-                return (
-                  <button
-                    key={`${ply}-${snap.fen}`}
-                    type="button"
-                    onClick={() => setViewIndex(ply)}
-                    className={`lm-var-move ${active ? 'active' : ''}`}
-                  >
-                    {snap.san}
-                  </button>
-                );
-              })
-            )}
-          </div>
-        </section>
-      </aside>
-    </div>
+        <div className="lm-dialog-footer">
+          <button
+            type="button"
+            onClick={() => setIsFiltersOpen(false)}
+            className="lm-btn lm-btn-primary"
+          >
+            Done
+          </button>
+        </div>
+      </Modal>
+    </>
   );
 }
