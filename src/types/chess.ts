@@ -400,6 +400,8 @@ export type LearnCategoryId = 'endgame-basics' | 'rook-endgames';
 
 export type LearnGoal = 'win' | 'draw';
 
+export type LearnLevelFocus = 'theory' | 'basics' | 'technique' | 'defense' | 'challenge';
+
 export interface LearnCategory {
   id: LearnCategoryId;
   title: string;
@@ -410,11 +412,32 @@ export interface LearnStep {
   prompt: string;
   expectedMove: string;
   shapes: BoardShape[];
+  contextShapes?: BoardShape[];
   wrongHint: string;
   replyMove?: string;
 }
 
-export interface LearnPracticeConfig {
+export interface LearnTheoryLevel {
+  id: string;
+  kind: 'theory';
+  title: string;
+  subtitle: string;
+  focus: 'theory';
+  introFen: string;
+  introShapes?: BoardShape[];
+  introText: string;
+  guidedStartFen: string;
+  playerColor: 'w' | 'b';
+  boardOrientation: 'white' | 'black';
+  steps: LearnStep[];
+}
+
+export interface LearnPracticeLevel {
+  id: string;
+  kind: 'practice';
+  title: string;
+  subtitle: string;
+  focus: Exclude<LearnLevelFocus, 'theory'>;
   startFen: string;
   playerColor: 'w' | 'b';
   boardOrientation: 'white' | 'black';
@@ -426,6 +449,8 @@ export interface LearnPracticeConfig {
   successText: string;
 }
 
+export type LearnLevel = LearnTheoryLevel | LearnPracticeLevel;
+
 export interface LearnLesson {
   id: string;
   categoryId: LearnCategoryId;
@@ -433,15 +458,8 @@ export interface LearnLesson {
   subtitle: string;
   badge: string;
   goalLabel: string;
-  introFen: string;
-  introShapes?: BoardShape[];
-  introText: string;
-  guidedStartFen: string;
-  playerColor: 'w' | 'b';
-  boardOrientation: 'white' | 'black';
-  steps: LearnStep[];
-  practiceIntro: string;
-  practice: LearnPracticeConfig;
+  summary: string;
+  levels: LearnLevel[];
 }
 
 export interface LearnProgress {

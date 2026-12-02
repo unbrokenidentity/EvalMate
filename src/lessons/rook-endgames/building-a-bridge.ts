@@ -1,0 +1,175 @@
+import type { LearnLesson } from '../../types/chess';
+
+export const buildingABridgeLesson: LearnLesson = {
+  id: 'building-a-bridge',
+  categoryId: 'rook-endgames',
+  title: 'Building a Bridge',
+  subtitle: 'Escape checks and promote using the classic Lucena bridge',
+  badge: 'Rook Endgame',
+  goalLabel: 'Goal: Win',
+  summary:
+    'Drive the defending king away, place your rook on the 4th rank to build a shield, walk your king out, and block checks from behind.',
+  levels: [
+    {
+      id: 'theory',
+      kind: 'theory',
+      title: 'The Lucena Bridge',
+      subtitle: 'Guided walkthrough of escaping checks to promote',
+      focus: 'theory',
+      introFen: '4K3/2k1P3/8/8/8/8/5r2/R7 w - - 0 1',
+      introShapes: [
+        { orig: 'a1', dest: 'c1', brush: 'green' },
+        { orig: 'c1', dest: 'c4', brush: 'blue' },
+      ],
+      introText:
+        'In the Lucena position, your king is trapped in front of its own pawn. First drive the enemy king away with a check, then place your rook on the 4th rank to "build a bridge" that will later block checks from behind.',
+      guidedStartFen: '4K3/2k1P3/8/8/8/8/5r2/R7 w - - 0 1',
+      playerColor: 'w',
+      boardOrientation: 'white',
+      steps: [
+        {
+          prompt:
+            'Step 1: Your king is boxed in on e8. Force the Black king away from the d-file with a check.',
+          expectedMove: 'a1c1',
+          contextShapes: [{ orig: 'c7', brush: 'red' }],
+          shapes: [{ orig: 'a1', dest: 'c1', brush: 'green' }],
+          wrongHint: 'Give check along the c-file with Rc1+ first.',
+          replyMove: 'c7b7',
+        },
+        {
+          prompt:
+            'Step 2: Now lift your rook to the 4th rank to prepare the bridge.',
+          expectedMove: 'c1c4',
+          contextShapes: [{ orig: 'c4', brush: 'blue' }],
+          shapes: [{ orig: 'c1', dest: 'c4', brush: 'green' }],
+          wrongHint: 'Place your rook on the 4th rank with Rc4.',
+          replyMove: 'f2f1',
+        },
+        {
+          prompt:
+            'Step 3: Step out with your king to clear the promotion square.',
+          expectedMove: 'e8d7',
+          contextShapes: [{ orig: 'e8', brush: 'blue' }],
+          shapes: [{ orig: 'e8', dest: 'd7', brush: 'green' }],
+          wrongHint: 'Move your king out to d7.',
+          replyMove: 'f1d1',
+        },
+        {
+          prompt:
+            'Step 4: Black starts checking from behind. Walk toward your rook while keeping your pawn protected.',
+          expectedMove: 'd7e6',
+          contextShapes: [{ orig: 'e7', brush: 'blue' }],
+          shapes: [{ orig: 'd7', dest: 'e6', brush: 'green' }],
+          wrongHint: 'Step out of check to e6.',
+          replyMove: 'd1e1',
+        },
+        {
+          prompt:
+            'Step 5: Keep zigzagging down toward the 4th rank while defending e7.',
+          expectedMove: 'e6d6',
+          contextShapes: [{ orig: 'd6', brush: 'blue' }],
+          shapes: [{ orig: 'e6', dest: 'd6', brush: 'green' }],
+          wrongHint: 'Move your king to d6, still protecting e7.',
+          replyMove: 'e1d1',
+        },
+        {
+          prompt:
+            'Step 6: One more step down to the 5th rank so your rook can shield you.',
+          expectedMove: 'd6e5',
+          contextShapes: [{ orig: 'c4', brush: 'blue' }],
+          shapes: [{ orig: 'd6', dest: 'e5', brush: 'green' }],
+          wrongHint: 'Step to e5 - your rook on c4 is ready to shield you.',
+          replyMove: 'd1e1',
+        },
+        {
+          prompt:
+            'Step 7: Complete the bridge! Block the check with your rook so the pawn promotes next move.',
+          expectedMove: 'c4e4',
+          contextShapes: [{ orig: 'e4', brush: 'blue' }],
+          shapes: [{ orig: 'c4', dest: 'e4', brush: 'green' }],
+          wrongHint: 'Interpose your rook on e4 to stop the checks.',
+        },
+      ],
+    },
+    {
+      id: 'drill-1',
+      kind: 'practice',
+      title: 'D-File Bridge',
+      subtitle: 'Execute the classic Lucena bridge on the d-file',
+      focus: 'basics',
+      startFen: '3K4/3P1k2/8/8/8/8/2r5/7R w - - 0 1',
+      playerColor: 'w',
+      boardOrientation: 'white',
+      goal: 'win',
+      winOnSafePromotion: true,
+      objectiveText: 'Build the bridge and safely promote your pawn to a queen.',
+      failureHint:
+        'You lost the winning advantage. Push the enemy king away with a check, put your rook on the 4th rank, then bring your king down to shield it.',
+      successText: 'Textbook Lucena technique! You built the bridge and promoted safely.',
+    },
+    {
+      id: 'drill-2',
+      kind: 'practice',
+      title: 'C-File Bridge',
+      subtitle: 'Push the Black king away and build the bridge on the d- or e-file',
+      focus: 'technique',
+      startFen: '2K5/2P1k3/8/8/8/8/5r2/7R w - - 0 1',
+      playerColor: 'w',
+      boardOrientation: 'white',
+      goal: 'win',
+      winOnSafePromotion: true,
+      objectiveText: 'Drive the Black king away, set up the 4th-rank bridge, and promote.',
+      failureHint:
+        'Check along the e-file first to push Black’s king back, then lift your rook to the 4th rank.',
+      successText: 'Clean conversion! You built the shield on the queenside.',
+    },
+    {
+      id: 'drill-3',
+      kind: 'practice',
+      title: 'Lucena as Black',
+      subtitle: 'Flip the board and build the bridge from the Black side (5th rank)',
+      focus: 'technique',
+      startFen: '7r/2R5/8/8/8/8/3p1K2/3k4 b - - 0 1',
+      playerColor: 'b',
+      boardOrientation: 'black',
+      goal: 'win',
+      winOnSafePromotion: true,
+      objectiveText: 'Build the bridge on the 5th rank and promote your d-pawn.',
+      failureHint:
+        'Check White’s king away with ...Rf8+, then lift your rook to the 5th rank before stepping out with your king.',
+      successText: 'Great adaptability! You executed the Lucena bridge from Black’s perspective.',
+    },
+    {
+      id: 'drill-4',
+      kind: 'practice',
+      title: 'Knight-Pawn Bridge',
+      subtitle: 'Convert a b-pawn Lucena where your king has room on both sides',
+      focus: 'technique',
+      startFen: '1K6/1P1k4/8/8/8/8/5r2/6R1 w - - 0 1',
+      playerColor: 'w',
+      boardOrientation: 'white',
+      goal: 'win',
+      winOnSafePromotion: true,
+      objectiveText: 'Drive Black’s king back, build the 4th-rank bridge, and promote.',
+      failureHint:
+        'Push Black’s king off the c-file with Rd1+ before setting up the 4th-rank shield.',
+      successText: 'Precise technique! Even on the edge of the board, the bridge wins cleanly.',
+    },
+    {
+      id: 'drill-5',
+      kind: 'practice',
+      title: 'Reach Lucena First',
+      subtitle: 'Your pawn is still on the 6th rank - push it to the 7th, then build the bridge',
+      focus: 'challenge',
+      startFen: '8/3K1k2/3P4/8/8/8/2r5/R7 w - - 0 1',
+      playerColor: 'w',
+      boardOrientation: 'white',
+      goal: 'win',
+      winOnSafePromotion: true,
+      objectiveText: 'Set up the Lucena position and safely promote your pawn.',
+      failureHint:
+        'Use a rook check to drive Black’s king back so your king can step to d8 and push d7.',
+      successText: 'Masterful conversion! You created the Lucena setup from scratch and won.',
+    },
+  ],
+};

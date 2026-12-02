@@ -23,6 +23,10 @@ function getInitialProgress(): LearnProgress {
   }
 }
 
+export function makeLearnLevelKey(lessonId: string, levelId: string): string {
+  return `${lessonId}:${levelId}`;
+}
+
 export function useLearnProgress() {
   const [progress, setProgress] = useState<LearnProgress>(getInitialProgress);
 
@@ -30,18 +34,26 @@ export function useLearnProgress() {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
   }, [progress]);
 
-  const markCompleted = useCallback((lessonId: string) => {
+  const isLevelCompleted = useCallback(
+    (lessonId: string, levelId: string) =>
+      progress.completedIds.includes(makeLearnLevelKey(lessonId, levelId)),
+    [progress.completedIds]
+  );
+
+  const markLevelCompleted = useCallback((lessonId: string, levelId: string) => {
+    const key = makeLearnLevelKey(lessonId, levelId);
     setProgress((prev) => {
-      if (prev.completedIds.includes(lessonId)) return prev;
+      if (prev.completedIds.includes(key)) return prev;
       return {
         ...prev,
-        completedIds: [...prev.completedIds, lessonId],
+        completedIds: [...prev.completedIds, key],
       };
     });
   }, []);
 
   return {
     progress,
-    markCompleted,
+    isLevelCompleted,
+    markLevelCompleted,
   };
 }
