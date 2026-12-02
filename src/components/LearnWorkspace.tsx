@@ -479,8 +479,11 @@ export function LearnWorkspace({
           }
         }
 
+        const oppStartedWithOnlyKing = hasOnlyKing(new Chess(selectedLevel.startFen), oppColor);
+
         if (
           selectedLevel.winOnSafePromotion &&
+          !oppStartedWithOnlyKing &&
           hasOnlyKing(chess, oppColor) &&
           signedCp !== null &&
           signedCp >= 450
