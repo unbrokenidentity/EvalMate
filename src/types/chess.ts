@@ -389,3 +389,61 @@ export interface PuzzleProgress {
   theme: string;
   solvedIds: string[];
 }
+
+export interface BoardShape {
+  orig: string;
+  dest?: string;
+  brush: 'green' | 'blue' | 'red' | 'yellow';
+}
+
+export type LearnCategoryId = 'endgame-basics' | 'rook-endgames';
+
+export type LearnGoal = 'win' | 'draw';
+
+export interface LearnCategory {
+  id: LearnCategoryId;
+  title: string;
+  description: string;
+}
+
+export interface LearnStep {
+  prompt: string;
+  expectedMove: string;
+  shapes: BoardShape[];
+  wrongHint: string;
+  replyMove?: string;
+}
+
+export interface LearnPracticeConfig {
+  startFen: string;
+  playerColor: 'w' | 'b';
+  boardOrientation: 'white' | 'black';
+  goal: LearnGoal;
+  drawTargetMoves?: number;
+  winOnSafePromotion?: boolean;
+  objectiveText: string;
+  failureHint: string;
+  successText: string;
+}
+
+export interface LearnLesson {
+  id: string;
+  categoryId: LearnCategoryId;
+  title: string;
+  subtitle: string;
+  badge: string;
+  goalLabel: string;
+  introFen: string;
+  introShapes?: BoardShape[];
+  introText: string;
+  guidedStartFen: string;
+  playerColor: 'w' | 'b';
+  boardOrientation: 'white' | 'black';
+  steps: LearnStep[];
+  practiceIntro: string;
+  practice: LearnPracticeConfig;
+}
+
+export interface LearnProgress {
+  completedIds: string[];
+}

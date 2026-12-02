@@ -592,11 +592,131 @@ export function PuzzleWorkspace({
 
             <div className="lm-player-right">
               {status === 'playing' && (
-                <span className="lm-player-status lm-player-status--turn">
+                <span className="lm-player-status lm-player-status--turn lm-desktop-only">
                   <span className="lm-dot" />
                   {sideToMoveLabel} to move
                 </span>
               )}
+
+              <div className="lm-puzzle-mobile-meta">
+                <span className="lm-rating">{progress.rating}</span>
+                <span className="lm-puzzle-mobile-streak">
+                  <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
+                  {progress.streak}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsFiltersOpen(true)}
+                  className="lm-icon-btn"
+                  aria-label="Puzzle filters"
+                  title="Puzzle filters"
+                >
+                  <Settings className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`lm-panel lm-puzzle-mobile-bar ${
+              status === 'solved'
+                ? 'lm-puzzle-mobile-bar--success'
+                : status === 'error' ||
+                    status === 'solution' ||
+                    (status === 'playing' && lastFeedback === 'wrong')
+                  ? 'lm-puzzle-mobile-bar--error'
+                  : ''
+            }`.trim()}
+          >
+            <div className="lm-puzzle-mobile-status">
+              {status === 'error' && (
+                <>
+                  <X className="h-3.5 w-3.5 shrink-0" />
+                  <span>{errorMessage}</span>
+                </>
+              )}
+              {status === 'playing' && lastFeedback === 'wrong' && (
+                <>
+                  <X className="h-3.5 w-3.5 shrink-0" />
+                  <span>Not the best move. Try again.</span>
+                </>
+              )}
+              {status === 'playing' && lastFeedback !== 'wrong' && (
+                <>
+                  <span
+                    className="lm-puzzle-turn-swatch"
+                    style={{ backgroundColor: playerColor === 'w' ? '#ffffff' : '#1f1f1f' }}
+                  />
+                  <span>
+                    {hadMistake
+                      ? `Keep trying (${sideToMoveLabel})`
+                      : usedHint
+                        ? `Hint used · ${sideToMoveLabel} to move`
+                        : !isAdaptive
+                          ? `Unrated · ${sideToMoveLabel} to move`
+                          : `${sideToMoveLabel} to move`}
+                  </span>
+                </>
+              )}
+              {status === 'solved' && (
+                <>
+                  <Check className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    {hadMistake ? 'Completed!' : 'Solved!'}
+                    {ratingDelta !== null && (
+                      <strong className="ml-1">
+                        {ratingDelta > 0 ? `+${ratingDelta}` : ratingDelta}
+                      </strong>
+                    )}
+                  </span>
+                </>
+              )}
+              {status === 'solution' && (
+                <>
+                  <Eye className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    {isPlayingSolution ? 'Showing solution…' : 'Solution revealed'}
+                    {ratingDelta !== null && <strong className="ml-1">{ratingDelta}</strong>}
+                  </span>
+                </>
+              )}
+              {(status === 'loading' || status === 'setup') && (
+                <span>{status === 'loading' ? 'Loading puzzle…' : 'Watch setup move…'}</span>
+              )}
+            </div>
+
+            <div className="lm-puzzle-mobile-actions">
+              {isFinished && !isPlayingSolution && (
+                <button
+                  type="button"
+                  onClick={() => setShowEngineAnalysis((prev) => !prev)}
+                  className={`lm-icon-btn ${analysisActive ? 'lm-icon-btn--active' : ''}`}
+                  title={analysisActive ? 'Engine analysis: On' : 'Analyze with Stockfish'}
+                  aria-label="Toggle Stockfish analysis"
+                >
+                  <Cpu className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+                disabled={viewIndex <= 0 || isPlayingSolution}
+                className="lm-icon-btn"
+                title="Previous move"
+                aria-label="Previous move"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+                disabled={viewIndex >= snapshots.length - 1 || isPlayingSolution}
+                className="lm-icon-btn"
+                title="Next move"
+                aria-label="Next move"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
 

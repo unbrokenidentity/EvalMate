@@ -1,4 +1,5 @@
 ﻿import { useEffect, useRef } from 'react';
+import { Download } from 'lucide-react';
 import type { PositionSnapshot, VariationState } from '../types/chess';
 import { MoveBadge } from './MoveBadge';
 
@@ -11,6 +12,7 @@ interface MobileMoveStripProps {
   onSelectPly: (index: number) => void;
   onSelectVariationPly: (index: number) => void;
   onResumeMainline: () => void;
+  onExportPgn?: () => void;
 }
 
 export function MobileMoveStrip({
@@ -22,6 +24,7 @@ export function MobileMoveStrip({
   onSelectPly,
   onSelectVariationPly,
   onResumeMainline,
+  onExportPgn,
 }: MobileMoveStripProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef<HTMLButtonElement | null>(null);
@@ -113,6 +116,18 @@ export function MobileMoveStrip({
           Live
         </button>
       ) : null}
+
+      {onExportPgn && totalMoves > 0 && (
+        <button
+          type="button"
+          onClick={onExportPgn}
+          className="lm-mobile-export-btn"
+          title="Export PGN"
+          aria-label="Export PGN"
+        >
+          <Download className="h-3.5 w-3.5" />
+        </button>
+      )}
     </div>
   );
 }

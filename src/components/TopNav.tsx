@@ -1,6 +1,6 @@
-﻿import { Home, Menu, Puzzle, Settings, User } from 'lucide-react';
+﻿import { ArrowLeft, GraduationCap, Home, Menu, Puzzle, Settings, User } from 'lucide-react';
 
-export type AppView = 'home' | 'bots' | 'game' | 'puzzles' | 'import' | 'more' | 'settings';
+export type AppView = 'home' | 'bots' | 'game' | 'puzzles' | 'learn' | 'import' | 'more' | 'settings';
 
 interface TopNavProps {
   activeView: AppView;
@@ -8,6 +8,8 @@ interface TopNavProps {
   hasActiveGame: boolean;
   isEngineReady: boolean;
   currentBotName: string;
+  hideBottomNav?: boolean;
+  onBack?: () => void;
 }
 
 export function TopNav({
@@ -16,9 +18,12 @@ export function TopNav({
   hasActiveGame,
   isEngineReady,
   currentBotName,
+  hideBottomNav = false,
+  onBack,
 }: TopNavProps) {
   const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game';
   const isPuzzlesTab = activeView === 'puzzles';
+  const isLearnTab = activeView === 'learn';
   const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import';
 
   return (
@@ -26,6 +31,17 @@ export function TopNav({
       <header className="lm-header">
         <div className="lm-header-inner">
           <div className="flex min-w-0 items-center">
+            {hideBottomNav && onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                className="lm-header-back"
+                aria-label="Back"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => onSelectView('home')}
@@ -58,6 +74,13 @@ export function TopNav({
                 className={`lm-nav-link ${activeView === 'puzzles' ? 'active' : ''}`}
               >
                 Puzzles
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectView('learn')}
+                className={`lm-nav-link ${activeView === 'learn' ? 'active' : ''}`}
+              >
+                Learn
               </button>
               <button
                 type="button"
@@ -120,43 +143,57 @@ export function TopNav({
         </div>
       </header>
 
-      <nav className="lm-bottom-nav" aria-label="Bottom navigation">
-        <button
-          type="button"
-          onClick={() => onSelectView('home')}
-          className={`lm-bottom-link ${isHomeTab ? 'active' : ''}`}
-          aria-current={isHomeTab ? 'page' : undefined}
-        >
-          <span className="lm-bottom-pill">
-            <Home className="h-5 w-5" />
-          </span>
-          <span>Home</span>
-        </button>
+      {!hideBottomNav && (
+        <nav className="lm-bottom-nav" aria-label="Bottom navigation">
+          <button
+            type="button"
+            onClick={() => onSelectView('home')}
+            className={`lm-bottom-link ${isHomeTab ? 'active' : ''}`}
+            aria-current={isHomeTab ? 'page' : undefined}
+          >
+            <span className="lm-bottom-pill">
+              <Home className="h-5 w-5" />
+            </span>
+            <span>Home</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onSelectView('puzzles')}
-          className={`lm-bottom-link ${isPuzzlesTab ? 'active' : ''}`}
-          aria-current={isPuzzlesTab ? 'page' : undefined}
-        >
-          <span className="lm-bottom-pill">
-            <Puzzle className="h-5 w-5" />
-          </span>
-          <span>Puzzles</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => onSelectView('puzzles')}
+            className={`lm-bottom-link ${isPuzzlesTab ? 'active' : ''}`}
+            aria-current={isPuzzlesTab ? 'page' : undefined}
+          >
+            <span className="lm-bottom-pill">
+              <Puzzle className="h-5 w-5" />
+            </span>
+            <span>Puzzles</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onSelectView('more')}
-          className={`lm-bottom-link ${isMoreTab ? 'active' : ''}`}
-          aria-current={isMoreTab ? 'page' : undefined}
-        >
-          <span className="lm-bottom-pill">
-            <Menu className="h-5 w-5" />
-          </span>
-          <span>More</span>
-        </button>
-      </nav>
+          <button
+            type="button"
+            onClick={() => onSelectView('learn')}
+            className={`lm-bottom-link ${isLearnTab ? 'active' : ''}`}
+            aria-current={isLearnTab ? 'page' : undefined}
+          >
+            <span className="lm-bottom-pill">
+              <GraduationCap className="h-5 w-5" />
+            </span>
+            <span>Learn</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectView('more')}
+            className={`lm-bottom-link ${isMoreTab ? 'active' : ''}`}
+            aria-current={isMoreTab ? 'page' : undefined}
+          >
+            <span className="lm-bottom-pill">
+              <Menu className="h-5 w-5" />
+            </span>
+            <span>More</span>
+          </button>
+        </nav>
+      )}
     </>
   );
 }

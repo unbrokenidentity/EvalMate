@@ -25,6 +25,7 @@ interface BotRequest {
   fen: string;
   preset: BotPreset;
   onMove: (from: string, to: string, promotion?: string) => void;
+  minDelayMs?: number;
 }
 
 interface ActiveBotRequest extends BotRequest {
@@ -436,7 +437,9 @@ export function useStockfish() {
           if (!chosen) return;
 
           const elapsed = performance.now() - activeReq.startedAt;
-          const delay = Math.max(0, getBotThinkDelay(activeReq.fen) - elapsed);
+          const targetDelay =
+            activeReq.minDelayMs !== undefined ? activeReq.minDelayMs : getBotThinkDelay(activeReq.fen);
+          const delay = Math.max(0, targetDelay - elapsed);
           const { reqId, onMove } = activeReq;
 
           const dispatchMove = () => {
@@ -493,6 +496,14 @@ export function useStockfish() {
           if (active.cancelled) {
             activeAnalysisStepRef.current = null;
             analysisBusyRef.current = false;
+            active.onSingleComplete?.({
+              evalInfo: { type: 'cp', value: 0 },
+              bestMove: null,
+              secondBestEval: null,
+              pv: [],
+              depth: 0,
+              hasMultiPv: false,
+            });
             const waiter = analysisIdleWaiterRef.current;
             analysisIdleWaiterRef.current = null;
             waiter?.();
@@ -741,6 +752,30 @@ export function useStockfish() {
     }
   }, []);
 
+  const evaluateFenOnce = useCallback(
+    async (fen: string): Promise<EvalInfo | null> => {
+      const terminal = getTerminalEval(fen);
+      if (terminal) return terminal;
+
+      const cached = evalCacheRef.current.get(fen);
+      if (cached && cached.hasMultiPv && cached.depth >= 10) {
+        return cached.evalInfo;
+      }
+
+      if (analysisBusyRef.current && activeAnalysisStepRef.current) {
+        activeAnalysisStepRef.current.cancelled = true;
+        analysisWorkerRef.current?.stop();
+        await new Promise<void>((resolve) => {
+          analysisIdleWaiterRef.current = resolve;
+        });
+      }
+
+      const res = await analyzeSingleFenForReview(fen);
+      return res.depth > 0 ? res.evalInfo : null;
+    },
+    [analyzeSingleFenForReview]
+  );
+
   const reviewGame = useCallback(
     async (
       snapshots: PositionSnapshot[],
@@ -778,9 +813,10 @@ export function useStockfish() {
     (
       fen: string,
       preset: BotPreset,
-      onMove: (from: string, to: string, promotion?: string) => void
+      onMove: (from: string, to: string, promotion?: string) => void,
+      options?: { minDelayMs?: number }
     ) => {
-      const req: BotRequest = { fen, preset, onMove };
+      const req: BotRequest = { fen, preset, onMove, minDelayMs: options?.minDelayMs };
 
       if (!botWorkerRef.current?.isReady() || botSearchingRef.current) {
         pendingBotReqRef.current = req;
@@ -809,6 +845,7 @@ export function useStockfish() {
     engineProgress,
     evalInfo,
     evaluatePosition,
+    evaluateFenOnce,
     requestHint,
     analyzePlayerMove,
     clearAnalysisQueue,

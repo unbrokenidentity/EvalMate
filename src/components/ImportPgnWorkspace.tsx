@@ -35,9 +35,15 @@ interface ImportPgnWorkspaceProps {
   settings: GameSettings;
   engine: Engine;
   isEngineReady: boolean;
+  onGameLoadedChange?: (loaded: boolean) => void;
 }
 
-export function ImportPgnWorkspace({ settings, engine, isEngineReady }: ImportPgnWorkspaceProps) {
+export function ImportPgnWorkspace({
+  settings,
+  engine,
+  isEngineReady,
+  onGameLoadedChange,
+}: ImportPgnWorkspaceProps) {
   const {
     evalInfo,
     evaluatePosition,
@@ -73,6 +79,11 @@ export function ImportPgnWorkspace({ settings, engine, isEngineReady }: ImportPg
   }, [cancelReview, clearAnalysisQueue]);
 
   const hasLoadedGame = Boolean(parsed?.ok && snapshots.length > 1);
+
+  useEffect(() => {
+    onGameLoadedChange?.(hasLoadedGame);
+    return () => onGameLoadedChange?.(false);
+  }, [hasLoadedGame, onGameLoadedChange]);
 
   const currentSnapshot = useMemo(() => {
     if (!hasLoadedGame) return null;
@@ -480,6 +491,7 @@ export function ImportPgnWorkspace({ settings, engine, isEngineReady }: ImportPg
             onSelectPly={selectPly}
             onSelectVariationPly={selectVariationPly}
             onResumeMainline={handleResumeMainline}
+            onExportPgn={() => setIsExportOpen(true)}
           />
 
           <PlayerBanner

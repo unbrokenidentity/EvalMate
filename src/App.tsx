@@ -3,6 +3,7 @@ import { BotLobby } from './components/BotLobby';
 import { GameWorkspace } from './components/GameWorkspace';
 import { HomePage } from './components/HomePage';
 import { ImportPgnWorkspace } from './components/ImportPgnWorkspace';
+import { LearnWorkspace } from './components/LearnWorkspace';
 import { MorePage } from './components/MorePage';
 import { PuzzleWorkspace } from './components/PuzzleWorkspace';
 import { SettingsPage } from './components/SettingsPage';
@@ -27,7 +28,21 @@ export function App() {
   });
 
   const [hasActiveGameFlag, setHasActiveGameFlag] = useState(false);
+  const [isLearnLessonOpen, setIsLearnLessonOpen] = useState(false);
+  const [isImportGameLoaded, setIsImportGameLoaded] = useState(false);
   const { activeView, navDir, navigateTo } = useHashRoute(hasActiveGameFlag);
+
+  const isBoardLayout =
+    activeView === 'game' ||
+    activeView === 'puzzles' ||
+    (activeView === 'learn' && isLearnLessonOpen) ||
+    (activeView === 'import' && isImportGameLoaded);
+
+  const handleMobileBack = useCallback(() => {
+    if (activeView === 'game') navigateTo('bots');
+    else if (activeView === 'import') navigateTo('more');
+    else navigateTo('home');
+  }, [activeView, navigateTo]);
 
   const handleGameStarted = useCallback(() => {
     setHasActiveGameFlag(true);
@@ -61,13 +76,15 @@ export function App() {
         hasActiveGame={game.hasActiveGame}
         isEngineReady={engine.isEngineReady}
         currentBotName={game.currentBot.name}
+        hideBottomNav={isBoardLayout}
+        onBack={handleMobileBack}
       />
 
       <main
         className={`lm-main ${
-          activeView === 'game'
+          isBoardLayout
             ? 'lm-main--game'
-            : activeView === 'puzzles' || activeView === 'import'
+            : activeView === 'learn' || activeView === 'import'
               ? ''
               : 'lm-main--lobby'
         }`.trim()}
@@ -81,6 +98,7 @@ export function App() {
               onPlayBots={() => navigateTo('bots')}
               onResumeGame={() => navigateTo('game')}
               onOpenPuzzles={() => navigateTo('puzzles')}
+              onOpenLearn={() => navigateTo('learn')}
               onOpenMore={() => navigateTo('more')}
             />
           ) : activeView === 'more' ? (
@@ -103,8 +121,20 @@ export function App() {
               evalInfo={engine.evalInfo}
               evaluatePosition={engine.evaluatePosition}
             />
+          ) : activeView === 'learn' ? (
+            <LearnWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              onLessonActiveChange={setIsLearnLessonOpen}
+            />
           ) : activeView === 'import' ? (
-            <ImportPgnWorkspace settings={settings} engine={engine} isEngineReady={engine.isEngineReady} />
+            <ImportPgnWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              onGameLoadedChange={setIsImportGameLoaded}
+            />
           ) : activeView === 'bots' ? (
             <BotLobby
               colorChoice={game.colorChoice}

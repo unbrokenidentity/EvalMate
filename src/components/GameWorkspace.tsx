@@ -228,6 +228,7 @@ export function GameWorkspace({
             onSelectPly={selectPly}
             onSelectVariationPly={selectVariationPly}
             onResumeMainline={handleResumeMainline}
+            onExportPgn={() => setIsExportOpen(true)}
           />
 
           <PlayerBanner

@@ -1,4 +1,4 @@
-import { Bot, ChevronRight, Play, Puzzle, Sparkles } from 'lucide-react';
+import { ChevronRight, CirclePlay, GraduationCap, Play, Puzzle, Sparkles } from 'lucide-react';
 import type { BotPreset } from '../types/chess';
 
 interface HomePageProps {
@@ -8,6 +8,7 @@ interface HomePageProps {
   onPlayBots: () => void;
   onResumeGame: () => void;
   onOpenPuzzles: () => void;
+  onOpenLearn: () => void;
   onOpenMore: () => void;
 }
 
@@ -18,6 +19,7 @@ export function HomePage({
   onPlayBots,
   onResumeGame,
   onOpenPuzzles,
+  onOpenLearn,
   onOpenMore,
 }: HomePageProps) {
   return (
@@ -49,8 +51,12 @@ export function HomePage({
           </button>
 
           {hasActiveGame && (
-            <button type="button" onClick={onResumeGame} className="lm-btn lm-home-play-btn">
-              <Bot className="h-4 w-4" />
+            <button
+              type="button"
+              onClick={onResumeGame}
+              className="lm-btn lm-home-play-btn opacity-70"
+            >
+              <CirclePlay className="h-4 w-4" />
               <span>Resume vs {currentBot.name}</span>
             </button>
           )}
@@ -65,6 +71,17 @@ export function HomePage({
           <div className="lm-home-card-body">
             <div className="lm-home-card-title">Puzzles</div>
             <div className="lm-home-card-sub">Adaptive tactics and motifs</div>
+          </div>
+          <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
+        </button>
+
+        <button type="button" onClick={onOpenLearn} className="lm-panel lm-home-card">
+          <div className="lm-home-card-icon lm-home-card-icon--green">
+            <GraduationCap className="h-5 w-5" />
+          </div>
+          <div className="lm-home-card-body">
+            <div className="lm-home-card-title">Learn</div>
+            <div className="lm-home-card-sub">Endgame basics &amp; guided lessons</div>
           </div>
           <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
         </button>

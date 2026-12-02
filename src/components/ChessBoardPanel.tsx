@@ -15,7 +15,7 @@ import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
 import '@lichess-org/chessground/assets/chessground.base.css';
 import '@lichess-org/chessground/assets/chessground.cburnett.css';
-import type { BoardTheme, HintState, MoveClassification } from '../types/chess';
+import type { BoardShape, BoardTheme, HintState, MoveClassification } from '../types/chess';
 import { MoveBadge } from './MoveBadge';
 
 export interface PendingPremove {
@@ -32,6 +32,7 @@ interface ChessBoardPanelProps {
   lastMove: { from: string; to: string } | null;
   lastMoveClassification?: MoveClassification | null;
   hint?: HintState | null;
+  boardShapes?: BoardShape[];
   onMove: (from: string, to: string, promotion?: 'q' | 'r' | 'b' | 'n') => boolean;
   boardTheme: BoardTheme;
   premovesEnabled: boolean;
@@ -61,6 +62,8 @@ const PROMOTION_PIECES: Array<{
   { type: 'b', label: 'Bishop', role: 'bishop' },
   { type: 'n', label: 'Knight', role: 'knight' },
 ];
+
+const EMPTY_SHAPES: BoardShape[] = [];
 
 function getSquareOverlayPosition(square: string, orientation: 'white' | 'black'): CSSProperties {
   const fileIdx = 'abcdefgh'.indexOf(square[0]);
@@ -102,6 +105,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   lastMove,
   lastMoveClassification = null,
   hint = null,
+  boardShapes = EMPTY_SHAPES,
   onMove,
   boardTheme,
   premovesEnabled,
@@ -267,7 +271,12 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     const cg = cgRef.current;
     if (!cg) return;
 
-    const shapes: DrawShape[] = [];
+    const shapes: DrawShape[] = boardShapes.map((shape) => ({
+      orig: shape.orig as Key,
+      dest: shape.dest as Key | undefined,
+      brush: shape.brush,
+    }));
+
     if (hint && hint.fen === fen) {
       if (hint.stage === 1) {
         shapes.push({ orig: hint.from as Key, brush: 'blue' });
@@ -276,7 +285,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       }
     }
     cg.setAutoShapes(shapes);
-  }, [hint, fen]);
+  }, [boardShapes, hint, fen]);
 
   const choosePromotion = (type: 'q' | 'r' | 'b' | 'n') => {
     const promotion = activePromotion;
