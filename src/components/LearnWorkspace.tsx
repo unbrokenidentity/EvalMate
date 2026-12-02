@@ -22,6 +22,7 @@ import {
 import type { GameSettings } from '../hooks/useGameSettings';
 import { useLearnProgress } from '../hooks/useLearnProgress';
 import type { useStockfish } from '../hooks/useStockfish';
+import type { CachedEval } from '../engine/evalCache';
 import {
   BOARD_THEMES,
   BOT_PRESETS,
@@ -30,6 +31,7 @@ import {
   type EvalInfo,
   type HintState,
   type LearnCategoryId,
+  type LearnGoal,
   type LearnLesson,
   type LearnLevel,
   type LearnLevelFocus,
@@ -37,6 +39,7 @@ import {
   type MoveClassification,
 } from '../types/chess';
 import { LEARN_CATEGORIES, LEARN_LESSONS } from '../lessons';
+import { evalToWinPct, evaluateMove } from '../utils/moveEvaluation';
 import { playChessMoveSound, playSound } from '../utils/sound';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
@@ -105,19 +108,139 @@ function formatEvalText(ev: EvalInfo): string {
 function isDrawHeld(ev: EvalInfo, playerColor: 'w' | 'b'): boolean {
   const signed = playerColor === 'w' ? ev.value : -ev.value;
   if (ev.type === 'mate') return signed > 0;
-  return signed >= -75;
+  return signed >= -110;
 }
 
-function isDrawLost(ev: EvalInfo, playerColor: 'w' | 'b'): boolean {
-  const signed = playerColor === 'w' ? ev.value : -ev.value;
-  if (ev.type === 'mate') return signed < 0;
-  return signed <= -140;
+function isDrawLost(
+  afterEv: EvalInfo,
+  beforeEv: EvalInfo | null,
+  playerColor: 'w' | 'b',
+  isTopMove: boolean
+): boolean {
+  if (isTopMove) return false;
+  const signedAfter = playerColor === 'w' ? afterEv.value : -afterEv.value;
+  if (afterEv.type === 'mate') return signedAfter < 0;
+  if (signedAfter <= -160) return true;
+  if (signedAfter <= -125 && beforeEv) {
+    const signedBefore =
+      beforeEv.type === 'mate'
+        ? beforeEv.value > 0
+          ? 2000
+          : -2000
+        : playerColor === 'w'
+          ? beforeEv.value
+          : -beforeEv.value;
+    if (signedBefore - signedAfter >= 50) return true;
+  }
+  return false;
 }
 
-function isWinLost(ev: EvalInfo, playerColor: 'w' | 'b'): boolean {
-  const signed = playerColor === 'w' ? ev.value : -ev.value;
-  if (ev.type === 'mate') return signed < 0;
-  return signed < 110;
+function isWinLost(
+  afterEv: EvalInfo,
+  beforeEv: EvalInfo | null,
+  playerColor: 'w' | 'b',
+  isTopMove: boolean
+): boolean {
+  if (isTopMove) return false;
+  const signedAfter = playerColor === 'w' ? afterEv.value : -afterEv.value;
+  if (afterEv.type === 'mate') return signedAfter < 0;
+
+  if (beforeEv) {
+    const signedBefore = playerColor === 'w' ? beforeEv.value : -beforeEv.value;
+    if (beforeEv.type === 'mate' && signedBefore > 0) {
+      return signedAfter < 300;
+    }
+    const winBefore = evalToWinPct(beforeEv, playerColor);
+    const winAfter = evalToWinPct(afterEv, playerColor);
+    const winLoss = winBefore - winAfter;
+
+    if (signedAfter < 95) {
+      return signedBefore >= 110 || winLoss >= 6;
+    }
+    if (signedAfter < 350 && winLoss >= 14) {
+      return true;
+    }
+    return false;
+  }
+
+  return signedAfter < 95;
+}
+
+function buildCoachReason(params: {
+  fenBefore: string;
+  fenAfter: string;
+  mv: Move;
+  playerColor: 'w' | 'b';
+  goal: LearnGoal;
+  failureHint: string;
+  rollbackIndex: number;
+  beforeCached: CachedEval | null;
+  afterCached: CachedEval | null;
+  replyChess?: Chess;
+}): string {
+  const {
+    fenBefore,
+    fenAfter,
+    mv,
+    playerColor,
+    goal,
+    failureHint,
+    rollbackIndex,
+    beforeCached,
+    afterCached,
+    replyChess,
+  } = params;
+
+  const evalResult =
+    beforeCached && afterCached
+      ? evaluateMove({
+          fenBefore,
+          fenAfter,
+          playedFrom: mv.from,
+          playedTo: mv.to,
+          playedPromotion: mv.promotion,
+          playedSan: mv.san,
+          playerColor,
+          before: beforeCached,
+          after: afterCached,
+          openingName: null,
+        })
+      : null;
+
+  const bestSan = evalResult?.bestMoveSan ?? null;
+  const bestSuffix = bestSan && bestSan !== mv.san ? ` · Best was ${bestSan}` : '';
+
+  if (replyChess?.isCheckmate()) {
+    return `Allows checkmate${bestSuffix}`;
+  }
+  if (replyChess?.isStalemate()) {
+    return `Allows stalemate${bestSuffix}`;
+  }
+  if (replyChess?.isDraw()) {
+    return `Allows a draw${bestSuffix}`;
+  }
+
+  if (rollbackIndex === 0) {
+    return bestSan && bestSan !== mv.san ? `${failureHint} (Best: ${bestSan})` : failureHint;
+  }
+
+  if (
+    evalResult &&
+    (evalResult.classification === 'blunder' ||
+      evalResult.classification === 'mistake' ||
+      evalResult.classification === 'miss' ||
+      evalResult.classification === 'inaccuracy')
+  ) {
+    return evalResult.reason;
+  }
+
+  if (bestSuffix) {
+    return goal === 'draw'
+      ? `Weakens your defense${bestSuffix}`
+      : `Loses winning chances${bestSuffix}`;
+  }
+
+  return failureHint;
 }
 
 function hasOnlyKing(chess: Chess, color: 'w' | 'b'): boolean {
@@ -811,10 +934,15 @@ export function LearnWorkspace({
           return;
         }
 
+        const best = beforeCached?.bestMove ?? null;
+        const playedUci = `${mv.from}${mv.to}${mv.promotion ?? ''}`;
+        const bestUci = best ? `${best.from}${best.to}${best.promotion ?? ''}` : '';
+        const isTopMove = Boolean(best && playedUci === bestUci);
+
         let blundered = false;
         if (ev) {
           if (selectedLevel.goal === 'draw') {
-            if (isDrawLost(ev, selectedLevel.playerColor)) {
+            if (isDrawLost(ev, beforeCached?.evalInfo ?? null, selectedLevel.playerColor, isTopMove)) {
               blundered = true;
             } else {
               const target = selectedLevel.drawTargetMoves ?? 10;
@@ -827,7 +955,9 @@ export function LearnWorkspace({
                 return;
               }
             }
-          } else if (isWinLost(ev, selectedLevel.playerColor)) {
+          } else if (
+            isWinLost(ev, beforeCached?.evalInfo ?? null, selectedLevel.playerColor, isTopMove)
+          ) {
             blundered = true;
           }
         }
@@ -854,6 +984,11 @@ export function LearnWorkspace({
               setViewIndex(updated.length - 1);
               setIsBotThinking(false);
 
+              const replyMatchesPv = Boolean(
+                afterCached?.pv[0]?.startsWith(`${replyMv.from}${replyMv.to}`)
+              );
+              const refutationPv = replyMatchesPv ? (afterCached?.pv ?? []) : [];
+
               if (replyChess.isCheckmate()) {
                 if (isCoachMode) {
                   playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
@@ -862,9 +997,20 @@ export function LearnWorkspace({
                     playedSan: mv.san,
                     evalText: ev ? formatEvalText(ev) : '',
                     bestMove: beforeCached?.bestMove ?? null,
-                    refutationPv: afterCached?.pv ?? [],
+                    refutationPv,
                     refutationIndex: 0,
-                    reason: selectedLevel.failureHint,
+                    reason: buildCoachReason({
+                      fenBefore: currentSnap.fen,
+                      fenAfter: nextFen,
+                      mv,
+                      playerColor: selectedLevel.playerColor,
+                      goal: selectedLevel.goal,
+                      failureHint: selectedLevel.failureHint,
+                      rollbackIndex,
+                      beforeCached,
+                      afterCached,
+                      replyChess,
+                    }),
                   });
                   scheduleTimer(() => {
                     if (sessionRef.current === sessionId) {
@@ -890,9 +1036,20 @@ export function LearnWorkspace({
                     playedSan: mv.san,
                     evalText: '0.0',
                     bestMove: beforeCached?.bestMove ?? null,
-                    refutationPv: afterCached?.pv ?? [],
+                    refutationPv,
                     refutationIndex: 0,
-                    reason: selectedLevel.failureHint,
+                    reason: buildCoachReason({
+                      fenBefore: currentSnap.fen,
+                      fenAfter: nextFen,
+                      mv,
+                      playerColor: selectedLevel.playerColor,
+                      goal: selectedLevel.goal,
+                      failureHint: selectedLevel.failureHint,
+                      rollbackIndex,
+                      beforeCached,
+                      afterCached,
+                      replyChess,
+                    }),
                   });
                   scheduleTimer(() => {
                     if (sessionRef.current === sessionId) {
@@ -913,9 +1070,19 @@ export function LearnWorkspace({
                     playedSan: mv.san,
                     evalText: ev ? formatEvalText(ev) : '',
                     bestMove: beforeCached?.bestMove ?? null,
-                    refutationPv: afterCached?.pv ?? [],
+                    refutationPv,
                     refutationIndex: 0,
-                    reason: selectedLevel.failureHint,
+                    reason: buildCoachReason({
+                      fenBefore: currentSnap.fen,
+                      fenAfter: nextFen,
+                      mv,
+                      playerColor: selectedLevel.playerColor,
+                      goal: selectedLevel.goal,
+                      failureHint: selectedLevel.failureHint,
+                      rollbackIndex,
+                      beforeCached,
+                      afterCached,
+                    }),
                   });
                 } else {
                   setPhase('failed');
@@ -939,9 +1106,19 @@ export function LearnWorkspace({
                     playedSan: mv.san,
                     evalText: ev ? formatEvalText(ev) : '',
                     bestMove: beforeCached?.bestMove ?? null,
-                    refutationPv: afterCached?.pv ?? [],
+                    refutationPv: [],
                     refutationIndex: 0,
-                    reason: selectedLevel.failureHint,
+                    reason: buildCoachReason({
+                      fenBefore: currentSnap.fen,
+                      fenAfter: nextFen,
+                      mv,
+                      playerColor: selectedLevel.playerColor,
+                      goal: selectedLevel.goal,
+                      failureHint: selectedLevel.failureHint,
+                      rollbackIndex,
+                      beforeCached,
+                      afterCached,
+                    }),
                   });
                 } else {
                   setPhase('failed');
@@ -1435,7 +1612,9 @@ export function LearnWorkspace({
               phase === 'practice' &&
               selectedLevel.goal === 'draw' && (
                 <span className="lm-rating">
-                  {Math.min(practiceMoves, drawTarget)} / {drawTarget} moves
+                  {practiceMoves >= drawTarget
+                    ? 'Hold eval'
+                    : `${practiceMoves} / ${drawTarget} moves`}
                 </span>
               )}
             <button
@@ -1518,9 +1697,20 @@ export function LearnWorkspace({
                     <Lightbulb className="h-3.5 w-3.5" />
                   </button>
                 )}
+                {hasNextRefutationMove && (
+                  <button
+                    type="button"
+                    onClick={handleCoachStepRefutation}
+                    className="lm-icon-btn"
+                    title="Show refutation"
+                    aria-label="Show refutation"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </>
             )}
-            {phase === 'guided' && !activeMistakeDemo && !isAtLatest && (
+            {(phase === 'guided' || phase === 'practice') && !activeMistakeDemo && !isAtLatest && (
               <button
                 type="button"
                 onClick={() => setViewIndex(snapshots.length - 1)}
@@ -2079,7 +2269,9 @@ export function LearnWorkspace({
                         <div className="flex items-center justify-between text-xs font-semibold">
                           <span className="lm-muted">Defense progress</span>
                           <span className="lm-mono">
-                            {Math.min(practiceMoves, drawTarget)} / {drawTarget}
+                            {practiceMoves >= drawTarget
+                              ? 'Hold eval'
+                              : `${practiceMoves} / ${drawTarget}`}
                           </span>
                         </div>
                         <div className="lm-progress">
@@ -2091,6 +2283,16 @@ export function LearnWorkspace({
                           />
                         </div>
                       </div>
+                    )}
+
+                    {!isAtLatest && (
+                      <button
+                        type="button"
+                        onClick={() => setViewIndex(snapshots.length - 1)}
+                        className="lm-btn lm-btn-sm lm-btn-block"
+                      >
+                        Return to active position
+                      </button>
                     )}
                   </>
                 )}

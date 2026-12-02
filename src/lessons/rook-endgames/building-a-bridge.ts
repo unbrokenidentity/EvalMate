@@ -86,10 +86,10 @@ export const buildingABridgeLesson: LearnLesson = {
         {
           prompt:
             'Step 2: Now lift your rook to the 4th rank to prepare the bridge.',
-          expectedMoves: ['c1c4', 'c1d4'],
+          expectedMoves: ['c1c4'],
           contextShapes: [{ orig: 'c4', brush: 'blue' }],
           shapes: [{ orig: 'c1', dest: 'c4', brush: 'green' }],
-          wrongHint: 'Place your rook on the 4th rank with Rc4 (or Rd4).',
+          wrongHint: 'Place your rook on the 4th rank with Rc4.',
           replyMove: 'f2f1',
           mistakeDemos: {
             e8d7: {
@@ -144,7 +144,7 @@ export const buildingABridgeLesson: LearnLesson = {
         {
           prompt:
             'Step 7: Complete the bridge! Block the check with your rook so the pawn promotes next move.',
-          expectedMoves: ['c4e4', 'd4e4'],
+          expectedMoves: ['c4e4'],
           contextShapes: [{ orig: 'e4', brush: 'blue' }],
           shapes: [{ orig: 'c4', dest: 'e4', brush: 'green' }],
           wrongHint: 'Interpose your rook on e4 to stop the checks.',

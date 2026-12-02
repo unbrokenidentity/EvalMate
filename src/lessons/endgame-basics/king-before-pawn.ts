@@ -80,23 +80,29 @@ export const kingBeforePawnLesson: LearnLesson = {
           wrongHint: 'Push the pawn one square to e4 to seize the opposition.',
           replyMove: 'e7d7',
           mistakeDemos: {
-            e5f6: {
-              replyMove: 'e7d7',
-              shapes: [{ orig: 'd7', brush: 'red' }],
+            e5d4: {
+              replyMove: 'e7d6',
+              shapes: [{ orig: 'd6', brush: 'red' }],
               message:
-                'Moving straight to f6 without spending the e4 tempo lets Black stay nearby and keep the draw.',
+                'Retreating to d4 lets Black step to d6, take the opposition, and hold the draw.',
             },
-            e5d6: {
-              replyMove: 'e7d8',
-              shapes: [{ orig: 'd8', brush: 'red' }],
+            e5f4: {
+              replyMove: 'e7f6',
+              shapes: [{ orig: 'f6', brush: 'red' }],
               message:
-                'Stepping to d6 too early allows 2...Kd8!, taking direct opposition to hold the draw.',
+                'Stepping back to f4 allows 2...Kf6!, seizing the opposition and drawing.',
             },
-            d5c6: {
-              replyMove: 'e7d8',
-              shapes: [{ orig: 'd8', brush: 'red' }],
+            d5d4: {
+              replyMove: 'e7d6',
+              shapes: [{ orig: 'd6', brush: 'red' }],
               message:
-                'Advancing without using the e4 pawn tempo allows 2...Kd8! to hold the draw.',
+                'Retreating to d4 allows 2...Kd6! with the opposition and an easy draw.',
+            },
+            d5c5: {
+              replyMove: 'e7e6',
+              shapes: [{ orig: 'e6', brush: 'red' }],
+              message:
+                'Drifting to c5 lets Black step to e6, stop e4, and hold the draw.',
             },
           },
         },
@@ -192,14 +198,14 @@ export const kingBeforePawnLesson: LearnLesson = {
       title: 'Race From Afar',
       subtitle: 'Bring your king into the center before touching the e2 pawn',
       focus: 'challenge',
-      startFen: '8/6k1/8/8/8/1K6/4P3/8 w - - 0 1',
+      startFen: '8/5k2/8/8/8/1K6/4P3/8 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',
       winOnSafePromotion: true,
       objectiveText: 'Outrace the Black king with yours and promote safely.',
       failureHint:
-        'Pushing e4 too early lets Black blockade on e5/e6. March your king to c4-d5-e5 first.',
+        'Pushing e4 too early lets Black blockade on e5/e6. March your king to c4-d4 first, keeping the spare e2-e3 tempo.',
       successText: 'Excellent endgame judgment! Your king cleared the path before the pawn moved.',
     },
   ],
