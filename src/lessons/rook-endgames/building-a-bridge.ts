@@ -16,7 +16,7 @@ export const buildingABridgeLesson: LearnLesson = {
       title: 'The Lucena Bridge',
       subtitle: 'Guided walkthrough of escaping checks to promote',
       focus: 'theory',
-      introFen: '4K3/2k1P3/8/8/8/8/5r2/R7 w - - 0 1',
+      introFen: '4K3/2k1P3/8/8/8/8/6r1/R7 w - - 0 1',
       introShapes: [
         { orig: 'a1', dest: 'c1', brush: 'green' },
         { orig: 'c1', dest: 'c4', brush: 'blue' },
@@ -25,9 +25,9 @@ export const buildingABridgeLesson: LearnLesson = {
         'In the Lucena position, your king is trapped in front of its own pawn. First drive the enemy king away with a check, then place your rook on the 4th rank to "build a bridge" that will later block checks from behind.',
       antiExample: {
         label: 'See why stepping out immediately fails',
-        moves: ['e8f7', 'f2f1', 'f7e6', 'f1e1'],
+        moves: ['e8f7', 'g2f2', 'f7e6', 'f2e2'],
         shapes: [
-          { orig: 'f1', dest: 'e1', brush: 'red' },
+          { orig: 'f2', dest: 'e2', brush: 'red' },
           { orig: 'c7', brush: 'red' },
         ],
         explanation:
@@ -101,7 +101,7 @@ export const buildingABridgeLesson: LearnLesson = {
             c1c5: {
               shapes: [{ orig: 'c4', brush: 'green' }],
               message:
-                'The 5th rank is too close to Black’s king — the 4th rank (Rc4) is the ideal shield.',
+                'The 5th rank is too close to Black’s king - the 4th rank (Rc4) is the ideal shield.',
             },
           },
         },
