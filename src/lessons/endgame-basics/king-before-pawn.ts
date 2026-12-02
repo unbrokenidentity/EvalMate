@@ -23,6 +23,33 @@ export const kingBeforePawnLesson: LearnLesson = {
       ],
       introText:
         'In king and pawn endgames, never rush to push your pawn. If you push e4 right away, Black steps in front with Ke6 and holds a draw. Always lead with your king first to clear the path and take the opposition.',
+      antiExample: {
+        label: 'See why 1. e4? fails',
+        moves: ['e3e4', 'd7e6'],
+        shapes: [
+          { orig: 'e6', brush: 'red' },
+          { orig: 'd4', brush: 'blue' },
+        ],
+        explanation:
+          'Pushing e4 immediately allows 1...Ke6! Black steps onto the key square right in front of the pawn and holds the draw with the opposition.',
+      },
+      checkpoint: {
+        question: 'White to move (Kd4, e3 vs Kd7). What is your first priority?',
+        options: [
+          {
+            label: 'Bring the king in front of the pawn (Ke5 or Kd5)',
+            correct: true,
+            feedback:
+              'Correct! Always lead with your king to clear the way and claim the key squares ahead of your pawn.',
+          },
+          {
+            label: 'Push the pawn right away (e4)',
+            correct: false,
+            feedback:
+              'Not yet — after 1. e4?, Black plays 1...Ke6! and easily neutralizes your king.',
+          },
+        ],
+      },
       guidedStartFen: '8/3k4/8/8/3K4/4P3/8/8 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
@@ -30,40 +57,68 @@ export const kingBeforePawnLesson: LearnLesson = {
         {
           prompt:
             'Step 1: Put your king in front of the pawn instead of pushing it.',
-          expectedMove: 'd4e5',
+          expectedMoves: ['d4e5', 'd4d5'],
           contextShapes: [{ orig: 'e5', brush: 'blue' }],
           shapes: [{ orig: 'd4', dest: 'e5', brush: 'green' }],
-          wrongHint: 'Do not push the pawn yet - bring your king to e5 first.',
+          wrongHint: 'Do not push the pawn yet - bring your king to the 5th rank (Ke5 or Kd5) first.',
           replyMove: 'd7e7',
+          mistakeDemos: {
+            e3e4: {
+              replyMove: 'd7e6',
+              shapes: [{ orig: 'e6', brush: 'red' }],
+              message:
+                'Pushing e4 right away lets Black step onto e6 in front of your pawn and hold a draw.',
+            },
+          },
         },
         {
           prompt:
             'Step 2: Black blocks on e7. Use your spare pawn tempo to pass the move back and force their king aside.',
-          expectedMove: 'e3e4',
+          expectedMoves: ['e3e4'],
           contextShapes: [{ orig: 'e7', brush: 'red' }],
           shapes: [{ orig: 'e3', dest: 'e4', brush: 'green' }],
           wrongHint: 'Push the pawn one square to e4 to seize the opposition.',
           replyMove: 'e7d7',
+          mistakeDemos: {
+            e5f6: {
+              replyMove: 'e7d7',
+              shapes: [{ orig: 'd7', brush: 'red' }],
+              message:
+                'Moving straight to f6 without spending the e4 tempo lets Black stay nearby and keep the draw.',
+            },
+            e5d6: {
+              replyMove: 'e7d8',
+              shapes: [{ orig: 'd8', brush: 'red' }],
+              message:
+                'Stepping to d6 too early allows 2...Kd8!, taking direct opposition to hold the draw.',
+            },
+            d5c6: {
+              replyMove: 'e7d8',
+              shapes: [{ orig: 'd8', brush: 'red' }],
+              message:
+                'Advancing without using the e4 pawn tempo allows 2...Kd8! to hold the draw.',
+            },
+          },
         },
         {
           prompt:
-            'Step 3: Black stepped away from the kingside. Outflank diagonally to claim the key squares ahead of your pawn.',
-          expectedMove: 'e5f6',
+            'Step 3: Black stepped away. Outflank diagonally to claim the key squares on the 6th rank ahead of your pawn.',
+          expectedMoves: ['e5f6', 'd5c6'],
           contextShapes: [{ orig: 'f6', brush: 'blue' }],
           shapes: [{ orig: 'e5', dest: 'f6', brush: 'green' }],
-          wrongHint: 'Advance your king diagonally to f6.',
+          wrongHint: 'Advance your king diagonally to the 6th rank (Kf6 or Kc6).',
           replyMove: 'd7e8',
         },
         {
           prompt:
-            'Step 4: Finish taking direct opposition on the 6th rank so your pawn promotes cleanly.',
-          expectedMove: 'f6e6',
+            'Step 4: Lock down the promotion path on the 6th rank so your pawn promotes cleanly.',
+          expectedMoves: ['f6e6', 'c6d6'],
           contextShapes: [{ orig: 'e8', brush: 'blue' }],
           shapes: [
             { orig: 'f6', dest: 'e6', brush: 'green' },
             { orig: 'e8', brush: 'blue' },
           ],
-          wrongHint: 'Move your king to e6 to take opposition in front of e8.',
+          wrongHint: 'Move your king to e6 (or d6) to control the promotion path.',
         },
       ],
     },

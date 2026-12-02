@@ -3594,3 +3594,72 @@
   background: color-mix(in srgb, var(--blue) 12%, transparent);
   color: var(--blue);
 }
+
+.lm-learn-checkpoint-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lm-learn-checkpoint-opt {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--panel-alt);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 100ms ease;
+}
+
+.lm-learn-checkpoint-opt:hover {
+  background: var(--hover);
+}
+
+.lm-learn-checkpoint-opt:active {
+  transform: scale(0.985);
+}
+
+.lm-learn-checkpoint-opt--correct {
+  border-color: color-mix(in srgb, var(--green) 50%, transparent);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.lm-learn-checkpoint-opt--wrong {
+  border-color: color-mix(in srgb, var(--red) 45%, transparent);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: var(--red);
+}
+
+.lm-learn-coach-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lm-learn-mobile-checkpoint {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .lm-learn-mobile-checkpoint {
+    display: block;
+    padding: 8px;
+    margin-left: var(--eval-col);
+    border-radius: 12px;
+  }
+
+  .lm-learn-mobile-checkpoint .lm-learn-checkpoint-opt {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}

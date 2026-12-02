@@ -9,12 +9,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Cpu,
+  Eye,
   Flag,
   GraduationCap,
   Lightbulb,
   Play,
   RotateCcw,
   Trophy,
+  Undo2,
   X,
 } from 'lucide-react';
 import type { GameSettings } from '../hooks/useGameSettings';
@@ -23,12 +25,15 @@ import type { useStockfish } from '../hooks/useStockfish';
 import {
   BOARD_THEMES,
   BOT_PRESETS,
+  type BestMove,
   type BoardShape,
   type EvalInfo,
+  type HintState,
   type LearnCategoryId,
   type LearnLesson,
   type LearnLevel,
   type LearnLevelFocus,
+  type LearnStep,
   type MoveClassification,
 } from '../types/chess';
 import { LEARN_CATEGORIES, LEARN_LESSONS } from '../lessons';
@@ -38,13 +43,29 @@ import { EvalBar } from './EvalBar';
 
 type Engine = ReturnType<typeof useStockfish>;
 
-type LevelPhase = 'intro' | 'guided' | 'practice' | 'passed' | 'failed';
+type LevelPhase = 'intro' | 'checkpoint' | 'guided' | 'practice' | 'passed' | 'failed';
 
 interface LearnSnapshot {
   fen: string;
   san: string | null;
   from: string | null;
   to: string | null;
+}
+
+interface ActiveMistakeDemo {
+  rollbackIndex: number;
+  shapes: BoardShape[];
+  message: string;
+}
+
+interface CoachMistakeState {
+  rollbackIndex: number;
+  playedSan: string;
+  evalText: string;
+  bestMove: BestMove | null;
+  refutationPv: string[];
+  refutationIndex: number;
+  reason: string;
 }
 
 interface LearnWorkspaceProps {
@@ -71,22 +92,32 @@ function parseUci(uci: string): { from: string; to: string; promotion?: 'q' | 'r
   return { from, to, promotion: promo };
 }
 
+function formatEvalText(ev: EvalInfo): string {
+  if (ev.type === 'mate') {
+    const prefix = ev.value > 0 ? '+' : '-';
+    return `${prefix}M${Math.abs(ev.value)}`;
+  }
+  const pawns = ev.value / 100;
+  if (Math.abs(pawns) < 0.05) return '0.0';
+  return pawns > 0 ? `+${pawns.toFixed(1)}` : pawns.toFixed(1);
+}
+
 function isDrawHeld(ev: EvalInfo, playerColor: 'w' | 'b'): boolean {
   const signed = playerColor === 'w' ? ev.value : -ev.value;
   if (ev.type === 'mate') return signed > 0;
-  return signed >= -100;
+  return signed >= -75;
 }
 
 function isDrawLost(ev: EvalInfo, playerColor: 'w' | 'b'): boolean {
   const signed = playerColor === 'w' ? ev.value : -ev.value;
   if (ev.type === 'mate') return signed < 0;
-  return signed <= -160;
+  return signed <= -140;
 }
 
 function isWinLost(ev: EvalInfo, playerColor: 'w' | 'b'): boolean {
   const signed = playerColor === 'w' ? ev.value : -ev.value;
   if (ev.type === 'mate') return signed < 0;
-  return signed < 140;
+  return signed < 110;
 }
 
 function hasOnlyKing(chess: Chess, color: 'w' | 'b'): boolean {
@@ -100,6 +131,18 @@ function hasOnlyKing(chess: Chess, color: 'w' | 'b'): boolean {
     }
   }
   return true;
+}
+
+function getLegalStepHintShapes(fen: string, step: LearnStep): BoardShape[] {
+  const chess = new Chess(fen);
+  const legalUcis = new Set(
+    chess.moves({ verbose: true }).map((m) => `${m.from}${m.to}${m.promotion ?? ''}`)
+  );
+  const legalMatch = step.expectedMoves.find((uci) => legalUcis.has(uci));
+  if (!legalMatch || legalMatch === step.expectedMoves[0]) {
+    return step.shapes;
+  }
+  return [{ orig: legalMatch.slice(0, 2), dest: legalMatch.slice(2, 4), brush: 'green' }];
 }
 
 export function LearnWorkspace({
@@ -124,11 +167,18 @@ export function LearnWorkspace({
   const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>('white');
   const [lastFeedback, setLastFeedback] = useState<'none' | 'correct' | 'wrong'>('none');
   const [wrongMessage, setWrongMessage] = useState<string | null>(null);
+  const [activeMistakeDemo, setActiveMistakeDemo] = useState<ActiveMistakeDemo | null>(null);
+  const [antiExampleActive, setAntiExampleActive] = useState(false);
+  const [isPlayingAntiExample, setIsPlayingAntiExample] = useState(false);
+  const [checkpointSelected, setCheckpointSelected] = useState<number | null>(null);
   const [isAnimatingReply, setIsAnimatingReply] = useState(false);
   const [isBotThinking, setIsBotThinking] = useState(false);
   const [practiceMoves, setPracticeMoves] = useState(0);
   const [practiceFeedback, setPracticeFeedback] = useState<string | null>(null);
   const [showPracticeEval, setShowPracticeEval] = useState(false);
+  const [coachMistake, setCoachMistake] = useState<CoachMistakeState | null>(null);
+  const [coachHint, setCoachHint] = useState<HintState | null>(null);
+  const [challengeBestMove, setChallengeBestMove] = useState<BestMove | null>(null);
 
   useEffect(() => {
     onLessonActiveChange?.(selectedLevel !== null);
@@ -158,6 +208,7 @@ export function LearnWorkspace({
     cancelReview();
     setIsAnimatingReply(false);
     setIsBotThinking(false);
+    setIsPlayingAntiExample(false);
   }, [cancelBotMove, cancelReview, clearTimers]);
 
   useEffect(() => {
@@ -175,9 +226,15 @@ export function LearnWorkspace({
       setShowStepHint(false);
       setLastFeedback('none');
       setWrongMessage(null);
+      setActiveMistakeDemo(null);
+      setAntiExampleActive(false);
+      setCheckpointSelected(null);
       setPracticeMoves(0);
       setPracticeFeedback(null);
       setShowPracticeEval(false);
+      setCoachMistake(null);
+      setCoachHint(null);
+      setChallengeBestMove(null);
       setBoardOrientation(level.boardOrientation);
 
       if (level.kind === 'theory') {
@@ -205,7 +262,63 @@ export function LearnWorkspace({
     setBoardOrientation(selectedLevel.boardOrientation);
     setLastFeedback('none');
     setWrongMessage(null);
+    setActiveMistakeDemo(null);
+    setAntiExampleActive(false);
     setShowPracticeEval(false);
+  }, [selectedLevel, stopAsyncWork]);
+
+  const proceedFromIntro = useCallback(() => {
+    if (!selectedLevel || selectedLevel.kind !== 'theory') return;
+    if (selectedLevel.checkpoint) {
+      stopAsyncWork();
+      setAntiExampleActive(false);
+      setCheckpointSelected(null);
+      setPhase('checkpoint');
+      setSnapshots([{ fen: selectedLevel.guidedStartFen, san: null, from: null, to: null }]);
+      setViewIndex(0);
+      return;
+    }
+    startGuided();
+  }, [selectedLevel, startGuided, stopAsyncWork]);
+
+  const playAntiExample = useCallback(() => {
+    if (!selectedLevel || selectedLevel.kind !== 'theory' || !selectedLevel.antiExample) return;
+    stopAsyncWork();
+    const sessionId = sessionRef.current;
+    const anti = selectedLevel.antiExample;
+    setAntiExampleActive(true);
+    setIsPlayingAntiExample(true);
+    setSnapshots([{ fen: selectedLevel.introFen, san: null, from: null, to: null }]);
+    setViewIndex(0);
+
+    const simChess = new Chess(selectedLevel.introFen);
+    let running: LearnSnapshot[] = [{ fen: selectedLevel.introFen, san: null, from: null, to: null }];
+
+    anti.moves.forEach((uci, idx) => {
+      scheduleTimer(() => {
+        if (sessionRef.current !== sessionId) return;
+        try {
+          const mv = simChess.move(parseUci(uci));
+          playChessMoveSound(simChess, mv, settings.soundEnabled);
+          running = [...running, { fen: simChess.fen(), san: mv.san, from: mv.from, to: mv.to }];
+          setSnapshots(running);
+          setViewIndex(running.length - 1);
+          if (idx === anti.moves.length - 1) {
+            setIsPlayingAntiExample(false);
+          }
+        } catch {
+          setIsPlayingAntiExample(false);
+        }
+      }, 550 * (idx + 1));
+    });
+  }, [scheduleTimer, selectedLevel, settings.soundEnabled, stopAsyncWork]);
+
+  const resetIntro = useCallback(() => {
+    if (!selectedLevel || selectedLevel.kind !== 'theory') return;
+    stopAsyncWork();
+    setAntiExampleActive(false);
+    setSnapshots([{ fen: selectedLevel.introFen, san: null, from: null, to: null }]);
+    setViewIndex(0);
   }, [selectedLevel, stopAsyncWork]);
 
   const restartPractice = useCallback(() => {
@@ -220,6 +333,9 @@ export function LearnWorkspace({
     setPracticeMoves(0);
     setPracticeFeedback(null);
     setShowPracticeEval(false);
+    setCoachMistake(null);
+    setCoachHint(null);
+    setChallengeBestMove(null);
   }, [selectedLevel, stopAsyncWork]);
 
   const openTheoryLevel = useCallback(() => {
@@ -264,6 +380,34 @@ export function LearnWorkspace({
     }
   }, [displayedFen, evaluatePosition, showEvalNow]);
 
+  useEffect(() => {
+    if (
+      !isEngineReady ||
+      !selectedLevel ||
+      selectedLevel.kind !== 'practice' ||
+      phase !== 'practice' ||
+      isBotThinking ||
+      coachMistake !== null ||
+      viewIndex !== snapshots.length - 1
+    ) {
+      return;
+    }
+    if (displayedChess.turn() === selectedLevel.playerColor && !displayedChess.isGameOver()) {
+      void evaluateFenOnce(displayedFen);
+    }
+  }, [
+    coachMistake,
+    displayedChess,
+    displayedFen,
+    evaluateFenOnce,
+    isBotThinking,
+    isEngineReady,
+    phase,
+    selectedLevel,
+    snapshots.length,
+    viewIndex,
+  ]);
+
   const effectiveEvalInfo = useMemo<EvalInfo | null>(() => {
     if (!showEvalNow) return null;
     if (displayedChess.isCheckmate()) {
@@ -275,10 +419,90 @@ export function LearnWorkspace({
     return evalInfo;
   }, [displayedChess, evalInfo, showEvalNow]);
 
+  const handleDismissMistakeDemo = useCallback(() => {
+    if (!activeMistakeDemo) return;
+    stopAsyncWork();
+    const targetIdx = activeMistakeDemo.rollbackIndex;
+    setSnapshots((prev) => prev.slice(0, targetIdx + 1));
+    setViewIndex(targetIdx);
+    setActiveMistakeDemo(null);
+    setWrongMessage(null);
+    setLastFeedback('none');
+  }, [activeMistakeDemo, stopAsyncWork]);
+
+  const handleCoachUndo = useCallback(() => {
+    if (!coachMistake) return;
+    stopAsyncWork();
+    const targetIdx = coachMistake.rollbackIndex;
+    setSnapshots((prev) => prev.slice(0, targetIdx + 1));
+    setViewIndex(targetIdx);
+    setPracticeMoves((prev) => Math.max(0, prev - 1));
+    setCoachMistake(null);
+    setCoachHint(null);
+    setLastFeedback('none');
+    setPracticeFeedback(null);
+  }, [coachMistake, stopAsyncWork]);
+
+  const handleCoachShowBestMove = useCallback(() => {
+    if (!coachMistake) return;
+    const best = coachMistake.bestMove;
+    const targetIdx = coachMistake.rollbackIndex;
+    const targetSnap = snapshots[targetIdx];
+    stopAsyncWork();
+    setSnapshots((prev) => prev.slice(0, targetIdx + 1));
+    setViewIndex(targetIdx);
+    setPracticeMoves((prev) => Math.max(0, prev - 1));
+    setCoachMistake(null);
+    setLastFeedback('none');
+    setPracticeFeedback(null);
+    if (best && targetSnap) {
+      setCoachHint({
+        fen: targetSnap.fen,
+        from: best.from,
+        to: best.to,
+        stage: 2,
+      });
+    }
+  }, [coachMistake, snapshots, stopAsyncWork]);
+
+  const handleCoachStepRefutation = useCallback(() => {
+    if (!coachMistake || coachMistake.refutationPv.length === 0) return;
+    const currentLast = snapshots[snapshots.length - 1];
+    if (!currentLast) return;
+
+    let nextIdx = coachMistake.refutationIndex;
+    if (nextIdx === 0 && currentLast.from && currentLast.to) {
+      const lastUci = `${currentLast.from}${currentLast.to}`;
+      if (coachMistake.refutationPv[0]?.startsWith(lastUci)) {
+        nextIdx = 1;
+      }
+    }
+
+    const uci = coachMistake.refutationPv[nextIdx];
+    if (!uci) return;
+
+    const chess = new Chess(currentLast.fen);
+    try {
+      const mv = chess.move(parseUci(uci));
+      playChessMoveSound(chess, mv, settings.soundEnabled);
+      const updated = [
+        ...snapshots,
+        { fen: chess.fen(), san: mv.san, from: mv.from, to: mv.to },
+      ];
+      setSnapshots(updated);
+      setViewIndex(updated.length - 1);
+      setCoachMistake((prev) =>
+        prev ? { ...prev, refutationIndex: nextIdx + 1 } : null
+      );
+    } catch {
+      return;
+    }
+  }, [coachMistake, settings.soundEnabled, snapshots]);
+
   const handleGuidedMove = useCallback(
     (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
       if (!selectedLesson || !selectedLevel || selectedLevel.kind !== 'theory') return false;
-      if (phase !== 'guided' || isAnimatingReply) return false;
+      if (phase !== 'guided' || isAnimatingReply || activeMistakeDemo) return false;
       if (viewIndex !== snapshots.length - 1) return false;
 
       const step = selectedLevel.steps[stepIndex];
@@ -296,8 +520,55 @@ export function LearnWorkspace({
       const playedUci = `${mv.from}${mv.to}${mv.promotion ?? ''}`;
       const nextFen = chess.fen();
       const sessionId = sessionRef.current;
+      const rollbackIndex = snapshots.length - 1;
 
-      if (playedUci !== step.expectedMove) {
+      if (!step.expectedMoves.includes(playedUci)) {
+        const demo = step.mistakeDemos?.[playedUci];
+        if (demo) {
+          const afterPlayer: LearnSnapshot[] = [
+            ...snapshots,
+            { fen: nextFen, san: mv.san, from: mv.from, to: mv.to },
+          ];
+          setSnapshots(afterPlayer);
+          setViewIndex(afterPlayer.length - 1);
+          setLastFeedback('wrong');
+          setWrongMessage(demo.message);
+          playSound('wrong', settings.soundEnabled);
+
+          if (demo.replyMove) {
+            setIsAnimatingReply(true);
+            scheduleTimer(() => {
+              if (sessionRef.current !== sessionId) return;
+              const replyChess = new Chess(nextFen);
+              try {
+                const replyMv = replyChess.move(parseUci(demo.replyMove!));
+                playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+                const updated = [
+                  ...afterPlayer,
+                  { fen: replyChess.fen(), san: replyMv.san, from: replyMv.from, to: replyMv.to },
+                ];
+                setSnapshots(updated);
+                setViewIndex(updated.length - 1);
+              } catch {
+                // ignore illegal demo reply
+              }
+              setIsAnimatingReply(false);
+              setActiveMistakeDemo({
+                rollbackIndex,
+                shapes: demo.shapes ?? [],
+                message: demo.message,
+              });
+            }, 340);
+          } else {
+            setActiveMistakeDemo({
+              rollbackIndex,
+              shapes: demo.shapes ?? [],
+              message: demo.message,
+            });
+          }
+          return true;
+        }
+
         setLastFeedback('wrong');
         setWrongMessage(step.wrongHint);
         setShowStepHint(true);
@@ -314,12 +585,13 @@ export function LearnWorkspace({
             return rollback;
           });
           setLastFeedback('none');
-        }, 550);
+        }, 620);
 
         return true;
       }
 
       setWrongMessage(null);
+      setActiveMistakeDemo(null);
       setShowStepHint(false);
       setLastFeedback('correct');
       const nextSnapshots = [...snapshots, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }];
@@ -375,6 +647,7 @@ export function LearnWorkspace({
       return true;
     },
     [
+      activeMistakeDemo,
       isAnimatingReply,
       markLevelCompleted,
       phase,
@@ -391,7 +664,7 @@ export function LearnWorkspace({
   const handlePracticeMove = useCallback(
     (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
       if (!selectedLesson || !selectedLevel || selectedLevel.kind !== 'practice') return false;
-      if (phase !== 'practice' || isBotThinking || !isEngineReady) return false;
+      if (phase !== 'practice' || isBotThinking || coachMistake !== null || !isEngineReady) return false;
       if (viewIndex !== snapshots.length - 1) return false;
 
       const currentSnap = snapshots[snapshots.length - 1];
@@ -407,6 +680,7 @@ export function LearnWorkspace({
         return false;
       }
 
+      const rollbackIndex = snapshots.length - 1;
       const nextFen = chess.fen();
       const sessionId = sessionRef.current;
       const nextSnapshots = [...snapshots, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }];
@@ -414,6 +688,9 @@ export function LearnWorkspace({
       setViewIndex(nextSnapshots.length - 1);
       setLastFeedback('none');
       setPracticeFeedback(null);
+      setCoachHint(null);
+
+      const isCoachMode = selectedLevel.focus !== 'challenge';
 
       if (chess.isCheckmate()) {
         const playerWon = chess.turn() !== selectedLevel.playerColor;
@@ -422,6 +699,22 @@ export function LearnWorkspace({
           setPracticeFeedback(selectedLevel.successText);
           markLevelCompleted(selectedLesson.id, selectedLevel.id);
           playSound('win', settings.soundEnabled);
+        } else if (isCoachMode) {
+          playSound('wrong', settings.soundEnabled);
+          setPracticeMoves((prev) => prev + 1);
+          setCoachMistake({
+            rollbackIndex,
+            playedSan: mv.san,
+            evalText: '0.0',
+            bestMove: null,
+            refutationPv: [],
+            refutationIndex: 0,
+            reason: selectedLevel.failureHint,
+          });
+          void evaluateFenOnce(currentSnap.fen).then((beforeRes) => {
+            if (sessionRef.current !== sessionId || !beforeRes?.bestMove) return;
+            setCoachMistake((prev) => (prev ? { ...prev, bestMove: beforeRes.bestMove } : null));
+          });
         } else {
           setPhase('failed');
           setPracticeFeedback(selectedLevel.failureHint);
@@ -436,6 +729,24 @@ export function LearnWorkspace({
           setPracticeFeedback(selectedLevel.successText);
           markLevelCompleted(selectedLesson.id, selectedLevel.id);
           playSound('solved', settings.soundEnabled);
+        } else if (isCoachMode) {
+          playSound('wrong', settings.soundEnabled);
+          setPracticeMoves((prev) => prev + 1);
+          setCoachMistake({
+            rollbackIndex,
+            playedSan: mv.san,
+            evalText: '0.0',
+            bestMove: null,
+            refutationPv: [],
+            refutationIndex: 0,
+            reason: chess.isStalemate()
+              ? 'Stalemate! Your move left the opponent with no legal moves.'
+              : selectedLevel.failureHint,
+          });
+          void evaluateFenOnce(currentSnap.fen).then((beforeRes) => {
+            if (sessionRef.current !== sessionId || !beforeRes?.bestMove) return;
+            setCoachMistake((prev) => (prev ? { ...prev, bestMove: beforeRes.bestMove } : null));
+          });
         } else {
           setPhase('failed');
           setPracticeFeedback(selectedLevel.failureHint);
@@ -450,9 +761,13 @@ export function LearnWorkspace({
       const nextMoveCount = practiceMoves + 1;
       setPracticeMoves(nextMoveCount);
 
-      void evaluateFenOnce(nextFen).then((ev) => {
+      void (async () => {
+        const beforeCached = await evaluateFenOnce(currentSnap.fen);
+        if (sessionRef.current !== sessionId) return;
+        const afterCached = await evaluateFenOnce(nextFen);
         if (sessionRef.current !== sessionId) return;
 
+        const ev = afterCached?.evalInfo ?? null;
         const oppColor: 'w' | 'b' = selectedLevel.playerColor === 'w' ? 'b' : 'w';
         const signedCp =
           ev === null
@@ -465,7 +780,7 @@ export function LearnWorkspace({
                 ? ev.value
                 : -ev.value;
 
-        if (selectedLevel.winOnSafePromotion && mv.promotion === 'q') {
+        if (selectedLevel.winOnSafePromotion && (mv.promotion === 'q' || mv.promotion === 'r')) {
           const oppCanCapture = chess.moves({ verbose: true }).some((m) => m.to === mv.to);
           const evSafe = signedCp === null ? !oppCanCapture : signedCp >= 350;
 
@@ -502,7 +817,7 @@ export function LearnWorkspace({
             if (isDrawLost(ev, selectedLevel.playerColor)) {
               blundered = true;
             } else {
-              const target = selectedLevel.drawTargetMoves ?? 8;
+              const target = selectedLevel.drawTargetMoves ?? 10;
               if (nextMoveCount >= target && isDrawHeld(ev, selectedLevel.playerColor)) {
                 setIsBotThinking(false);
                 setPhase('passed');
@@ -540,24 +855,73 @@ export function LearnWorkspace({
               setIsBotThinking(false);
 
               if (replyChess.isCheckmate()) {
-                setPhase('failed');
-                setPracticeFeedback(selectedLevel.failureHint);
-                playSound('loss', settings.soundEnabled);
+                if (isCoachMode) {
+                  playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+                  setCoachMistake({
+                    rollbackIndex,
+                    playedSan: mv.san,
+                    evalText: ev ? formatEvalText(ev) : '',
+                    bestMove: beforeCached?.bestMove ?? null,
+                    refutationPv: afterCached?.pv ?? [],
+                    refutationIndex: 0,
+                    reason: selectedLevel.failureHint,
+                  });
+                  scheduleTimer(() => {
+                    if (sessionRef.current === sessionId) {
+                      playSound('wrong', settings.soundEnabled);
+                    }
+                  }, 180);
+                } else {
+                  setPhase('failed');
+                  setChallengeBestMove(beforeCached?.bestMove ?? null);
+                  setPracticeFeedback(selectedLevel.failureHint);
+                  playSound('loss', settings.soundEnabled);
+                }
               } else if (replyChess.isStalemate() || replyChess.isDraw()) {
                 if (selectedLevel.goal === 'draw') {
                   setPhase('passed');
                   setPracticeFeedback(selectedLevel.successText);
                   markLevelCompleted(selectedLesson.id, selectedLevel.id);
                   playSound('solved', settings.soundEnabled);
+                } else if (isCoachMode) {
+                  playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+                  setCoachMistake({
+                    rollbackIndex,
+                    playedSan: mv.san,
+                    evalText: '0.0',
+                    bestMove: beforeCached?.bestMove ?? null,
+                    refutationPv: afterCached?.pv ?? [],
+                    refutationIndex: 0,
+                    reason: selectedLevel.failureHint,
+                  });
+                  scheduleTimer(() => {
+                    if (sessionRef.current === sessionId) {
+                      playSound('wrong', settings.soundEnabled);
+                    }
+                  }, 180);
                 } else {
                   setPhase('failed');
+                  setChallengeBestMove(beforeCached?.bestMove ?? null);
                   setPracticeFeedback(selectedLevel.failureHint);
                   playSound('draw', settings.soundEnabled);
                 }
               } else if (blundered) {
                 playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
-                setPhase('failed');
-                setPracticeFeedback(selectedLevel.failureHint);
+                if (isCoachMode) {
+                  setCoachMistake({
+                    rollbackIndex,
+                    playedSan: mv.san,
+                    evalText: ev ? formatEvalText(ev) : '',
+                    bestMove: beforeCached?.bestMove ?? null,
+                    refutationPv: afterCached?.pv ?? [],
+                    refutationIndex: 0,
+                    reason: selectedLevel.failureHint,
+                  });
+                } else {
+                  setPhase('failed');
+                  setChallengeBestMove(beforeCached?.bestMove ?? null);
+                  setPracticeFeedback(selectedLevel.failureHint);
+                }
                 scheduleTimer(() => {
                   if (sessionRef.current === sessionId) {
                     playSound('wrong', settings.soundEnabled);
@@ -569,19 +933,33 @@ export function LearnWorkspace({
             } catch {
               setIsBotThinking(false);
               if (blundered) {
-                setPhase('failed');
-                setPracticeFeedback(selectedLevel.failureHint);
+                if (isCoachMode) {
+                  setCoachMistake({
+                    rollbackIndex,
+                    playedSan: mv.san,
+                    evalText: ev ? formatEvalText(ev) : '',
+                    bestMove: beforeCached?.bestMove ?? null,
+                    refutationPv: afterCached?.pv ?? [],
+                    refutationIndex: 0,
+                    reason: selectedLevel.failureHint,
+                  });
+                } else {
+                  setPhase('failed');
+                  setChallengeBestMove(beforeCached?.bestMove ?? null);
+                  setPracticeFeedback(selectedLevel.failureHint);
+                }
                 playSound('wrong', settings.soundEnabled);
               }
             }
           },
           { minDelayMs: 250 }
         );
-      });
+      })();
 
       return true;
     },
     [
+      coachMistake,
       evaluateFenOnce,
       isBotThinking,
       isEngineReady,
@@ -599,7 +977,7 @@ export function LearnWorkspace({
   );
 
   useEffect(() => {
-    if (!selectedLevel || isAnimatingReply) return;
+    if (!selectedLevel || isAnimatingReply || isPlayingAntiExample) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -621,23 +999,50 @@ export function LearnWorkspace({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isAnimatingReply, selectedLevel, snapshots.length]);
+  }, [isAnimatingReply, isPlayingAntiExample, selectedLevel, snapshots.length]);
 
   const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
 
   const boardShapes = useMemo<BoardShape[]>(() => {
     if (!selectedLevel || selectedLevel.kind !== 'theory') return [];
-    if (phase === 'intro' && viewIndex === 0) {
+    if (phase === 'intro') {
+      if (antiExampleActive) {
+        return isPlayingAntiExample ? [] : (selectedLevel.antiExample?.shapes ?? []);
+      }
+      if (viewIndex === 0) {
+        return selectedLevel.introShapes ?? [];
+      }
+      return [];
+    }
+    if (phase === 'checkpoint') {
       return selectedLevel.introShapes ?? [];
     }
-    if (phase === 'guided' && viewIndex === snapshots.length - 1 && lastFeedback !== 'wrong') {
-      const step = selectedLevel.steps[stepIndex];
-      if (!step) return [];
-      const context = step.contextShapes ?? [];
-      return showStepHint ? [...context, ...step.shapes] : context;
+    if (phase === 'guided') {
+      if (activeMistakeDemo) {
+        return activeMistakeDemo.shapes;
+      }
+      if (viewIndex === snapshots.length - 1 && lastFeedback !== 'wrong') {
+        const step = selectedLevel.steps[stepIndex];
+        if (!step) return [];
+        const context = step.contextShapes ?? [];
+        const hintShapes = showStepHint ? getLegalStepHintShapes(displayedFen, step) : [];
+        return [...context, ...hintShapes];
+      }
     }
     return [];
-  }, [lastFeedback, phase, selectedLevel, showStepHint, snapshots.length, stepIndex, viewIndex]);
+  }, [
+    activeMistakeDemo,
+    antiExampleActive,
+    displayedFen,
+    isPlayingAntiExample,
+    lastFeedback,
+    phase,
+    selectedLevel,
+    showStepHint,
+    snapshots.length,
+    stepIndex,
+    viewIndex,
+  ]);
 
   const totalLevelsAll = useMemo(
     () => LEARN_LESSONS.reduce((acc, lesson) => acc + lesson.levels.length, 0),
@@ -896,9 +1301,7 @@ export function LearnWorkspace({
 
                   <div className="lm-bot-info">
                     <div className="lm-bot-name">
-                      <span>
-                        {isTheory ? `Level ${idx + 1} · ${level.title}` : `Level ${idx + 1} · ${level.title}`}
-                      </span>
+                      <span>{`Level ${idx + 1} · ${level.title}`}</span>
                       <span className={`lm-learn-focus-pill ${isTheory ? 'lm-learn-focus-pill--theory' : ''}`}>
                         {FOCUS_LABELS[level.focus]}
                       </span>
@@ -938,10 +1341,14 @@ export function LearnWorkspace({
   const boardDisabled =
     !isAtLatest ||
     isAnimatingReply ||
+    isPlayingAntiExample ||
     isBotThinking ||
     phase === 'intro' ||
+    phase === 'checkpoint' ||
     phase === 'passed' ||
     phase === 'failed' ||
+    activeMistakeDemo !== null ||
+    coachMistake !== null ||
     (phase === 'guided' && lastFeedback === 'wrong') ||
     (phase === 'practice' && !isEngineReady);
 
@@ -951,26 +1358,54 @@ export function LearnWorkspace({
       : null;
 
   const lastMoveClassification: MoveClassification | null =
-    lastFeedback === 'wrong' ? 'blunder' : lastFeedback === 'correct' ? 'best' : null;
+    lastFeedback === 'wrong' || coachMistake !== null
+      ? 'blunder'
+      : lastFeedback === 'correct'
+        ? 'best'
+        : null;
 
   const currentStep = selectedLevel.kind === 'theory' ? selectedLevel.steps[stepIndex] : null;
+  const checkpoint = selectedLevel.kind === 'theory' ? selectedLevel.checkpoint : undefined;
+  const checkpointOption =
+    checkpoint && checkpointSelected !== null ? checkpoint.options[checkpointSelected] : null;
+
   const drawTarget =
-    selectedLevel.kind === 'practice' ? (selectedLevel.drawTargetMoves ?? 8) : 8;
+    selectedLevel.kind === 'practice' ? (selectedLevel.drawTargetMoves ?? 10) : 10;
+
+  const hasNextRefutationMove = Boolean(
+    coachMistake &&
+      coachMistake.refutationPv.length > 0 &&
+      (() => {
+        const last = snapshots[snapshots.length - 1];
+        let idx = coachMistake.refutationIndex;
+        if (idx === 0 && last?.from && last?.to && coachMistake.refutationPv[0]?.startsWith(`${last.from}${last.to}`)) {
+          idx = 1;
+        }
+        return Boolean(coachMistake.refutationPv[idx]);
+      })()
+  );
 
   const phaseLabel =
     selectedLevel.kind === 'theory'
       ? phase === 'intro'
         ? `Level ${currentLevelIndex + 1} · Introduction`
-        : phase === 'guided'
-          ? `Step ${stepIndex + 1} of ${selectedLevel.steps.length}`
-          : 'Theory completed!'
-      : phase === 'practice'
-        ? isBotThinking
-          ? 'Stockfish is thinking…'
-          : selectedLevel.objectiveText
-        : phase === 'passed'
-          ? 'Level completed!'
-          : 'Position lost';
+        : phase === 'checkpoint'
+          ? `Level ${currentLevelIndex + 1} · Quick Check`
+          : phase === 'guided'
+            ? `Step ${stepIndex + 1} of ${selectedLevel.steps.length}`
+            : 'Theory completed!'
+      : coachMistake
+        ? `Coach review (${coachMistake.playedSan})`
+        : phase === 'practice'
+          ? isBotThinking
+            ? 'Stockfish is thinking…'
+            : selectedLevel.objectiveText
+          : phase === 'passed'
+            ? 'Level completed!'
+            : 'Position lost';
+
+  const activeBoardHint =
+    phase === 'practice' && coachHint && coachHint.fen === displayedFen ? coachHint : null;
 
   return (
     <div className={`lm-game ${showEvalNow && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
@@ -1017,24 +1452,33 @@ export function LearnWorkspace({
 
         <div
           className={`lm-panel lm-learn-mobile-prompt ${
-            wrongMessage || phase === 'failed'
+            wrongMessage || phase === 'failed' || coachMistake !== null
               ? 'lm-learn-mobile-prompt--error'
-              : phase === 'passed'
+              : phase === 'passed' || checkpointOption?.correct
                 ? 'lm-learn-mobile-prompt--success'
                 : ''
           }`.trim()}
         >
           <div className="lm-learn-mobile-prompt-text">
-            {selectedLevel.kind === 'theory' && phase === 'intro' && selectedLevel.introText}
+            {selectedLevel.kind === 'theory' && phase === 'intro' && (
+              antiExampleActive && selectedLevel.antiExample
+                ? selectedLevel.antiExample.explanation
+                : selectedLevel.introText
+            )}
+            {selectedLevel.kind === 'theory' && phase === 'checkpoint' && checkpoint && (
+              checkpointOption ? checkpointOption.feedback : checkpoint.question
+            )}
             {selectedLevel.kind === 'theory' &&
               phase === 'guided' &&
-              (wrongMessage ?? currentStep?.prompt)}
+              (activeMistakeDemo?.message ?? wrongMessage ?? currentStep?.prompt)}
             {selectedLevel.kind === 'theory' &&
               phase === 'passed' &&
               'Theory complete! Continue to the practice levels.'}
             {selectedLevel.kind === 'practice' &&
               phase === 'practice' &&
-              selectedLevel.objectiveText}
+              (coachMistake
+                ? `${coachMistake.playedSan}${coachMistake.evalText ? ` (${coachMistake.evalText})` : ''}: ${coachMistake.reason}`
+                : selectedLevel.objectiveText)}
             {selectedLevel.kind === 'practice' &&
               phase === 'passed' &&
               (practiceFeedback ?? selectedLevel.successText)}
@@ -1044,7 +1488,39 @@ export function LearnWorkspace({
           </div>
 
           <div className="lm-learn-mobile-prompt-actions">
-            {phase === 'guided' && !isAtLatest && (
+            {activeMistakeDemo && (
+              <button
+                type="button"
+                onClick={handleDismissMistakeDemo}
+                className="lm-mobile-live-btn"
+              >
+                Try again
+              </button>
+            )}
+            {coachMistake && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleCoachUndo}
+                  className="lm-mobile-live-btn"
+                  title="Undo move and try again"
+                >
+                  Undo
+                </button>
+                {coachMistake.bestMove && (
+                  <button
+                    type="button"
+                    onClick={handleCoachShowBestMove}
+                    className="lm-icon-btn"
+                    title="Show best move"
+                    aria-label="Show best move"
+                  >
+                    <Lightbulb className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </>
+            )}
+            {phase === 'guided' && !activeMistakeDemo && !isAtLatest && (
               <button
                 type="button"
                 onClick={() => setViewIndex(snapshots.length - 1)}
@@ -1053,7 +1529,7 @@ export function LearnWorkspace({
                 Active
               </button>
             )}
-            {phase === 'guided' && isAtLatest && !showStepHint && (
+            {phase === 'guided' && !activeMistakeDemo && isAtLatest && !showStepHint && (
               <button
                 type="button"
                 onClick={() => setShowStepHint(true)}
@@ -1078,6 +1554,35 @@ export function LearnWorkspace({
           </div>
         </div>
 
+        {selectedLevel.kind === 'theory' && phase === 'checkpoint' && checkpoint && (
+          <div className="lm-panel lm-learn-mobile-checkpoint">
+            <div className="lm-learn-checkpoint-opts">
+              {checkpoint.options.map((opt, idx) => {
+                const selected = checkpointSelected === idx;
+                return (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => {
+                      setCheckpointSelected(idx);
+                      playSound(opt.correct ? 'move' : 'wrong', settings.soundEnabled);
+                    }}
+                    className={`lm-learn-checkpoint-opt ${
+                      selected
+                        ? opt.correct
+                          ? 'lm-learn-checkpoint-opt--correct'
+                          : 'lm-learn-checkpoint-opt--wrong'
+                        : ''
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {snapshots.length > 1 && (
           <div className="lm-panel lm-learn-mobile-moves" aria-label="Lesson moves">
             <div className="lm-mobile-moves-scroll">
@@ -1088,7 +1593,7 @@ export function LearnWorkspace({
                   <button
                     key={`${ply}-${snap.fen}`}
                     type="button"
-                    disabled={isAnimatingReply}
+                    disabled={isAnimatingReply || isPlayingAntiExample}
                     onClick={() => setViewIndex(ply)}
                     className={`lm-var-move ${active ? 'active' : ''}`}
                   >
@@ -1101,7 +1606,7 @@ export function LearnWorkspace({
               <button
                 type="button"
                 onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
-                disabled={viewIndex <= 0 || isAnimatingReply}
+                disabled={viewIndex <= 0 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title="Previous move"
                 aria-label="Previous move"
@@ -1111,7 +1616,7 @@ export function LearnWorkspace({
               <button
                 type="button"
                 onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
-                disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply}
+                disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title="Next move"
                 aria-label="Next move"
@@ -1135,6 +1640,7 @@ export function LearnWorkspace({
               disabled={boardDisabled}
               lastMove={lastMove}
               lastMoveClassification={lastMoveClassification}
+              hint={activeBoardHint}
               boardShapes={boardShapes}
               onMove={selectedLevel.kind === 'practice' ? handlePracticeMove : handleGuidedMove}
               boardTheme={boardTheme}
@@ -1153,7 +1659,17 @@ export function LearnWorkspace({
               phase === 'intro' ? (
                 <button
                   type="button"
+                  onClick={proceedFromIntro}
+                  className="lm-btn lm-btn-primary lm-btn-sm"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <span>{selectedLevel.checkpoint ? 'Continue' : 'Start'}</span>
+                </button>
+              ) : phase === 'checkpoint' ? (
+                <button
+                  type="button"
                   onClick={startGuided}
+                  disabled={!checkpointOption?.correct}
                   className="lm-btn lm-btn-primary lm-btn-sm"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -1179,6 +1695,16 @@ export function LearnWorkspace({
                   <span>Restart</span>
                 </button>
               )
+            ) : coachMistake ? (
+              <button
+                type="button"
+                onClick={handleCoachUndo}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+                title="Undo last move"
+              >
+                <Undo2 className="h-3.5 w-3.5" />
+                <span>Undo</span>
+              </button>
             ) : phase === 'passed' && nextLevel ? (
               <button
                 type="button"
@@ -1201,15 +1727,59 @@ export function LearnWorkspace({
             )}
 
             {selectedLevel.kind === 'theory' ? (
+              phase === 'intro' && selectedLevel.antiExample ? (
+                antiExampleActive ? (
+                  <button
+                    type="button"
+                    onClick={resetIntro}
+                    className="lm-btn lm-btn-sm"
+                    title="Reset intro position"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>Reset</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={playAntiExample}
+                    className="lm-btn lm-btn-sm"
+                    title={selectedLevel.antiExample.label}
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    <span>Why not?</span>
+                  </button>
+                )
+              ) : activeMistakeDemo ? (
+                <button
+                  type="button"
+                  onClick={handleDismissMistakeDemo}
+                  className="lm-btn lm-btn-primary lm-btn-sm"
+                >
+                  <Undo2 className="h-3.5 w-3.5" />
+                  <span>Retry</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowStepHint(true)}
+                  disabled={phase !== 'guided' || !isAtLatest || showStepHint}
+                  className="lm-btn lm-btn-sm"
+                  title="Show move arrow"
+                >
+                  <Lightbulb className="h-3.5 w-3.5" />
+                  <span>Hint</span>
+                </button>
+              )
+            ) : coachMistake ? (
               <button
                 type="button"
-                onClick={() => setShowStepHint(true)}
-                disabled={phase !== 'guided' || !isAtLatest || showStepHint}
+                onClick={handleCoachShowBestMove}
+                disabled={!coachMistake.bestMove}
                 className="lm-btn lm-btn-sm"
-                title="Show move arrow"
+                title="Show best move arrow"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
-                <span>Hint</span>
+                <span>Best</span>
               </button>
             ) : (
               <button
@@ -1253,9 +1823,11 @@ export function LearnWorkspace({
               {selectedLevel.kind === 'theory'
                 ? phase === 'intro'
                   ? 'Overview'
-                  : phase === 'guided'
-                    ? `Guided steps · ${stepIndex + 1}/${selectedLevel.steps.length}`
-                    : 'Theory complete'
+                  : phase === 'checkpoint'
+                    ? 'Quick check'
+                    : phase === 'guided'
+                      ? `Guided steps · ${stepIndex + 1}/${selectedLevel.steps.length}`
+                      : 'Theory complete'
                 : `Level ${currentLevelIndex + 1} · ${selectedLevel.title}`}
             </span>
             <span className="lm-rating normal-case tracking-normal">
@@ -1266,15 +1838,101 @@ export function LearnWorkspace({
           <div className="lm-panel-body lm-learn-card-body">
             {selectedLevel.kind === 'theory' && phase === 'intro' && (
               <>
-                <p className="lm-learn-text">{selectedLevel.introText}</p>
+                <p className="lm-learn-text">
+                  {antiExampleActive && selectedLevel.antiExample
+                    ? selectedLevel.antiExample.explanation
+                    : selectedLevel.introText}
+                </p>
+
+                {selectedLevel.antiExample && (
+                  antiExampleActive ? (
+                    <button
+                      type="button"
+                      onClick={resetIntro}
+                      className="lm-btn lm-btn-sm lm-btn-block"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      <span>Reset board</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={playAntiExample}
+                      className="lm-btn lm-btn-sm lm-btn-block"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>{selectedLevel.antiExample.label}</span>
+                    </button>
+                  )
+                )}
+
                 <button
                   type="button"
-                  onClick={startGuided}
+                  onClick={proceedFromIntro}
                   className="lm-btn lm-btn-primary lm-btn-block"
                 >
                   <Play className="h-4 w-4 fill-current" />
-                  <span>Start guided steps</span>
+                  <span>{selectedLevel.checkpoint ? 'Continue' : 'Start guided steps'}</span>
                 </button>
+              </>
+            )}
+
+            {selectedLevel.kind === 'theory' && phase === 'checkpoint' && checkpoint && (
+              <>
+                <p className="lm-learn-text font-medium">{checkpoint.question}</p>
+
+                <div className="lm-learn-checkpoint-opts">
+                  {checkpoint.options.map((opt, idx) => {
+                    const selected = checkpointSelected === idx;
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => {
+                          setCheckpointSelected(idx);
+                          playSound(opt.correct ? 'move' : 'wrong', settings.soundEnabled);
+                        }}
+                        className={`lm-learn-checkpoint-opt ${
+                          selected
+                            ? opt.correct
+                              ? 'lm-learn-checkpoint-opt--correct'
+                              : 'lm-learn-checkpoint-opt--wrong'
+                            : ''
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {checkpointOption && (
+                  <div
+                    className={`lm-puzzle-banner ${
+                      checkpointOption.correct
+                        ? 'lm-puzzle-banner--success'
+                        : 'lm-puzzle-banner--error'
+                    }`}
+                  >
+                    {checkpointOption.correct ? (
+                      <Check className="h-4 w-4 shrink-0" />
+                    ) : (
+                      <X className="h-4 w-4 shrink-0" />
+                    )}
+                    <span>{checkpointOption.feedback}</span>
+                  </div>
+                )}
+
+                {checkpointOption?.correct && (
+                  <button
+                    type="button"
+                    onClick={startGuided}
+                    className="lm-btn lm-btn-primary lm-btn-block"
+                  >
+                    <Play className="h-4 w-4 fill-current" />
+                    <span>Start guided steps</span>
+                  </button>
+                )}
               </>
             )}
 
@@ -1282,32 +1940,51 @@ export function LearnWorkspace({
               <>
                 <p className="lm-learn-text">{currentStep.prompt}</p>
 
-                {wrongMessage && (
-                  <div className="lm-puzzle-banner lm-puzzle-banner--error">
-                    <X className="h-4 w-4 shrink-0" />
-                    <span>{wrongMessage}</span>
-                  </div>
-                )}
+                {activeMistakeDemo ? (
+                  <>
+                    <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                      <X className="h-4 w-4 shrink-0" />
+                      <span>{activeMistakeDemo.message}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleDismissMistakeDemo}
+                      className="lm-btn lm-btn-primary lm-btn-block"
+                    >
+                      <Undo2 className="h-4 w-4" />
+                      <span>Try again</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    {wrongMessage && (
+                      <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                        <X className="h-4 w-4 shrink-0" />
+                        <span>{wrongMessage}</span>
+                      </div>
+                    )}
 
-                {!isAtLatest && (
-                  <button
-                    type="button"
-                    onClick={() => setViewIndex(snapshots.length - 1)}
-                    className="lm-btn lm-btn-sm lm-btn-block"
-                  >
-                    Return to active step
-                  </button>
-                )}
+                    {!isAtLatest && (
+                      <button
+                        type="button"
+                        onClick={() => setViewIndex(snapshots.length - 1)}
+                        className="lm-btn lm-btn-sm lm-btn-block"
+                      >
+                        Return to active step
+                      </button>
+                    )}
 
-                <button
-                  type="button"
-                  onClick={() => setShowStepHint(true)}
-                  disabled={!isAtLatest || showStepHint}
-                  className="lm-btn lm-btn-sm lm-btn-block"
-                >
-                  <Lightbulb className="h-3.5 w-3.5" />
-                  <span>{showStepHint ? 'Hint shown' : 'Show hint'}</span>
-                </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowStepHint(true)}
+                      disabled={!isAtLatest || showStepHint}
+                      className="lm-btn lm-btn-sm lm-btn-block"
+                    >
+                      <Lightbulb className="h-3.5 w-3.5" />
+                      <span>{showStepHint ? 'Hint shown' : 'Show hint'}</span>
+                    </button>
+                  </>
+                )}
               </>
             )}
 
@@ -1345,29 +2022,77 @@ export function LearnWorkspace({
 
             {selectedLevel.kind === 'practice' && phase === 'practice' && (
               <>
-                <p className="lm-learn-text">{selectedLevel.subtitle}</p>
-                <div className="lm-puzzle-banner">
-                  <Flag className="h-4 w-4 shrink-0 text-[var(--green)]" />
-                  <span>{selectedLevel.objectiveText}</span>
-                </div>
-
-                {selectedLevel.goal === 'draw' && (
-                  <div className="lm-learn-progress-wrap">
-                    <div className="flex items-center justify-between text-xs font-semibold">
-                      <span className="lm-muted">Defense progress</span>
-                      <span className="lm-mono">
-                        {Math.min(practiceMoves, drawTarget)} / {drawTarget}
+                {coachMistake ? (
+                  <>
+                    <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                      <X className="h-4 w-4 shrink-0" />
+                      <span>
+                        <strong>{coachMistake.playedSan}</strong>
+                        {coachMistake.evalText ? ` (${coachMistake.evalText})` : ''} —{' '}
+                        {coachMistake.reason}
                       </span>
                     </div>
-                    <div className="lm-progress">
-                      <div
-                        className="lm-progress-bar"
-                        style={{
-                          width: `${Math.min(100, Math.round((practiceMoves / drawTarget) * 100))}%`,
-                        }}
-                      />
+
+                    <div className="lm-learn-coach-actions">
+                      <button
+                        type="button"
+                        onClick={handleCoachUndo}
+                        className="lm-btn lm-btn-primary lm-btn-block"
+                      >
+                        <Undo2 className="h-4 w-4" />
+                        <span>Undo &amp; try again</span>
+                      </button>
+
+                      {coachMistake.bestMove && (
+                        <button
+                          type="button"
+                          onClick={handleCoachShowBestMove}
+                          className="lm-btn lm-btn-sm lm-btn-block"
+                        >
+                          <Lightbulb className="h-3.5 w-3.5" />
+                          <span>Show best move</span>
+                        </button>
+                      )}
+
+                      {hasNextRefutationMove && (
+                        <button
+                          type="button"
+                          onClick={handleCoachStepRefutation}
+                          className="lm-btn lm-btn-sm lm-btn-block"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>Show refutation</span>
+                        </button>
+                      )}
                     </div>
-                  </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="lm-learn-text">{selectedLevel.subtitle}</p>
+                    <div className="lm-puzzle-banner">
+                      <Flag className="h-4 w-4 shrink-0 text-[var(--green)]" />
+                      <span>{selectedLevel.objectiveText}</span>
+                    </div>
+
+                    {selectedLevel.goal === 'draw' && (
+                      <div className="lm-learn-progress-wrap">
+                        <div className="flex items-center justify-between text-xs font-semibold">
+                          <span className="lm-muted">Defense progress</span>
+                          <span className="lm-mono">
+                            {Math.min(practiceMoves, drawTarget)} / {drawTarget}
+                          </span>
+                        </div>
+                        <div className="lm-progress">
+                          <div
+                            className="lm-progress-bar"
+                            style={{
+                              width: `${Math.min(100, Math.round((practiceMoves / drawTarget) * 100))}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </>
                 )}
 
                 <button
@@ -1436,6 +2161,17 @@ export function LearnWorkspace({
                   <X className="h-4 w-4 shrink-0" />
                   <span>{practiceFeedback ?? selectedLevel.failureHint}</span>
                 </div>
+                {challengeBestMove && (
+                  <div className="lm-puzzle-banner">
+                    <Lightbulb className="h-4 w-4 shrink-0 text-[var(--amber)]" />
+                    <span>
+                      Best move was{' '}
+                      <strong className="lm-mono">
+                        {challengeBestMove.from}→{challengeBestMove.to}
+                      </strong>
+                    </span>
+                  </div>
+                )}
                 <div className="lm-puzzle-post-actions">
                   <button
                     type="button"
@@ -1476,7 +2212,7 @@ export function LearnWorkspace({
               <button
                 type="button"
                 onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
-                disabled={viewIndex <= 0 || isAnimatingReply}
+                disabled={viewIndex <= 0 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title="Previous move"
               >
@@ -1485,7 +2221,7 @@ export function LearnWorkspace({
               <button
                 type="button"
                 onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
-                disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply}
+                disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title="Next move"
               >
@@ -1497,7 +2233,9 @@ export function LearnWorkspace({
           <div className="lm-puzzle-line">
             {snapshots.length <= 1 ? (
               <span className="lm-muted">
-                {phase === 'intro' ? 'Press Start to begin the lesson.' : 'Make your move on the board.'}
+                {phase === 'intro' || phase === 'checkpoint'
+                  ? 'Continue to begin the guided steps.'
+                  : 'Make your move on the board.'}
               </span>
             ) : (
               snapshots.slice(1).map((snap, idx) => {
@@ -1507,7 +2245,7 @@ export function LearnWorkspace({
                   <button
                     key={`${ply}-${snap.fen}`}
                     type="button"
-                    disabled={isAnimatingReply}
+                    disabled={isAnimatingReply || isPlayingAntiExample}
                     onClick={() => setViewIndex(ply)}
                     className={`lm-var-move ${active ? 'active' : ''}`}
                   >

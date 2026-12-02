@@ -54,6 +54,7 @@ interface ActiveAnalysisStep {
   task: AnalysisTask | null;
   step: 'before' | 'after' | 'single';
   fen: string;
+  targetDepth: number;
   latestScore: EvalInfo | null;
   latestPvMove: BestMove | null;
   latestPv: string[];
@@ -72,6 +73,15 @@ function getBotThinkDelay(fen: string): number {
   const base = inOpening ? 900 : 1500;
   const spread = inOpening ? 900 : 1500;
   return base + Math.random() * spread;
+}
+
+function countFenPieces(fen: string): number {
+  const placement = fen.split(' ')[0] ?? '';
+  let count = 0;
+  for (const ch of placement) {
+    if (/[pnbrqkPNBRQK]/.test(ch)) count += 1;
+  }
+  return count;
 }
 
 export function useStockfish() {
@@ -194,6 +204,7 @@ export function useStockfish() {
         task,
         step,
         fen,
+        targetDepth: 10,
         latestScore: null,
         latestPvMove: null,
         latestPv: [],
@@ -519,7 +530,7 @@ export function useStockfish() {
             bestMove,
             secondBestEval: active.latestSecondScore,
             pv: active.latestPv,
-            depth: active.latestDepth || 10,
+            depth: active.latestDepth || active.targetDepth,
             hasMultiPv: true,
           };
 
@@ -693,7 +704,7 @@ export function useStockfish() {
     analysisQueueRef.current = [];
   }, []);
 
-  const analyzeSingleFenForReview = useCallback((fen: string): Promise<CachedEval> => {
+  const analyzeSingleFenForReview = useCallback((fen: string, targetDepth = 10): Promise<CachedEval> => {
     const terminal = getTerminalEval(fen);
     if (terminal) {
       return Promise.resolve({
@@ -707,7 +718,7 @@ export function useStockfish() {
     }
 
     const cached = evalCacheRef.current.get(fen);
-    if (cached && cached.hasMultiPv && cached.depth >= 10) {
+    if (cached && cached.hasMultiPv && cached.depth >= targetDepth) {
       return Promise.resolve(cached);
     }
 
@@ -730,6 +741,7 @@ export function useStockfish() {
         task: null,
         step: 'single',
         fen,
+        targetDepth,
         latestScore: null,
         latestPvMove: null,
         latestPv: [],
@@ -740,7 +752,7 @@ export function useStockfish() {
         onSingleComplete: resolve,
       };
       worker.post(`position fen ${fen}`);
-      worker.post('go depth 10');
+      worker.post(`go depth ${targetDepth}`);
     });
   }, []);
 
@@ -753,13 +765,23 @@ export function useStockfish() {
   }, []);
 
   const evaluateFenOnce = useCallback(
-    async (fen: string): Promise<EvalInfo | null> => {
+    async (fen: string): Promise<CachedEval | null> => {
       const terminal = getTerminalEval(fen);
-      if (terminal) return terminal;
+      if (terminal) {
+        return {
+          evalInfo: terminal,
+          bestMove: null,
+          secondBestEval: null,
+          pv: [],
+          depth: 99,
+          hasMultiPv: true,
+        };
+      }
 
+      const targetDepth = countFenPieces(fen) <= 6 ? 14 : 10;
       const cached = evalCacheRef.current.get(fen);
-      if (cached && cached.hasMultiPv && cached.depth >= 10) {
-        return cached.evalInfo;
+      if (cached && cached.hasMultiPv && cached.depth >= targetDepth) {
+        return cached;
       }
 
       if (analysisBusyRef.current && activeAnalysisStepRef.current) {
@@ -770,8 +792,8 @@ export function useStockfish() {
         });
       }
 
-      const res = await analyzeSingleFenForReview(fen);
-      return res.depth > 0 ? res.evalInfo : null;
+      const res = await analyzeSingleFenForReview(fen, targetDepth);
+      return res.depth > 0 ? res : null;
     },
     [analyzeSingleFenForReview]
   );
@@ -785,7 +807,6 @@ export function useStockfish() {
       const sessionId = ++reviewSessionRef.current;
       analysisQueueRef.current = [];
 
-      // wait for any in-flight live move analysis to abort before starting full review
       if (analysisBusyRef.current && activeAnalysisStepRef.current) {
         activeAnalysisStepRef.current.cancelled = true;
         analysisWorkerRef.current?.stop();
@@ -797,7 +818,7 @@ export function useStockfish() {
       return buildGameReviewReport({
         snapshots,
         resignedSide,
-        evaluateFen: analyzeSingleFenForReview,
+        evaluateFen: (fen) => analyzeSingleFenForReview(fen, 10),
         isFenCached: (fen) => {
           const existing = evalCacheRef.current.get(fen);
           return Boolean(getTerminalEval(fen)) || Boolean(existing?.hasMultiPv && existing.depth >= 10);

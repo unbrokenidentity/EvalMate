@@ -24,6 +24,33 @@ export const cuttingOffTheKingLesson: LearnLesson = {
       ],
       introText:
         'In rook endgames with an extra pawn, your first priority is cutting off the enemy king from the pawn. If Black reaches e6 and d6, the position is a draw. Cut off the king along the e-file first, then advance your king and pawn together.',
+      antiExample: {
+        label: 'See why pushing the pawn early fails',
+        moves: ['d4d5', 'f6e5', 'd3c4', 'g7c7'],
+        shapes: [
+          { orig: 'e5', brush: 'red' },
+          { orig: 'g7', dest: 'c7', brush: 'red' },
+        ],
+        explanation:
+          'Pushing d5 without cutting off Black’s king first lets Black step straight onto e5 in front of the pawn and hold an easy draw.',
+      },
+      checkpoint: {
+        question: 'You are up a passed d4-pawn. What should you do before advancing?',
+        options: [
+          {
+            label: 'Cut off the Black king along the e-file (Re1)',
+            correct: true,
+            feedback:
+              'Spot on! Locking the enemy king out on the kingside gives your king and pawn a free road.',
+          },
+          {
+            label: 'Push the passed pawn right away (d5)',
+            correct: false,
+            feedback:
+              'After 1. d5?, Black plays 1...Ke5! and immediately blockades your pawn.',
+          },
+        ],
+      },
       guidedStartFen: '8/6r1/5k2/8/3P4/3K4/8/R7 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
@@ -31,7 +58,7 @@ export const cuttingOffTheKingLesson: LearnLesson = {
         {
           prompt:
             'Step 1: Block Black’s king from crossing toward the d-pawn along the e-file.',
-          expectedMove: 'a1e1',
+          expectedMoves: ['a1e1'],
           contextShapes: [
             { orig: 'e6', brush: 'red' },
             { orig: 'e5', brush: 'red' },
@@ -39,11 +66,25 @@ export const cuttingOffTheKingLesson: LearnLesson = {
           shapes: [{ orig: 'a1', dest: 'e1', brush: 'green' }],
           wrongHint: 'Do not push the pawn or king yet - play Re1 to cut off the Black king.',
           replyMove: 'g7g3',
+          mistakeDemos: {
+            d4d5: {
+              replyMove: 'f6e5',
+              shapes: [{ orig: 'e5', brush: 'red' }],
+              message:
+                'Pushing d5 lets Black’s king jump straight to e5 and blockade the pawn for a draw.',
+            },
+            d3c4: {
+              replyMove: 'f6e6',
+              shapes: [{ orig: 'e6', brush: 'red' }],
+              message:
+                'Walking your king first lets Black race across to e6/d6 and neutralize the pawn.',
+            },
+          },
         },
         {
           prompt:
             'Step 2: Black checks from behind. Step forward with your king while keeping the rook on e1.',
-          expectedMove: 'd3c4',
+          expectedMoves: ['d3c4'],
           contextShapes: [{ orig: 'e1', brush: 'blue' }],
           shapes: [{ orig: 'd3', dest: 'c4', brush: 'green' }],
           wrongHint: 'Advance your king toward the pawn with Kc4.',
@@ -52,7 +93,7 @@ export const cuttingOffTheKingLesson: LearnLesson = {
         {
           prompt:
             'Step 3: Black pins your pawn. Unpin and clear the way by stepping forward.',
-          expectedMove: 'c4c5',
+          expectedMoves: ['c4c5'],
           contextShapes: [{ orig: 'd4', brush: 'blue' }],
           shapes: [{ orig: 'c4', dest: 'c5', brush: 'green' }],
           wrongHint: 'Step forward with Kc5 to support the pawn’s advance.',
@@ -60,11 +101,11 @@ export const cuttingOffTheKingLesson: LearnLesson = {
         },
         {
           prompt:
-            'Step 4: With Black’s king still trapped on the kingside, advance your passed pawn.',
-          expectedMove: 'd4d5',
+            'Step 4: With Black’s king still trapped on the kingside, push your passed pawn or advance your king.',
+          expectedMoves: ['d4d5', 'c5c6'],
           contextShapes: [{ orig: 'f6', brush: 'red' }],
           shapes: [{ orig: 'd4', dest: 'd5', brush: 'green' }],
-          wrongHint: 'Push your passed pawn forward with d5.',
+          wrongHint: 'Push your passed pawn forward with d5 (or advance with Kc6).',
         },
       ],
     },

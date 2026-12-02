@@ -408,13 +408,38 @@ export interface LearnCategory {
   description: string;
 }
 
+export interface LearnMistakeDemo {
+  replyMove?: string;
+  shapes?: BoardShape[];
+  message: string;
+}
+
 export interface LearnStep {
   prompt: string;
-  expectedMove: string;
+  expectedMoves: string[];
   shapes: BoardShape[];
   contextShapes?: BoardShape[];
   wrongHint: string;
   replyMove?: string;
+  mistakeDemos?: Record<string, LearnMistakeDemo>;
+}
+
+export interface LearnAntiExample {
+  label: string;
+  moves: string[];
+  shapes?: BoardShape[];
+  explanation: string;
+}
+
+export interface LearnCheckpointOption {
+  label: string;
+  correct: boolean;
+  feedback: string;
+}
+
+export interface LearnCheckpoint {
+  question: string;
+  options: LearnCheckpointOption[];
 }
 
 export interface LearnTheoryLevel {
@@ -426,6 +451,8 @@ export interface LearnTheoryLevel {
   introFen: string;
   introShapes?: BoardShape[];
   introText: string;
+  antiExample?: LearnAntiExample;
+  checkpoint?: LearnCheckpoint;
   guidedStartFen: string;
   playerColor: 'w' | 'b';
   boardOrientation: 'white' | 'black';
