@@ -7,9 +7,10 @@ const VIEW_ORDER: Record<AppView, number> = {
   game: 2,
   puzzles: 3,
   learn: 4,
-  import: 5,
-  more: 6,
-  settings: 7,
+  studio: 5,
+  import: 6,
+  more: 7,
+  settings: 8,
 };
 
 function parseHash(
@@ -27,6 +28,7 @@ function parseHash(
   if (value === 'bots') return 'bots';
   if (value === 'more') return 'more';
   if (value === 'learn') return 'learn';
+  if (value === 'studio') return 'studio';
   if (value === 'import') return 'import';
   if (value === 'game') return hasActiveGame ? 'game' : fallbackForGame;
   return 'home';

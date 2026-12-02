@@ -1,6 +1,15 @@
-﻿import { ArrowLeft, GraduationCap, Home, Menu, Puzzle, Settings, User } from 'lucide-react';
+﻿import { ArrowLeft, GraduationCap, Home, Layers, Menu, Puzzle, Settings, User } from 'lucide-react';
 
-export type AppView = 'home' | 'bots' | 'game' | 'puzzles' | 'learn' | 'import' | 'more' | 'settings';
+export type AppView =
+  | 'home'
+  | 'bots'
+  | 'game'
+  | 'puzzles'
+  | 'learn'
+  | 'studio'
+  | 'import'
+  | 'more'
+  | 'settings';
 
 interface TopNavProps {
   activeView: AppView;
@@ -24,6 +33,7 @@ export function TopNav({
   const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game';
   const isPuzzlesTab = activeView === 'puzzles';
   const isLearnTab = activeView === 'learn';
+  const isStudioTab = activeView === 'studio';
   const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import';
 
   return (
@@ -81,6 +91,13 @@ export function TopNav({
                 className={`lm-nav-link ${activeView === 'learn' ? 'active' : ''}`}
               >
                 Learn
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectView('studio')}
+                className={`lm-nav-link ${activeView === 'studio' ? 'active' : ''}`}
+              >
+                Studio
               </button>
               <button
                 type="button"
@@ -179,6 +196,18 @@ export function TopNav({
               <GraduationCap className="h-5 w-5" />
             </span>
             <span>Learn</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectView('studio')}
+            className={`lm-bottom-link ${isStudioTab ? 'active' : ''}`}
+            aria-current={isStudioTab ? 'page' : undefined}
+          >
+            <span className="lm-bottom-pill">
+              <Layers className="h-5 w-5" />
+            </span>
+            <span>Studio</span>
           </button>
 
           <button

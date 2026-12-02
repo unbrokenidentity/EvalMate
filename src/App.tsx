@@ -8,6 +8,7 @@ import { MorePage } from './components/MorePage';
 import { PuzzleWorkspace } from './components/PuzzleWorkspace';
 import { SettingsPage } from './components/SettingsPage';
 import { SplashScreen } from './components/SplashScreen';
+import { StudioWorkspace } from './components/StudioWorkspace';
 import { TopNav } from './components/TopNav';
 import { useBootSplash } from './hooks/useBootSplash';
 import { useBotGame } from './hooks/useBotGame';
@@ -29,6 +30,7 @@ export function App() {
 
   const [hasActiveGameFlag, setHasActiveGameFlag] = useState(false);
   const [isLearnLessonOpen, setIsLearnLessonOpen] = useState(false);
+  const [isStudioOpen, setIsStudioOpen] = useState(false);
   const [isImportGameLoaded, setIsImportGameLoaded] = useState(false);
   const { activeView, navDir, navigateTo } = useHashRoute(hasActiveGameFlag);
 
@@ -36,6 +38,7 @@ export function App() {
     activeView === 'game' ||
     activeView === 'puzzles' ||
     (activeView === 'learn' && isLearnLessonOpen) ||
+    (activeView === 'studio' && isStudioOpen) ||
     (activeView === 'import' && isImportGameLoaded);
 
   const handleMobileBack = useCallback(() => {
@@ -84,7 +87,7 @@ export function App() {
         className={`lm-main ${
           isBoardLayout
             ? 'lm-main--game'
-            : activeView === 'learn' || activeView === 'import'
+            : activeView === 'learn' || activeView === 'import' || activeView === 'studio'
               ? ''
               : 'lm-main--lobby'
         }`.trim()}
@@ -99,6 +102,7 @@ export function App() {
               onResumeGame={() => navigateTo('game')}
               onOpenPuzzles={() => navigateTo('puzzles')}
               onOpenLearn={() => navigateTo('learn')}
+              onOpenStudio={() => navigateTo('studio')}
               onOpenMore={() => navigateTo('more')}
             />
           ) : activeView === 'more' ? (
@@ -127,6 +131,13 @@ export function App() {
               engine={engine}
               isEngineReady={engine.isEngineReady}
               onLessonActiveChange={setIsLearnLessonOpen}
+            />
+          ) : activeView === 'studio' ? (
+            <StudioWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              onStudioActiveChange={setIsStudioOpen}
             />
           ) : activeView === 'import' ? (
             <ImportPgnWorkspace
