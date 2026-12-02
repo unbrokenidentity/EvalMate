@@ -1,5 +1,8 @@
 import type { LearnCategory, LearnLesson } from '../types/chess';
+import { distantOppositionAndTriangulationLesson } from './endgame-basics/distant-opposition-and-triangulation';
 import { kingBeforePawnLesson } from './endgame-basics/king-before-pawn';
+import { rookPawnLesson } from './endgame-basics/rook-pawn';
+import { ruleOfTheSquareLesson } from './endgame-basics/rule-of-the-square';
 import { buildingABridgeLesson } from './rook-endgames/building-a-bridge';
 import { cuttingOffTheKingLesson } from './rook-endgames/cutting-off-the-king';
 import { philidorPositionLesson } from './rook-endgames/philidor-position';
@@ -21,6 +24,9 @@ export const LEARN_CATEGORIES: LearnCategory[] = [
 
 export const LEARN_LESSONS: LearnLesson[] = [
   kingBeforePawnLesson,
+  ruleOfTheSquareLesson,
+  rookPawnLesson,
+  distantOppositionAndTriangulationLesson,
   philidorPositionLesson,
   buildingABridgeLesson,
   sideDefenseLesson,
