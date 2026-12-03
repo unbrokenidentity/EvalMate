@@ -396,7 +396,11 @@ export interface BoardShape {
   brush: 'green' | 'blue' | 'red' | 'yellow';
 }
 
-export type LearnCategoryId = 'endgame-basics' | 'rook-endgames';
+export type LearnCategoryId =
+  | 'endgame-basics'
+  | 'rook-endgames'
+  | 'attack-patterns'
+  | 'tactics';
 
 export type LearnGoal = 'win' | 'draw';
 
