@@ -96,7 +96,7 @@ export const backRankMateLesson: LearnLesson = {
       goal: 'win',
       objectiveText: 'Exploit the back-rank weakness and deliver checkmate.',
       failureHint:
-        'White has two crushing moves: 1. Qxb8+! or 1. Rd8+! forcing mate in 2.',
+        'Play 1. Qxb8+! Qe8 2. Qxe8# for mate in 2 (1. Rd8+ also wins, forcing mate in 3).',
       successText: 'Clean finish! The queen and rook overpowered the lone defender.',
     },
     {
@@ -151,13 +151,13 @@ export const backRankMateLesson: LearnLesson = {
       title: 'Double Rook Elimination',
       subtitle: 'Break through against two defenders with an exchange on d8 followed by Qe8+',
       focus: 'challenge',
-      startFen: '2rr2k1/5ppp/8/q7/4Q3/8/5PPP/3RR1K1 w - - 0 1',
+      startFen: '2rr2k1/q4ppp/8/8/4Q3/8/5PPP/3RR1K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',
       objectiveText: 'Execute the forced 3-move combination to deliver back-rank mate.',
       failureHint:
-        'Play 1. Rxd8+! Whether Black recaptures with rook or queen, follow with 2. Qe8+! and 3. Rxe8#.',
+        'Play 1. Rxd8+! Rxd8 2. Qe8+! Rxe8 3. Rxe8#.',
       successText: 'Masterful calculation! You dismantled both defenders and delivered mate.',
     },
   ],

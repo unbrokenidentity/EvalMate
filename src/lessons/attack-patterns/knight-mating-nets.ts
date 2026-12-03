@@ -16,7 +16,7 @@ export const knightMatingNetsLesson: LearnLesson = {
       title: 'Philidor’s Legacy',
       subtitle: 'Guided walkthrough of the classic smothered checkmate',
       focus: 'theory',
-      introFen: '5r1k/5ppp/8/6N1/2Q5/8/5PPP/6K1 w - - 0 1',
+      introFen: '3r3k/5ppp/8/6N1/2Q5/8/5PPP/6K1 w - - 0 1',
       introShapes: [
         { orig: 'g5', dest: 'f7', brush: 'green' },
         { orig: 'c4', dest: 'f7', brush: 'blue' },
@@ -51,7 +51,7 @@ export const knightMatingNetsLesson: LearnLesson = {
           },
         ],
       },
-      guidedStartFen: '5r1k/5ppp/8/6N1/2Q5/8/5PPP/6K1 w - - 0 1',
+      guidedStartFen: '3r3k/5ppp/8/6N1/2Q5/8/5PPP/6K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       steps: [
@@ -91,7 +91,7 @@ export const knightMatingNetsLesson: LearnLesson = {
           contextShapes: [{ orig: 'h6', brush: 'blue' }],
           shapes: [{ orig: 'c4', dest: 'g8', brush: 'green' }],
           wrongHint: 'Play Qg8+ - Black must recapture with the rook.',
-          replyMove: 'f8g8',
+          replyMove: 'd8g8',
         },
         {
           prompt:

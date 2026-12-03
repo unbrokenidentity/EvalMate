@@ -76,17 +76,18 @@ export const deflectionAndRemovingDefenderLesson: LearnLesson = {
     {
       id: 'drill-1',
       kind: 'practice',
-      title: 'Eliminating the Mating Guard',
-      subtitle: 'Destroy the bishop protecting g7 and deliver mate in 3',
+      title: 'Overloaded Back-Rank Guard',
+      subtitle: 'Black’s rook on d8 is pinned to defending the back rank - strike on d7',
       focus: 'basics',
-      startFen: '5rk1/pp3pbp/3p3B/6P1/8/5P2/PP1Q4/1K5R w - - 0 1',
+      startFen: '3r2k1/1p1q1ppp/p7/8/8/1Q6/PP3PPP/3RR1K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',
-      objectiveText: 'Eliminate the g7 defender with 1. Bxg7 and force mate.',
+      winOnSafePromotion: true,
+      objectiveText: 'Exploit the overloaded Rd8 with 1. Rxd7! and win decisively.',
       failureHint:
-        'Play 1. Bxg7! Kxg7 2. Qh6+! Kg8 3. Qxh7# with support from the h1 rook.',
-      successText: 'Decisive elimination! Removing the dragon bishop left Black defenseless.',
+        'Play 1. Rxd7! If 1...Rxd7 then 2. Re8# is checkmate, so Black loses the queen.',
+      successText: 'Decisive overload! Rd8 could not defend both d7 and the back rank.',
     },
     {
       id: 'drill-2',
@@ -106,7 +107,7 @@ export const deflectionAndRemovingDefenderLesson: LearnLesson = {
     {
       id: 'drill-3',
       kind: 'practice',
-      title: 'Overloaded Queen Deflection',
+      title: 'Overloaded Rook Deflection',
       subtitle: 'Sacrifice on f7 to deflect Black’s rook and force mate in 3',
       focus: 'challenge',
       startFen: 'r1b2rk1/pp3ppp/8/6N1/2Q5/8/PPP2PPP/4R1K1 w - - 0 1',

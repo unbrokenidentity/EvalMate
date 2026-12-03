@@ -8,7 +8,7 @@ export const oppositeSideCastlingLesson: LearnLesson = {
   badge: 'Attacking Strategy',
   goalLabel: 'Goal: Win',
   summary:
-    'Master the race when kings castle on opposite sides: pry open the h-file with pawn hooks, sacrifice the exchange to rip apart the pawn shield, and strike with overwhelming force.',
+    'Master the race when kings castle on opposite flanks: pry open the h-file with pawn hooks, sacrifice the exchange to rip apart the pawn shield, and strike with overwhelming force.',
   levels: [
     {
       id: 'theory',
@@ -71,7 +71,7 @@ export const oppositeSideCastlingLesson: LearnLesson = {
           contextShapes: [{ orig: 'g6', brush: 'red' }],
           shapes: [{ orig: 'h4', dest: 'h5', brush: 'green' }],
           wrongHint: 'Play 2. h5 to force the file open.',
-          replyMove: 'e5c4',
+          replyMove: 'c8d7',
         },
         {
           prompt:
@@ -113,13 +113,13 @@ export const oppositeSideCastlingLesson: LearnLesson = {
       title: 'The Sicilian Exchange Sacrifice',
       subtitle: 'Shatter White’s queenside pawn shield with a classic ...Rxc3 strike',
       focus: 'technique',
-      startFen: '2r3k1/5ppp/3p1b2/8/8/q1N5/PP1Q1PPP/1K1R4 b - - 0 1',
+      startFen: '2r3k1/5pbp/3p4/q7/8/2N5/PP2QPPP/1K1R4 b - - 0 1',
       playerColor: 'b',
       boardOrientation: 'black',
       goal: 'win',
-      objectiveText: 'Sacrifice the rook on c3 to force checkmate in 2 moves.',
+      objectiveText: 'Sacrifice the rook on c3 and force checkmate with the queen.',
       failureHint:
-        'Play 1...Rxc3! After 2. bxc3 Qb2# the bishop on f6 guards the mating square.',
+        'Play 1...Rxc3! After 2. bxc3 Qxc3, the bishop on g7 supports unstoppable mate on b2 or a1.',
       successText: 'Spectacular ...Rxc3 sacrifice! The shredded pawn cover sealed White’s fate.',
     },
     {
