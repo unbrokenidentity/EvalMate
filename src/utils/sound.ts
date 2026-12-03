@@ -1,11 +1,15 @@
 ﻿import type { Chess, Move } from 'chess.js';
 
 export type SoundKind =
+  | 'move-self'
+  | 'move-opponent'
   | 'move'
   | 'capture'
   | 'check'
   | 'castle'
   | 'promote'
+  | 'premove'
+  | 'illegal'
   | 'game-end'
   | 'game-start'
   | 'win'
@@ -15,11 +19,15 @@ export type SoundKind =
   | 'wrong';
 
 const SOUND_FILES: Record<SoundKind, string> = {
-  move: '/sounds/move.mp3',
+  'move-self': '/sounds/move-self.mp3',
+  'move-opponent': '/sounds/move-opponent.mp3',
+  move: '/sounds/move-self.mp3',
   capture: '/sounds/capture.mp3',
   check: '/sounds/check.mp3',
   castle: '/sounds/castle.mp3',
   promote: '/sounds/promote.mp3',
+  premove: '/sounds/premove.mp3',
+  illegal: '/sounds/illegal.mp3',
   'game-end': '/sounds/game-end.mp3',
   'game-start': '/sounds/game-start.mp3',
   win: '/sounds/win.mp3',
@@ -156,14 +164,23 @@ export function playSound(kind: SoundKind, enabled = true, volume = 0.7): void {
   playWhenReady();
 }
 
-export function getMoveSoundKind(chessAfterMove: Chess, move: Move): SoundKind {
+export function getMoveSoundKind(
+  chessAfterMove: Chess,
+  move: Move,
+  isOpponent = false
+): SoundKind {
   if (chessAfterMove.inCheck()) return 'check';
   if (move.promotion) return 'promote';
   if (move.isKingsideCastle() || move.isQueensideCastle()) return 'castle';
   if (move.captured) return 'capture';
-  return 'move';
+  return isOpponent ? 'move-opponent' : 'move-self';
 }
 
-export function playChessMoveSound(chessAfterMove: Chess, move: Move, enabled = true): void {
-  playSound(getMoveSoundKind(chessAfterMove, move), enabled);
+export function playChessMoveSound(
+  chessAfterMove: Chess,
+  move: Move,
+  enabled = true,
+  isOpponent = false
+): void {
+  playSound(getMoveSoundKind(chessAfterMove, move, isOpponent), enabled);
 }

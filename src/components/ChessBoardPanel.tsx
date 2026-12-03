@@ -3,6 +3,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -12,17 +13,13 @@ import { Chess, type Square } from 'chess.js';
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
 import type { DrawShape } from '@lichess-org/chessground/draw';
-import type { Key } from '@lichess-org/chessground/types';
+import type { Dests, Key } from '@lichess-org/chessground/types';
 import '@lichess-org/chessground/assets/chessground.base.css';
 import '@lichess-org/chessground/assets/chessground.cburnett.css';
 import type { BoardShape, BoardTheme, HintState, MoveClassification } from '../types/chess';
 import { MoveBadge } from './MoveBadge';
-
-export interface PendingPremove {
-  from: string;
-  to: string;
-  promotion?: 'q' | 'r' | 'b' | 'n';
-}
+import { applyPremovesToFen, toPremoveDests, type PendingPremove } from '../utils/premove';
+import { playSound } from '../utils/sound';
 
 interface ChessBoardPanelProps {
   fen: string;
@@ -36,13 +33,14 @@ interface ChessBoardPanelProps {
   onMove: (from: string, to: string, promotion?: 'q' | 'r' | 'b' | 'n') => boolean;
   boardTheme: BoardTheme;
   premovesEnabled: boolean;
-  pendingPremove?: PendingPremove | null;
-  onCancelPremove?: () => void;
+  pendingPremoves?: PendingPremove[];
+  onCancelPremoves?: () => void;
   analysisMode?: boolean;
   showCoordinates?: boolean;
   pieceAnimation?: boolean;
   highlightLastMove?: boolean;
   autoQueen?: boolean;
+  soundEnabled?: boolean;
 }
 
 interface PendingPromotion {
@@ -64,6 +62,7 @@ const PROMOTION_PIECES: Array<{
 ];
 
 const EMPTY_SHAPES: BoardShape[] = [];
+const EMPTY_PREMOVES: PendingPremove[] = [];
 
 function getSquareOverlayPosition(square: string, orientation: 'white' | 'black'): CSSProperties {
   const fileIdx = 'abcdefgh'.indexOf(square[0]);
@@ -76,8 +75,8 @@ function getSquareOverlayPosition(square: string, orientation: 'white' | 'black'
   };
 }
 
-function toDests(chess: Chess): Map<Key, Key[]> {
-  const dests = new Map<Key, Key[]>();
+function toDests(chess: Chess): Dests {
+  const dests: Dests = new Map();
   for (const move of chess.moves({ verbose: true })) {
     const from = move.from as Key;
     const to = move.to as Key;
@@ -109,18 +108,22 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   onMove,
   boardTheme,
   premovesEnabled,
-  pendingPremove = null,
-  onCancelPremove,
+  pendingPremoves = EMPTY_PREMOVES,
+  onCancelPremoves,
   analysisMode = false,
   showCoordinates = true,
   pieceAnimation = true,
   highlightLastMove = true,
   autoQueen = false,
+  soundEnabled = true,
 }: ChessBoardPanelProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const cgRef = useRef<Api | null>(null);
-  const suppressUnsetRef = useRef(false);
+  const suppressUnsetCountRef = useRef(0);
+  const prevFenRef = useRef(fen);
+  const prevPremovesRef = useRef(pendingPremoves);
   const [pendingPromotion, setPendingPromotion] = useState<PendingPromotion | null>(null);
+  const moveAttemptedRef = useRef(false);
 
   const chess = useMemo(() => new Chess(fen), [fen]);
   const turn = chess.turn();
@@ -131,29 +134,61 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   const canInteract =
     !disabled && !chess.isGameOver() && (isPlayerTurn || (premovesEnabled && !analysisMode));
 
+  const displayFen = useMemo(
+    () => (pendingPremoves.length > 0 ? applyPremovesToFen(fen, pendingPremoves, playerColor) : fen),
+    [fen, pendingPremoves, playerColor]
+  );
+  const displayChess = useMemo(
+    () => new Chess(displayFen, { skipValidation: pendingPremoves.length > 0 }),
+    [displayFen, pendingPremoves.length]
+  );
+
   const activePromotion =
-    pendingPromotion && pendingPromotion.fen === fen ? pendingPromotion : null;
+    pendingPromotion && pendingPromotion.fen === displayFen ? pendingPromotion : null;
 
-  const latestRef = useRef({ fen, chess, onMove, onCancelPremove, autoQueen });
+  const latestRef = useRef({
+    fen,
+    displayFen,
+    chess,
+    displayChess,
+    onMove,
+    onCancelPremoves,
+    autoQueen,
+    canInteract,
+    movableColorName,
+    soundEnabled,
+    pendingPremoves,
+  });
 
-  useEffect(() => {
-    latestRef.current = { fen, chess, onMove, onCancelPremove, autoQueen };
-  }, [fen, chess, onMove, onCancelPremove, autoQueen]);
+  useLayoutEffect(() => {
+    latestRef.current = {
+      fen,
+      displayFen,
+      chess,
+      displayChess,
+      onMove,
+      onCancelPremoves,
+      autoQueen,
+      canInteract,
+      movableColorName,
+      soundEnabled,
+      pendingPremoves,
+    };
+  }, [fen, displayFen, chess, displayChess, onMove, onCancelPremoves, autoQueen, canInteract, movableColorName, soundEnabled, pendingPremoves]);
 
   const cancelPremoveSilently = useCallback(() => {
     const cg = cgRef.current;
     if (!cg || !cg.state.premovable.current) return;
-    suppressUnsetRef.current = true;
+    suppressUnsetCountRef.current += 1;
     cg.cancelPremove();
-    suppressUnsetRef.current = false;
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = containerRef.current;
     if (!element) return;
 
     const cg = Chessground(element, {
-      fen: latestRef.current.fen,
+      fen: latestRef.current.displayFen,
       coordinates: showCoordinates,
       animation: { enabled: pieceAnimation, duration: 150 },
       highlight: { lastMove: highlightLastMove, check: true },
@@ -166,18 +201,20 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
         events: {
           after: (from, to) => {
             const s = latestRef.current;
-            if (isPromotionMove(s.chess, from, to)) {
+            moveAttemptedRef.current = true;
+            if (isPromotionMove(s.displayChess, from, to)) {
               if (s.autoQueen) {
                 if (!s.onMove(from, to, 'q')) {
-                  cgRef.current?.set({ fen: s.fen });
+                  cgRef.current?.set({ fen: s.displayFen });
                 }
                 return;
               }
-              setPendingPromotion({ fen: s.fen, from, to, premove: false });
+              setPendingPromotion({ fen: s.displayFen, from, to, premove: false });
               return;
             }
             if (!s.onMove(from, to)) {
-              cgRef.current?.set({ fen: s.fen });
+              playSound('illegal', s.soundEnabled);
+              cgRef.current?.set({ fen: s.displayFen });
             }
           },
         },
@@ -189,27 +226,28 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
         events: {
           set: (from, to) => {
             const s = latestRef.current;
-            if (isPromotionMove(s.chess, from, to)) {
+            moveAttemptedRef.current = true;
+            if (isPromotionMove(s.displayChess, from, to)) {
               if (s.autoQueen) {
                 if (!s.onMove(from, to, 'q')) {
-                  suppressUnsetRef.current = true;
-                  cgRef.current?.cancelPremove();
-                  suppressUnsetRef.current = false;
+                  cancelPremoveSilently();
                 }
                 return;
               }
-              setPendingPromotion({ fen: s.fen, from, to, premove: true });
+              setPendingPromotion({ fen: s.displayFen, from, to, premove: true });
               return;
             }
             if (!s.onMove(from, to)) {
-              suppressUnsetRef.current = true;
-              cgRef.current?.cancelPremove();
-              suppressUnsetRef.current = false;
+              playSound('illegal', s.soundEnabled);
+              cancelPremoveSilently();
             }
           },
           unset: () => {
-            if (suppressUnsetRef.current) return;
-            latestRef.current.onCancelPremove?.();
+            if (suppressUnsetCountRef.current > 0) {
+              suppressUnsetCountRef.current -= 1;
+              return;
+            }
+            latestRef.current.onCancelPremoves?.();
           },
         },
       },
@@ -221,39 +259,62 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       cg.destroy();
       cgRef.current = null;
     };
-  }, []);
+  }, [cancelPremoveSilently]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     cancelPremoveSilently();
-  }, [fen, cancelPremoveSilently]);
+  }, [displayFen, pendingPremoves.length, cancelPremoveSilently]);
 
-  useEffect(() => {
-    if (pendingPremove) return;
-    cancelPremoveSilently();
-  }, [pendingPremove, cancelPremoveSilently]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     const cg = cgRef.current;
     if (!cg) return;
 
+    const isPremoveOnlyChange =
+      prevFenRef.current === fen &&
+      prevPremovesRef.current !== pendingPremoves &&
+      (prevPremovesRef.current.length > 0 || pendingPremoves.length > 0);
+    prevFenRef.current = fen;
+    prevPremovesRef.current = pendingPremoves;
+
+    const customHighlights = new Map<Key, string>();
+    for (const pm of pendingPremoves) {
+      customHighlights.set(pm.from as Key, 'premove-sq');
+      customHighlights.set(pm.to as Key, 'premove-sq');
+    }
+
     cg.set({
-      fen,
+      fen: displayFen,
       orientation: boardOrientation,
       coordinates: showCoordinates,
       turnColor,
       check: chess.inCheck() ? turnColor : false,
-      animation: { enabled: pieceAnimation, duration: 150 },
-      highlight: { lastMove: highlightLastMove, check: true },
+      animation: {
+        enabled: isPremoveOnlyChange ? false : pieceAnimation,
+        duration: 150,
+      },
+      highlight: {
+        lastMove: highlightLastMove,
+        check: true,
+        custom: customHighlights,
+      },
       lastMove: highlightLastMove && lastMove ? [lastMove.from as Key, lastMove.to as Key] : undefined,
       movable: {
         color: canInteract ? movableColorName : undefined,
         dests: canInteract && isPlayerTurn ? toDests(chess) : new Map(),
       },
-      premovable: { enabled: canInteract && premovesEnabled && !analysisMode },
+      premovable: {
+        enabled: canInteract && premovesEnabled && !analysisMode && !isPlayerTurn,
+        customDests: canInteract && premovesEnabled && !analysisMode && !isPlayerTurn
+          ? toPremoveDests(displayChess, playerColor)
+          : new Map(),
+      },
     });
   }, [
     fen,
     chess,
+    displayFen,
+    displayChess,
+    pendingPremoves,
     boardOrientation,
     showCoordinates,
     turnColor,
@@ -265,6 +326,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     movableColorName,
     premovesEnabled,
     analysisMode,
+    playerColor,
   ]);
 
   useEffect(() => {
@@ -277,7 +339,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       brush: shape.brush,
     }));
 
-    if (hint && hint.fen === fen) {
+    if (hint && hint.fen === displayFen) {
       if (hint.stage === 1) {
         shapes.push({ orig: hint.from as Key, brush: 'blue' });
       } else {
@@ -285,7 +347,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       }
     }
     cg.setAutoShapes(shapes);
-  }, [boardShapes, hint, fen]);
+  }, [boardShapes, hint, displayFen]);
 
   const choosePromotion = (type: 'q' | 'r' | 'b' | 'n') => {
     const promotion = activePromotion;
@@ -295,7 +357,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       if (promotion.premove) {
         cancelPremoveSilently();
       } else {
-        cgRef.current?.set({ fen });
+        cgRef.current?.set({ fen: latestRef.current.displayFen });
       }
     }
   };
@@ -306,7 +368,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     if (promotion?.premove) {
       cancelPremoveSilently();
     } else {
-      cgRef.current?.set({ fen });
+      cgRef.current?.set({ fen: latestRef.current.displayFen });
     }
   };
 

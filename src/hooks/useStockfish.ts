@@ -119,8 +119,6 @@ export function useStockfish() {
 
   const evalCacheRef = useRef(new EvalCache(512));
 
-  const evalWorkerRef = useRef<UciWorker | null>(null);
-  const evalSearchingRef = useRef(false);
   const currentEvalFenRef = useRef('');
   const pendingEvalFenRef = useRef<string | null>(null);
   const latestEvalScoreRef = useRef<EvalInfo | null>(null);
@@ -134,12 +132,18 @@ export function useStockfish() {
 
   const botWorkerRef = useRef<UciWorker | null>(null);
   const botSearchingRef = useRef(false);
+  const botStopSentRef = useRef(false);
   const activeBotReqRef = useRef<ActiveBotRequest | null>(null);
   const pendingBotReqRef = useRef<BotRequest | null>(null);
   const botRequestIdRef = useRef(0);
 
+  const evalWorkerRef = useRef<UciWorker | null>(null);
+  const evalSearchingRef = useRef(false);
+  const evalStopSentRef = useRef(false);
+
   const analysisWorkerRef = useRef<UciWorker | null>(null);
   const analysisBusyRef = useRef(false);
+  const analysisStopSentRef = useRef(false);
   const analysisQueueRef = useRef<AnalysisTask[]>([]);
   const activeAnalysisStepRef = useRef<ActiveAnalysisStep | null>(null);
   const analysisIdleWaiterRef = useRef<(() => void) | null>(null);
@@ -166,6 +170,7 @@ export function useStockfish() {
     latestEvalDepthRef.current = 0;
     lastEvalUiUpdateRef.current = 0;
     evalSearchingRef.current = true;
+    evalStopSentRef.current = false;
     worker.post(`position fen ${fen}`);
     worker.post('go depth 12');
   }, []);
@@ -182,6 +187,7 @@ export function useStockfish() {
       candidates: new Map(),
     };
     botSearchingRef.current = true;
+    botStopSentRef.current = false;
     worker.post(`setoption name MultiPV value ${req.preset.multiPv}`);
     worker.post(`position fen ${req.fen}`);
     worker.post(`go depth ${req.preset.depth}`);
@@ -200,6 +206,7 @@ export function useStockfish() {
       if (!worker || !worker.isReady()) return;
 
       analysisBusyRef.current = true;
+      analysisStopSentRef.current = false;
       activeAnalysisStepRef.current = {
         task,
         step,
@@ -627,7 +634,8 @@ export function useStockfish() {
       const triggerSearch = () => {
         if (!evalWorkerRef.current?.isReady() || evalSearchingRef.current) {
           pendingEvalFenRef.current = fen;
-          if (evalSearchingRef.current) {
+          if (evalSearchingRef.current && !evalStopSentRef.current) {
+            evalStopSentRef.current = true;
             evalWorkerRef.current?.stop();
           }
           return;
@@ -737,6 +745,7 @@ export function useStockfish() {
       }
 
       analysisBusyRef.current = true;
+      analysisStopSentRef.current = false;
       activeAnalysisStepRef.current = {
         task: null,
         step: 'single',
@@ -760,7 +769,10 @@ export function useStockfish() {
     reviewSessionRef.current += 1;
     if (activeAnalysisStepRef.current && activeAnalysisStepRef.current.step === 'single') {
       activeAnalysisStepRef.current.cancelled = true;
-      analysisWorkerRef.current?.stop();
+      if (!analysisStopSentRef.current) {
+        analysisStopSentRef.current = true;
+        analysisWorkerRef.current?.stop();
+      }
     }
   }, []);
 
@@ -786,7 +798,10 @@ export function useStockfish() {
 
       if (analysisBusyRef.current && activeAnalysisStepRef.current) {
         activeAnalysisStepRef.current.cancelled = true;
-        analysisWorkerRef.current?.stop();
+        if (!analysisStopSentRef.current) {
+          analysisStopSentRef.current = true;
+          analysisWorkerRef.current?.stop();
+        }
         await new Promise<void>((resolve) => {
           analysisIdleWaiterRef.current = resolve;
         });
@@ -809,7 +824,10 @@ export function useStockfish() {
 
       if (analysisBusyRef.current && activeAnalysisStepRef.current) {
         activeAnalysisStepRef.current.cancelled = true;
-        analysisWorkerRef.current?.stop();
+        if (!analysisStopSentRef.current) {
+          analysisStopSentRef.current = true;
+          analysisWorkerRef.current?.stop();
+        }
         await new Promise<void>((resolve) => {
           analysisIdleWaiterRef.current = resolve;
         });
@@ -841,7 +859,8 @@ export function useStockfish() {
 
       if (!botWorkerRef.current?.isReady() || botSearchingRef.current) {
         pendingBotReqRef.current = req;
-        if (botSearchingRef.current) {
+        if (botSearchingRef.current && !botStopSentRef.current) {
+          botStopSentRef.current = true;
           botWorkerRef.current?.stop();
         }
         return;
@@ -855,13 +874,14 @@ export function useStockfish() {
     botRequestIdRef.current += 1;
     activeBotReqRef.current = null;
     pendingBotReqRef.current = null;
-    if (botSearchingRef.current) {
+    if (botSearchingRef.current && !botStopSentRef.current) {
+      botStopSentRef.current = true;
       botWorkerRef.current?.stop();
     }
   }, []);
 
   return {
-    isEngineReady: evalReady && botReady,
+    isEngineReady: evalReady && botReady && analysisReady,
     isAllEnginesReady: evalReady && botReady && analysisReady,
     engineProgress,
     evalInfo,

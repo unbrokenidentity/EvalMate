@@ -46,7 +46,7 @@ export const kingBeforePawnLesson: LearnLesson = {
             label: 'Push the pawn right away (e4)',
             correct: false,
             feedback:
-              'Not yet — after 1. e4?, Black plays 1...Ke6! and easily neutralizes your king.',
+              'Not yet - after 1. e4?, Black plays 1...Ke6! and easily neutralizes your king.',
           },
         ],
       },

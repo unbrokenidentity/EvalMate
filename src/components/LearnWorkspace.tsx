@@ -30,7 +30,6 @@ import {
   type BoardShape,
   type EvalInfo,
   type HintState,
-  type LearnCategoryId,
   type LearnGoal,
   type LearnLesson,
   type LearnLevel,
@@ -75,6 +74,15 @@ interface LearnWorkspaceProps {
   settings: GameSettings;
   engine: Engine;
   isEngineReady: boolean;
+  routeCategoryId?: string | null;
+  routeLessonId?: string | null;
+  routeLevelId?: string | null;
+  onLearnRouteChange?: (
+    categoryId: string | null,
+    lessonId: string | null,
+    levelId: string | null
+  ) => void;
+  onGoBack?: (fallbackPath: string) => void;
   onLessonActiveChange?: (active: boolean) => void;
 }
 
@@ -272,15 +280,42 @@ export function LearnWorkspace({
   settings,
   engine,
   isEngineReady,
+  routeCategoryId = null,
+  routeLessonId = null,
+  routeLevelId = null,
+  onLearnRouteChange,
+  onGoBack,
   onLessonActiveChange,
 }: LearnWorkspaceProps) {
   const { evalInfo, evaluatePosition, evaluateFenOnce, requestBotMove, cancelBotMove, cancelReview } =
     engine;
   const { isLevelCompleted, markLevelCompleted } = useLearnProgress();
 
-  const [selectedCategoryId, setSelectedCategoryId] = useState<LearnCategoryId | null>(null);
-  const [selectedLesson, setSelectedLesson] = useState<LearnLesson | null>(null);
-  const [selectedLevel, setSelectedLevel] = useState<LearnLevel | null>(null);
+  const startGuidedNextRef = useRef(false);
+
+  const selectedCategory = useMemo(
+    () =>
+      routeCategoryId
+        ? (LEARN_CATEGORIES.find((c) => c.id === routeCategoryId) ?? null)
+        : null,
+    [routeCategoryId]
+  );
+
+  const selectedLesson = useMemo(
+    () =>
+      routeLessonId
+        ? (LEARN_LESSONS.find((l) => l.id === routeLessonId) ?? null)
+        : null,
+    [routeLessonId]
+  );
+
+  const selectedLevel = useMemo(
+    () =>
+      selectedLesson && routeLevelId
+        ? (selectedLesson.levels.find((lv) => lv.id === routeLevelId) ?? null)
+        : null,
+    [routeLevelId, selectedLesson]
+  );
 
   const [phase, setPhase] = useState<LevelPhase>('intro');
   const [stepIndex, setStepIndex] = useState(0);
@@ -340,38 +375,51 @@ export function LearnWorkspace({
     };
   }, [stopAsyncWork]);
 
+  useEffect(() => {
+    stopAsyncWork();
+    if (!selectedLesson || !selectedLevel) {
+      startGuidedNextRef.current = false;
+      return;
+    }
+
+    const startGuidedImmediately = startGuidedNextRef.current;
+    startGuidedNextRef.current = false;
+
+    setStepIndex(0);
+    setShowStepHint(false);
+    setLastFeedback('none');
+    setWrongMessage(null);
+    setActiveMistakeDemo(null);
+    setAntiExampleActive(false);
+    setCheckpointSelected(null);
+    setPracticeMoves(0);
+    setPracticeFeedback(null);
+    setShowPracticeEval(false);
+    setCoachMistake(null);
+    setCoachHint(null);
+    setChallengeBestMove(null);
+    setBoardOrientation(selectedLevel.boardOrientation);
+
+    if (selectedLevel.kind === 'theory') {
+      const startFen = startGuidedImmediately
+        ? selectedLevel.guidedStartFen
+        : selectedLevel.introFen;
+      setPhase(startGuidedImmediately ? 'guided' : 'intro');
+      setSnapshots([{ fen: startFen, san: null, from: null, to: null }]);
+      setViewIndex(0);
+    } else {
+      setPhase('practice');
+      setSnapshots([{ fen: selectedLevel.startFen, san: null, from: null, to: null }]);
+      setViewIndex(0);
+    }
+  }, [selectedLesson, selectedLevel, stopAsyncWork]);
+
   const openLevel = useCallback(
     (lesson: LearnLesson, level: LearnLevel, startGuidedImmediately = false) => {
-      stopAsyncWork();
-      setSelectedLesson(lesson);
-      setSelectedLevel(level);
-      setStepIndex(0);
-      setShowStepHint(false);
-      setLastFeedback('none');
-      setWrongMessage(null);
-      setActiveMistakeDemo(null);
-      setAntiExampleActive(false);
-      setCheckpointSelected(null);
-      setPracticeMoves(0);
-      setPracticeFeedback(null);
-      setShowPracticeEval(false);
-      setCoachMistake(null);
-      setCoachHint(null);
-      setChallengeBestMove(null);
-      setBoardOrientation(level.boardOrientation);
-
-      if (level.kind === 'theory') {
-        const startFen = startGuidedImmediately ? level.guidedStartFen : level.introFen;
-        setPhase(startGuidedImmediately ? 'guided' : 'intro');
-        setSnapshots([{ fen: startFen, san: null, from: null, to: null }]);
-        setViewIndex(0);
-      } else {
-        setPhase('practice');
-        setSnapshots([{ fen: level.startFen, san: null, from: null, to: null }]);
-        setViewIndex(0);
-      }
+      startGuidedNextRef.current = startGuidedImmediately;
+      onLearnRouteChange?.(lesson.categoryId, lesson.id, level.id);
     },
-    [stopAsyncWork]
+    [onLearnRouteChange]
   );
 
   const startGuided = useCallback(() => {
@@ -420,9 +468,9 @@ export function LearnWorkspace({
     anti.moves.forEach((uci, idx) => {
       scheduleTimer(() => {
         if (sessionRef.current !== sessionId) return;
-        try {
-          const mv = simChess.move(parseUci(uci));
-          playChessMoveSound(simChess, mv, settings.soundEnabled);
+          try {
+            const mv = simChess.move(parseUci(uci));
+            playChessMoveSound(simChess, mv, settings.soundEnabled, true);
           running = [...running, { fen: simChess.fen(), san: mv.san, from: mv.from, to: mv.to }];
           setSnapshots(running);
           setViewIndex(running.length - 1);
@@ -471,14 +519,17 @@ export function LearnWorkspace({
 
   const backToLevels = useCallback(() => {
     stopAsyncWork();
-    setSelectedLevel(null);
-  }, [stopAsyncWork]);
+    onGoBack
+      ? onGoBack(selectedLesson ? `learn/${selectedLesson.categoryId}/${selectedLesson.id}` : 'learn')
+      : onLearnRouteChange?.(selectedLesson?.categoryId ?? null, selectedLesson?.id ?? null, null);
+  }, [stopAsyncWork, onGoBack, onLearnRouteChange, selectedLesson]);
 
   const backToLessons = useCallback(() => {
     stopAsyncWork();
-    setSelectedLevel(null);
-    setSelectedLesson(null);
-  }, [stopAsyncWork]);
+    onGoBack
+      ? onGoBack(selectedCategory ? `learn/${selectedCategory.id}` : 'learn')
+      : onLearnRouteChange?.(selectedCategory?.id ?? null, null, null);
+  }, [stopAsyncWork, onGoBack, onLearnRouteChange, selectedCategory]);
 
   const activeSnap = snapshots[viewIndex] ?? snapshots[snapshots.length - 1];
   const fallbackFen =
@@ -607,7 +658,7 @@ export function LearnWorkspace({
     const chess = new Chess(currentLast.fen);
     try {
       const mv = chess.move(parseUci(uci));
-      playChessMoveSound(chess, mv, settings.soundEnabled);
+      playChessMoveSound(chess, mv, settings.soundEnabled, true);
       const updated = [
         ...snapshots,
         { fen: chess.fen(), san: mv.san, from: mv.from, to: mv.to },
@@ -658,14 +709,14 @@ export function LearnWorkspace({
           setWrongMessage(demo.message);
           playSound('wrong', settings.soundEnabled);
 
-          if (demo.replyMove) {
-            setIsAnimatingReply(true);
-            scheduleTimer(() => {
-              if (sessionRef.current !== sessionId) return;
-              const replyChess = new Chess(nextFen);
-              try {
-                const replyMv = replyChess.move(parseUci(demo.replyMove!));
-                playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+              if (demo.replyMove) {
+                setIsAnimatingReply(true);
+                scheduleTimer(() => {
+                  if (sessionRef.current !== sessionId) return;
+                  const replyChess = new Chess(nextFen);
+                  try {
+                    const replyMv = replyChess.move(parseUci(demo.replyMove!));
+                    playChessMoveSound(replyChess, replyMv, settings.soundEnabled, true);
                 const updated = [
                   ...afterPlayer,
                   { fen: replyChess.fen(), san: replyMv.san, from: replyMv.from, to: replyMv.to },
@@ -720,7 +771,7 @@ export function LearnWorkspace({
       const nextSnapshots = [...snapshots, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }];
       setSnapshots(nextSnapshots);
       setViewIndex(nextSnapshots.length - 1);
-      playChessMoveSound(chess, mv, settings.soundEnabled);
+      playChessMoveSound(chess, mv, settings.soundEnabled, false);
 
       const isLastStep = stepIndex >= selectedLevel.steps.length - 1;
 
@@ -732,7 +783,7 @@ export function LearnWorkspace({
           try {
             const replyMv = replyChess.move(parseUci(step.replyMove!));
             const afterReplyFen = replyChess.fen();
-            playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+            playChessMoveSound(replyChess, replyMv, settings.soundEnabled, true);
             const updated = [
               ...nextSnapshots,
               { fen: afterReplyFen, san: replyMv.san, from: replyMv.from, to: replyMv.to },
@@ -878,7 +929,7 @@ export function LearnWorkspace({
         return true;
       }
 
-      playChessMoveSound(chess, mv, settings.soundEnabled);
+      playChessMoveSound(chess, mv, settings.soundEnabled, false);
       setIsBotThinking(true);
 
       const nextMoveCount = practiceMoves + 1;
@@ -991,7 +1042,7 @@ export function LearnWorkspace({
 
               if (replyChess.isCheckmate()) {
                 if (isCoachMode) {
-                  playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+                  playChessMoveSound(replyChess, replyMv, settings.soundEnabled, true);
                   setCoachMistake({
                     rollbackIndex,
                     playedSan: mv.san,
@@ -1030,7 +1081,7 @@ export function LearnWorkspace({
                   markLevelCompleted(selectedLesson.id, selectedLevel.id);
                   playSound('solved', settings.soundEnabled);
                 } else if (isCoachMode) {
-                  playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+                  playChessMoveSound(replyChess, replyMv, settings.soundEnabled, true);
                   setCoachMistake({
                     rollbackIndex,
                     playedSan: mv.san,
@@ -1063,7 +1114,7 @@ export function LearnWorkspace({
                   playSound('draw', settings.soundEnabled);
                 }
               } else if (blundered) {
-                playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+                playChessMoveSound(replyChess, replyMv, settings.soundEnabled, true);
                 if (isCoachMode) {
                   setCoachMistake({
                     rollbackIndex,
@@ -1095,7 +1146,7 @@ export function LearnWorkspace({
                   }
                 }, 200);
               } else {
-                playChessMoveSound(replyChess, replyMv, settings.soundEnabled);
+                playChessMoveSound(replyChess, replyMv, settings.soundEnabled, true);
               }
             } catch {
               setIsBotThinking(false);
@@ -1236,9 +1287,7 @@ export function LearnWorkspace({
   );
 
   if (!selectedLesson) {
-    const activeCategory = selectedCategoryId
-      ? LEARN_CATEGORIES.find((c) => c.id === selectedCategoryId) ?? null
-      : null;
+    const activeCategory = selectedCategory;
 
     if (!activeCategory) {
       return (
@@ -1285,7 +1334,7 @@ export function LearnWorkspace({
                   <li key={category.id}>
                     <button
                       type="button"
-                      onClick={() => setSelectedCategoryId(category.id)}
+                      onClick={() => onLearnRouteChange?.(category.id, null, null)}
                       className="lm-bot-row lm-learn-cat-row"
                     >
                       <div className={`lm-learn-icon ${allDone ? 'lm-learn-icon--done' : ''}`}>
@@ -1331,12 +1380,12 @@ export function LearnWorkspace({
     return (
       <div className="lm-learn lm-tab-enter">
         <section className="lm-panel">
-          <div className="lm-panel-header">
-            <button
-              type="button"
-              onClick={() => setSelectedCategoryId(null)}
-              className="lm-btn lm-btn-sm"
-            >
+            <div className="lm-panel-header">
+              <button
+                type="button"
+                onClick={() => (onGoBack ? onGoBack('learn') : onLearnRouteChange?.(null, null, null))}
+                className="lm-btn lm-btn-sm"
+              >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>All sections</span>
             </button>
@@ -1373,7 +1422,7 @@ export function LearnWorkspace({
                 <li key={lesson.id}>
                   <button
                     type="button"
-                    onClick={() => setSelectedLesson(lesson)}
+                    onClick={() => onLearnRouteChange?.(lesson.categoryId, lesson.id, null)}
                     className="lm-bot-row lm-learn-cat-row"
                   >
                     <div className={`lm-learn-icon ${completed ? 'lm-learn-icon--done' : ''}`}>
@@ -1535,9 +1584,9 @@ export function LearnWorkspace({
       : null;
 
   const lastMoveClassification: MoveClassification | null =
-    lastFeedback === 'wrong' || coachMistake !== null
+    isAtLatest && (lastFeedback === 'wrong' || coachMistake !== null)
       ? 'blunder'
-      : lastFeedback === 'correct'
+      : isAtLatest && lastFeedback === 'correct'
         ? 'best'
         : null;
 
@@ -1839,6 +1888,7 @@ export function LearnWorkspace({
               pieceAnimation={settings.pieceAnimation}
               highlightLastMove={settings.highlightLastMove}
               autoQueen={settings.autoQueen}
+              soundEnabled={settings.soundEnabled}
             />
           </div>
         </div>
@@ -2218,7 +2268,7 @@ export function LearnWorkspace({
                       <X className="h-4 w-4 shrink-0" />
                       <span>
                         <strong>{coachMistake.playedSan}</strong>
-                        {coachMistake.evalText ? ` (${coachMistake.evalText})` : ''} —{' '}
+                        {coachMistake.evalText ? ` (${coachMistake.evalText})` : ''} -{' '}
                         {coachMistake.reason}
                       </span>
                     </div>

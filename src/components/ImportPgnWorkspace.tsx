@@ -461,16 +461,17 @@ export function ImportPgnWorkspace({
     );
   }
 
-  const displayedPly = variation ? variation.baseIndex + variation.viewIndex : viewIndex;
-  const displayedEvaluation: EvaluatedMoveSummary | null =
-    currentSnapshot.san && currentSnapshot.classification
-      ? {
-          san: currentSnapshot.san,
-          actorLabel: displayedPly % 2 === 1 ? parsed.whiteName : parsed.blackName,
-          classification: currentSnapshot.classification,
-          reason: currentSnapshot.classificationReason ?? null,
-        }
-      : null;
+      const displayedPly = variation ? variation.baseIndex + variation.viewIndex : viewIndex;
+      const isBlackToMove = currentSnapshot.fen.split(' ')[1] === 'b';
+      const displayedEvaluation: EvaluatedMoveSummary | null =
+        currentSnapshot.san && currentSnapshot.classification
+          ? {
+              san: currentSnapshot.san,
+              actorLabel: isBlackToMove ? parsed.blackName : parsed.whiteName,
+              classification: currentSnapshot.classification,
+              reason: currentSnapshot.classificationReason ?? null,
+            }
+          : null;
 
   const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
   const topSide: 'w' | 'b' = boardOrientation === 'white' ? 'b' : 'w';
@@ -531,6 +532,7 @@ export function ImportPgnWorkspace({
                 pieceAnimation={settings.pieceAnimation}
                 highlightLastMove={settings.highlightLastMove}
                 autoQueen={settings.autoQueen}
+                soundEnabled={settings.soundEnabled}
               />
             </div>
           </div>

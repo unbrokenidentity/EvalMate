@@ -5,7 +5,7 @@ export type StudioCategoryId = 'openings' | 'games' | 'endgames' | 'tactics';
 export type StudioDefaultMode = 'study' | 'interactive';
 
 export interface CuratedStudyMeta {
-  id: string; // 8 char lichess study id
+  id: string;
   title: string;
   author: string;
   category: StudioCategoryId;
@@ -13,6 +13,10 @@ export interface CuratedStudyMeta {
   description: string;
   tags: string[];
   defaultMode: StudioDefaultMode;
+  chaptersCount?: number;
+  views?: number;
+  sourceFetchedAt?: string;
+  chapterModes?: Record<string, StudioDefaultMode>;
 }
 
 export interface StudyNode {
@@ -26,6 +30,7 @@ export interface StudyNode {
   comment: string; // cleaned comment text (markdown like)
   startingComment: string; // comment before move (if present)
   shapes: BoardShape[];
+  startingShapes: BoardShape[];
   nags: number[];
   evalInfo: EvalInfo | null;
   children: StudyNode[]; // children[0] = mainline, children[1..] = variations
@@ -50,6 +55,7 @@ export interface StudioChapter {
   isTextOnly: boolean; // true for intro chapters without moves
   root: StudyNode;
   nodeMap: Record<string, StudyNode>;
+  defaultMode?: StudioDefaultMode;
 }
 
 export interface ParsedStudio {
@@ -59,6 +65,7 @@ export interface ParsedStudio {
   chapters: StudioChapter[];
   rawPgn: string;
   fetchedAt: number;
+  chapterModes?: Record<string, StudioDefaultMode>;
 }
 
 export interface RecentStudioEntry {

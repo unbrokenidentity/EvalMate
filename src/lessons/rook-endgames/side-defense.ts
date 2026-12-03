@@ -46,7 +46,7 @@ export const sideDefenseLesson: LearnLesson = {
             label: 'Stay on the g-file and defend passively',
             correct: false,
             feedback:
-              'Passive play on the short side fails to Rd8+ and f7 — your rook needs checking distance on the long side.',
+              'Passive play on the short side fails to Rd8+ and f7 - your rook needs checking distance on the long side.',
           },
         ],
       },
@@ -175,7 +175,7 @@ export const sideDefenseLesson: LearnLesson = {
       id: 'drill-5',
       kind: 'practice',
       title: 'Under Immediate Threat',
-      subtitle: 'White threatens Rg7+ and e7 — find the active long-side counterplay at once',
+      subtitle: 'White threatens Rg7+ and e7 - find the active long-side counterplay at once',
       focus: 'challenge',
       startFen: '8/7k/4PK2/8/8/8/6R1/2r5 b - - 0 1',
       playerColor: 'b',

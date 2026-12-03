@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState, type ReactNode } from 'react';
+import { pushBackModalHandler } from '../utils/backStack';
 
 interface ModalProps {
   open: boolean;
@@ -35,6 +36,11 @@ export function Modal({ open, onClose, label, variant = 'default', children }: M
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mounted, onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    return pushBackModalHandler(onClose);
+  }, [open, onClose]);
 
   if (!mounted) return null;
 

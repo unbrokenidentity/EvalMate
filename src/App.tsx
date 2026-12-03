@@ -16,8 +16,10 @@ import { useGameSettings } from './hooks/useGameSettings';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useStockfish } from './hooks/useStockfish';
 import { useTheme } from './hooks/useTheme';
+import { useAndroidBackButton } from './hooks/useAndroidBackButton';
 import type { BotLevelId } from './types/chess';
 import { applyPieceSetStyles } from './utils/pieceSets';
+import { prefetchStudiesCatalog } from './utils/studioApi';
 
 export function App() {
   const { theme, setTheme } = useTheme();
@@ -32,7 +34,10 @@ export function App() {
   const [isLearnLessonOpen, setIsLearnLessonOpen] = useState(false);
   const [isStudioOpen, setIsStudioOpen] = useState(false);
   const [isImportGameLoaded, setIsImportGameLoaded] = useState(false);
-  const { activeView, navDir, navigateTo } = useHashRoute(hasActiveGameFlag);
+  const { activeView, route, navDir, navigateTo, navigateToPath, goBack } =
+    useHashRoute(hasActiveGameFlag);
+
+  useAndroidBackButton();
 
   const isBoardLayout =
     activeView === 'game' ||
@@ -42,10 +47,13 @@ export function App() {
     (activeView === 'import' && isImportGameLoaded);
 
   const handleMobileBack = useCallback(() => {
-    if (activeView === 'game') navigateTo('bots');
-    else if (activeView === 'import') navigateTo('more');
-    else navigateTo('home');
-  }, [activeView, navigateTo]);
+    if (activeView === 'game') goBack('bots');
+    else if (activeView === 'import') goBack('more');
+    else if (activeView === 'studio' && route.studioId) goBack('studio');
+    else if (activeView === 'learn' && route.learnLevelId) {
+      goBack(`learn/${route.learnCategoryId}/${route.learnLessonId}`);
+    } else goBack('');
+  }, [activeView, goBack, route.learnCategoryId, route.learnLessonId, route.learnLevelId, route.studioId]);
 
   const handleGameStarted = useCallback(() => {
     setHasActiveGameFlag(true);
@@ -62,6 +70,10 @@ export function App() {
   useEffect(() => {
     applyPieceSetStyles(settings.pieceSetId);
   }, [settings.pieceSetId]);
+
+  useEffect(() => {
+    void prefetchStudiesCatalog();
+  }, []);
 
   const handlePlayBot = useCallback(
     (selectedId: BotLevelId) => {
@@ -130,6 +142,17 @@ export function App() {
               settings={settings}
               engine={engine}
               isEngineReady={engine.isEngineReady}
+              routeCategoryId={route.learnCategoryId}
+              routeLessonId={route.learnLessonId}
+              routeLevelId={route.learnLevelId}
+              onLearnRouteChange={(catId, lessonId, levelId) => {
+                const parts = ['learn'];
+                if (catId) parts.push(encodeURIComponent(catId));
+                if (lessonId) parts.push(encodeURIComponent(lessonId));
+                if (levelId) parts.push(encodeURIComponent(levelId));
+                navigateToPath(parts.join('/'));
+              }}
+              onGoBack={goBack}
               onLessonActiveChange={setIsLearnLessonOpen}
             />
           ) : activeView === 'studio' ? (
@@ -137,6 +160,11 @@ export function App() {
               settings={settings}
               engine={engine}
               isEngineReady={engine.isEngineReady}
+              routeStudyId={route.studioId}
+              onStudyRouteChange={(studyId) => {
+                navigateToPath(studyId ? `studio/${encodeURIComponent(studyId)}` : 'studio');
+              }}
+              onExitStudy={() => goBack('studio')}
               onStudioActiveChange={setIsStudioOpen}
             />
           ) : activeView === 'import' ? (

@@ -44,7 +44,7 @@ function resolveResultSummary(
   totalPlies: number,
   resignedSide: 'w' | 'b' | null
 ): { resultTitle: string; resultSubtitle: string } {
-  const chess = new Chess();
+  const chess = new Chess(snapshots[0]?.fen);
   for (let i = 1; i < snapshots.length; i++) {
     const snap = snapshots[i];
     if (!snap.from || !snap.to) continue;
@@ -149,7 +149,7 @@ export async function buildGameReviewReport({
   for (let i = 1; i < snapshots.length; i++) {
     const snap = snapshots[i];
     const prev = snapshots[i - 1];
-    const moverColor: 'w' | 'b' = i % 2 === 1 ? 'w' : 'b';
+    const moverColor: 'w' | 'b' = prev.fen.split(' ')[1] === 'b' ? 'b' : 'w';
     const promoMatch = snap.san?.match(/=([QRBN])/i);
     const promo = promoMatch ? promoMatch[1].toLowerCase() : undefined;
 

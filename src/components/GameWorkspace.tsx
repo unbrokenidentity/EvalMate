@@ -52,8 +52,8 @@ export function GameWorkspace({
     dismissGameOver,
     hintState,
     isHintLoading,
-    pendingPremove,
-    clearPendingPremove,
+    pendingPremoves,
+    clearPendingPremoves,
     effectiveEvalInfo,
     isReviewAnalyzing,
     reviewProgress,
@@ -260,13 +260,14 @@ export function GameWorkspace({
                 onMove={liveGameOver ? handleAnalysisMove : handlePlayerMove}
                 boardTheme={boardTheme}
                 premovesEnabled={settings.premovesEnabled}
-                pendingPremove={pendingPremove}
-                onCancelPremove={clearPendingPremove}
+                pendingPremoves={pendingPremoves}
+                onCancelPremoves={clearPendingPremoves}
                 analysisMode={liveGameOver}
                 showCoordinates={settings.showCoordinates}
                 pieceAnimation={settings.pieceAnimation}
                 highlightLastMove={settings.highlightLastMove}
                 autoQueen={settings.autoQueen}
+                soundEnabled={settings.soundEnabled}
               />
             </div>
           </div>

@@ -43,7 +43,7 @@ export const philidorPositionLesson: LearnLesson = {
             label: 'Place your rook on the 6th rank to cut off the king (Ra6)',
             correct: true,
             feedback:
-              'Exactly! Hold the 6th rank until White pushes e6 — only then do you drop behind for checks.',
+              'Exactly! Hold the 6th rank until White pushes e6 - only then do you drop behind for checks.',
           },
           {
             label: 'Drop straight to the 1st rank to check from behind (Ra1)',
@@ -115,7 +115,7 @@ export const philidorPositionLesson: LearnLesson = {
               replyMove: 'd5d6',
               shapes: [{ orig: 'd5', dest: 'd6', brush: 'red' }],
               message:
-                'Once the pawn advances to e6, staying on the 6th rank no longer helps — drop to the 1st rank right away!',
+                'Once the pawn advances to e6, staying on the 6th rank no longer helps - drop to the 1st rank right away!',
             },
           },
         },

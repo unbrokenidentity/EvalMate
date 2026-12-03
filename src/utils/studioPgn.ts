@@ -5,6 +5,7 @@ import {
   parsePgn,
   startingPosition,
   type ChildNode,
+  type Game,
   type PgnNodeData,
 } from 'chessops/pgn';
 import { makeFen } from 'chessops/fen';
@@ -13,11 +14,25 @@ import { isNormal } from 'chessops/types';
 import { makeSquare, makeUci } from 'chessops/util';
 import type { BoardShape, EvalInfo } from '../types/chess';
 import type { ParsedStudio, StudioChapter, StudyNode } from '../types/studio';
+import type { StudioDefaultMode } from '../types/studio';
 
 interface CommentExtracted {
   text: string;
   shapes: BoardShape[];
   evalInfo: EvalInfo | null;
+}
+
+const rawChapterGameMap = new WeakMap<StudioChapter, Game<PgnNodeData>>();
+const hydratedChapters = new WeakSet<StudioChapter>();
+
+function cleanCommentText(text: string): string {
+  return text
+    .replace(/\[%[a-zA-Z0-9_]+(?:\s+(?:"(?:\\.|[^"])*"|[^\]"])*)?\]/g, '')
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s{2,}/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 function extractComments(rawList?: string[]): CommentExtracted {
@@ -31,7 +46,7 @@ function extractComments(rawList?: string[]): CommentExtracted {
 
   for (const raw of rawList) {
     const parsed = parseComment(raw);
-    const cleaned = parsed.text.trim();
+    const cleaned = cleanCommentText(parsed.text);
     if (cleaned) {
       textParts.push(cleaned);
     }
@@ -95,11 +110,128 @@ export function formatNagSymbol(nag: number): string | null {
   }
 }
 
+const PUZZLE_CHAPTER_KW =
+  /\b(puzzle|puzzles|tactic|tactics|mate|checkmate|mate in \d|quiz|test|exercise|exercises|find the|your move|solve|drill|trap|traps|challenge)\b/i;
+
+const GAME_CHAPTER_KW = /\b(vs\.?|match|round \d|game \d|annotated)\b/i;
+
+function getMainlinePlyCount(game: Game<PgnNodeData>): number {
+  let count = 0;
+  let cursor = game.moves.children[0];
+  while (cursor) {
+    count += 1;
+    cursor = cursor.children[0];
+  }
+  return count;
+}
+
+function isPuzzleLikeChapter(
+  game: Game<PgnNodeData>,
+  chapterName: string,
+  startFen: string,
+  studyCategory?: string
+): boolean {
+  if (game.moves.children.length === 0) return false;
+  if (studyCategory === 'tactics') return true;
+  if (PUZZLE_CHAPTER_KW.test(chapterName)) return true;
+  if (studyCategory === 'games') return false;
+
+  const isStandardStart = startFen.startsWith(
+    'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR '
+  );
+  const plies = getMainlinePlyCount(game);
+  const whiteName = cleanHeader(game.headers.get('White'));
+  const blackName = cleanHeader(game.headers.get('Black'));
+  const hasNamedPlayers =
+    Boolean(whiteName) &&
+    Boolean(blackName) &&
+    !/^(white|black|player|student|you|opponent|unknown|stockfish|\?)$/i.test(whiteName ?? '');
+
+  return !isStandardStart && !hasNamedPlayers && !GAME_CHAPTER_KW.test(chapterName) && plies >= 1 && plies <= 18;
+}
+
 export function isMistakeNag(nags: number[]): boolean {
   return nags.some((n) => n === 2 || n === 4 || n === 6);
 }
 
-export function parseStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.now()): ParsedStudio {
+export function hydrateStudioChapter(chapter: StudioChapter): StudioChapter {
+  if (hydratedChapters.has(chapter)) return chapter;
+  const game = rawChapterGameMap.get(chapter);
+  if (!game) {
+    hydratedChapters.add(chapter);
+    return chapter;
+  }
+
+  let startPos;
+  try {
+    startPos = startingPosition(game.headers).unwrap();
+  } catch {
+    hydratedChapters.add(chapter);
+    return chapter;
+  }
+
+  const buildChildren = (
+    pgnChildren: ChildNode<PgnNodeData>[],
+    parentPos: typeof startPos,
+    parentNode: StudyNode
+  ) => {
+    for (let childIdx = 0; childIdx < pgnChildren.length; childIdx++) {
+      const pgnChild = pgnChildren[childIdx];
+      const move = parseSan(parentPos, pgnChild.data.san);
+      if (!move) continue;
+
+      const nextPos = parentPos.clone();
+      nextPos.play(move);
+
+      const uci = makeUci(move);
+      const from = isNormal(move) ? makeSquare(move.from) : null;
+      const to = isNormal(move) ? makeSquare(move.to) : null;
+
+      const afterComment = extractComments(pgnChild.data.comments);
+      const beforeComment = extractComments(pgnChild.data.startingComments);
+
+      const childNode: StudyNode = {
+        id: `${parentNode.id}.${childIdx}`,
+        ply: parentNode.ply + 1,
+        san: pgnChild.data.san,
+        uci,
+        from,
+        to,
+        fen: makeFen(nextPos.toSetup()),
+        comment: afterComment.text,
+        startingComment: beforeComment.text,
+        shapes: afterComment.shapes,
+        startingShapes: beforeComment.shapes,
+        nags: pgnChild.data.nags ?? [],
+        evalInfo: afterComment.evalInfo ?? beforeComment.evalInfo,
+        children: [],
+      };
+
+      chapter.nodeMap[childNode.id] = childNode;
+      parentNode.children.push(childNode);
+
+      if (pgnChild.children.length > 0) {
+        buildChildren(pgnChild.children, nextPos, childNode);
+      }
+    }
+  };
+
+  chapter.root.children = [];
+  chapter.nodeMap = { [chapter.root.id]: chapter.root };
+  buildChildren(game.moves.children, startPos, chapter.root);
+  hydratedChapters.add(chapter);
+  return chapter;
+}
+
+export function parseStudyPgn(
+  studyId: string,
+  rawPgn: string,
+  fetchedAt = Date.now(),
+  initialChapterIndex = 0,
+  chapterModes?: Record<string, StudioDefaultMode>,
+  fallbackDefaultMode?: StudioDefaultMode,
+  studyCategory?: string
+): ParsedStudio {
   const normalizedPgn = rawPgn.replace(/^\uFEFF/, '').trim();
   const games = parsePgn(normalizedPgn);
   const chapters: StudioChapter[] = [];
@@ -117,8 +249,6 @@ export function parseStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.
 
     const startFen = makeFen(startPos.toSetup());
     const rootComment = extractComments(game.comments);
-    const nodeMap: Record<string, StudyNode> = {};
-
     const rootNode: StudyNode = {
       id: '0',
       ply: 0,
@@ -130,62 +260,21 @@ export function parseStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.
       comment: rootComment.text,
       startingComment: '',
       shapes: rootComment.shapes,
+      startingShapes: [],
       nags: [],
       evalInfo: rootComment.evalInfo,
       children: [],
     };
-    nodeMap[rootNode.id] = rootNode;
-
-    const buildChildren = (
-      pgnChildren: ChildNode<PgnNodeData>[],
-      parentPos: typeof startPos,
-      parentNode: StudyNode
-    ) => {
-      for (let childIdx = 0; childIdx < pgnChildren.length; childIdx++) {
-        const pgnChild = pgnChildren[childIdx];
-        const move = parseSan(parentPos, pgnChild.data.san);
-        if (!move) continue;
-
-        const nextPos = parentPos.clone();
-        nextPos.play(move);
-
-        const uci = makeUci(move);
-        const from = isNormal(move) ? makeSquare(move.from) : null;
-        const to = isNormal(move) ? makeSquare(move.to) : null;
-
-        const afterComment = extractComments(pgnChild.data.comments);
-        const beforeComment = extractComments(pgnChild.data.startingComments);
-        const mergedShapes = [...beforeComment.shapes, ...afterComment.shapes];
-
-        const childNode: StudyNode = {
-          id: `${parentNode.id}.${childIdx}`,
-          ply: parentNode.ply + 1,
-          san: pgnChild.data.san,
-          uci,
-          from,
-          to,
-          fen: makeFen(nextPos.toSetup()),
-          comment: afterComment.text,
-          startingComment: beforeComment.text,
-          shapes: mergedShapes,
-          nags: pgnChild.data.nags ?? [],
-          evalInfo: afterComment.evalInfo ?? beforeComment.evalInfo,
-          children: [],
-        };
-
-        nodeMap[childNode.id] = childNode;
-        parentNode.children.push(childNode);
-
-        if (pgnChild.children.length > 0) {
-          buildChildren(pgnChild.children, nextPos, childNode);
-        }
-      }
-    };
-
-    buildChildren(game.moves.children, startPos, rootNode);
 
     const orientationHeader = cleanHeader(headers.get('Orientation'))?.toLowerCase();
-    const orientation: 'white' | 'black' = orientationHeader === 'black' ? 'black' : 'white';
+    const orientation: 'white' | 'black' =
+      orientationHeader === 'black'
+        ? 'black'
+        : orientationHeader === 'white'
+          ? 'white'
+          : startPos.turn === 'black'
+            ? 'black'
+            : 'white';
 
     const chapterName =
       cleanHeader(headers.get('ChapterName')) ??
@@ -197,8 +286,17 @@ export function parseStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.
       ? annotatorRaw.replace(/^https?:\/\/lichess\.org\/@\//, '@')
       : null;
 
-    chapters.push({
-      id: extractChapterId(headers, i),
+    const chapterId = extractChapterId(headers, i);
+    const rawChapterMode = chapterModes?.[chapterId] ?? chapterModes?.[String(i)];
+    const chapterDefaultMode: StudioDefaultMode | undefined =
+      rawChapterMode === 'interactive'
+        ? 'interactive'
+        : isPuzzleLikeChapter(game, chapterName, startFen, studyCategory)
+          ? 'interactive'
+          : (rawChapterMode ?? fallbackDefaultMode);
+
+    const chapter: StudioChapter = {
+      id: chapterId,
       index: i,
       name: chapterName,
       studyName: cleanHeader(headers.get('StudyName')),
@@ -213,10 +311,20 @@ export function parseStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.
       date: cleanHeader(headers.get('Date')),
       orientation,
       startFen,
-      isTextOnly: rootNode.children.length === 0,
+      isTextOnly: game.moves.children.length === 0,
       root: rootNode,
-      nodeMap,
-    });
+      nodeMap: { [rootNode.id]: rootNode },
+      defaultMode: chapterDefaultMode,
+    };
+
+    rawChapterGameMap.set(chapter, game);
+    chapters.push(chapter);
+  }
+
+  if (chapters[initialChapterIndex]) {
+    hydrateStudioChapter(chapters[initialChapterIndex]);
+  } else if (chapters[0]) {
+    hydrateStudioChapter(chapters[0]);
   }
 
   const firstStudyName = chapters.find((c) => c.studyName)?.studyName ?? null;
@@ -229,5 +337,6 @@ export function parseStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.
     chapters,
     rawPgn: normalizedPgn,
     fetchedAt,
+    chapterModes,
   };
 }

@@ -1,7 +1,10 @@
+import type { CuratedStudyMeta, StudioCategoryId, StudioDefaultMode } from '../types/studio';
+
 interface CachedStudyPayload {
   id: string;
   rawPgn: string;
   fetchedAt: number;
+  chapterModes?: Record<string, StudioDefaultMode>;
 }
 
 const CACHE_PREFIX = 'evalmate-studio-pgn:';
@@ -29,6 +32,18 @@ function writeIndex(ids: string[]): void {
   }
 }
 
+export function hasCachedStudy(studyId: string): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const raw = window.localStorage.getItem(INDEX_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.includes(studyId);
+  } catch {
+    return false;
+  }
+}
+
 export function getCachedStudyPgn(
   studyId: string,
   ignoreTtl = false
@@ -48,13 +63,14 @@ export function getCachedStudyPgn(
       id: studyId,
       rawPgn: parsed.rawPgn,
       fetchedAt: parsed.fetchedAt,
+      chapterModes: parsed.chapterModes,
     };
   } catch {
     return null;
   }
 }
 
-export function saveCachedStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.now()): void {
+export function saveCachedStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.now(), chapterModes?: Record<string, StudioDefaultMode>): void {
   if (typeof window === 'undefined') return;
 
   const nextIds = [...readIndex().filter((id) => id !== studyId), studyId];
@@ -70,7 +86,7 @@ export function saveCachedStudyPgn(studyId: string, rawPgn: string, fetchedAt = 
   }
 
   try {
-    const payload: CachedStudyPayload = { id: studyId, rawPgn, fetchedAt };
+    const payload: CachedStudyPayload = { id: studyId, rawPgn, fetchedAt, chapterModes };
     window.localStorage.setItem(`${CACHE_PREFIX}${studyId}`, JSON.stringify(payload));
     writeIndex(nextIds);
   } catch {
@@ -82,5 +98,122 @@ export function saveCachedStudyPgn(studyId: string, rawPgn: string, fetchedAt = 
       }
     }
     writeIndex(trimmed);
+  }
+}
+
+export interface CatalogCacheEntry {
+  items: CuratedStudyMeta[];
+  total: number;
+  page: number;
+  totalPages: number;
+  cachedAt: number;
+}
+
+const CATALOG_CACHE_PREFIX = 'evalmate-studio-catalog:';
+const CATALOG_TTL_MS = 1000 * 60 * 60 * 24;
+const catalogMemoryCache = new Map<string, CatalogCacheEntry>();
+
+function makeCatalogKey(params: {
+  category: StudioCategoryId | 'all';
+  q: string;
+  sort: 'popular' | 'recent' | 'title';
+  page: number;
+}): string {
+  return `${params.category}:${params.sort}:${params.page}:${params.q.trim().toLowerCase()}`;
+}
+
+export function getCachedCatalog(params: {
+  category: StudioCategoryId | 'all';
+  q: string;
+  sort: 'popular' | 'recent' | 'title';
+  page: number;
+}): CatalogCacheEntry | null {
+  const key = makeCatalogKey(params);
+  const mem = catalogMemoryCache.get(key);
+  if (mem && Date.now() - mem.cachedAt <= CATALOG_TTL_MS) {
+    return mem;
+  }
+
+  if (typeof window === 'undefined' || params.q.trim() !== '') return null;
+  try {
+    const raw = window.localStorage.getItem(`${CATALOG_CACHE_PREFIX}${key}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CatalogCacheEntry>;
+    if (
+      !Array.isArray(parsed.items) ||
+      typeof parsed.total !== 'number' ||
+      typeof parsed.page !== 'number' ||
+      typeof parsed.totalPages !== 'number' ||
+      typeof parsed.cachedAt !== 'number'
+    ) {
+      return null;
+    }
+    if (Date.now() - parsed.cachedAt > CATALOG_TTL_MS) {
+      return null;
+    }
+    const entry: CatalogCacheEntry = {
+      items: parsed.items,
+      total: parsed.total,
+      page: parsed.page,
+      totalPages: parsed.totalPages,
+      cachedAt: parsed.cachedAt,
+    };
+    catalogMemoryCache.set(key, entry);
+    return entry;
+  } catch {
+    return null;
+  }
+}
+
+export function saveCachedCatalog(
+  params: {
+    category: StudioCategoryId | 'all';
+    q: string;
+    sort: 'popular' | 'recent' | 'title';
+    page: number;
+  },
+  data: {
+    items: CuratedStudyMeta[];
+    total: number;
+    page: number;
+    totalPages: number;
+  }
+): void {
+  const key = makeCatalogKey(params);
+  const entry: CatalogCacheEntry = {
+    items: data.items,
+    total: data.total,
+    page: data.page,
+    totalPages: data.totalPages,
+    cachedAt: Date.now(),
+  };
+  catalogMemoryCache.set(key, entry);
+
+  if (typeof window === 'undefined' || params.q.trim() !== '' || params.page > 2) {
+    return;
+  }
+  try {
+    window.localStorage.setItem(`${CATALOG_CACHE_PREFIX}${key}`, JSON.stringify(entry));
+  } catch {
+    return;
+  }
+}
+
+export function clearCatalogCache(): void {
+  catalogMemoryCache.clear();
+  if (typeof window === 'undefined') return;
+  try {
+    const toRemove: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && k.startsWith(CATALOG_CACHE_PREFIX)) {
+        toRemove.push(k);
+      }
+    }
+    for (const k of toRemove) {
+      window.localStorage.removeItem(k);
+    }
+  } catch {
+    return;
   }
 }

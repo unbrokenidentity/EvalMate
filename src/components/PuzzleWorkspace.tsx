@@ -133,10 +133,10 @@ export function PuzzleWorkspace({
         if (sessionRef.current !== sessionId) return;
         const chess = new Chess(nextPuzzle.fen);
         const setupUci = parseUci(nextPuzzle.moves[0]);
-        try {
-          const mv = chess.move(setupUci);
-          const nextFen = chess.fen();
-          playChessMoveSound(chess, mv, settings.soundEnabled);
+          try {
+            const mv = chess.move(setupUci);
+            const nextFen = chess.fen();
+            playChessMoveSound(chess, mv, settings.soundEnabled, true);
           setSnapshots([
             { fen: nextPuzzle.fen, san: null, from: null, to: null },
             { fen: nextFen, san: mv.san, from: mv.from, to: mv.to },
@@ -324,7 +324,7 @@ export function PuzzleWorkspace({
         }, 180);
         return true;
       }
-      playChessMoveSound(chess, mv, settings.soundEnabled);
+      playChessMoveSound(chess, mv, settings.soundEnabled, false);
 
       setMoveIndex(nextIndex);
       scheduleTimer(() => {
@@ -334,7 +334,7 @@ export function PuzzleWorkspace({
         try {
           const replyMove = replyChess.move(replyUci);
           const afterReplyFen = replyChess.fen();
-          playChessMoveSound(replyChess, replyMove, settings.soundEnabled);
+          playChessMoveSound(replyChess, replyMove, settings.soundEnabled, true);
           const updated = [
             ...nextSnapshots,
             { fen: afterReplyFen, san: replyMove.san, from: replyMove.from, to: replyMove.to },
@@ -477,7 +477,7 @@ export function PuzzleWorkspace({
           const mv = animChess.move(parseUci(uci));
           const nextFen = animChess.fen();
           const isLast = idx === remainingMoves.length - 1;
-          playChessMoveSound(animChess, mv, settings.soundEnabled);
+          playChessMoveSound(animChess, mv, settings.soundEnabled, true);
           runningSnapshots = [
             ...runningSnapshots,
             { fen: nextFen, san: mv.san, from: mv.from, to: mv.to },
@@ -541,7 +541,7 @@ export function PuzzleWorkspace({
   const lastMoveClassification: MoveClassification | null =
     lastFeedback === 'wrong'
       ? 'blunder'
-      : lastFeedback === 'correct' || (status === 'solved' && viewIndex === snapshots.length - 1)
+      : !analysisActive && lastFeedback === 'correct' || (status === 'solved' && viewIndex === snapshots.length - 1)
         ? 'best'
         : null;
 
@@ -742,6 +742,7 @@ export function PuzzleWorkspace({
                 pieceAnimation={settings.pieceAnimation}
                 highlightLastMove={settings.highlightLastMove}
                 autoQueen={settings.autoQueen}
+                soundEnabled={settings.soundEnabled}
               />
             </div>
           </div>

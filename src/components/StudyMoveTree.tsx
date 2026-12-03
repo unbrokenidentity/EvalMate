@@ -49,7 +49,12 @@ function VariationBranch({
       {chain.map((node, idx) => {
         const isWhite = node.ply % 2 === 1;
         const moveNum = Math.ceil(node.ply / 2);
-        const showNum = isWhite || idx === 0;
+        const prevHadSubVars =
+          idx > 0 &&
+          chain[idx - 1].children
+            .slice(1)
+            .some((v) => !visibleNodeIds || visibleNodeIds.has(v.id));
+        const showNum = isWhite || idx === 0 || prevHadSubVars;
         const active = node.id === activeNodeId;
         const nag = node.nags.map(formatNagSymbol).find(Boolean) ?? null;
         const subVars = node.children.slice(1).filter((v) => !visibleNodeIds || visibleNodeIds.has(v.id));
@@ -185,6 +190,8 @@ export function StudyMoveTree({
           (v) => !visibleNodeIds || visibleNodeIds.has(v.id)
         );
 
+        const splitRow = whiteAlts.length > 0 && Boolean(row.white) && Boolean(row.black);
+
         return (
           <Fragment key={`${row.moveNum}-${rowIdx}`}>
             <div className="lm-move-row">
@@ -208,7 +215,9 @@ export function StudyMoveTree({
                 <span className="lm-move lm-faint">…</span>
               )}
 
-              {row.black ? (
+              {splitRow ? (
+                <span className="lm-move lm-faint">…</span>
+              ) : row.black ? (
                 <button
                   ref={blackActive ? activeRef : null}
                   type="button"
@@ -237,6 +246,26 @@ export function StudyMoveTree({
                 visibleNodeIds={visibleNodeIds}
               />
             ))}
+
+            {splitRow && row.black && (
+              <div className="lm-move-row">
+                <span className="lm-move-num">{row.moveNum}.</span>
+                <span className="lm-move lm-faint">…</span>
+                <button
+                  ref={blackActive ? activeRef : null}
+                  type="button"
+                  onClick={() => onSelectNode(row.black!.id)}
+                  title={row.black.comment || undefined}
+                  className={`lm-move ${blackActive ? 'active' : ''}`}
+                >
+                  <span className="lm-move-san">
+                    {row.black.san}
+                    {blackNag ? <span className="lm-studio-nag">{blackNag}</span> : null}
+                  </span>
+                  {row.black.comment && <span className="lm-studio-has-note" aria-hidden="true" />}
+                </button>
+              </div>
+            )}
 
             {blackAlts.map((alt) => (
               <VariationBranch
