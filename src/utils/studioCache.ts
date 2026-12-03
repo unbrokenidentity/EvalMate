@@ -5,6 +5,7 @@ interface CachedStudyPayload {
   rawPgn: string;
   fetchedAt: number;
   chapterModes?: Record<string, StudioDefaultMode>;
+  meta?: CuratedStudyMeta;
 }
 
 const CACHE_PREFIX = 'evalmate-studio-pgn:';
@@ -70,7 +71,7 @@ export function getCachedStudyPgn(
   }
 }
 
-export function saveCachedStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.now(), chapterModes?: Record<string, StudioDefaultMode>): void {
+export function saveCachedStudyPgn(studyId: string, rawPgn: string, fetchedAt = Date.now(), chapterModes?: Record<string, StudioDefaultMode>, meta?: CuratedStudyMeta): void {
   if (typeof window === 'undefined') return;
 
   const nextIds = [...readIndex().filter((id) => id !== studyId), studyId];
@@ -86,7 +87,7 @@ export function saveCachedStudyPgn(studyId: string, rawPgn: string, fetchedAt = 
   }
 
   try {
-    const payload: CachedStudyPayload = { id: studyId, rawPgn, fetchedAt, chapterModes };
+    const payload: CachedStudyPayload = { id: studyId, rawPgn, fetchedAt, chapterModes, meta };
     window.localStorage.setItem(`${CACHE_PREFIX}${studyId}`, JSON.stringify(payload));
     writeIndex(nextIds);
   } catch {
@@ -216,4 +217,17 @@ export function clearCatalogCache(): void {
   } catch {
     return;
   }
+}
+
+export function getAllCachedStudyMetas(): CuratedStudyMeta[] {
+  const ids = readIndex();
+  const result: CuratedStudyMeta[] = [];
+
+  for (const id of ids) {
+    const entry = getCachedStudyPgn(id, true);
+    if (entry?.meta) {
+      result.push(entry.meta);
+    }
+  }
+  return result;
 }

@@ -28,12 +28,13 @@ import {
   Trophy,
   Undo2,
   User,
+  WifiOff,
   X,
 } from 'lucide-react';
 import type { GameSettings } from '../hooks/useGameSettings';
 import { useStudioProgress } from '../hooks/useStudioProgress';
 import type { useStockfish } from '../hooks/useStockfish';
-import { CURATED_STUDIES, STUDIO_CATEGORIES } from '../studio/catalog';
+import { STUDIO_CATEGORIES } from '../studio/catalog';
 import {
   BOARD_THEMES,
   type BoardShape,
@@ -63,6 +64,7 @@ import {
 } from '../utils/studioApi';
 import {
   clearCatalogCache,
+  getAllCachedStudyMetas,
   getCachedCatalog,
   getCachedStudyPgn,
   hasCachedStudy,
@@ -339,20 +341,26 @@ export function StudioWorkspace({
   }, []);
 
   const syncOfflineCatalogView = useCallback(
-    (records: OfflineStudyRecord[], forceOfflineFallback: boolean) => {
-      const source =
-        records.length > 0
-          ? records.map((r) => r.meta)
-          : forceOfflineFallback
-            ? CURATED_STUDIES
-            : [];
+    (records: OfflineStudyRecord[]) => {
+      const mergedMap = new Map<string, CuratedStudyMeta>();
+      for (const r of records) {
+        mergedMap.set(r.id, r.meta);
+      }
+      if (!offlineOnly) {
+        for (const cachedMeta of getAllCachedStudyMetas()) {
+          if (!mergedMap.has(cachedMeta.id)) {
+            mergedMap.set(cachedMeta.id, cachedMeta);
+          }
+        }
+      }
+      const source = Array.from(mergedMap.values());
       const next = filterLocalStudies(source, categoryFilter, debouncedQuery, sortBy);
       setCatalogItems(next);
       setCatalogTotal(next.length);
       setCatalogPage(1);
       setCatalogTotalPages(1);
     },
-    [categoryFilter, debouncedQuery, sortBy]
+    [categoryFilter, debouncedQuery, offlineOnly, sortBy]
   );
 
   const loadCatalog = useCallback(
@@ -364,7 +372,17 @@ export function StudioWorkspace({
         const saved = await getAllOfflineStudies();
         if (catalogReqIdRef.current !== reqId) return;
         setOfflineRecords(saved);
-        syncOfflineCatalogView(saved, false);
+        syncOfflineCatalogView(saved);
+        setIsCatalogLoading(false);
+        return;
+      }
+
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setIsBackendOffline(true);
+        const saved = await getAllOfflineStudies();
+        if (catalogReqIdRef.current !== reqId) return;
+        setOfflineRecords(saved);
+        syncOfflineCatalogView(saved);
         setIsCatalogLoading(false);
         return;
       }
@@ -407,13 +425,11 @@ export function StudioWorkspace({
         setCatalogItems((prev) => (append ? [...prev, ...res.items] : res.items));
       } catch {
         if (catalogReqIdRef.current !== reqId) return;
-        if (!cached) {
-          setIsBackendOffline(true);
-          const saved = await getAllOfflineStudies();
-          if (catalogReqIdRef.current !== reqId) return;
-          setOfflineRecords(saved);
-          syncOfflineCatalogView(saved, true);
-        }
+        setIsBackendOffline(true);
+        const saved = await getAllOfflineStudies();
+        if (catalogReqIdRef.current !== reqId) return;
+        setOfflineRecords(saved);
+        syncOfflineCatalogView(saved);
       } finally {
         if (catalogReqIdRef.current === reqId) {
           setIsCatalogLoading(false);
@@ -426,6 +442,27 @@ export function StudioWorkspace({
   useEffect(() => {
     void loadCatalog(1, false);
   }, [loadCatalog]);
+
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsBackendOffline(false);
+      void loadCatalog(1, false);
+    };
+    const handleOffline = () => {
+      setIsBackendOffline(true);
+      void getAllOfflineStudies().then((saved) => {
+        setOfflineRecords(saved);
+        syncOfflineCatalogView(saved);
+      });
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [loadCatalog, syncOfflineCatalogView]);
 
   const currentChapter: StudioChapter | null = studio?.chapters[chapterIndex] ?? null;
 
@@ -642,7 +679,7 @@ export function StudioWorkspace({
                 views: fromServer.views,
                 sourceFetchedAt: fromServer.sourceFetchedAt,
               };
-              saveCachedStudyPgn(studyId, rawPgn, fetchedAt, chapterModes);
+              saveCachedStudyPgn(studyId, rawPgn, fetchedAt, chapterModes, metaOverride);
               setCatalogItems((prev) =>
                 prev.map((item) =>
                   item.id === studyId
@@ -669,7 +706,7 @@ export function StudioWorkspace({
           try {
             rawPgn = await fetchLichessStudyPgn(studyId);
             fetchedAt = Date.now();
-            saveCachedStudyPgn(studyId, rawPgn, fetchedAt, chapterModes);
+            saveCachedStudyPgn(studyId, rawPgn, fetchedAt, chapterModes, metaOverride);
           } catch (err) {
             const stale = getCachedStudyPgn(studyId, true);
             if (stale) {
@@ -818,7 +855,8 @@ export function StudioWorkspace({
                 meta.id,
                 rawPgn,
                 new Date(fromServer.sourceFetchedAt).getTime() || Date.now(),
-                chapterModes
+                chapterModes,
+                meta
               );
             }
           } catch {
@@ -830,7 +868,7 @@ export function StudioWorkspace({
 
         if (!rawPgn) {
           rawPgn = await fetchLichessStudyPgn(meta.id);
-          saveCachedStudyPgn(meta.id, rawPgn, Date.now(), chapterModes);
+          saveCachedStudyPgn(meta.id, rawPgn, Date.now(), chapterModes, meta);
         }
 
         const parsedCheck = parseStudyPgn(meta.id, rawPgn, Date.now(), 0, chapterModes);
@@ -868,7 +906,7 @@ export function StudioWorkspace({
       const updated = await getAllOfflineStudies();
       setOfflineRecords(updated);
       if (offlineOnly || isBackendOffline) {
-        syncOfflineCatalogView(updated, isBackendOffline && !offlineOnly);
+        syncOfflineCatalogView(updated);
       }
     },
     [isBackendOffline, offlineOnly, syncOfflineCatalogView]
@@ -1626,6 +1664,25 @@ export function StudioWorkspace({
               </div>
             </div>
 
+            {isBackendOffline && !offlineOnly && (
+              <div className="lm-puzzle-banner mx-4 mt-3 justify-between">
+                <div className="flex items-center gap-2">
+                  <WifiOff className="h-4 w-4 shrink-0 text-[var(--amber)]" />
+                  <span>
+                    No internet connection — showing only downloaded and cached courses.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void loadCatalog(1, false)}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span>Retry</span>
+                </button>
+              </div>
+            )}
+
             {isCatalogLoading && catalogItems.length === 0 ? (
               <div className="lm-empty gap-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1634,7 +1691,11 @@ export function StudioWorkspace({
             ) : catalogItems.length === 0 ? (
               <div className="lm-empty flex-col gap-2 py-8">
                 <span>
-                  {offlineOnly ? 'No offline courses downloaded yet.' : 'No studies found.'}
+                  {offlineOnly
+                    ? 'No offline courses downloaded yet.'
+                    : isBackendOffline
+                      ? 'No internet connection. Download or open courses while online to study them offline.'
+                      : 'No studies found.'}
                 </span>
                 {offlineOnly ? (
                   <button
