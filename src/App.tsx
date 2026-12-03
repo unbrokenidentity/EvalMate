@@ -19,7 +19,6 @@ import { useTheme } from './hooks/useTheme';
 import { useAndroidBackButton } from './hooks/useAndroidBackButton';
 import type { BotLevelId } from './types/chess';
 import { applyPieceSetStyles } from './utils/pieceSets';
-import { prefetchStudiesCatalog } from './utils/studioApi';
 
 export function App() {
   const { theme, setTheme } = useTheme();
@@ -70,10 +69,6 @@ export function App() {
   useEffect(() => {
     applyPieceSetStyles(settings.pieceSetId);
   }, [settings.pieceSetId]);
-
-  useEffect(() => {
-    void prefetchStudiesCatalog();
-  }, []);
 
   const handlePlayBot = useCallback(
     (selectedId: BotLevelId) => {
