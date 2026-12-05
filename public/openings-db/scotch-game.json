@@ -1,0 +1,1982 @@
+{
+  "id": "scotch-game",
+  "title": "Scotch Game",
+  "eco": "C44",
+  "side": "w",
+  "category": "1.e4",
+  "description": "Open the center early on move 3 to seize space and active piece play.",
+  "previewFen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+  "previewLastMove": {
+    "from": "d2",
+    "to": "d4"
+  },
+  "linesCount": 16,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "scotch-game-a09e5d40",
+          "title": "Scotch Game: Lolli Variation",
+          "frequencyPct": 5,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify (Lolli Variation)."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; Black has no knight left on b8 to chase it with tempo!"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black guards e5 and opens the c8 bishop."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/8/3QP3/2N5/PPP2PPP/R1B1KB1R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop smoothly and prepare Be3/Bg5 and O-O-O."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "r1bqkb1r/ppp2ppp/3p1n2/6B1/3QP3/2N5/PPP2PPP/R3KB1R b KQkq - 3 7",
+              "actor": "player",
+              "note": "Pin f6 actively and clear the back rank for queenside castling."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppp1bppp/3p1n2/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 4 8",
+              "actor": "opponent",
+              "note": "Black unpins and prepares to castle."
+            },
+            {
+              "uci": "e1c1",
+              "san": "O-O-O",
+              "fenAfter": "r1bqk2r/ppp1bppp/3p1n2/6B1/3QP3/2N5/PPP2PPP/2KR1B1R b kq - 5 8",
+              "actor": "player",
+              "note": "Castle queenside into safety with a strong lead in development and central control."
+            }
+          ],
+          "idea": "Lolli Variation vs ...d6: centralize Qxd4, develop Nc3 and Bg5, and castle queenside for an immediate kingside attack."
+        },
+        {
+          "id": "scotch-game-bc6ea77f",
+          "title": "Scotch Game: Mieses Variation",
+          "frequencyPct": 4,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Double Black's c-pawns right away (Mieses Variation) and push e5 with tempo!"
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "f1d3"
+              ],
+              "note": "Drive the f6 knight immediately and seize kingside space!",
+              "mistakeNotes": {
+                "b1c3": "Developing 6. Nc3 lets Black equalize easily with ...d5 or ...Bb4; seize kingside space with tempo using 6. e5!"
+              }
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/2p5/3nP3/8/8/PPP2PPP/RNBQKB1R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black hops to the center."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/2p5/3nP3/2P5/8/PP3PPP/RNBQKB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Kick the knight immediately and expand your queenside clamp!",
+              "mistakeNotes": {
+                "f1c4": "Developing 7. Bc4? before playing c4 allows Black to anchor d5 with ...Nb6 or ...d6; drive the knight back first with 7. c4!"
+              }
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/1np5/4P3/2P5/8/PP3PPP/RNBQKB1R w KQkq - 1 8",
+              "actor": "opponent",
+              "note": "Black retreats to b6."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/1np5/4P3/2P5/3B4/PP3PPP/RNBQK2R b KQkq - 2 8",
+              "actor": "player",
+              "note": "Develop actively toward h7 and prepare O-O + Nc3."
+            }
+          ],
+          "idea": "Mieses Main Line: trade 5. Nxc6 bxc6, push 6. e5 to drive the knight to d5, then clamp down on d5 with 7. c4 and develop Bd3.",
+          "checkpoint": {
+            "question": "In the Mieses Scotch (4. Nxd4 Nf6 5. Nxc6 bxc6), why does White immediately push 6. e5?",
+            "options": [
+              {
+                "label": "To seize space with tempo, force the knight away, and follow up with c4",
+                "correct": true,
+                "feedback": "Spot on! 6. e5 cramps Black's kingside and lets White establish a strong central bind with c4."
+              },
+              {
+                "label": "To protect the d4 square for the queen",
+                "correct": false,
+                "feedback": "e5 is an attacking tempo move that drives f6 away and creates space for c4 and Bd3."
+              }
+            ]
+          }
+        },
+        {
+          "id": "scotch-game-bb614c5d",
+          "title": "Scotch Game: Mieses Variation",
+          "frequencyPct": 3,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Double Black's c-pawns right away (Mieses Variation) and push e5 with tempo!"
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "f1d3"
+              ],
+              "note": "Drive the f6 knight immediately and seize kingside space!",
+              "mistakeNotes": {
+                "b1c3": "Developing 6. Nc3 lets Black equalize easily with ...d5 or ...Bb4; seize kingside space with tempo using 6. e5!"
+              }
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kb1r/p1ppqppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black pins your e5 pawn to the king."
+            },
+            {
+              "uci": "d1e2",
+              "san": "Qe2",
+              "fenAfter": "r1b1kb1r/p1ppqppp/2p2n2/4P3/8/8/PPP1QPPP/RNB1KB1R b KQkq - 2 7",
+              "actor": "player",
+              "note": "Unpin immediately by defending e5 with the queen."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "r1b1kb1r/p1ppqppp/2p5/3nP3/8/8/PPP1QPPP/RNB1KB1R w KQkq - 3 8",
+              "actor": "opponent",
+              "note": "Black moves the knight out of danger."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Chase the d5 knight back and seize central space."
+            }
+          ],
+          "idea": "When Black pins e5 with 6...Qe7 in the Mieses, block with 7. Qe2 and kick the d5 knight back with 8. c4."
+        },
+        {
+          "id": "scotch-game-642d54a2",
+          "title": "Scotch Game: Classical Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black attacks your d4 knight directly (Classical Scotch)."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R b KQkq - 2 5",
+              "actor": "player",
+              "note": "Defend the d4 knight and threaten Nxc6 followed by Bxc5!"
+            },
+            {
+              "uci": "d8f6",
+              "san": "Qf6",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+              "actor": "opponent",
+              "note": "Black attacks d4 three times and stops Nxc6 tricks."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Support d4 solidly and keep the bishop pair intact."
+            },
+            {
+              "uci": "g8e7",
+              "san": "Nge7",
+              "fenAfter": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black develops smoothly and prepares ...d5 or ...O-O."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f1e2"
+              ],
+              "note": "Place your bishop on an active diagonal targeting f7."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1b2rk1/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R w KQ - 3 8",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1b2rk1/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1Q1RK1 b - - 4 8",
+              "actor": "player",
+              "note": "Castle kingside cleanly and prepare f4 or Bb3."
+            }
+          ],
+          "idea": "Classical Scotch (4...Bc5 5. Be3 Qf6): reinforce d4 with c3, place your bishop actively on c4, and castle cleanly."
+        },
+        {
+          "id": "scotch-game-e2884fc8",
+          "title": "Scotch Game: Lolli Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify (Lolli Variation)."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; Black has no knight left on b8 to chase it with tempo!"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black develops with tempo against e4."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Push forward immediately to drive the knight or win time!"
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/5n2/2p1P3/3Q4/8/PPP2PPP/RNB1KB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black counterattacks your queen."
+            },
+            {
+              "uci": "d4e3",
+              "san": "Qe3",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/5n2/2p1P3/8/4Q3/PPP2PPP/RNB1KB1R b KQkq - 1 7",
+              "actor": "player",
+              "note": "Keep the queen active on e3, eyeing both c5 and e5."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/8/2pnP3/8/4Q3/PPP2PPP/RNB1KB1R w KQkq - 2 8",
+              "actor": "opponent",
+              "note": "Black centralizes the knight to hit your queen."
+            },
+            {
+              "uci": "e3e4",
+              "san": "Qe4",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/8/2pnP3/4Q3/8/PPP2PPP/RNB1KB1R b KQkq - 3 8",
+              "actor": "player",
+              "note": "Centralize again with tempo on d5 while keeping c4 and Bc4 ready."
+            }
+          ],
+          "idea": "When Black hits your centralized queen with 6...c5 after e5 in the Lolli Variation, slide smoothly to e3 and centralize on e4 after ...Nd5."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "scotch-game-258e97f6",
+          "title": "Scotch Game: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black attacks your d4 knight directly (Classical Scotch)."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R b KQkq - 2 5",
+              "actor": "player",
+              "note": "Defend the d4 knight and threaten Nxc6 followed by Bxc5!"
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/2b5/3nP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black liquidates on d4."
+            },
+            {
+              "uci": "e3d4",
+              "san": "Bxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/2b5/3BP3/8/PPP2PPP/RN1QKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture cleanly with the bishop."
+            },
+            {
+              "uci": "c5d4",
+              "san": "Bxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/8/3bP3/8/PPP2PPP/RN1QKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black trades bishops."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RN2KB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Centralize the queen! It attacks g7 and cannot be easily harassed."
+            },
+            {
+              "uci": "d8f6",
+              "san": "Qf6",
+              "fenAfter": "r1b1k1nr/pppp1ppp/5q2/8/3QP3/8/PPP2PPP/RN2KB1R w KQkq - 1 8",
+              "actor": "opponent",
+              "note": "Black offers a queen trade to neutralize your pressure."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/5q2/4P3/3Q4/8/PPP2PPP/RN2KB1R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Avoid the trade and gain tempo against the f6 queen!",
+              "mistakeNotes": {
+                "d4f6": "Trading 8. Qxf6? helps Black develop cleanly with ...Nxf6; kick the queen away with tempo using 8. e5!"
+              }
+            }
+          ],
+          "idea": "Classical Scotch when Black exchanges on d4: recapture Qxd4 and immediately push 8. e5 with tempo against ...Qf6!"
+        },
+        {
+          "id": "scotch-game-59084586",
+          "title": "Scotch Game: Lolli Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify (Lolli Variation)."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; Black has no knight left on b8 to chase it with tempo!"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black develops with tempo against e4."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Push forward immediately to drive the knight or win time!"
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kb1r/ppppqppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black pins e5 along the e-file."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r1b1kb1r/ppppqppp/5n2/4P3/3Q4/8/PPP1BPPP/RNB1K2R b KQkq - 2 7",
+              "actor": "player",
+              "note": "Break the e-file pin cleanly and threaten exf6 next move!"
+            },
+            {
+              "uci": "f6g8",
+              "san": "Ng8",
+              "fenAfter": "r1b1kbnr/ppppqppp/8/4P3/3Q4/8/PPP1BPPP/RNB1K2R w KQkq - 3 8",
+              "actor": "opponent",
+              "note": "Black retreats all the way back to g8."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1b1kbnr/ppppqppp/8/4P3/3Q4/2N5/PPP1BPPP/R1B1K2R b KQkq - 4 8",
+              "actor": "player",
+              "note": "Develop rapidly with a massive lead in space and piece activity."
+            }
+          ],
+          "idea": "When Black meets 6. e5 with 6...Qe7 in the Lolli, defend with 7. Be2 and enjoy a huge lead in development after ...Ng8 8. Nc3."
+        },
+        {
+          "id": "scotch-game-c2b60be7",
+          "title": "Scotch Game: Lolli Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify (Lolli Variation)."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; Black has no knight left on b8 to chase it with tempo!"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black guards e5 and opens the c8 bishop."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/8/3QP3/2N5/PPP2PPP/R1B1KB1R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop smoothly and prepare Be3/Bg5 and O-O-O."
+            },
+            {
+              "uci": "c8e6",
+              "san": "Be6",
+              "fenAfter": "r2qkbnr/ppp2ppp/3pb3/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black develops the bishop actively."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "r2qkbnr/ppp2ppp/3pb3/8/3QP3/2N1B3/PPP2PPP/R3KB1R b KQkq - 3 7",
+              "actor": "player",
+              "note": "Develop solidly, covering d4 and preparing O-O-O."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r2qkb1r/ppp2ppp/3pbn2/8/3QP3/2N1B3/PPP2PPP/R3KB1R w KQkq - 4 8",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "e1c1",
+              "san": "O-O-O",
+              "fenAfter": "r2qkb1r/ppp2ppp/3pbn2/8/3QP3/2N1B3/PPP2PPP/2KR1B1R b kq - 5 8",
+              "actor": "player",
+              "altValidUcis": [
+                "f2f3"
+              ],
+              "note": "Castle queenside and prepare f4 + kingside expansion."
+            }
+          ],
+          "idea": "Lolli vs ...Be6: pair Nc3 with Be3 and castle queenside rapidly for active central and kingside play."
+        },
+        {
+          "id": "scotch-game-de402dd2",
+          "title": "Scotch Game: Schmidt Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Double Black's c-pawns right away (Mieses Variation) and push e5 with tempo!"
+            },
+            {
+              "uci": "d7c6",
+              "san": "dxc6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black opens the d-file to aim for an early queen trade (Schmidt Variation)."
+            },
+            {
+              "uci": "d1d8",
+              "san": "Qxd8+",
+              "fenAfter": "r1bQkb1r/ppp2ppp/2p2n2/8/4P3/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Trade queens to strip Black's king of castling rights while keeping a healthy 4-vs-3 kingside majority!"
+            },
+            {
+              "uci": "e8d8",
+              "san": "Kxd8",
+              "fenAfter": "r1bk1b1r/ppp2ppp/2p2n2/8/4P3/8/PPP2PPP/RNB1KB1R w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures with the king."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "r1bk1b1r/ppp2ppp/2p2n2/6B1/4P3/8/PPP2PPP/RN2KB1R b KQ - 1 7",
+              "actor": "player",
+              "note": "Pin f6 immediately so Black's development stays awkward."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bk3r/ppp1bppp/2p2n2/6B1/4P3/8/PPP2PPP/RN2KB1R w KQ - 2 8",
+              "actor": "opponent",
+              "note": "Black breaks the pin."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bk3r/ppp1bppp/2p2n2/6B1/4P3/2N5/PPP2PPP/R3KB1R b KQ - 3 8",
+              "actor": "player",
+              "note": "Develop smoothly and prepare O-O-O with strong endgame pressure."
+            }
+          ],
+          "idea": "Schmidt Endgame (5...dxc6): trade queens with 6. Qxd8+ Kxd8, pin with Bg5, and develop Nc3 into a clean endgame edge."
+        },
+        {
+          "id": "scotch-game-cff96e32",
+          "title": "Scotch Game: Lolli Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify (Lolli Variation)."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; Black has no knight left on b8 to chase it with tempo!"
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/8/2p5/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black tries to chase the centralized queen at once, creating a hole on d5."
+            },
+            {
+              "uci": "d4d1",
+              "san": "Qd1",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/8/2p5/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Step calmly back to d1 - Black has permanently weakened the d5 square and d6 pawn."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/pp3ppp/3p4/2p5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black opens the c8 bishop."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/pp3ppp/3p4/2p5/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 1 7",
+              "actor": "player",
+              "note": "Control d5 immediately with the knight."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp3ppp/3p1n2/2p5/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+              "actor": "opponent",
+              "note": "Black develops naturally."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkb1r/pp3ppp/3p1n2/2p5/2B1P3/2N5/PPP2PPP/R1BQK2R b KQkq - 3 8",
+              "actor": "player",
+              "note": "Claim the a2-g8 diagonal targeting d5 and f7."
+            }
+          ],
+          "idea": "When Black immediately kicks the d4 queen with 5...c5, retreat cleanly to d1 and develop Nc3 + Bc4 targeting Black's backward d5/d6 squares."
+        },
+        {
+          "id": "scotch-game-d2445548",
+          "title": "Scotch Game: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black attacks your d4 knight directly (Classical Scotch)."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R b KQkq - 2 5",
+              "actor": "player",
+              "note": "Defend the d4 knight and threaten Nxc6 followed by Bxc5!"
+            },
+            {
+              "uci": "d8f6",
+              "san": "Qf6",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+              "actor": "opponent",
+              "note": "Black attacks d4 three times and stops Nxc6 tricks."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Support d4 solidly and keep the bishop pair intact."
+            },
+            {
+              "uci": "g8e7",
+              "san": "Nge7",
+              "fenAfter": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black develops smoothly and prepares ...d5 or ...O-O."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f1e2"
+              ],
+              "note": "Place your bishop on an active diagonal targeting f7."
+            },
+            {
+              "uci": "c6e5",
+              "san": "Ne5",
+              "fenAfter": "r1b1k2r/ppppnppp/5q2/2b1n3/2BNP3/2P1B3/PP3PPP/RN1QK2R w KQkq - 3 8",
+              "actor": "opponent",
+              "note": "Black attacks your active c4 bishop."
+            },
+            {
+              "uci": "c4e2",
+              "san": "Be2",
+              "fenAfter": "r1b1k2r/ppppnppp/5q2/2b1n3/3NP3/2P1B3/PP2BPPP/RN1QK2R b KQkq - 4 8",
+              "actor": "player",
+              "note": "Drop back cleanly to preserve the bishop and prepare f4 + Nd2."
+            }
+          ],
+          "idea": "If Black jumps 7...Ne5 to attack your c4 bishop in the Classical Scotch, tuck it safely onto e2 keeping a strong center."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "scotch-game-e14f9193",
+          "title": "Line vs d6 / Nxe5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black declines the exchange, heading into a cramped Philidor-like structure."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4P3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the d-file at once to challenge Black's cramped position."
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/4n3/4P3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black recaptures with the knight."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/4N3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Trade off the centralized knight."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the pawn."
+            },
+            {
+              "uci": "d1d8",
+              "san": "Qxd8+",
+              "fenAfter": "r1bQkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Trade queens so Black's king loses castling rights!",
+              "mistakeNotes": {
+                "f1c4": "6. Bc4? allows Black to keep queens on and castle; trade queens first with 6. Qxd8+ Kxd8 to ruin Black's king safety!"
+              }
+            },
+            {
+              "uci": "e8d8",
+              "san": "Kxd8",
+              "fenAfter": "r1bk1bnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNB1KB1R w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black must recapture with the king."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bk1bnr/ppp2ppp/8/4p3/2B1P3/8/PPP2PPP/RNB1K2R b KQ - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Target f7 immediately with tempo!"
+            },
+            {
+              "uci": "f7f6",
+              "san": "f6",
+              "fenAfter": "r1bk1bnr/ppp3pp/5p2/4p3/2B1P3/8/PPP2PPP/RNB1K2R w KQ - 0 8",
+              "actor": "opponent",
+              "note": "Black guards f7 passively with ...f6."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bk1bnr/ppp3pp/5p2/4p3/2B1P3/2N5/PPP2PPP/R1B1K2R b KQ - 1 8",
+              "actor": "player",
+              "note": "Develop smoothly and prepare Be3 + O-O-O against Black's weak dark squares."
+            }
+          ],
+          "idea": "Punish 3...d6 with 4. dxe5 Nxe5 5. Nxe5 dxe5 6. Qxd8+ Kxd8, developing Bc4 and Nc3 against Black's uncastled king.",
+          "checkpoint": {
+            "question": "When Black declines the Scotch with 3...d6, what is White's cleanest strategic sequence?",
+            "options": [
+              {
+                "label": "4. dxe5 Nxe5 5. Nxe5 dxe5 6. Qxd8+ Kxd8, stripping Black's castling rights",
+                "correct": true,
+                "feedback": "Correct! Entering the queenless middlegame with Bc4 and Nc3 gives White effortless pressure on Black's uncastled king."
+              },
+              {
+                "label": "4. d5 to close the center permanently",
+                "correct": false,
+                "feedback": "Closing with 4. d5 lets Black equalize comfortably with ...Nce7 and ...f5 or ...Nf6."
+              }
+            ]
+          }
+        },
+        {
+          "id": "scotch-game-28c6f3e5",
+          "title": "Scotch Game: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black attacks your d4 knight directly (Classical Scotch)."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R b KQkq - 2 5",
+              "actor": "player",
+              "note": "Defend the d4 knight and threaten Nxc6 followed by Bxc5!"
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/2b5/3nP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black liquidates on d4."
+            },
+            {
+              "uci": "e3d4",
+              "san": "Bxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/2b5/3BP3/8/PPP2PPP/RN1QKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture cleanly with the bishop."
+            },
+            {
+              "uci": "c5d4",
+              "san": "Bxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/8/3bP3/8/PPP2PPP/RN1QKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black trades bishops."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RN2KB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Centralize the queen! It attacks g7 and cannot be easily harassed."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RN2KB1R w KQkq - 1 8",
+              "actor": "opponent",
+              "note": "Black develops and protects g7."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqk2r/pppp1ppp/5n2/4P3/3Q4/8/PPP2PPP/RN2KB1R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Push forward immediately to drive the knight and seize kingside space!"
+            }
+          ],
+          "idea": "When Black develops 7...Nf6 after trading on d4 in the Classical Scotch, push 8. e5 immediately to seize space and drive the knight."
+        },
+        {
+          "id": "scotch-game-f28fd872",
+          "title": "Scotch Game: Lolli Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f1c4"
+              ],
+              "note": "Recapture centrally with the knight, seizing space and open diagonals."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify (Lolli Variation)."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; Black has no knight left on b8 to chase it with tempo!"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black develops with tempo against e4."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Push forward immediately to drive the knight or win time!"
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kb1r/ppppqppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black pins e5 along the e-file."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r1b1kb1r/ppppqppp/5n2/4P3/3Q4/8/PPP1BPPP/RNB1K2R b KQkq - 2 7",
+              "actor": "player",
+              "note": "Break the e-file pin cleanly and threaten exf6 next move!"
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "r1b1kb1r/pp1pqppp/5n2/2p1P3/3Q4/8/PPP1BPPP/RNB1K2R w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black tries a counterattack, overlooking that f6 is pinned or loose."
+            },
+            {
+              "uci": "e5f6",
+              "san": "exf6",
+              "fenAfter": "r1b1kb1r/pp1pqppp/5P2/2p5/3Q4/8/PPP1BPPP/RNB1K2R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Win the pinned knight cleanly! Black's position collapses immediately.",
+              "mistakeNotes": {
+                "d4e3": "Retreating 8. Qe3? misses 8. exf6! winning Black's pinned/loose f6 knight cleanly!"
+              }
+            }
+          ],
+          "idea": "Refute Black's premature 7...c5? after 6. e5 Qe7 7. Be2 by capturing 8. exf6! to wreck Black's structure.",
+          "checkpoint": {
+            "question": "After 5. Qxd4 Nf6 6. e5 Qe7 7. Be2, how does White punish 7...c5?",
+            "options": [
+              {
+                "label": "8. exf6!, winning material because Black's queen is overloaded and f6 hangs",
+                "correct": true,
+                "feedback": "Exactly! Playing 7...c5? forgets that f6 is still attacked, and 8. exf6 wins cleanly."
+              },
+              {
+                "label": "8. Qd6 to force a queen trade",
+                "correct": false,
+                "feedback": "Qd6 drops the queen to ...Qxd6; 8. exf6! wins material right away."
+              }
+            ]
+          }
+        },
+        {
+          "id": "scotch-game-3da2f411",
+          "title": "Line vs d6 / Bg4",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black declines the exchange, heading into a cramped Philidor-like structure."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4P3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the d-file at once to challenge Black's cramped position."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/4P3/4P1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black pins f3 instead of taking e5 right away."
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "r2qkbnr/ppp2ppp/2nP4/8/4P1b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Capture on d6 to open lines while avoiding ...Nxe5."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bxd6",
+              "fenAfter": "r2qk1nr/ppp2ppp/2nb4/8/4P1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the bishop."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r2qk1nr/ppp2ppp/2nb4/8/4P1b1/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Unpin calmly and prepare O-O."
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r3k1nr/ppp1qppp/2nb4/8/4P1b1/5N2/PPP1BPPP/RNBQK2R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black prepares ...O-O-O."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r3k1nr/ppp1qppp/2nb4/8/4P1b1/2N2N2/PPP1BPPP/R1BQK2R b KQkq - 3 7",
+              "actor": "player",
+              "note": "Develop actively and reinforce e4."
+            },
+            {
+              "uci": "e8c8",
+              "san": "O-O-O",
+              "fenAfter": "2kr2nr/ppp1qppp/2nb4/8/4P1b1/2N2N2/PPP1BPPP/R1BQK2R w KQ - 4 8",
+              "actor": "opponent",
+              "note": "Black castles queenside."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "2kr2nr/ppp1qppp/2nb4/8/4P1b1/2N2N2/PPPBBPPP/R2QK2R b KQ - 5 8",
+              "actor": "player",
+              "note": "Develop and connect rooks safely while maintaining a clear edge."
+            }
+          ],
+          "idea": "Against 3...d6 4. dxe5 Bg4, open the e-file with 5. exd6 Bxd6, develop Be2 and Nc3, and meet ...O-O-O calmly with Bd2."
+        },
+        {
+          "id": "scotch-game-4b1c14d4",
+          "title": "Line vs d6 / Nxe5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and immediately attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black declines the exchange, heading into a cramped Philidor-like structure."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4P3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the d-file at once to challenge Black's cramped position."
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/4n3/4P3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black recaptures with the knight."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/4N3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Trade off the centralized knight."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the pawn."
+            },
+            {
+              "uci": "d1d8",
+              "san": "Qxd8+",
+              "fenAfter": "r1bQkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNB1KB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Trade queens so Black's king loses castling rights!",
+              "mistakeNotes": {
+                "f1c4": "6. Bc4? allows Black to keep queens on and castle; trade queens first with 6. Qxd8+ Kxd8 to ruin Black's king safety!"
+              }
+            },
+            {
+              "uci": "e8d8",
+              "san": "Kxd8",
+              "fenAfter": "r1bk1bnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNB1KB1R w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black must recapture with the king."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bk1bnr/ppp2ppp/8/4p3/2B1P3/8/PPP2PPP/RNB1K2R b KQ - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Target f7 immediately with tempo!"
+            },
+            {
+              "uci": "c8e6",
+              "san": "Be6",
+              "fenAfter": "r2k1bnr/ppp2ppp/4b3/4p3/2B1P3/8/PPP2PPP/RNB1K2R w KQ - 2 8",
+              "actor": "opponent",
+              "note": "Black challenges your active c4 bishop."
+            },
+            {
+              "uci": "c4e6",
+              "san": "Bxe6",
+              "fenAfter": "r2k1bnr/ppp2ppp/4B3/4p3/4P3/8/PPP2PPP/RNB1K2R b KQ - 0 8",
+              "actor": "player",
+              "note": "Trade on e6 to give Black weak doubled e-pawns in the endgame!"
+            }
+          ],
+          "idea": "When Black plays 7...Be6 to challenge your c4 bishop in the 3...d6 endgame, trade 8. Bxe6 to leave Black with isolated/doubled e-pawns."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "White's plan: blast open the center on move 3 with d4, gain immediate space and open lines, and exploit Black's centralized pieces with Nc3, Be3, or e5.",
+    "Black's plan: usually exchange 3...exd4 and choose between the sharp Classical (4...Bc5), the Mieses/Schmidt (4...Nf6 5. Nxc6 bxc6), or the solid Lolli (4...Nxd4 5. Qxd4).",
+    "Handling deviations: against 4...Nxd4 5. Qxd4, castle queenside against ...d6 or push e5 against ...Nf6; against 3...d6 (Philidor/Steinitz), trade 4. dxe5 and 6. Qxd8+ to strip Black's castling rights."
+  ]
+}

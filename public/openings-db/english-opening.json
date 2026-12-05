@@ -1,0 +1,2013 @@
+{
+  "id": "english-opening",
+  "title": "English Opening",
+  "eco": "A10",
+  "side": "w",
+  "category": "flank",
+  "description": "Control d5 from the flank and play flexible reversed-Sicilian structures.",
+  "previewFen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+  "previewLastMove": {
+    "from": "c2",
+    "to": "c4"
+  },
+  "linesCount": 22,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "english-opening-aaae4574",
+          "title": "English Opening: Anglo-Indian Defense, Queen's Knight Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares a King's Indian/Grünfeld fianchetto."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Fianchetto your bishop to challenge Black's g7 bishop along the long diagonal."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black completes the fianchetto."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Complete your own fianchetto, locking down d5 and e4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQ - 3 5",
+              "actor": "opponent",
+              "note": "Black castles before committing central pawns."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR b KQ - 0 5",
+              "actor": "player",
+              "note": "Build the Botvinnik triangle (c4-d3-e4) or seize central space without blocking your g2 bishop!"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR w KQ - 0 6",
+              "actor": "opponent",
+              "note": "Black locks down e5 and prepares ...e5 or ...c5."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2P1P3/2N3P1/PP1PNPBP/R1BQK2R b KQ - 1 6",
+              "actor": "player",
+              "note": "Develop to e2 instead of f3 so the g2 bishop stays open and f2-f4 remains possible!"
+            }
+          ],
+          "idea": "Botvinnik/Anglo-Indian setup vs King's Indian: pair g3 + Bg2 with e4 and Nge2 to control d5 and avoid blocking the f-pawn or g2 diagonal.",
+          "checkpoint": {
+            "question": "In the Botvinnik English (c4, Nc3, g3, Bg2, e4), why does White develop the knight to e2 instead of f3?",
+            "options": [
+              {
+                "label": "To keep the g2 bishop's diagonal open, avoid ...Bg4 pins, and keep f4 available",
+                "correct": true,
+                "feedback": "Spot on! Placing the knight on e2 keeps maximum flexibility for both the g2 bishop and the f-pawn."
+              },
+              {
+                "label": "Because f3 is illegal after e4 is pushed",
+                "correct": false,
+                "feedback": "Nf3 is legal, but it blocks the g2 bishop and gives Black easy counterplay with ...Bg4."
+              }
+            ]
+          }
+        },
+        {
+          "id": "english-opening-15addfc8",
+          "title": "English Opening: King's English Variation, Two Knights Variation, Reversed Dragon",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops actively to prepare ...d5."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to put relentless pressure on d5 along the h1-a8 diagonal."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3pp3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black strikes in the center, creating a Reversed Sicilian Dragon."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3Pp3/8/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Trade flank c-pawn for Black's central d-pawn! You gain a long-term c-file and central majority."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black recaptures centrally with the knight."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 1 5",
+              "actor": "player",
+              "note": "Hit the d5 knight immediately with tempo and activate your bishop."
+            },
+            {
+              "uci": "d5c3",
+              "san": "Nxc3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/4p3/8/2n3P1/PP1PPPBP/R1BQK1NR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades knights to avoid retreating and losing time."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/4p3/8/2P3P1/P2PPPBP/R1BQK1NR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture toward the center! The b-file opens for Rb1 and your d2-d4 push gets extra support."
+            }
+          ],
+          "idea": "Reversed Dragon: against 1...e5 + ...Nf6 + ...d5, trade cxd5, fianchetto Bg2, and recapture bxc3 on ...Nxc3 to reinforce d4 and open the b-file."
+        },
+        {
+          "id": "english-opening-73fac183",
+          "title": "Queen's Gambit Declined: Exchange Variation, Positional Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 to steer into Queen's Gambit or Nimzo-like lines."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop and fight for d5 before Black plays ...d5 freely."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black stakes a claim in the center, inviting QGD structures."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3P4/8/2N5/PP1PPPPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Take on d5 immediately to enter a clean QGD Exchange structure."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3p4/8/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center, opening the c8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Claim central space and establish the classic Carlsbad pawn structure."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops the knight to guard d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 2 5",
+              "actor": "player",
+              "note": "Pin the f6 knight actively outside your pawn chain before playing e3."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 3 6",
+              "actor": "opponent",
+              "note": "Black breaks the pin and prepares to castle."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Solidify d4 and open your light-squared bishop for Bd3 + Qc2 + O-O-O or minority attack."
+            }
+          ],
+          "idea": "When Black aims for QGD with 1...e6 + 2...d5, play cxd5 exd5 and d4 to enter the favorable Exchange QGD with Bg5 and e3."
+        },
+        {
+          "id": "english-opening-7847fd82",
+          "title": "English Opening: Symmetrical Variation, Full Symmetry Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black mirrors your flank move to stop d4 or fight directly for d4 (Symmetrical English)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop toward the center and control d5."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black mirrors your knight development."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to dominate the long diagonal in the Symmetrical English."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black mirrors the kingside fianchetto."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Place the bishop on g2 to control d5 and e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black mirrors with ...Bg7."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R b KQkq - 3 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e2e3"
+              ],
+              "note": "Develop smoothly and prepare O-O and d3/e3 or a3-b4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n2np1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R w KQkq - 4 6",
+              "actor": "opponent",
+              "note": "Black develops naturally."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n2np1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQ1RK1 b kq - 5 6",
+              "actor": "player",
+              "note": "Castle kingside safely before choosing between d4 or Rb1-b4 expansion."
+            }
+          ],
+          "idea": "Symmetrical English with double fianchetto: develop cleanly with g3, Bg2, Nf3, and O-O before striking on the queenside or in the center."
+        },
+        {
+          "id": "english-opening-a092a81e",
+          "title": "English Opening: King's English Variation, Two Knights Variation, Reversed Dragon",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops actively to prepare ...d5."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to put relentless pressure on d5 along the h1-a8 diagonal."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3pp3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black strikes in the center, creating a Reversed Sicilian Dragon."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3Pp3/8/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Trade flank c-pawn for Black's central d-pawn! You gain a long-term c-file and central majority."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black recaptures centrally with the knight."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 1 5",
+              "actor": "player",
+              "note": "Hit the d5 knight immediately with tempo and activate your bishop."
+            },
+            {
+              "uci": "c8e6",
+              "san": "Be6",
+              "fenAfter": "rn1qkb1r/ppp2ppp/4b3/3np3/8/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black defends d5 solidly with the bishop."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rn1qkb1r/ppp2ppp/4b3/3np3/8/2N2NP1/PP1PPPBP/R1BQK2R b KQkq - 3 6",
+              "actor": "player",
+              "note": "Attack Black's e5 pawn immediately and prepare O-O and d4."
+            }
+          ],
+          "idea": "When Black keeps the knight on d5 and plays ...Be6 in the Reversed Dragon, develop Nf3 to target e5 and prepare O-O + d4."
+        },
+        {
+          "id": "english-opening-5b8df26f",
+          "title": "Queen's Gambit Declined: Exchange Variation, Positional Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 to steer into Queen's Gambit or Nimzo-like lines."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop and fight for d5 before Black plays ...d5 freely."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black stakes a claim in the center, inviting QGD structures."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3P4/8/2N5/PP1PPPPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Take on d5 immediately to enter a clean QGD Exchange structure."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3p4/8/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center, opening the c8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Claim central space and establish the classic Carlsbad pawn structure."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops the knight to guard d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 2 5",
+              "actor": "player",
+              "note": "Pin the f6 knight actively outside your pawn chain before playing e3."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black bolsters d5 and keeps ...Be7 or ...Bf5 flexible."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Reinforce the center cleanly and prepare Bd3 + Nf3."
+            }
+          ],
+          "idea": "Against Black's solid ...c6 in the QGD Exchange structure, play e3 and prepare Bd3 + Qc2 for a minority attack."
+        },
+        {
+          "id": "english-opening-d99b7cbf",
+          "title": "English Opening: Symmetrical Variation, Three Knights, Fianchetto Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black mirrors your flank move to stop d4 or fight directly for d4 (Symmetrical English)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop toward the center and control d5."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black mirrors your knight development."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to dominate the long diagonal in the Symmetrical English."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black mirrors the kingside fianchetto."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Place the bishop on g2 to control d5 and e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black mirrors with ...Bg7."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R b KQkq - 3 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e2e3"
+              ],
+              "note": "Develop smoothly and prepare O-O and d3/e3 or a3-b4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black plays ...e6 to aim for ...Nge7 and ...d5."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Castle early and prepare d3/a3 or d4 against Black's ...d5 plan."
+            }
+          ],
+          "idea": "When Black plays ...e6 instead of ...Nf6 in the Symmetrical Fianchetto, develop Nf3 and castle before contesting d4."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "english-opening-c94ae11a",
+          "title": "English Opening: Mikenas-Carls Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black covers d5 and prepares ...d5 or ...Bb4 (Mikenas-Carls)."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take the whole center at once! Since Black didn't play ...d5 yet, e4 launches the sharp Mikenas-Carls Attack."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2P1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black counterstrikes in the center immediately."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Push past to drive Black's f6 knight or force ...d4!"
+            },
+            {
+              "uci": "d5d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/4P3/2Pp4/2N5/PP1P1PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black counterattacks your c3 knight instead of retreating f6."
+            },
+            {
+              "uci": "e5f6",
+              "san": "exf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pP2/8/2Pp4/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Take the f6 knight cleanly! After ...dxc3 bxc3, White's dark squares and open lines dominate."
+            },
+            {
+              "uci": "d4c3",
+              "san": "dxc3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pP2/8/2P5/2p5/PP1P1PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black accepts the knight sacrifice rather than ...Qxf6."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pP2/8/2P5/2P5/P2P1PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture toward the center! Don't touch g7 right away - keep d4 and Nf3 ready while Black's king is exposed."
+            }
+          ],
+          "idea": "Mikenas-Carls Attack: against 2...e6 3. e4 d5, push e5 and take exf6 on ...d4, recapturing bxc3 to dominate the center with d4.",
+          "checkpoint": {
+            "question": "In the Mikenas-Carls Attack (1. c4 Nf6 2. Nc3 e6 3. e4 d5 4. e5 d4), why does White capture 5. exf6?",
+            "options": [
+              {
+                "label": "After 5...dxc3 6. bxc3, White gains strong central play and exposes Black's kingside",
+                "correct": true,
+                "feedback": "Correct! Opening the position favors White's quick development and central d4-c4 presence."
+              },
+              {
+                "label": "To win a piece cleanly without compensation for Black",
+                "correct": false,
+                "feedback": "Black wins the c3 knight back with ...dxc3, so it's a positional/structural trade that favors White."
+              }
+            ]
+          }
+        },
+        {
+          "id": "english-opening-1921fcee",
+          "title": "English Opening: Anglo-Indian Defense, Queen's Knight Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares a King's Indian/Grünfeld fianchetto."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Fianchetto your bishop to challenge Black's g7 bishop along the long diagonal."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black completes the fianchetto."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Complete your own fianchetto, locking down d5 and e4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQ - 3 5",
+              "actor": "opponent",
+              "note": "Black castles before committing central pawns."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR b KQ - 0 5",
+              "actor": "player",
+              "note": "Build the Botvinnik triangle (c4-d3-e4) or seize central space without blocking your g2 bishop!"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp1pppbp/2p2np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR w KQ - 0 6",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 to challenge your c4-e4 clamp."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbq1rk1/pp1pppbp/2p2np1/8/2P1P3/2N3P1/PP1PNPBP/R1BQK2R b KQ - 1 6",
+              "actor": "player",
+              "note": "Place the knight on e2 to keep f4 and the g2 diagonal unobstructed."
+            }
+          ],
+          "idea": "When Black plays ...c6 instead of ...d6 in the Anglo-Indian Botvinnik setup, complete Nge2 smoothly to prepare d4 or f4."
+        },
+        {
+          "id": "english-opening-9855d509",
+          "title": "English Opening: King's English Variation, Reversed Closed Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black reinforces e5 and prevents d4 without preparation."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ]
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops naturally."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Complete the fianchetto along the h1-a8 diagonal."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black places the bishop aggressively toward f2."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Blunt the c5 bishop's diagonal and prepare Nge2 + d4!"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black opens the c8 bishop and covers e5."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2P5/2N1P1P1/PP1PNPBP/R1BQK2R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop to e2 to support c3/d4 without blocking your g2 bishop."
+            }
+          ],
+          "idea": "Reversed Closed Sicilian vs ...Bc5: develop e3 and Nge2 so your bishop on g2 stays unobstructed and you can push d4 cleanly."
+        },
+        {
+          "id": "english-opening-65fb67e1",
+          "title": "English Opening: Mikenas-Carls Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black covers d5 and prepares ...d5 or ...Bb4 (Mikenas-Carls)."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take the whole center at once! Since Black didn't play ...d5 yet, e4 launches the sharp Mikenas-Carls Attack."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bP1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black pins c3 to attack e4."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/4P3/1bP5/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Kick the f6 knight immediately and seize space before Black castles."
+            },
+            {
+              "uci": "b4c3",
+              "san": "Bxc3",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2b5/PP1P1PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades on c3 rather than retreating the knight first."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2P5/P2P1PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2c3"
+              ],
+              "note": "Recapture toward the center so your queen can hit g7 with Qg4!"
+            },
+            {
+              "uci": "f6e4",
+              "san": "Ne4",
+              "fenAfter": "rnbqk2r/pppp1ppp/4p3/4P3/2P1n3/2P5/P2P1PPP/R1BQKBNR w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black jumps into e4 instead of retreating passively."
+            },
+            {
+              "uci": "d1g4",
+              "san": "Qg4",
+              "fenAfter": "rnbqk2r/pppp1ppp/4p3/4P3/2P1n1Q1/2P5/P2P1PPP/R1B1KBNR b KQkq - 2 6",
+              "actor": "player",
+              "note": "Double-attack g7 and the e4 knight! Black's position collapses quickly."
+            }
+          ],
+          "idea": "Meet 3...Bb4 in the Mikenas-Carls with e5, recapture bxc3 after ...Bxc3, and unleash Qg4 when Black jumps ...Ne4!",
+          "checkpoint": {
+            "question": "After 1. c4 Nf6 2. Nc3 e6 3. e4 Bb4 4. e5 Bxc3 5. bxc3 Ne4, what is White's strongest tactical reply?",
+            "options": [
+              {
+                "label": "6. Qg4, double-attacking the e4 knight and the unprotected g7 pawn",
+                "correct": true,
+                "feedback": "Exactly! Because Black's dark squares are undefended, Qg4 puts Black in immediate trouble."
+              },
+              {
+                "label": "6. Bd3 to chase the knight away calmly",
+                "correct": false,
+                "feedback": "6. Bd3 gives Black time to save both the knight and g7; 6. Qg4 hits both targets simultaneously."
+              }
+            ]
+          }
+        },
+        {
+          "id": "english-opening-61278bf0",
+          "title": "English Opening: Agincourt Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 to steer into Queen's Gambit or Nimzo-like lines."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop and fight for d5 before Black plays ...d5 freely."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black stakes a claim in the center, inviting QGD structures."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3P4/8/2N5/PP1PPPPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Take on d5 immediately to enter a clean QGD Exchange structure."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3p4/8/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center, opening the c8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Claim central space and establish the classic Carlsbad pawn structure."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp3ppp/2p5/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black reinforces d5 solidly before developing the knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp3ppp/2p5/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and keep Bg5 + e3 ready for a classic Carlsbad setup."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black develops the knight."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 6",
+              "actor": "player",
+              "note": "Pin f6 actively before playing e3."
+            }
+          ],
+          "idea": "Against the Slav-like ...e6 + ...c6 structure after cxd5 exd5, develop Nf3 and Bg5 for classic Carlsbad minority-attack play."
+        },
+        {
+          "id": "english-opening-9d3a6a46",
+          "title": "English Opening: King's English Variation, Reversed Closed Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black reinforces e5 and prevents d4 without preparation."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ]
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops naturally."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Complete the fianchetto along the h1-a8 diagonal."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black pins c3 to challenge d5/e4."
+            },
+            {
+              "uci": "c3d5",
+              "san": "Nd5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/3Np3/1bP5/6P1/PP1PPPBP/R1BQK1NR b KQkq - 4 5",
+              "actor": "player",
+              "note": "Jump straight to d5, attacking the b4 bishop and challenging Black's central knight!"
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/3np3/1bP5/6P1/PP1PPPBP/R1BQK1NR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades knights to avoid losing the bishop pair."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/3Pp3/1b6/6P1/PP1PPPBP/R1BQK1NR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture with tempo against the c6 knight and gain huge queenside space."
+            }
+          ],
+          "idea": "Punish 4...Bb4 in the Reversed Sicilian by hopping 5. Nd5! When Black trades ...Nxd5, recapture cxd5 with tempo on c6."
+        },
+        {
+          "id": "english-opening-5dc47f7c",
+          "title": "English Opening: Carls-Bremen System",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops actively to prepare ...d5."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to put relentless pressure on d5 along the h1-a8 diagonal."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/2b1p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black puts the bishop actively on c5 instead of pushing ...d5."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/2b1p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player"
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pppp1ppp/5n2/2b1p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQ - 3 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/pppp1ppp/5n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR b KQ - 0 5",
+              "actor": "player"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp1p1ppp/2p2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQ - 0 6",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 to challenge your center."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbq1rk1/pp1p1ppp/2p2n2/2b1p3/2P5/2N1P1P1/PP1PNPBP/R1BQK2R b KQ - 1 6",
+              "actor": "player",
+              "note": "Reinforce c3 and prepare d4 with tempo against Black's bishop."
+            }
+          ],
+          "idea": "Carls-Bremen vs ...Bc5: play e3 + Nge2 to neutralize Black's c5 bishop with a future d4 break."
+        },
+        {
+          "id": "english-opening-f1ad42af",
+          "title": "English Opening: King's English Variation, Reversed Closed Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black reinforces e5 and prevents d4 without preparation."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ]
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops naturally."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Complete the fianchetto along the h1-a8 diagonal."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black places the bishop aggressively toward f2."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Blunt the c5 bishop's diagonal and prepare Nge2 + d4!"
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQ - 1 6",
+              "actor": "opponent",
+              "note": "Black castles early."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1PNPBP/R1BQK2R b KQ - 2 6",
+              "actor": "player",
+              "note": "Develop cleanly to e2 and prepare O-O and d4."
+            }
+          ],
+          "idea": "Keep the flexible e3 + Nge2 setup when Black castles early in the Reversed Closed Sicilian, preparing d4 or Rb1-b4."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "english-opening-705848c4",
+          "title": "English Opening: King's English Variation, Two Knights Variation, Smyslov System",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops actively to prepare ...d5."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to put relentless pressure on d5 along the h1-a8 diagonal."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black pins c3 to challenge your control of d5 and e4 (Smyslov System)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Complete your fianchetto and guard c3 with the bishop."
+            },
+            {
+              "uci": "b4c3",
+              "san": "Bxc3",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/4p3/2P5/2b3P1/PP1PPPBP/R1BQK1NR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black damages your c-pawns before you play Nd5."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/4p3/2P5/2P3P1/P2PPPBP/R1BQK1NR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture toward the center so your bishop pair and d2-d4 break stay strong."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pppp1ppp/5n2/4p3/2P5/2P3P1/P2PPPBP/R1BQK1NR w KQ - 1 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnbq1rk1/pppp1ppp/5n2/4p3/2P5/2PP2P1/P3PPBP/R1BQK1NR b KQ - 0 6",
+              "actor": "player",
+              "note": "Solidify c4 and open the c1 bishop while preparing e4 + f4."
+            }
+          ],
+          "idea": "Smyslov System (3...Bb4): after ...Bxc3 bxc3 O-O, play d3 to guard c4 and build an e4 + f4 kingside expansion."
+        },
+        {
+          "id": "english-opening-194b2d47",
+          "title": "English Opening: Mikenas-Carls Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black covers d5 and prepares ...d5 or ...Bb4 (Mikenas-Carls)."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take the whole center at once! Since Black didn't play ...d5 yet, e4 launches the sharp Mikenas-Carls Attack."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2P1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black counterstrikes in the center immediately."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Push past to drive Black's f6 knight or force ...d4!"
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black retreats the knight and eyes e5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Stake out a massive d4-e5 center while Black's knight retreated."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/4P3/2pP4/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black snatches the c4 pawn to relieve pressure."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bxc4",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/4P3/2BP4/2N5/PP3PPP/R1BQK1NR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture cleanly with development and keep a strong space edge."
+            }
+          ],
+          "idea": "When Black retreats ...Nfd7 after 4. e5 in the Mikenas, stake out space with d4 and recapture Bxc4 smoothly."
+        },
+        {
+          "id": "english-opening-7d76a987",
+          "title": "English Opening: Mikenas-Carls Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black covers d5 and prepares ...d5 or ...Bb4 (Mikenas-Carls)."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take the whole center at once! Since Black didn't play ...d5 yet, e4 launches the sharp Mikenas-Carls Attack."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bP1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black pins c3 to attack e4."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/4P3/1bP5/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Kick the f6 knight immediately and seize space before Black castles."
+            },
+            {
+              "uci": "b4c3",
+              "san": "Bxc3",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2b5/PP1P1PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black trades on c3 rather than retreating the knight first."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2P5/P2P1PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2c3"
+              ],
+              "note": "Recapture toward the center so your queen can hit g7 with Qg4!"
+            },
+            {
+              "uci": "f6g8",
+              "san": "Ng8",
+              "fenAfter": "rnbqk1nr/pppp1ppp/4p3/4P3/2P5/2P5/P2P1PPP/R1BQKBNR w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black retreats all the way back to g8."
+            },
+            {
+              "uci": "d1g4",
+              "san": "Qg4",
+              "fenAfter": "rnbqk1nr/pppp1ppp/4p3/4P3/2P3Q1/2P5/P2P1PPP/R1B1KBNR b KQkq - 2 6",
+              "actor": "player",
+              "note": "Strike g7 immediately while Black's dark squares are completely defenseless!"
+            }
+          ],
+          "idea": "When Black retreats 5...Ng8 after 4. e5 Bxc3 bxc3, strike g7 immediately with 6. Qg4!"
+        },
+        {
+          "id": "english-opening-8995aef4",
+          "title": "English Opening: Symmetrical Variation, Two Knights, Fianchetto Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black mirrors your flank move to stop d4 or fight directly for d4 (Symmetrical English)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop toward the center and control d5."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black mirrors your knight development."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to dominate the long diagonal in the Symmetrical English."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black prepares ...Nf6 and an early ...d5 central break."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Fianchetto onto g2 to fight for d5."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black develops and supports ...d5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R b KQkq - 3 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e2e3"
+              ],
+              "note": "Increase pressure on d5 and prepare O-O."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2P5/2N2NP1/PP1PPPBP/R1BQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black strikes in the center."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pP4/8/2N2NP1/PP1PPPBP/R1BQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Exchange on d5! If Black plays ...exd5, d4 gives you a great IQP/Tarrasch battle."
+            }
+          ],
+          "idea": "When Black plays ...e6 + ...d5 in the Symmetrical English, capture cxd5 right away to leave Black with an isolated d-pawn after ...exd5."
+        },
+        {
+          "id": "english-opening-8f30d9c8",
+          "title": "English Opening: Mikenas-Carls Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black covers d5 and prepares ...d5 or ...Bb4 (Mikenas-Carls)."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take the whole center at once! Since Black didn't play ...d5 yet, e4 launches the sharp Mikenas-Carls Attack."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/3ppn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black plays cautiously, handing over central space."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/ppp2ppp/3ppn2/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Claim the full central pawn duo since Black avoided ...d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/3ppn2/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops quietly toward a hedgehog or Old Indian setup."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqk2r/ppp1bppp/3ppn2/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Expand aggressively with f4! You get an ideal Four Pawns-style center."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/3ppn2/8/2PPPP2/2N5/PP4PP/R1BQKBNR w KQ - 1 6",
+              "actor": "opponent",
+              "note": "Black castles and prepares ...c5 or ...e5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/3ppn2/8/2PPPP2/2N2N2/PP4PP/R1BQKB1R b KQ - 2 6",
+              "actor": "player",
+              "note": "Develop smoothly and guard e4/d4 while keeping Be2/Bd3 ready."
+            }
+          ],
+          "idea": "If Black refuses ...d5 in the Mikenas and plays 3...d6, take the full center with d4, f4, and Nf3."
+        },
+        {
+          "id": "english-opening-303f492d",
+          "title": "English Opening: King's English Variation, Two Knights Variation, Smyslov System",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Strengthen your grip on d5 and prepare g3 + Bg2."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops actively to prepare ...d5."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Prepare Bg2 to put relentless pressure on d5 along the h1-a8 diagonal."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black pins c3 to challenge your control of d5 and e4 (Smyslov System)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Complete your fianchetto and guard c3 with the bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR w KQ - 3 5",
+              "actor": "opponent",
+              "note": "Black castles calmly instead of taking on c3."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/pppp1ppp/5n2/4p3/1bP5/2N2NP1/PP1PPPBP/R1BQK2R b KQ - 4 5",
+              "actor": "player",
+              "note": "Attack e5 right away and prepare O-O."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp2ppp/3p1n2/4p3/1bP5/2N2NP1/PP1PPPBP/R1BQK2R w KQ - 0 6",
+              "actor": "opponent",
+              "note": "Black guards e5 solidly."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp2ppp/3p1n2/4p3/1bP5/2N2NP1/PP1PPPBP/R1BQ1RK1 b - - 1 6",
+              "actor": "player",
+              "note": "Castle kingside cleanly and prepare Nd5 or a3 to question the b4 bishop."
+            }
+          ],
+          "idea": "When Black leaves the bishop on b4 and castles in the Smyslov System, develop Nf3 and O-O cleanly."
+        },
+        {
+          "id": "english-opening-9de2b9f1",
+          "title": "English Opening: Mikenas-Carls Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly without committing central pawns yet."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "player",
+              "note": "Increase control over d5 and e4 before deciding on g3 or e4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black covers d5 and prepares ...d5 or ...Bb4 (Mikenas-Carls)."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take the whole center at once! Since Black didn't play ...d5 yet, e4 launches the sharp Mikenas-Carls Attack."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2P1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black counterstrikes in the center immediately."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Push past to drive Black's f6 knight or force ...d4!"
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black retreats the knight and eyes e5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Stake out a massive d4-e5 center while Black's knight retreated."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black attacks your d4 base immediately like a French Defense."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/2pPP3/3P4/2N5/PP3PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Take on d5 so Black cannot easily win back central ground."
+            }
+          ],
+          "idea": "When Black counterstrikes 5...c5 after d4 in the Mikenas, capture cxd5 to keep a dangerous passed/central e5 wedge."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "White's plan: control d5 from the flank with 1. c4, fianchetto on g2 to dominate the h1-a8 diagonal, and expand on the queenside (Rb1 + b4) or build a central clamp with e4 + Nge2.",
+    "Black's plan: either play a Reversed Sicilian with 1...e5, mirror symmetrically with 1...c5, or steer into Queen's Gambit / Indian structures with ...e6 + ...d5 or ...Nf6 + ...g6.",
+    "Handling deviations: against 1...Nf6 2. Nc3 e6 (Mikenas), strike immediately with 3. e4 and push e5 when challenged; against 1...e6 2. Nc3 d5, trade cxd5 exd5 and play a favorable QGD Exchange with d4."
+  ]
+}

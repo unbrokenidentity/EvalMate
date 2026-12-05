@@ -1,0 +1,1978 @@
+{
+  "id": "catalan-opening",
+  "title": "Catalan Opening",
+  "eco": "E01",
+  "side": "w",
+  "category": "1.d4",
+  "description": "Combine the Queen's Gambit with a fianchettoed g2 bishop for long-term pressure.",
+  "previewFen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+  "previewLastMove": {
+    "from": "g2",
+    "to": "g3"
+  },
+  "linesCount": 16,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "catalan-opening-a07cabc5",
+          "title": "Line vs c5 / exd5",
+          "frequencyPct": 4,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/4pn2/2p5/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black counters immediately with a Benoni-style strike."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Gain central space at once and force Black into a cramped Benoni structure where your g2 bishop shines.",
+              "mistakeNotes": {
+                "d4c5": "4. dxc5? gives up central control for nothing and lets Black develop effortlessly with 4...Bxc5; push past with 4. d5!"
+              }
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/5n2/2pp4/2P5/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black captures to open the e-file."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/5n2/2pP4/8/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture cleanly with the c-pawn to keep a central space advantage."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/pp3ppp/3p1n2/2pP4/8/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black stops d6 and prepares ...g6."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop toward the center and control e4."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pp3p1p/3p1np1/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black fianchettoes to fight for the dark squares."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/pp3p1p/3p1np1/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR b KQkq - 1 7",
+              "actor": "player",
+              "note": "Place the bishop on the long diagonal to oppose Black's setup."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/pp3pbp/3p1np1/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR w KQkq - 2 8",
+              "actor": "opponent",
+              "note": "Black completes the fianchetto."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/pp3pbp/3p1np1/2pP4/8/2N2NP1/PP2PPBP/R1BQK2R b KQkq - 3 8",
+              "actor": "player",
+              "note": "Develop smoothly and prepare O-O and e4."
+            }
+          ],
+          "idea": "Against 3...c5, push 4. d5! Trade cxd5, develop Nc3, and unleash Bg2 along the open h1-a8 diagonal against Black's Benoni structure.",
+          "checkpoint": {
+            "question": "When Black counters the Catalan with 3...c5, why does White push 4. d5 instead of defending d4?",
+            "options": [
+              {
+                "label": "To seize central space and steer into a Benoni structure where the g2 bishop dominates",
+                "correct": true,
+                "feedback": "Spot on! With g3 and Bg2 already prepared, White gets an ideal version of the Fianchetto Benoni."
+              },
+              {
+                "label": "Because 4. Nf3 allows Black to win the c4 pawn permanently",
+                "correct": false,
+                "feedback": "4. Nf3 is also playable, but 4. d5 grabs immediate central space and creates long-term pressure along the diagonal."
+              }
+            ]
+          }
+        },
+        {
+          "id": "catalan-opening-0128f193",
+          "title": "Catalan Opening: Closed",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black anchors d5 solidly (Closed Catalan)."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and prepare O-O."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black prepares kingside castling."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbqk2r/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 3 6",
+              "actor": "player",
+              "note": "Castle kingside safely before developing the queenside."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+              "actor": "opponent",
+              "note": "Black castles too."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 5 7",
+              "actor": "player",
+              "altValidUcis": [
+                "d1c2"
+              ],
+              "note": "Increase pressure on d5 while preparing Nd2 and e4 (or Ne5 if Black takes ...dxc4)."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 6 8",
+              "actor": "opponent",
+              "note": "Black holds d5 solidly and prepares ...b6 or ...dxc4."
+            },
+            {
+              "uci": "f3d2",
+              "san": "Nd2",
+              "fenAfter": "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N3P1/PP1NPPBP/R1BQ1RK1 b - - 7 8",
+              "actor": "player",
+              "note": "Unblock your g2 bishop and prepare e4!"
+            }
+          ],
+          "idea": "Closed Catalan vs ...c6 + ...Be7: complete Nf3, O-O, and Nc3, then drop Nd2 to unleash your g2 bishop and prepare e4."
+        },
+        {
+          "id": "catalan-opening-9f68dbf6",
+          "title": "Line vs c5 / exd5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/4pn2/2p5/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black counters immediately with a Benoni-style strike."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Gain central space at once and force Black into a cramped Benoni structure where your g2 bishop shines.",
+              "mistakeNotes": {
+                "d4c5": "4. dxc5? gives up central control for nothing and lets Black develop effortlessly with 4...Bxc5; push past with 4. d5!"
+              }
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/5n2/2pp4/2P5/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black captures to open the e-file."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/5n2/2pP4/8/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture cleanly with the c-pawn to keep a central space advantage."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/pp3ppp/3p1n2/2pP4/8/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black stops d6 and prepares ...g6."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop toward the center and control e4."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/pp2bppp/3p1n2/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black develops quietly toward castling."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/pp2bppp/3p1n2/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR b KQkq - 3 7",
+              "actor": "player",
+              "note": "Complete your Catalan fianchetto."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp2bppp/3p1n2/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR w KQ - 4 8",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/pp2bppp/3p1n2/2pP4/8/2N2NP1/PP2PPBP/R1BQK2R b KQ - 5 8",
+              "actor": "player",
+              "note": "Develop naturally and prepare O-O and e4 with a comfortable space edge."
+            }
+          ],
+          "idea": "When Black develops ...Be7 instead of ...g6 in the 3...c5 Benoni-Catalan, still pair Nc3 with Bg2 and Nf3 for a lasting space and diagonal edge."
+        },
+        {
+          "id": "catalan-opening-91dcfac5",
+          "title": "Catalan Opening: Open Defense, Classical Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black develops calmly before deciding on ...dxc4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 3 5",
+              "actor": "player",
+              "note": "Develop and guard d4 while preparing O-O."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 4 6",
+              "actor": "opponent",
+              "note": "Black castles before taking on c4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 5 6",
+              "actor": "player",
+              "note": "Castle kingside."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 0 7",
+              "actor": "opponent",
+              "note": "Black accepts the c4 pawn (Open Catalan)."
+            },
+            {
+              "uci": "d1c2",
+              "san": "Qc2",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 b - - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f3e5"
+              ],
+              "note": "Eye both c4 and e4 while keeping the g2 diagonal wide open.",
+              "mistakeNotes": {
+                "d1a4": "7. Qa4+?! lets Black block comfortably with ...Bd7 or ...Nc6 and chase your queen later; play 7. Qc2 (or 7. Ne5)!"
+              }
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "rnbq1rk1/1pp1bppp/p3pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black prepares ...b5 to hold c4 or gain space."
+            },
+            {
+              "uci": "a2a4",
+              "san": "a4",
+              "fenAfter": "rnbq1rk1/1pp1bppp/p3pn2/8/P1pP4/5NP1/1PQ1PPBP/RNB2RK1 b - - 0 8",
+              "actor": "player",
+              "note": "Stop ...b5 right away! Now Black struggles to defend c4 without weakening the diagonal."
+            }
+          ],
+          "idea": "Open Catalan Main Line (6...dxc4): target c4 and e4 with 7. Qc2 and immediately break Black's queenside with 8. a4 when Black plays ...a6!",
+          "checkpoint": {
+            "question": "In the Open Catalan (6...dxc4 7. Qc2 a6), why does White immediately play 8. a4?",
+            "options": [
+              {
+                "label": "To prevent ...b5 and exploit the weakened a8-h1 diagonal if Black ever pushes ...b5",
+                "correct": true,
+                "feedback": "Exactly! Stopping ...b5 leaves Black unable to hold c4 comfortably while Bg2 targets the queenside."
+              },
+              {
+                "label": "To prepare Ra3-g3 rook lift on the kingside",
+                "correct": false,
+                "feedback": "8. a4 is purely a queenside clamp to stop ...b5 and recover the c4 pawn smoothly."
+              }
+            ]
+          }
+        },
+        {
+          "id": "catalan-opening-cf85f798",
+          "title": "Catalan Opening: Open Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black anchors d5 solidly (Closed Catalan)."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and prepare O-O."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pbpn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black posts the bishop actively toward e5."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbqk2r/pp3ppp/2pbpn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 3 6",
+              "actor": "player",
+              "note": "Castle kingside cleanly."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp3ppp/2pbpn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbq1rk1/pp3ppp/2pbpn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 5 7",
+              "actor": "player",
+              "note": "Develop toward d5 and prepare Nd2 + e4."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pp1n1ppp/2pbpn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 6 8",
+              "actor": "opponent",
+              "note": "Black defends e5 and keeps ...dxc4 ready."
+            },
+            {
+              "uci": "f3d2",
+              "san": "Nd2",
+              "fenAfter": "r1bq1rk1/pp1n1ppp/2pbpn2/3p4/2PP4/2N3P1/PP1NPPBP/R1BQ1RK1 b - - 7 8",
+              "actor": "player",
+              "note": "Open the g2 diagonal and prepare the central e4 break!"
+            }
+          ],
+          "idea": "When Black posts the bishop aggressively on d6 in the Closed Catalan, play O-O, Nc3, and Nd2 to open the g2 diagonal and hit d6/e4."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "catalan-opening-8702e0ec",
+          "title": "Line vs Bb4+ / Bxd2+",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4+",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black checks on b4 before committing ...d5 (Bogo-Catalan)."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Block cleanly with the bishop to keep your queenside pawns intact.",
+              "mistakeNotes": {
+                "b1c3": "4. Nc3 allows Black to double your c-pawns with ...Bxc3+ and steer away from pure Catalan structure; block with 4. Bd2!"
+              }
+            },
+            {
+              "uci": "b4d2",
+              "san": "Bxd2+",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/6P1/PP1bPP1P/RN1QKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black exchanges dark-squared bishops."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nxd2",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/6P1/PP1NPP1P/R2QKBNR b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d1d2"
+              ],
+              "note": "Recapture with the knight so it can leap to e4 or c4 and support e4 later."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pppp1ppp/4pn2/8/2PP4/6P1/PP1NPP1P/R2QKBNR w KQ - 1 6",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbq1rk1/pppp1ppp/4pn2/8/2PP4/6P1/PP1NPPBP/R2QK1NR b KQ - 2 6",
+              "actor": "player",
+              "note": "Place the bishop on g2 to dominate the long diagonal."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp1p1ppp/2p1pn2/8/2PP4/6P1/PP1NPPBP/R2QK1NR w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black prepares ...d5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Ngf3",
+              "fenAfter": "rnbq1rk1/pp1p1ppp/2p1pn2/8/2PP4/5NP1/PP1NPPBP/R2QK2R b KQ - 1 7",
+              "actor": "player",
+              "note": "Develop smoothly and prepare O-O."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP1NPPBP/R2QK2R w KQ - 0 8",
+              "actor": "opponent",
+              "note": "Black claims central space."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP1NPPBP/R2Q1RK1 b - - 1 8",
+              "actor": "player",
+              "note": "Castle kingside with easy play for e4 or Qc2."
+            }
+          ],
+          "idea": "Bogo-Catalan (3...Bb4+ 4. Bd2 Bxd2+): recapture cleanly with 5. Nxd2, place the bishop on g2, and prepare e4 or Ne5.",
+          "checkpoint": {
+            "question": "Against 3...Bb4+ in the Catalan, why does White block with 4. Bd2 instead of 4. Nc3?",
+            "options": [
+              {
+                "label": "To avoid doubled c-pawns and keep the queenside structure completely clean",
+                "correct": true,
+                "feedback": "Correct! Blocking with Bd2 forces Black to either trade dark-squared bishops or lose a tempo retreating."
+              },
+              {
+                "label": "Because 4. Nc3 hangs the d4 pawn immediately",
+                "correct": false,
+                "feedback": "d4 is safe after Nc3, but Bd2 avoids structural damage on the c-file."
+              }
+            ]
+          }
+        },
+        {
+          "id": "catalan-opening-a8f85b88",
+          "title": "Line vs Bb4+ / Qe7",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4+",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black checks on b4 before committing ...d5 (Bogo-Catalan)."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Block cleanly with the bishop to keep your queenside pawns intact.",
+              "mistakeNotes": {
+                "b1c3": "4. Nc3 allows Black to double your c-pawns with ...Bxc3+ and steer away from pure Catalan structure; block with 4. Bd2!"
+              }
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "rnb1k2r/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black defends b4 with the queen (Nimzowitsch-style)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnb1k2r/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR b KQkq - 4 5",
+              "actor": "player",
+              "note": "Ignore the b4 tension and complete your Catalan fianchetto!"
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnb2rk1/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR w KQ - 5 6",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb2rk1/ppppqppp/4pn2/8/1bPP4/5NP1/PP1BPPBP/RN1QK2R b KQ - 6 6",
+              "actor": "player",
+              "note": "Develop naturally and prepare O-O."
+            },
+            {
+              "uci": "b4d2",
+              "san": "Bxd2+",
+              "fenAfter": "rnb2rk1/ppppqppp/4pn2/8/2PP4/5NP1/PP1bPPBP/RN1QK2R w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black trades off the dark-squared bishops."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qxd2",
+              "fenAfter": "rnb2rk1/ppppqppp/4pn2/8/2PP4/5NP1/PP1QPPBP/RN2K2R b KQ - 0 7",
+              "actor": "player",
+              "note": "Recapture with the queen so Nc3 stays free and rooks connect quickly!"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnb2rk1/ppp1qppp/3ppn2/8/2PP4/5NP1/PP1QPPBP/RN2K2R w KQ - 0 8",
+              "actor": "opponent",
+              "note": "Black aims for ...e5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb2rk1/ppp1qppp/3ppn2/8/2PP4/2N2NP1/PP1QPPBP/R3K2R b KQ - 1 8",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Control e4 and d5 firmly before castling."
+            }
+          ],
+          "idea": "When Black plays 4...Qe7 against Bd2, complete Bg2 and Nf3; after ...Bxd2+, recapture 7. Qxd2 so your queen supports Nc3 and rook lifts."
+        },
+        {
+          "id": "catalan-opening-8a3b573e",
+          "title": "Line vs c5 / b5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/4pn2/2p5/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black counters immediately with a Benoni-style strike."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Gain central space at once and force Black into a cramped Benoni structure where your g2 bishop shines.",
+              "mistakeNotes": {
+                "d4c5": "4. dxc5? gives up central control for nothing and lets Black develop effortlessly with 4...Bxc5; push past with 4. d5!"
+              }
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "rnbqkb1r/p2p1ppp/4pn2/1ppP4/2P5/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black gambits a pawn on the queenside to distract your center."
+            },
+            {
+              "uci": "d5e6",
+              "san": "dxe6",
+              "fenAfter": "rnbqkb1r/p2p1ppp/4Pn2/1pp5/2P5/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Take on e6 right away to break up Black's pawns and expose the long h1-a8 diagonal!"
+            },
+            {
+              "uci": "f7e6",
+              "san": "fxe6",
+              "fenAfter": "rnbqkb1r/p2p2pp/4pn2/1pp5/2P5/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center to build a pawn mass."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/p2p2pp/4pn2/1pp5/2P5/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 6",
+              "actor": "player",
+              "note": "Activate your g2 bishop immediately down the weakened diagonal!"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/p5pp/4pn2/1ppp4/2P5/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black occupies the center."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/p5pp/4pn2/1ppP4/8/6P1/PP2PPBP/RNBQK1NR b KQkq - 0 7",
+              "actor": "player",
+              "note": "Open lines against Black's loose queenside and isolated e6/d5 structure."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/p5pp/5n2/1ppp4/8/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black recaptures centrally."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/p5pp/5n2/1ppp4/8/2N3P1/PP2PPBP/R1BQK1NR b KQkq - 1 8",
+              "actor": "player",
+              "note": "Attack d5 immediately with tempo; Black's queenside pawns are overextended."
+            }
+          ],
+          "idea": "Punish Black's sharp 4...b5?! Benko-style gambit after 3...c5 4. d5 by taking 5. dxe6, putting Bg2 on the diagonal, trading cxd5, and developing Nc3."
+        },
+        {
+          "id": "catalan-opening-98d71141",
+          "title": "Bogo-Indian Defense: Retreat Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4+",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black checks on b4 before committing ...d5 (Bogo-Catalan)."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Block cleanly with the bishop to keep your queenside pawns intact.",
+              "mistakeNotes": {
+                "b1c3": "4. Nc3 allows Black to double your c-pawns with ...Bxc3+ and steer away from pure Catalan structure; block with 4. Bd2!"
+              }
+            },
+            {
+              "uci": "b4e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppppbppp/4pn2/8/2PP4/6P1/PP1BPP1P/RN1QKBNR w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black drops back to e7 (Retreat Variation)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/ppppbppp/4pn2/8/2PP4/6P1/PP1BPPBP/RN1QK1NR b KQkq - 4 5",
+              "actor": "player",
+              "note": "Complete the fianchetto along the long diagonal."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/6P1/PP1BPPBP/RN1QK1NR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black claims d5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1QK2R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop smoothly and prepare O-O."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1QK2R w KQ - 2 7",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1Q1RK1 b - - 3 7",
+              "actor": "player",
+              "note": "Castle kingside."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1Q1RK1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black reinforces d5."
+            },
+            {
+              "uci": "d1c2",
+              "san": "Qc2",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PPQBPPBP/RN3RK1 b - - 1 8",
+              "actor": "player",
+              "note": "Centralize the queen to support e4 and connect rooks cleanly."
+            }
+          ],
+          "idea": "If Black retreats 4...Be7 after 3...Bb4+ 4. Bd2, complete your Catalan fianchetto smoothly with Bg2, Nf3, O-O, and Qc2."
+        },
+        {
+          "id": "catalan-opening-e84e5dbd",
+          "title": "Line vs Bb4+ / Qe7",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4+",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black checks on b4 before committing ...d5 (Bogo-Catalan)."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq - 2 4",
+              "actor": "player",
+              "note": "Block cleanly with the bishop to keep your queenside pawns intact.",
+              "mistakeNotes": {
+                "b1c3": "4. Nc3 allows Black to double your c-pawns with ...Bxc3+ and steer away from pure Catalan structure; block with 4. Bd2!"
+              }
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "rnb1k2r/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black defends b4 with the queen (Nimzowitsch-style)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnb1k2r/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR b KQkq - 4 5",
+              "actor": "player",
+              "note": "Ignore the b4 tension and complete your Catalan fianchetto!"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1b1k2r/ppppqppp/2n1pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR w KQkq - 5 6",
+              "actor": "opponent",
+              "note": "Black develops and pressures d4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1b1k2r/ppppqppp/2n1pn2/8/1bPP4/5NP1/PP1BPPBP/RN1QK2R b KQkq - 6 6",
+              "actor": "player",
+              "note": "Develop and guard e5/d4."
+            },
+            {
+              "uci": "b4d2",
+              "san": "Bxd2+",
+              "fenAfter": "r1b1k2r/ppppqppp/2n1pn2/8/2PP4/5NP1/PP1bPPBP/RN1QK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black exchanges bishops."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbxd2",
+              "fenAfter": "r1b1k2r/ppppqppp/2n1pn2/8/2PP4/5NP1/PP1NPPBP/R2QK2R b KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "d1d2"
+              ],
+              "note": "Recapture with the knight to keep d4 well-defended and c4/e4 flexible."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1b1k2r/ppp1qppp/2nppn2/8/2PP4/5NP1/PP1NPPBP/R2QK2R w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black prepares ...e5."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1b1k2r/ppp1qppp/2nppn2/8/2PP4/5NP1/PP1NPPBP/R2Q1RK1 b kq - 1 8",
+              "actor": "player",
+              "note": "Castle kingside cleanly and prepare e4 or Qc2."
+            }
+          ],
+          "idea": "Against 4...Qe7 5. Bg2 Nc6 6. Nf3 Bxd2+, recapture 7. Nbxd2 so your queen keeps guarding d4 and you castle calmly."
+        },
+        {
+          "id": "catalan-opening-9b4519c6",
+          "title": "Catalan Opening: Tarrasch Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black immediately challenges your center (Tarrasch Catalan)."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Develop and keep cxd5 or O-O flexible."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black increases pressure on d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Castle early while inviting Black to release central tension."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/3p4/2Pp4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black clarifies the center."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/3p4/2PN4/6P1/PP2PPBP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Recapture centrally with the knight, opening the long diagonal for Bg2!"
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pp3ppp/2n1pn2/2bp4/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 1 8",
+              "actor": "opponent",
+              "note": "Black develops actively to attack d4."
+            },
+            {
+              "uci": "d4b3",
+              "san": "Nb3",
+              "fenAfter": "r1bqk2r/pp3ppp/2n1pn2/2bp4/2P5/1N4P1/PP2PPBP/RNBQ1RK1 b kq - 2 8",
+              "actor": "player",
+              "note": "Sidestep with tempo against the c5 bishop while keeping Bg2 unobstructed!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "catalan-opening-b997c5dc",
+          "title": "Catalan Opening: Open Defense, Classical Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black develops calmly before deciding on ...dxc4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 3 5",
+              "actor": "player",
+              "note": "Develop and guard d4 while preparing O-O."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 4 6",
+              "actor": "opponent",
+              "note": "Black castles before taking on c4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 5 6",
+              "actor": "player",
+              "note": "Castle kingside."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 0 7",
+              "actor": "opponent",
+              "note": "Black accepts the c4 pawn (Open Catalan)."
+            },
+            {
+              "uci": "d1c2",
+              "san": "Qc2",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 b - - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f3e5"
+              ],
+              "note": "Eye both c4 and e4 while keeping the g2 diagonal wide open.",
+              "mistakeNotes": {
+                "d1a4": "7. Qa4+?! lets Black block comfortably with ...Bd7 or ...Nc6 and chase your queen later; play 7. Qc2 (or 7. Ne5)!"
+              }
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "rnbq1rk1/p1p1bppp/4pn2/1p6/2pP4/5NP1/PPQ1PPBP/RNB2RK1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black clings to c4 aggressively."
+            },
+            {
+              "uci": "a2a4",
+              "san": "a4",
+              "fenAfter": "rnbq1rk1/p1p1bppp/4pn2/1p6/P1pP4/5NP1/1PQ1PPBP/RNB2RK1 b - - 0 8",
+              "actor": "player",
+              "note": "Immediately undermine b5 and exploit the pinned a8 rook along the h1-a8 diagonal!",
+              "mistakeNotes": {
+                "b2b3": "8. b3? is too slow and lets Black keep the queenside locked if ...Bb7 follows; undermine b5 immediately with 8. a4!"
+              }
+            }
+          ],
+          "idea": "When Black clings to c4 with 7...b5 in the Open Catalan, immediately strike the queenside chain with 8. a4 to exploit the unprotected a8 rook!"
+        },
+        {
+          "id": "catalan-opening-de57d98d",
+          "title": "Catalan Opening: Closed",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black anchors d5 solidly (Closed Catalan)."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and prepare O-O."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black prepares kingside castling."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbqk2r/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 3 6",
+              "actor": "player",
+              "note": "Castle kingside safely before developing the queenside."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 4 7",
+              "actor": "opponent",
+              "note": "Black castles too."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 5 7",
+              "actor": "player",
+              "altValidUcis": [
+                "d1c2"
+              ],
+              "note": "Increase pressure on d5 while preparing Nd2 and e4 (or Ne5 if Black takes ...dxc4)."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/8/2pP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black finally captures c4, opening the long diagonal."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p1pn2/4N3/2pP4/2N3P1/PP2PPBP/R1BQ1RK1 b - - 1 8",
+              "actor": "player",
+              "note": "Unleash the g2 bishop onto c6 and prepare to win c4 back with tempo!"
+            }
+          ],
+          "idea": "If Black takes 7...dxc4 in the Closed Catalan after Nc3, jump straight to 8. Ne5! to open the g2 bishop onto c6 and regain the pawn with tempo."
+        },
+        {
+          "id": "catalan-opening-f04a6792",
+          "title": "Catalan Opening: Open Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4+",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black checks to trade off a pair of pieces or disrupt your queenside."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/6P1/PP1BPPBP/RN1QK1NR b KQkq - 3 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b1d2"
+              ],
+              "note": "Block the check cleanly without letting Black double your c-pawns."
+            },
+            {
+              "uci": "b4d2",
+              "san": "Bxd2+",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP1bPPBP/RN1QK1NR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades off the dark-squared bishops."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nxd2",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP1NPPBP/R2QK1NR b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture with the knight so your queen stays free and c3 remains solid!"
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp2ppp/4pn2/3p4/2PP4/6P1/PP1NPPBP/R2QK1NR w KQ - 1 7",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Ngf3",
+              "fenAfter": "rnbq1rk1/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP1NPPBP/R2QK2R b KQ - 2 7",
+              "actor": "player",
+              "note": "Develop cleanly and keep central tension."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p2ppp/1p2pn2/3p4/2PP4/5NP1/PP1NPPBP/R2QK2R w KQ - 0 8",
+              "actor": "opponent",
+              "note": "Black prepares ...Bb7 to oppose your g2 bishop."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/p1p2ppp/1p2pn2/3p4/2PP4/5NP1/PP1NPPBP/R2Q1RK1 b - - 1 8",
+              "actor": "player",
+              "note": "Castle kingside and prepare cxd5 + e4 or Rc1."
+            }
+          ],
+          "idea": "Against 4...Bb4+ after 4. Bg2, block with 5. Bd2, recapture Nxd2, and smoothly complete Ngf3 and O-O."
+        },
+        {
+          "id": "catalan-opening-a12cb582",
+          "title": "Catalan Opening: Tarrasch Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black immediately challenges your center (Tarrasch Catalan)."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Develop and keep cxd5 or O-O flexible."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black increases pressure on d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Castle early while inviting Black to release central tension."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2p5/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black grabs the c4 pawn."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2p1N3/2pP4/6P1/PP2PPBP/RNBQ1RK1 b kq - 1 7",
+              "actor": "player",
+              "note": "Jump straight to e5! Your g2 bishop pins c6 and creates immediate pressure.",
+              "mistakeNotes": {
+                "b1c3": "7. Nc3 gives Black time to consolidate with ...cxd4 or ...Qb6; leap into 7. Ne5! at once to exploit the pin on c6!"
+              }
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkb1r/pp3ppp/4pn2/2p1n3/2pP4/6P1/PP2PPBP/RNBQ1RK1 w kq - 0 8",
+              "actor": "opponent",
+              "note": "Black trades off your active knight."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkb1r/pp3ppp/4pn2/2p1P3/2p5/6P1/PP2PPBP/RNBQ1RK1 b kq - 0 8",
+              "actor": "player",
+              "note": "Recapture with tempo against f6 and seize open d-file endgame chances!"
+            }
+          ],
+          "idea": "Tarrasch Catalan vs ...dxc4: jump 7. Ne5! right away, and after ...Nxe5 recapture dxe5 to win huge space and open the d-file."
+        },
+        {
+          "id": "catalan-opening-b408b85b",
+          "title": "Catalan Opening: Tarrasch Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file and prepare c4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight for control of d5 from the flank."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black prepares ...d5 or ...Bb4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center (Main Catalan)."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+              "actor": "player",
+              "note": "Complete the fianchetto onto g2, aiming directly at d5 and b7."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black immediately challenges your center (Tarrasch Catalan)."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Develop and keep cxd5 or O-O flexible."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black increases pressure on d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c4d5"
+              ],
+              "note": "Castle early while inviting Black to release central tension."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/3p4/2Pp4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black clarifies the center."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/3p4/2PN4/6P1/PP2PPBP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Recapture centrally with the knight, opening the long diagonal for Bg2!"
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkb1r/pp3ppp/4pn2/3p4/2Pn4/6P1/PP2PPBP/RNBQ1RK1 w kq - 0 8",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkb1r/pp3ppp/4pn2/3p4/2PQ4/6P1/PP2PPBP/RNB2RK1 b kq - 0 8",
+              "actor": "player",
+              "note": "Centralize the queen cleanly, dominating the d-file and hitting a7!"
+            }
+          ],
+          "idea": "Tarrasch Catalan vs ...cxd4: recapture centrally with Nxd4 and Qxd4, dominating the open board with your g2 bishop."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "White's plan: pair Queen's Gambit central control (d4 + c4) with a kingside fianchetto (g3 + Bg2) to exert relentless long-term pressure along the h1-a8 diagonal.",
+    "Black's plan: either hold the center solidly (Closed Catalan ...d5 + ...c6 + ...Be7), take on c4 and challenge queenside play (Open Catalan ...dxc4), or counterattack early with ...c5 or ...Bb4+.",
+    "Handling deviations: against 3...c5 (Benoni-Catalan), push 4. d5 immediately and play cxd5 + Nc3 + Bg2; against 3...Bb4+ (Bogo-Catalan), block cleanly with 4. Bd2 instead of Nc3 to keep your c-pawns intact."
+  ]
+}

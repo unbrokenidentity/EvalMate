@@ -1,0 +1,2973 @@
+{
+  "id": "italian-game",
+  "title": "Italian Game",
+  "eco": "C50",
+  "side": "w",
+  "category": "1.e4",
+  "description": "Rapid development targeting f7 and fighting for the center with c3 and d4.",
+  "previewFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "previewLastMove": {
+    "from": "f1",
+    "to": "c4"
+  },
+  "linesCount": 25,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "italian-game-390b2427",
+          "title": "Italian Game: Giuoco Piano, Greco's Attack",
+          "frequencyPct": 8,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops the knight and attacks your e4 pawn."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Strike in the center immediately, attacking the c5 bishop and opening lines."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e4e5"
+              ],
+              "note": "Recapture with the pawn to form a classical e4-d4 pawn center with tempo."
+            },
+            {
+              "uci": "c5b4",
+              "san": "Bb4+",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black gives check to disrupt your center before retreating."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R b KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "c1d2"
+              ],
+              "note": "Gambit the e4 pawn to gain rapid development and central control (Greco's Attack)."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Nxe4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP3PPP/R1BQK2R w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black accepts the e4 pawn, walking into a sharp attack."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 8",
+              "actor": "player",
+              "note": "Tuck the king to safety and unleash the rook onto the open e-file against Black's uncastled king."
+            }
+          ],
+          "idea": "Greco's Attack: sacrifice a pawn with Nc3 to speed up castling and launch a fierce attack down the e-file after 8. O-O."
+        },
+        {
+          "id": "italian-game-4478d422",
+          "title": "Italian Game: Giuoco Piano, Greco's Attack",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops the knight and attacks your e4 pawn."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Strike in the center immediately, attacking the c5 bishop and opening lines."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e4e5"
+              ],
+              "note": "Recapture with the pawn to form a classical e4-d4 pawn center with tempo."
+            },
+            {
+              "uci": "c5b4",
+              "san": "Bb4+",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black gives check to disrupt your center before retreating."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R b KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "c1d2"
+              ],
+              "note": "Gambit the e4 pawn to gain rapid development and central control (Greco's Attack)."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R w KQ - 3 8",
+              "actor": "opponent",
+              "note": "Black castles instead of taking e4, fearing White's attack."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/4P3/1bBP4/2N2N2/PP3PPP/R1BQK2R b KQ - 0 8",
+              "actor": "player",
+              "note": "Drive the f6 knight away with tempo and seize kingside attacking chances."
+            }
+          ],
+          "idea": "When Black castles on move 7 instead of taking on e4, push e5 immediately to seize space and kick the f6 knight."
+        },
+        {
+          "id": "italian-game-b0b2d449",
+          "title": "Italian Game: Classical Variation, La Bourdonnais Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black supports e5 solidly to prepare ...Bb6 and ...Bg4."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Claim the full center right away since e4 is safe."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black relieves tension in the center."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture to establish a commanding two-pawn center."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/1bnp4/8/2BPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black steps back to avoid checks and maintain pressure on d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/ppp2ppp/1bnp4/8/2BPP3/5N2/PP3PPP/RNBQ1RK1 b kq - 2 7",
+              "actor": "player",
+              "note": "Castle early and prepare Nc3 and Be3 to reinforce d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qk1nr/ppp2ppp/1bnp4/8/2BPP1b1/5N2/PP3PPP/RNBQ1RK1 w kq - 3 8",
+              "actor": "opponent",
+              "note": "Black pins the f3 knight to intensify pressure on d4."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "r2qk1nr/ppp2ppp/1bnp4/8/2BPP1b1/4BN2/PP3PPP/RN1Q1RK1 b kq - 4 8",
+              "actor": "player",
+              "note": "Overprotect d4 solidly so the pin on f3 causes no harm."
+            }
+          ],
+          "idea": "Against ...d6 and ...Bb6, build a full pawn center with d4, castle, and neutralize ...Bg4 with Be3."
+        },
+        {
+          "id": "italian-game-3b1ac0d1",
+          "title": "Italian Game: Classical Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black supports e5 solidly to prepare ...Bb6 and ...Bg4."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Claim the full center right away since e4 is safe."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black relieves tension in the center."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture to establish a commanding two-pawn center."
+            },
+            {
+              "uci": "c5b4",
+              "san": "Bb4+",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black throws in a check to slow down White's central coordination."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R b KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "c1d2"
+              ],
+              "note": "Block the check actively, defending e4 and keeping central control."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qk1nr/ppp2ppp/2np4/8/1bBPP1b1/2N2N2/PP3PPP/R1BQK2R w KQkq - 3 8",
+              "actor": "opponent",
+              "note": "Black pins the f3 knight to threaten d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qk1nr/ppp2ppp/2np4/8/1bBPP1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 4 8",
+              "actor": "player",
+              "note": "Castle out of trouble and prepare Be3 or Qb3."
+            }
+          ],
+          "idea": "Meet 6...Bb4+ 7. Nc3 Bg4 by castling kingside, ready to strike with d5 or Qa4+."
+        },
+        {
+          "id": "italian-game-09892cf1",
+          "title": "Italian Game: Anti-Fried Liver Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black spends a tempo stopping Ng5, giving you a free hand to strike in the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center right away since Black wasted a move with ...h6."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black captures in the center."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BNP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Recapture centrally with the knight, gaining space and open lines."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b5/2BNP3/8/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black develops the bishop to pressure d4, overlooking a tactical flaw."
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2N4p/2b5/2B1P3/8/PPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Remove the defender of the c5 bishop so f7 becomes vulnerable."
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqk1nr/p1pp1pp1/2p4p/2b5/2B1P3/8/PPP2PPP/RNBQK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures, leaving c5 undefended after Bxf7+."
+            },
+            {
+              "uci": "c4f7",
+              "san": "Bxf7+",
+              "fenAfter": "r1bqk1nr/p1pp1Bp1/2p4p/2b5/4P3/8/PPP2PPP/RNBQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Deflect Black's king onto f7 so Qh5+ forks the king and the c5 bishop!"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "r1bq2nr/p1pp1kp1/2p4p/2b5/4P3/8/PPP2PPP/RNBQK2R w KQ - 0 8",
+              "actor": "opponent",
+              "note": "Black takes the bishop, walking straight into the queen fork."
+            },
+            {
+              "uci": "d1h5",
+              "san": "Qh5+",
+              "fenAfter": "r1bq2nr/p1pp1kp1/2p4p/2b4Q/4P3/8/PPP2PPP/RNB1K2R b KQ - 1 8",
+              "actor": "player",
+              "note": "Check the king and win back the c5 bishop with an extra pawn and safer king!"
+            }
+          ],
+          "idea": "Punish 3...h6 and 5...Bc5? cleanly: trade on c6 and unleash the tactical 7. Bxf7+ Kxf7 8. Qh5+ double attack."
+        },
+        {
+          "id": "italian-game-03050366",
+          "title": "Italian Game: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black supports e5 solidly to prepare ...Bb6 and ...Bg4."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Claim the full center right away since e4 is safe."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black relieves tension in the center."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture to establish a commanding two-pawn center."
+            },
+            {
+              "uci": "c5b4",
+              "san": "Bb4+",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black throws in a check to slow down White's central coordination."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R b KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "c1d2"
+              ],
+              "note": "Block the check actively, defending e4 and keeping central control."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R w KQkq - 3 8",
+              "actor": "opponent",
+              "note": "Black develops and attacks e4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/8/1bBPP3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 4 8",
+              "actor": "player",
+              "note": "Castle cleanly; Black's pieces are still uncoordinated while your center is strong."
+            }
+          ],
+          "idea": "Against 7...Nf6 in the Classical ...d6 line, castle quickly and prepare Bg5 or Re1."
+        },
+        {
+          "id": "italian-game-04fb5a99",
+          "title": "Italian Game: Anti-Fried Liver Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black spends a tempo stopping Ng5, giving you a free hand to strike in the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center right away since Black wasted a move with ...h6."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black captures in the center."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BNP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Recapture centrally with the knight, gaining space and open lines."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/7p/8/2BnP3/8/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades knights to avoid tactical pressure on c6 and f7."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/7p/8/2BQP3/8/PPP2PPP/RNB1K2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Centralize the queen safely with tempo and control key squares."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2pp1/3p3p/8/2BQP3/8/PPP2PPP/RNB1K2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black opens lines for the c8 bishop and covers e5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/ppp2pp1/3p3p/8/2BQP3/2N5/PPP2PPP/R1B1K2R b KQkq - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Develop naturally and prepare Be3 or O-O."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp2pp1/3p1n1p/8/2BQP3/2N5/PPP2PPP/R1B1K2R w KQkq - 2 8",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/ppp2pp1/3p1n1p/8/2BQP3/2N5/PPP2PPP/R1B2RK1 b kq - 3 8",
+              "actor": "player",
+              "note": "Castle kingside with a comfortable space and development advantage."
+            }
+          ],
+          "idea": "After 3...h6 4. d4 exd4 Nxd4 Nxd4 Qxd4, centralize the queen, develop Nc3, and castle kingside with a big lead in space."
+        },
+        {
+          "id": "italian-game-434b66b8",
+          "title": "Italian Game: Classical Variation, Greco Gambit, Traditional Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops the knight and attacks your e4 pawn."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Strike in the center immediately, attacking the c5 bishop and opening lines."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e4e5"
+              ],
+              "note": "Recapture with the pawn to form a classical e4-d4 pawn center with tempo."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn2n2/8/2BPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black retreats the bishop safely while keeping pressure on d4."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn2n2/4P3/2BP4/5N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Strike forward with tempo against the f6 knight before Black can stabilize."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Ne4",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn5/4P3/2BPn3/5N2/PP3PPP/RNBQK2R w KQkq - 1 8",
+              "actor": "opponent",
+              "note": "Black hops into e4 to counterattack c3."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn5/4P3/2BPn3/5N2/PP3PPP/RNBQ1RK1 b kq - 2 8",
+              "actor": "player",
+              "note": "Castle and prepare Re1 or Bd5 to punish Black's exposed knight."
+            }
+          ],
+          "idea": "Meet 6...Bb6 in the Greco line by pushing e5 to drive the knight and castling into a strong initiative."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "italian-game-00064a03",
+          "title": "Italian Game: Classical Variation, Greco Gambit, Traditional Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops the knight and attacks your e4 pawn."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Strike in the center immediately, attacking the c5 bishop and opening lines."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black captures to avoid losing central space."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e4e5"
+              ],
+              "note": "Recapture with the pawn to form a classical e4-d4 pawn center with tempo."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn2n2/8/2BPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black retreats the bishop safely while keeping pressure on d4."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn2n2/4P3/2BP4/5N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Strike forward with tempo against the f6 knight before Black can stabilize."
+            },
+            {
+              "uci": "f6g4",
+              "san": "Ng4",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn5/4P3/2BP2n1/5N2/PP3PPP/RNBQK2R w KQkq - 1 8",
+              "actor": "opponent",
+              "note": "Black retreats toward the kingside, eyeing f2."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn5/4P3/2BP2n1/5N1P/PP3PP1/RNBQK2R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Kick the knight back immediately and guard g4."
+            }
+          ],
+          "idea": "When Black jumps 7...Ng4 after e5, defend f2 and kick the knight back cleanly with h3."
+        },
+        {
+          "id": "italian-game-c79c9d0a",
+          "title": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppppbppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black chooses a quiet Hungarian-style setup."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/ppppbppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 2 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c2c3"
+              ],
+              "note": "Castle kingside right away to prepare c3 and Re1."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/ppppbppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 3 6",
+              "actor": "opponent",
+              "note": "Black castles too."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bq1rk1/ppppbppp/2n2n2/4p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b - - 0 6",
+              "actor": "player",
+              "note": "Create a retreat for the c4 bishop and prepare d4 or b4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bq1rk1/ppp1bppp/2n2n2/3pp3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 0 7",
+              "actor": "opponent",
+              "note": "Black challenges the center directly."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bq1rk1/ppp1bppp/2n2n2/3Pp3/2B5/2PP1N2/PP3PPP/RNBQ1RK1 b - - 0 7",
+              "actor": "player",
+              "note": "Open the e-file so your rook can target e5."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "r1bq1rk1/ppp1bppp/2n5/3np3/2B5/2PP1N2/PP3PPP/RNBQ1RK1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black recaptures centrally with the knight."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bq1rk1/ppp1bppp/2n5/3np3/2B5/2PP1N2/PP3PPP/RNBQR1K1 b - - 1 8",
+              "actor": "player",
+              "note": "Put pressure on Black's e5 pawn along the half-open e-file."
+            }
+          ],
+          "idea": "Modern Giuoco Pianissimo vs ...Be7: castle early, prepare c3, trade on d5, and seize the e-file with Re1."
+        },
+        {
+          "id": "italian-game-dfa9984b",
+          "title": "Italian Game: Classical Variation, La Bourdonnais Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black supports e5 solidly to prepare ...Bb6 and ...Bg4."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Claim the full center right away since e4 is safe."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black relieves tension in the center."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture to establish a commanding two-pawn center."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/1bnp4/8/2BPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black steps back to avoid checks and maintain pressure on d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/ppp2ppp/1bnp4/8/2BPP3/5N2/PP3PPP/RNBQ1RK1 b kq - 2 7",
+              "actor": "player",
+              "note": "Castle early and prepare Nc3 and Be3 to reinforce d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/ppp2ppp/1bnp1n2/8/2BPP3/5N2/PP3PPP/RNBQ1RK1 w kq - 3 8",
+              "actor": "opponent",
+              "note": "Black develops the knight and attacks e4."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk2r/ppp2ppp/1bnp1n2/8/2BPP3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 4 8",
+              "actor": "player",
+              "note": "Develop the knight naturally to support e4 and d5."
+            }
+          ],
+          "idea": "Against ...d6 and ...Bb6, castle early and reinforce e4 with Nc3."
+        },
+        {
+          "id": "italian-game-af58fe06",
+          "title": "Italian Game: Classical Variation, Giuoco Pianissimo",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5, aiming at f2."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Support d4 and give the c4 bishop an escape square on b3."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black reinforces e5 and opens the c8 bishop."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Castle kingside and prepare Nbd2 and Re1."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 2 7",
+              "actor": "opponent",
+              "note": "Black pins your f3 knight."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbd2",
+              "fenAfter": "r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP1N1PPP/R1BQ1RK1 b kq - 3 7",
+              "actor": "player",
+              "note": "Develop the knight to support f3 and route it via f1 to g3!"
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP1N1PPP/R1BQ1RK1 w - - 4 8",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP1N1PPP/R1BQR1K1 b - - 5 8",
+              "actor": "player",
+              "altValidUcis": [
+                "h2h3"
+              ],
+              "note": "Free f1 for the d2 knight maneuver (Nd2-f1-g3) and fortify e4."
+            }
+          ],
+          "idea": "Classic Giuoco Pianissimo: build slowly with d3, c3, O-O, Nbd2, and Re1 before opening the center."
+        },
+        {
+          "id": "italian-game-813c8bf9",
+          "title": "Italian Game: Classical Variation, Giuoco Pianissimo",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5, aiming at f2."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Support d4 and give the c4 bishop an escape square on b3."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqk2r/pppp1pp1/2n2n1p/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black stops Bg5 pins early."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/pppp1pp1/2n2n1p/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Castle kingside and continue the standard Pianissimo plan."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppp1pp1/2n2n1p/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbd2",
+              "fenAfter": "r1bq1rk1/pppp1pp1/2n2n1p/2b1p3/2B1P3/2PP1N2/PP1N1PPP/R1BQ1RK1 b - - 3 7",
+              "actor": "player",
+              "note": "Begin the standard knight transfer Nd2-f1-g3."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P3/2PP1N2/PP1N1PPP/R1BQ1RK1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black completes pawn support for e5."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P3/2PP1N2/PP1N1PPP/R1BQR1K1 b - - 1 8",
+              "actor": "player",
+              "note": "Make room for the d2 knight to maneuver to f1 and g3."
+            }
+          ],
+          "idea": "Against Black's ...h6 prophylaxis in the Pianissimo, keep your calm setup with Nbd2 and Re1."
+        },
+        {
+          "id": "italian-game-6c351fca",
+          "title": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n2n2/3pp3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black counterstrikes in the center immediately."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n2n2/3Pp3/2B5/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Take the central pawn before Black reinforces it."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures centrally with the knight."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Castle quickly and put pressure on the e5 pawn next."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n5/3np3/2B3b1/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 2 7",
+              "actor": "opponent",
+              "note": "Black pins the f3 knight."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n5/3np3/2B3b1/3P1N1P/PPP2PP1/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f1e1"
+              ],
+              "note": "Force the bishop to declare its intentions."
+            },
+            {
+              "uci": "g4h5",
+              "san": "Bh5",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n5/3np2b/2B5/3P1N1P/PPP2PP1/RNBQ1RK1 w kq - 1 8",
+              "actor": "opponent",
+              "note": "Black maintains the pin along the h5-d1 diagonal."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n5/3np2b/2B5/3P1N1P/PPP2PP1/RNBQR1K1 b kq - 2 8",
+              "actor": "player",
+              "note": "Seize the e-file and attack e5 immediately!"
+            }
+          ],
+          "idea": "Meet an early ...d5 in the 4. d3 Two Knights by trading on d5, castling, kicking the g4 bishop with h3, and playing Re1."
+        },
+        {
+          "id": "italian-game-bdcd32f1",
+          "title": "Italian Game: Classical Variation, Giuoco Pianissimo",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5, aiming at f2."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Support d4 and give the c4 bishop an escape square on b3."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQ - 1 6",
+              "actor": "opponent",
+              "note": "Black castles immediately."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b - - 2 6",
+              "actor": "player",
+              "note": "Castle to safety before committing in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 0 7",
+              "actor": "opponent",
+              "note": "Black reinforces e5 and opens the c8 bishop."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N1P/PP3PP1/RNBQ1RK1 b - - 0 7",
+              "actor": "player",
+              "note": "Rule out ...Bg4 pins cleanly."
+            },
+            {
+              "uci": "c8e6",
+              "san": "Be6",
+              "fenAfter": "r2q1rk1/ppp2ppp/2npbn2/2b1p3/2B1P3/2PP1N1P/PP3PP1/RNBQ1RK1 w - - 1 8",
+              "actor": "opponent",
+              "note": "Black challenges the c4 bishop directly."
+            },
+            {
+              "uci": "c4b5",
+              "san": "Bb5",
+              "fenAfter": "r2q1rk1/ppp2ppp/2npbn2/1Bb1p3/4P3/2PP1N1P/PP3PP1/RNBQ1RK1 b - - 2 8",
+              "actor": "player",
+              "note": "Keep the bishop pair tension and pin the c6 knight instead of trading on e6."
+            }
+          ],
+          "idea": "When Black develops ...Be6 after h3, avoid trading passively and leap out with Bb5 to pin c6."
+        },
+        {
+          "id": "italian-game-43ef4dbe",
+          "title": "Italian Game: Classical Variation, Giuoco Pianissimo, with h6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5, aiming at f2."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Support d4 and give the c4 bishop an escape square on b3."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqk2r/pppp1pp1/2n2n1p/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black stops Bg5 pins early."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/pppp1pp1/2n2n1p/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Castle kingside and continue the standard Pianissimo plan."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk2r/ppp2pp1/2np1n1p/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black solidifies e5."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r1bqk2r/ppp2pp1/2np1n1p/2b1p3/2B1P3/2PP1N1P/PP3PP1/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Prevent ...Bg4 pins before developing the queenside."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P3/2PP1N1P/PP3PP1/RNBQ1RK1 w - - 1 8",
+              "actor": "opponent",
+              "note": "Black castles to safety."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P3/2PP1N1P/PP3PP1/RNBQR1K1 b - - 2 8",
+              "actor": "player",
+              "note": "Bring the rook to e1, preparing Nf1-g3 or d4."
+            }
+          ],
+          "idea": "Against Black's solid ...h6 and ...d6 Pianissimo setup, play h3 to stop ...Bg4 and place the rook on e1."
+        },
+        {
+          "id": "italian-game-088137f7",
+          "title": "Italian Game: Paris Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly before developing the dark-squared bishop (Paris Defense)."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center at once against Black's passive ...d6."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black captures to avoid being cramped by d5 or dxe5."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/8/2BNP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture cleanly with active central control."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/8/2BnP3/8/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/3p4/8/2BQP3/8/PPP2PPP/RNB1K2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Centralize the queen cleanly with no immediate targets for Black."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/3p1n2/8/2BQP3/8/PPP2PPP/RNB1K2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black develops the knight toward the center."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkb1r/ppp2ppp/3p1n2/8/2BQP3/2N5/PPP2PPP/R1B1K2R b KQkq - 2 7",
+              "actor": "player",
+              "note": "Develop harmoniously and prepare Be3 and O-O-O or O-O."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppp1bppp/3p1n2/8/2BQP3/2N5/PPP2PPP/R1B1K2R w KQkq - 3 8",
+              "actor": "opponent",
+              "note": "Black prepares kingside castling."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/ppp1bppp/3p1n2/8/2BQP3/2N5/PPP2PPP/R1B2RK1 b kq - 4 8",
+              "actor": "player",
+              "note": "Castle kingside with a clear space advantage and smooth piece activity."
+            }
+          ],
+          "idea": "Against the Paris Defense (3...d6), blow open the center with d4, centralize the queen, and castle with a huge space edge."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "italian-game-7b1566ae",
+          "title": "Italian Game: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black prevents Bg5 pins before committing the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk1nr/pppp1pp1/1bn4p/8/2BPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/pppp1pp1/1bn4p/8/2BPP3/5N2/PP3PPP/RNBQ1RK1 b kq - 2 7",
+              "actor": "player"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2pp1/1bnp3p/8/2BPP3/5N2/PP3PPP/RNBQ1RK1 w kq - 0 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk1nr/ppp2pp1/1bnp3p/8/2BPP3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 8",
+              "actor": "player"
+            }
+          ],
+          "idea": "Against 4...h6, build the full pawn center with d4, castle, and develop Nc3."
+        },
+        {
+          "id": "italian-game-8e2f9ffb",
+          "title": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n2n2/3pp3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black counterstrikes in the center immediately."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n2n2/3Pp3/2B5/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Take the central pawn before Black reinforces it."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures centrally with the knight."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Castle quickly and put pressure on the e5 pawn next."
+            },
+            {
+              "uci": "c8e6",
+              "san": "Be6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1b3/3np3/2B5/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 2 7",
+              "actor": "opponent",
+              "note": "Black reinforces the d5 knight."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1b3/3np3/2B5/3P1N2/PPP2PPP/RNBQR1K1 b kq - 3 7",
+              "actor": "player",
+              "note": "Attack e5 along the open e-file and prepare d4."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "r2qk2r/ppp2ppp/2nbb3/3np3/2B5/3P1N2/PPP2PPP/RNBQR1K1 w kq - 4 8",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with the bishop."
+            },
+            {
+              "uci": "d3d4",
+              "san": "d4",
+              "fenAfter": "r2qk2r/ppp2ppp/2nbb3/3np3/2BP4/5N2/PPP2PPP/RNBQR1K1 b kq - 0 8",
+              "actor": "player",
+              "note": "Strike the center immediately while Black's king is still in the middle!"
+            }
+          ],
+          "idea": "When Black plays ...Be6 and ...Bd6 after ...d5, seize the e-file with Re1 and push d4 with tempo."
+        },
+        {
+          "id": "italian-game-0a08072a",
+          "title": "Italian Game: Classical Variation, Giuoco Pianissimo",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 immediately (Two Knights Defense)."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "f3g5"
+              ],
+              "note": "Play the solid Giuoco Pianissimo, guarding e4 and keeping the bishop safe."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5, aiming at f2."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Support d4 and give the c4 bishop an escape square on b3."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black reinforces e5 and opens the c8 bishop."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Castle kingside and prepare Nbd2 and Re1."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 2 7",
+              "actor": "opponent",
+              "note": "Black pins your f3 knight."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbd2",
+              "fenAfter": "r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP1N1PPP/R1BQ1RK1 b kq - 3 7",
+              "actor": "player",
+              "note": "Develop the knight to support f3 and route it via f1 to g3!"
+            },
+            {
+              "uci": "d8d7",
+              "san": "Qd7",
+              "fenAfter": "r3k2r/pppq1ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP1N1PPP/R1BQ1RK1 w kq - 4 8",
+              "actor": "opponent",
+              "note": "Black connects rooks and hints at kingside play."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r3k2r/pppq1ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP1N1PPP/R1BQR1K1 b kq - 5 8",
+              "actor": "player",
+              "note": "Prepare the classic Nf1-g3 maneuver while defending e4."
+            }
+          ],
+          "idea": "Continue the standard Pianissimo maneuver with Nbd2 and Re1 even when Black prepares queenside castling with ...Qd7."
+        },
+        {
+          "id": "italian-game-d8d03a7d",
+          "title": "Italian Game: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black mirrors your bishop development, entering the Giuoco Piano."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Prepare d4 with tempo against the c5 bishop to build an ideal pawn center."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black prevents Bg5 pins before committing the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "c5b4",
+              "san": "Bb4+",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk1nr/pppp1pp1/2n4p/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R b KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "c1d2"
+              ]
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2pp1/2np3p/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R w KQkq - 0 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/ppp2pp1/2np3p/8/1bBPP3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 8",
+              "actor": "player"
+            }
+          ],
+          "idea": "After 4...h6 and ...Bb4+ Nc3 d6, castle smoothly while keeping your central pawn duo."
+        },
+        {
+          "id": "italian-game-ab18cfef",
+          "title": "Italian Game: Anti-Fried Liver Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black spends a tempo stopping Ng5, giving you a free hand to strike in the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center right away since Black wasted a move with ...h6."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2pp1/2np3p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black tries to hold the center passively, inviting a tactical strike."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2pp1/2np3p/4P3/2B1P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Open the d-file to strike at Black's uncastled king."
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkbnr/ppp2pp1/3p3p/4n3/2B1P3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the knight, losing control of d5 and f7."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkbnr/ppp2pp1/3p3p/4N3/2B1P3/8/PPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Eliminate the centralized knight and open the d-file."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2pp1/7p/4p3/2B1P3/8/PPP2PPP/RNBQK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures, exposing f7 and the d8 queen."
+            },
+            {
+              "uci": "c4f7",
+              "san": "Bxf7+",
+              "fenAfter": "r1bqkbnr/ppp2Bp1/7p/4p3/4P3/8/PPP2PPP/RNBQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Sacrifice on f7 first so Black's king loses castling rights and Qxd8+ wins!"
+            },
+            {
+              "uci": "e8e7",
+              "san": "Ke7",
+              "fenAfter": "r1bq1bnr/ppp1kBp1/7p/4p3/4P3/8/PPP2PPP/RNBQK2R w KQ - 1 8",
+              "actor": "opponent",
+              "note": "Black avoids ...Kxf7 Qxd8, walking into the center anyway."
+            },
+            {
+              "uci": "d1d8",
+              "san": "Qxd8+",
+              "fenAfter": "r1bQ1bnr/ppp1kBp1/7p/4p3/4P3/8/PPP2PPP/RNB1K2R b KQ - 0 8",
+              "actor": "player",
+              "note": "Trade queens to leave Black's king stranded on e7 up a full pawn."
+            }
+          ],
+          "idea": "Punish 4...d6? in the 3...h6 line by trading on e5 and striking f7 with Bxf7+, winning Black's queen or castling rights."
+        },
+        {
+          "id": "italian-game-2796dca4",
+          "title": "Italian Game: Anti-Fried Liver Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black spends a tempo stopping Ng5, giving you a free hand to strike in the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center right away since Black wasted a move with ...h6."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black captures in the center."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BNP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Recapture centrally with the knight, gaining space and open lines."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/7p/8/2BnP3/8/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades knights to avoid tactical pressure on c6 and f7."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/7p/8/2BQP3/8/PPP2PPP/RNB1K2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Centralize the queen safely with tempo and control key squares."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2pp1/3p3p/8/2BQP3/8/PPP2PPP/RNB1K2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black opens lines for the c8 bishop and covers e5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/ppp2pp1/3p3p/8/2BQP3/2N5/PPP2PPP/R1B1K2R b KQkq - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Develop naturally and prepare Be3 or O-O."
+            },
+            {
+              "uci": "c8e6",
+              "san": "Be6",
+              "fenAfter": "r2qkbnr/ppp2pp1/3pb2p/8/2BQP3/2N5/PPP2PPP/R1B1K2R w KQkq - 2 8",
+              "actor": "opponent",
+              "note": "Black challenges your strong c4 bishop."
+            },
+            {
+              "uci": "c4e6",
+              "san": "Bxe6",
+              "fenAfter": "r2qkbnr/ppp2pp1/3pB2p/8/3QP3/2N5/PPP2PPP/R1B1K2R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Capture on e6 to give Black weak doubled e-pawns and an open f-file."
+            }
+          ],
+          "idea": "When Black tries to challenge your c4 bishop with ...Be6 after Qxd4, capture on e6 to fracture Black's pawns."
+        },
+        {
+          "id": "italian-game-5d5c1148",
+          "title": "Italian Game: Anti-Fried Liver Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black spends a tempo stopping Ng5, giving you a free hand to strike in the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center right away since Black wasted a move with ...h6."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black captures in the center."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/8/2BNP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Recapture centrally with the knight, gaining space and open lines."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/7p/8/2BnP3/8/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades knights to avoid tactical pressure on c6 and f7."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/7p/8/2BQP3/8/PPP2PPP/RNB1K2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Centralize the queen safely with tempo and control key squares."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1pp1/5n1p/8/2BQP3/8/PPP2PPP/RNB1K2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black develops the knight, walking into e5."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/pppp1pp1/5n1p/4P3/2BQ4/8/PPP2PPP/RNB1K2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Push forward to kick the f6 knight away with tempo."
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kb1r/ppppqpp1/5n1p/4P3/2BQ4/8/PPP2PPP/RNB1K2R w KQkq - 1 8",
+              "actor": "opponent",
+              "note": "Black pins the e5 pawn to your king."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1b1kb1r/ppppqpp1/5n1p/4P3/2BQ4/8/PPP2PPP/RNB2RK1 b kq - 2 8",
+              "actor": "player",
+              "note": "Unpin immediately by castling and threaten exf6 next move."
+            }
+          ],
+          "idea": "Meet 6...Nf6 against your centralized queen with 7. e5 to displace the knight and castle smoothly."
+        },
+        {
+          "id": "italian-game-a0960904",
+          "title": "Italian Game: Anti-Fried Liver Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Control the center and open diagonals for your queen and light-squared bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight toward the center and attack Black's e5 pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops naturally to defend the e5 pawn."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Place the bishop on its most active square, aiming straight at Black's vulnerable f7 pawn."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black spends a tempo stopping Ng5, giving you a free hand to strike in the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pppp1pp1/2n4p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center right away since Black wasted a move with ...h6."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2pp1/2np3p/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black tries to hold the center passively, inviting a tactical strike."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2pp1/2np3p/4P3/2B1P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Open the d-file to strike at Black's uncastled king."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/ppp2pp1/2n4p/4p3/2B1P3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the pawn, allowing a queen trade."
+            },
+            {
+              "uci": "d1d8",
+              "san": "Qxd8+",
+              "fenAfter": "r1bQkbnr/ppp2pp1/2n4p/4p3/2B1P3/5N2/PPP2PPP/RNB1K2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Force Black's king to recapture and forfeit castling rights."
+            },
+            {
+              "uci": "e8d8",
+              "san": "Kxd8",
+              "fenAfter": "r1bk1bnr/ppp2pp1/2n4p/4p3/2B1P3/5N2/PPP2PPP/RNB1K2R w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures with the king since the knight is pinned or misplaced."
+            },
+            {
+              "uci": "c4f7",
+              "san": "Bxf7",
+              "fenAfter": "r1bk1bnr/ppp2Bp1/2n4p/4p3/4P3/5N2/PPP2PPP/RNB1K2R b KQ - 0 7",
+              "actor": "player",
+              "note": "Snatch the f7 pawn cleanly with an easy winning endgame edge."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bk1b1r/ppp2Bp1/2n2n1p/4p3/4P3/5N2/PPP2PPP/RNB1K2R w KQ - 1 8",
+              "actor": "opponent",
+              "note": "Black develops and attacks e4."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bk1b1r/ppp2Bp1/2n2n1p/4p3/4P3/2N2N2/PPP2PPP/R1B1K2R b KQ - 2 8",
+              "actor": "player",
+              "note": "Develop smoothly and guard e4 up a clean pawn."
+            }
+          ],
+          "idea": "After 4...d6 5. dxe5 dxe5, trade queens on d8 to strip Black of castling rights, snatch f7, and lead in development."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Develop rapidly with Nf3 and Bc4, eyeing Black's weak f7 square.",
+    "Build a strong central pawn duo with c3 and d4 against 3...Bc5, or play patiently with d3 and Nbd2.",
+    "Watch out for central counterstrikes like ...d5 and ...Nxe4; prioritize king safety with early O-O."
+  ]
+}

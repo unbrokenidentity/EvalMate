@@ -5,6 +5,7 @@ import { HomePage } from './components/HomePage';
 import { ImportPgnWorkspace } from './components/ImportPgnWorkspace';
 import { LearnWorkspace } from './components/LearnWorkspace';
 import { MorePage } from './components/MorePage';
+import { OpeningsWorkspace } from './components/OpeningsWorkspace';
 import { PuzzleWorkspace } from './components/PuzzleWorkspace';
 import { SettingsPage } from './components/SettingsPage';
 import { SplashScreen } from './components/SplashScreen';
@@ -33,6 +34,7 @@ export function App() {
   const [isLearnLessonOpen, setIsLearnLessonOpen] = useState(false);
   const [isStudioOpen, setIsStudioOpen] = useState(false);
   const [isImportGameLoaded, setIsImportGameLoaded] = useState(false);
+  const [isOpeningTrainerOpen, setIsOpeningTrainerOpen] = useState(false);
   const { activeView, route, navDir, navigateTo, navigateToPath, goBack } =
     useHashRoute(hasActiveGameFlag);
 
@@ -42,6 +44,7 @@ export function App() {
     activeView === 'game' ||
     activeView === 'puzzles' ||
     (activeView === 'learn' && isLearnLessonOpen) ||
+    (activeView === 'openings' && isOpeningTrainerOpen) ||
     (activeView === 'studio' && isStudioOpen) ||
     (activeView === 'import' && isImportGameLoaded);
 
@@ -51,8 +54,14 @@ export function App() {
     else if (activeView === 'studio' && route.studioId) goBack('studio');
     else if (activeView === 'learn' && route.learnLevelId) {
       goBack(`learn/${route.learnCategoryId}/${route.learnLessonId}`);
+    } else if (activeView === 'openings' && route.openingCourseId === 'review') {
+      goBack('openings');
+    } else if (activeView === 'openings' && route.openingSectionId) {
+      goBack(`openings/${route.openingCourseId}`);
+    } else if (activeView === 'openings' && route.openingCourseId) {
+      goBack('openings');
     } else goBack('');
-  }, [activeView, goBack, route.learnCategoryId, route.learnLessonId, route.learnLevelId, route.studioId]);
+  }, [activeView, goBack, route.learnCategoryId, route.learnLessonId, route.learnLevelId, route.openingCourseId, route.openingSectionId, route.studioId]);
 
   const handleGameStarted = useCallback(() => {
     setHasActiveGameFlag(true);
@@ -94,11 +103,10 @@ export function App() {
         className={`lm-main ${
           isBoardLayout
             ? 'lm-main--game'
-            : activeView === 'learn' || activeView === 'import' || activeView === 'studio'
+            : activeView === 'learn' || activeView === 'openings' || activeView === 'import' || activeView === 'studio'
               ? ''
               : 'lm-main--lobby'
-        }`.trim()}
-      >
+        }`.trim()}>
         <div key={activeView} className={`lm-view lm-view--${navDir}`}>
           {activeView === 'home' ? (
             <HomePage
@@ -109,11 +117,12 @@ export function App() {
               onResumeGame={() => navigateTo('game')}
               onOpenPuzzles={() => navigateTo('puzzles')}
               onOpenLearn={() => navigateTo('learn')}
+              onOpenOpenings={() => navigateTo('openings')}
               onOpenStudio={() => navigateTo('studio')}
               onOpenMore={() => navigateTo('more')}
             />
           ) : activeView === 'more' ? (
-            <MorePage onOpenSettings={() => navigateTo('settings')} onOpenImport={() => navigateTo('import')} />
+            <MorePage onOpenSettings={() => navigateTo('settings')} onOpenImport={() => navigateTo('import')} onOpenOpenings={() => navigateTo('openings')} />
           ) : activeView === 'settings' ? (
             <SettingsPage
               theme={theme}
@@ -149,6 +158,25 @@ export function App() {
               }}
               onGoBack={goBack}
               onLessonActiveChange={setIsLearnLessonOpen}
+            />
+          ) : activeView === 'openings' ? (
+            <OpeningsWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              routeCourseId={route.openingCourseId}
+              routeTarget={route.openingSectionId}
+              onOpeningsRouteChange={(courseId, target) => {
+                const parts = ['openings'];
+                if (courseId) parts.push(encodeURIComponent(courseId));
+                if (target) parts.push(encodeURIComponent(target));
+                navigateToPath(parts.join('/'));
+              }}
+              onGoBack={goBack}
+              onTrainerActiveChange={setIsOpeningTrainerOpen}
+              onPlayVsBot={(moves, side) => {
+                game.startGameFromMoves(moves, side);
+              }}
             />
           ) : activeView === 'studio' ? (
             <StudioWorkspace

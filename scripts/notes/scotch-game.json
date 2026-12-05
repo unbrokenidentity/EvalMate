@@ -1,0 +1,185 @@
+{
+  "courseId": "scotch-game",
+  "ideas": [
+    "White's plan: blast open the center on move 3 with d4, gain immediate space and open lines, and exploit Black's centralized pieces with Nc3, Be3, or e5.",
+    "Black's plan: usually exchange 3...exd4 and choose between the sharp Classical (4...Bc5), the Mieses/Schmidt (4...Nf6 5. Nxc6 bxc6), or the solid Lolli (4...Nxd4 5. Qxd4).",
+    "Handling deviations: against 4...Nxd4 5. Qxd4, castle queenside against ...d6 or push e5 against ...Nf6; against 3...d6 (Philidor/Steinitz), trade 4. dxe5 and 6. Qxd8+ to strip Black's castling rights."
+  ],
+  "lineIdeas": {
+    "scotch-game-a09e5d40": "Lolli Variation vs ...d6: centralize Qxd4, develop Nc3 and Bg5, and castle queenside for an immediate kingside attack.",
+    "scotch-game-bc6ea77f": "Mieses Main Line: trade 5. Nxc6 bxc6, push 6. e5 to drive the knight to d5, then clamp down on d5 with 7. c4 and develop Bd3.",
+    "scotch-game-bb614c5d": "When Black pins e5 with 6...Qe7 in the Mieses, block with 7. Qe2 and kick the d5 knight back with 8. c4.",
+    "scotch-game-642d54a2": "Classical Scotch (4...Bc5 5. Be3 Qf6): reinforce d4 with c3, place your bishop actively on c4, and castle cleanly.",
+    "scotch-game-e2884fc8": "When Black hits your centralized queen with 6...c5 after e5 in the Lolli Variation, slide smoothly to e3 and centralize on e4 after ...Nd5.",
+    "scotch-game-258e97f6": "Classical Scotch when Black exchanges on d4: recapture Qxd4 and immediately push 8. e5 with tempo against ...Qf6!",
+    "scotch-game-59084586": "When Black meets 6. e5 with 6...Qe7 in the Lolli, defend with 7. Be2 and enjoy a huge lead in development after ...Ng8 8. Nc3.",
+    "scotch-game-c2b60be7": "Lolli vs ...Be6: pair Nc3 with Be3 and castle queenside rapidly for active central and kingside play.",
+    "scotch-game-de402dd2": "Schmidt Endgame (5...dxc6): trade queens with 6. Qxd8+ Kxd8, pin with Bg5, and develop Nc3 into a clean endgame edge.",
+    "scotch-game-cff96e32": "When Black immediately kicks the d4 queen with 5...c5, retreat cleanly to d1 and develop Nc3 + Bc4 targeting Black's backward d5/d6 squares.",
+    "scotch-game-d2445548": "If Black jumps 7...Ne5 to attack your c4 bishop in the Classical Scotch, tuck it safely onto e2 keeping a strong center.",
+    "scotch-game-e14f9193": "Punish 3...d6 with 4. dxe5 Nxe5 5. Nxe5 dxe5 6. Qxd8+ Kxd8, developing Bc4 and Nc3 against Black's uncastled king.",
+    "scotch-game-28c6f3e5": "When Black develops 7...Nf6 after trading on d4 in the Classical Scotch, push 8. e5 immediately to seize space and drive the knight.",
+    "scotch-game-f28fd872": "Refute Black's premature 7...c5? after 6. e5 Qe7 7. Be2 by capturing 8. exf6! to wreck Black's structure.",
+    "scotch-game-3da2f411": "Against 3...d6 4. dxe5 Bg4, open the e-file with 5. exd6 Bxd6, develop Be2 and Nc3, and meet ...O-O-O calmly with Bd2.",
+    "scotch-game-4b1c14d4": "When Black plays 7...Be6 to challenge your c4 bishop in the 3...d6 endgame, trade 8. Bxe6 to leave Black with isolated/doubled e-pawns."
+  },
+  "stepNotes": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|e2e4": "Open central lines for your queen and light-squared bishop.",
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -|e7e5": "Black claims an equal share of the center.",
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|g1f3": "Develop the knight and immediately attack Black's e5 pawn.",
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -|b8c6": "Black defends e5 naturally.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -|d2d4": "Strike in the center immediately (Scotch Game) to open lines before Black can stabilize.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -|e5d4": "Black captures to avoid losing central space.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -|d7d6": "Black declines the exchange, heading into a cramped Philidor-like structure.",
+    "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -|f3d4": "Recapture centrally with the knight, seizing space and open diagonals.",
+    "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -|c6d4": "Black trades knights to simplify (Lolli Variation).",
+    "r1bqkbnr/pppp1ppp/8/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -|g8f6": "Black attacks e4 immediately (Mieses / Schmidt Variation).",
+    "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -|f8c5": "Black attacks your d4 knight directly (Classical Scotch).",
+    "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq -|d1d4": "Centralize the queen cleanly; Black has no knight left on b8 to chase it with tempo!",
+    "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq -|d7d6": "Black guards e5 and opens the c8 bishop.",
+    "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq -|g8f6": "Black develops with tempo against e4.",
+    "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq -|c7c5": "Black tries to chase the centralized queen at once, creating a hole on d5.",
+    "r1bqkbnr/ppp2ppp/3p4/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq -|b1c3": "Develop smoothly and prepare Be3/Bg5 and O-O-O.",
+    "r1bqkbnr/ppp2ppp/3p4/8/3QP3/2N5/PPP2PPP/R1B1KB1R b KQkq -|g8f6": "Black develops the kingside knight.",
+    "r1bqkbnr/ppp2ppp/3p4/8/3QP3/2N5/PPP2PPP/R1B1KB1R b KQkq -|c8e6": "Black develops the bishop actively.",
+    "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq -|c1g5": "Pin f6 actively and clear the back rank for queenside castling.",
+    "r1bqkb1r/ppp2ppp/3p1n2/6B1/3QP3/2N5/PPP2PPP/R3KB1R b KQkq -|f8e7": "Black unpins and prepares to castle.",
+    "r1bqk2r/ppp1bppp/3p1n2/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq -|e1c1": "Castle queenside into safety with a strong lead in development and central control.",
+    "r2qkbnr/ppp2ppp/3pb3/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq -|c1e3": "Develop solidly, covering d4 and preparing O-O-O.",
+    "r2qkbnr/ppp2ppp/3pb3/8/3QP3/2N1B3/PPP2PPP/R3KB1R b KQkq -|g8f6": "Black develops the kingside knight.",
+    "r2qkb1r/ppp2ppp/3pbn2/8/3QP3/2N1B3/PPP2PPP/R3KB1R w KQkq -|e1c1": "Castle queenside and prepare f4 + kingside expansion.",
+    "r1bqkb1r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq -|e4e5": "Push forward immediately to drive the knight or win time!",
+    "r1bqkb1r/pppp1ppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R b KQkq -|c7c5": "Black counterattacks your queen.",
+    "r1bqkb1r/pppp1ppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R b KQkq -|d8e7": "Black pins e5 along the e-file.",
+    "r1bqkb1r/pp1p1ppp/5n2/2p1P3/3Q4/8/PPP2PPP/RNB1KB1R w KQkq -|d4e3": "Keep the queen active on e3, eyeing both c5 and e5.",
+    "r1bqkb1r/pp1p1ppp/5n2/2p1P3/8/4Q3/PPP2PPP/RNB1KB1R b KQkq -|f6d5": "Black centralizes the knight to hit your queen.",
+    "r1bqkb1r/pp1p1ppp/8/2pnP3/8/4Q3/PPP2PPP/RNB1KB1R w KQkq -|e3e4": "Centralize again with tempo on d5 while keeping c4 and Bc4 ready.",
+    "r1b1kb1r/ppppqppp/5n2/4P3/3Q4/8/PPP2PPP/RNB1KB1R w KQkq -|f1e2": "Break the e-file pin cleanly and threaten exf6 next move!",
+    "r1b1kb1r/ppppqppp/5n2/4P3/3Q4/8/PPP1BPPP/RNB1K2R b KQkq -|f6g8": "Black retreats all the way back to g8.",
+    "r1b1kb1r/ppppqppp/5n2/4P3/3Q4/8/PPP1BPPP/RNB1K2R b KQkq -|c7c5": "Black tries a counterattack, overlooking that f6 is pinned or loose.",
+    "r1b1kbnr/ppppqppp/8/4P3/3Q4/8/PPP1BPPP/RNB1K2R w KQkq -|b1c3": "Develop rapidly with a massive lead in space and piece activity.",
+    "r1b1kb1r/pp1pqppp/5n2/2p1P3/3Q4/8/PPP1BPPP/RNB1K2R w KQkq -|e5f6": "Win the pinned knight cleanly! Black's position collapses immediately.",
+    "r1bqkbnr/pp1p1ppp/8/2p5/3QP3/8/PPP2PPP/RNB1KB1R w KQkq -|d4d1": "Step calmly back to d1 - Black has permanently weakened the d5 square and d6 pawn.",
+    "r1bqkbnr/pp1p1ppp/8/2p5/4P3/8/PPP2PPP/RNBQKB1R b KQkq -|d7d6": "Black opens the c8 bishop.",
+    "r1bqkbnr/pp3ppp/3p4/2p5/4P3/8/PPP2PPP/RNBQKB1R w KQkq -|b1c3": "Control d5 immediately with the knight.",
+    "r1bqkbnr/pp3ppp/3p4/2p5/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq -|g8f6": "Black develops naturally.",
+    "r1bqkb1r/pp3ppp/3p1n2/2p5/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq -|f1c4": "Claim the a2-g8 diagonal targeting d5 and f7.",
+    "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -|d4c6": "Double Black's c-pawns right away (Mieses Variation) and push e5 with tempo!",
+    "r1bqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq -|b7c6": "Black recaptures toward the center.",
+    "r1bqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq -|d7c6": "Black opens the d-file to aim for an early queen trade (Schmidt Variation).",
+    "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq -|e4e5": "Drive the f6 knight immediately and seize kingside space!",
+    "r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq -|f6d5": "Black hops to the center.",
+    "r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq -|d8e7": "Black pins your e5 pawn to the king.",
+    "r1bqkb1r/p1pp1ppp/2p5/3nP3/8/8/PPP2PPP/RNBQKB1R w KQkq -|c2c4": "Kick the knight immediately and expand your queenside clamp!",
+    "r1bqkb1r/p1pp1ppp/2p5/3nP3/2P5/8/PP3PPP/RNBQKB1R b KQkq -|d5b6": "Black retreats to b6.",
+    "r1bqkb1r/p1pp1ppp/1np5/4P3/2P5/8/PP3PPP/RNBQKB1R w KQkq -|f1d3": "Develop actively toward h7 and prepare O-O + Nc3.",
+    "r1b1kb1r/p1ppqppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R w KQkq -|d1e2": "Unpin immediately by defending e5 with the queen.",
+    "r1b1kb1r/p1ppqppp/2p2n2/4P3/8/8/PPP1QPPP/RNB1KB1R b KQkq -|f6d5": "Black moves the knight out of danger.",
+    "r1b1kb1r/p1ppqppp/2p5/3nP3/8/8/PPP1QPPP/RNB1KB1R w KQkq -|c2c4": "Chase the d5 knight back and seize central space.",
+    "r1bqkb1r/ppp2ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq -|d1d8": "Trade queens to strip Black's king of castling rights while keeping a healthy 4-vs-3 kingside majority!",
+    "r1bQkb1r/ppp2ppp/2p2n2/8/4P3/8/PPP2PPP/RNB1KB1R b KQkq -|e8d8": "Black recaptures with the king.",
+    "r1bk1b1r/ppp2ppp/2p2n2/8/4P3/8/PPP2PPP/RNB1KB1R w KQ -|c1g5": "Pin f6 immediately so Black's development stays awkward.",
+    "r1bk1b1r/ppp2ppp/2p2n2/6B1/4P3/8/PPP2PPP/RN2KB1R b KQ -|f8e7": "Black breaks the pin.",
+    "r1bk3r/ppp1bppp/2p2n2/6B1/4P3/8/PPP2PPP/RN2KB1R w KQ -|b1c3": "Develop smoothly and prepare O-O-O with strong endgame pressure.",
+    "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -|c1e3": "Defend the d4 knight and threaten Nxc6 followed by Bxc5!",
+    "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R b KQkq -|d8f6": "Black attacks d4 three times and stops Nxc6 tricks.",
+    "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R b KQkq -|c6d4": "Black liquidates on d4.",
+    "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq -|c2c3": "Support d4 solidly and keep the bishop pair intact.",
+    "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R b KQkq -|g8e7": "Black develops smoothly and prepares ...d5 or ...O-O.",
+    "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq -|f1c4": "Place your bishop on an active diagonal targeting f7.",
+    "r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq -|e8g8": "Black castles kingside.",
+    "r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq -|c6e5": "Black attacks your active c4 bishop.",
+    "r1b2rk1/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R w KQ -|e1g1": "Castle kingside cleanly and prepare f4 or Bb3.",
+    "r1b1k2r/ppppnppp/5q2/2b1n3/2BNP3/2P1B3/PP3PPP/RN1QK2R w KQkq -|c4e2": "Drop back cleanly to preserve the bishop and prepare f4 + Nd2.",
+    "r1bqk1nr/pppp1ppp/8/2b5/3nP3/4B3/PPP2PPP/RN1QKB1R w KQkq -|e3d4": "Recapture cleanly with the bishop.",
+    "r1bqk1nr/pppp1ppp/8/2b5/3BP3/8/PPP2PPP/RN1QKB1R b KQkq -|c5d4": "Black trades bishops.",
+    "r1bqk1nr/pppp1ppp/8/8/3bP3/8/PPP2PPP/RN1QKB1R w KQkq -|d1d4": "Centralize the queen! It attacks g7 and cannot be easily harassed.",
+    "r1bqk1nr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RN2KB1R b KQkq -|d8f6": "Black offers a queen trade to neutralize your pressure.",
+    "r1bqk1nr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RN2KB1R b KQkq -|g8f6": "Black develops and protects g7.",
+    "r1b1k1nr/pppp1ppp/5q2/8/3QP3/8/PPP2PPP/RN2KB1R w KQkq -|e4e5": "Avoid the trade and gain tempo against the f6 queen!",
+    "r1bqk2r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RN2KB1R w KQkq -|e4e5": "Push forward immediately to drive the knight and seize kingside space!",
+    "r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq -|d4e5": "Open the d-file at once to challenge Black's cramped position.",
+    "r1bqkbnr/ppp2ppp/2np4/4P3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq -|c6e5": "Black recaptures with the knight.",
+    "r1bqkbnr/ppp2ppp/2np4/4P3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq -|c8g4": "Black pins f3 instead of taking e5 right away.",
+    "r1bqkbnr/ppp2ppp/3p4/4n3/4P3/5N2/PPP2PPP/RNBQKB1R w KQkq -|f3e5": "Trade off the centralized knight.",
+    "r1bqkbnr/ppp2ppp/3p4/4N3/4P3/8/PPP2PPP/RNBQKB1R b KQkq -|d6e5": "Black recaptures with the pawn.",
+    "r1bqkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq -|d1d8": "Trade queens so Black's king loses castling rights!",
+    "r1bQkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNB1KB1R b KQkq -|e8d8": "Black must recapture with the king.",
+    "r1bk1bnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNB1KB1R w KQ -|f1c4": "Target f7 immediately with tempo!",
+    "r1bk1bnr/ppp2ppp/8/4p3/2B1P3/8/PPP2PPP/RNB1K2R b KQ -|f7f6": "Black guards f7 passively with ...f6.",
+    "r1bk1bnr/ppp2ppp/8/4p3/2B1P3/8/PPP2PPP/RNB1K2R b KQ -|c8e6": "Black challenges your active c4 bishop.",
+    "r1bk1bnr/ppp3pp/5p2/4p3/2B1P3/8/PPP2PPP/RNB1K2R w KQ -|b1c3": "Develop smoothly and prepare Be3 + O-O-O against Black's weak dark squares.",
+    "r2k1bnr/ppp2ppp/4b3/4p3/2B1P3/8/PPP2PPP/RNB1K2R w KQ -|c4e6": "Trade on e6 to give Black weak doubled e-pawns in the endgame!",
+    "r2qkbnr/ppp2ppp/2np4/4P3/4P1b1/5N2/PPP2PPP/RNBQKB1R w KQkq -|e5d6": "Capture on d6 to open lines while avoiding ...Nxe5.",
+    "r2qkbnr/ppp2ppp/2nP4/8/4P1b1/5N2/PPP2PPP/RNBQKB1R b KQkq -|f8d6": "Black recaptures with the bishop.",
+    "r2qk1nr/ppp2ppp/2nb4/8/4P1b1/5N2/PPP2PPP/RNBQKB1R w KQkq -|f1e2": "Unpin calmly and prepare O-O.",
+    "r2qk1nr/ppp2ppp/2nb4/8/4P1b1/5N2/PPP1BPPP/RNBQK2R b KQkq -|d8e7": "Black prepares ...O-O-O.",
+    "r3k1nr/ppp1qppp/2nb4/8/4P1b1/5N2/PPP1BPPP/RNBQK2R w KQkq -|b1c3": "Develop actively and reinforce e4.",
+    "r3k1nr/ppp1qppp/2nb4/8/4P1b1/2N2N2/PPP1BPPP/R1BQK2R b KQkq -|e8c8": "Black castles queenside.",
+    "2kr2nr/ppp1qppp/2nb4/8/4P1b1/2N2N2/PPP1BPPP/R1BQK2R w KQ -|c1d2": "Develop and connect rooks safely while maintaining a clear edge."
+  },
+  "mistakeNotes": {
+    "r1b1kb1r/pp1pqppp/5n2/2p1P3/3Q4/8/PPP1BPPP/RNB1K2R w KQkq -|e5f6": {
+      "d4e3": "Retreating 8. Qe3? misses 8. exf6! winning Black's pinned/loose f6 knight cleanly!"
+    },
+    "r1bqkb1r/p1pp1ppp/2p5/3nP3/8/8/PPP2PPP/RNBQKB1R w KQkq -|c2c4": {
+      "f1c4": "Developing 7. Bc4? before playing c4 allows Black to anchor d5 with ...Nb6 or ...d6; drive the knight back first with 7. c4!"
+    },
+    "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq -|e4e5": {
+      "b1c3": "Developing 6. Nc3 lets Black equalize easily with ...d5 or ...Bb4; seize kingside space with tempo using 6. e5!"
+    },
+    "r1b1k1nr/pppp1ppp/5q2/8/3QP3/8/PPP2PPP/RN2KB1R w KQkq -|e4e5": {
+      "d4f6": "Trading 8. Qxf6? helps Black develop cleanly with ...Nxf6; kick the queen away with tempo using 8. e5!"
+    },
+    "r1bqkbnr/ppp2ppp/8/4p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq -|d1d8": {
+      "f1c4": "6. Bc4? allows Black to keep queens on and castle; trade queens first with 6. Qxd8+ Kxd8 to ruin Black's king safety!"
+    }
+  },
+  "lineCheckpoints": {
+    "scotch-game-bc6ea77f": {
+      "question": "In the Mieses Scotch (4. Nxd4 Nf6 5. Nxc6 bxc6), why does White immediately push 6. e5?",
+      "options": [
+        {
+          "label": "To seize space with tempo, force the knight away, and follow up with c4",
+          "correct": true,
+          "feedback": "Spot on! 6. e5 cramps Black's kingside and lets White establish a strong central bind with c4."
+        },
+        {
+          "label": "To protect the d4 square for the queen",
+          "correct": false,
+          "feedback": "e5 is an attacking tempo move that drives f6 away and creates space for c4 and Bd3."
+        }
+      ]
+    },
+    "scotch-game-f28fd872": {
+      "question": "After 5. Qxd4 Nf6 6. e5 Qe7 7. Be2, how does White punish 7...c5?",
+      "options": [
+        {
+          "label": "8. exf6!, winning material because Black's queen is overloaded and f6 hangs",
+          "correct": true,
+          "feedback": "Exactly! Playing 7...c5? forgets that f6 is still attacked, and 8. exf6 wins cleanly."
+        },
+        {
+          "label": "8. Qd6 to force a queen trade",
+          "correct": false,
+          "feedback": "Qd6 drops the queen to ...Qxd6; 8. exf6! wins material right away."
+        }
+      ]
+    },
+    "scotch-game-e14f9193": {
+      "question": "When Black declines the Scotch with 3...d6, what is White's cleanest strategic sequence?",
+      "options": [
+        {
+          "label": "4. dxe5 Nxe5 5. Nxe5 dxe5 6. Qxd8+ Kxd8, stripping Black's castling rights",
+          "correct": true,
+          "feedback": "Correct! Entering the queenless middlegame with Bc4 and Nc3 gives White effortless pressure on Black's uncastled king."
+        },
+        {
+          "label": "4. d5 to close the center permanently",
+          "correct": false,
+          "feedback": "Closing with 4. d5 lets Black equalize comfortably with ...Nce7 and ...f5 or ...Nf6."
+        }
+      ]
+    }
+  }
+}

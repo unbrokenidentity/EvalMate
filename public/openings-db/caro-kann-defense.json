@@ -1,0 +1,2135 @@
+{
+  "id": "caro-kann-defense",
+  "title": "Caro-Kann Defense",
+  "eco": "B10",
+  "side": "b",
+  "category": "vs-e4",
+  "description": "Support ...d5 with ...c6 so your light-squared bishop stays active outside the pawn chain.",
+  "previewFen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "previewLastMove": {
+    "from": "c7",
+    "to": "c6"
+  },
+  "linesCount": 22,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "caro-kann-defense-74a6cba1",
+          "title": "Caro-Kann Defense: Tartakower Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White defends e4 actively with the knight (Main Line)."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Release tension on e4 so White's knight is lured into the center."
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8f5"
+              ],
+              "note": "Challenge the e4 knight immediately (Tartakower / Bronstein-Larsen)."
+            },
+            {
+              "uci": "e4f6",
+              "san": "Nxf6+",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades off knights, forcing you to recapture."
+            },
+            {
+              "uci": "e7f6",
+              "san": "exf6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2p2/8/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture toward the center! The doubled f-pawns control key central squares and open the e-file (Tartakower)."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2p2/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1p2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Post the bishop actively on d6 to control e5 and prepare castling."
+            }
+          ],
+          "idea": "Tartakower Variation: meet 4. Nxe4 with ...Nf6, accepting doubled f-pawns after Nxf6+ exf6 for open lines and easy piece play."
+        },
+        {
+          "id": "caro-kann-defense-7010640d",
+          "title": "Caro-Kann Defense: Advance Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White grabs kingside space and closes the center (Advance Variation)."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Always bring the light-squared bishop outside the pawn chain before playing ...e6!"
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/3B4/PPP2PPP/RNBQK1NR b KQkq - 2 4",
+              "actor": "opponent",
+              "note": "White immediately challenges your active f5 bishop."
+            },
+            {
+              "uci": "f5d3",
+              "san": "Bxd3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/3P4/3b4/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Trade off your light-squared bishop cleanly before White plays ...e6."
+            },
+            {
+              "uci": "d1d3",
+              "san": "Qxd3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/3P4/3Q4/PPP2PPP/RNB1K1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures with the queen."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P4/3Q4/PPP2PPP/RNB1K1NR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Now that the bishop is traded, lock in a solid pawn chain and prepare ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P4/3Q1N2/PPP2PPP/RNB1K2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops the knight."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rn1qkbnr/pp3ppp/4p3/2ppP3/3P4/3Q1N2/PPP2PPP/RNB1K2R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Strike the base of White's d4-e5 chain immediately with ...c5!"
+            }
+          ],
+          "idea": "Main Advance Caro-Kann: trade off your light-squared bishop on d3, lock in ...e6, and immediately strike d4 with ...c5."
+        },
+        {
+          "id": "caro-kann-defense-8ba97982",
+          "title": "Caro-Kann Defense: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture toward the center to keep the e-pawn flexible and open the c-file."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop the knight naturally to control e5 and d4."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White mirrors knight development."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3p4/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop actively and pin the f3 knight before closing the chain with ...e6."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3p4/3P2b1/2N2N2/PPP1BPPP/R1BQK2R b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White unpins passively."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkbnr/pp3ppp/2n1p3/3p4/3P2b1/2N2N2/PPP1BPPP/R1BQK2R w KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Solidify d5 and open the f8 bishop for castling."
+            }
+          ],
+          "idea": "Exchange Variation after 2. Nf3: develop ...Nc6, pin f3 with ...Bg4, and play ...e6 for a rock-solid position."
+        },
+        {
+          "id": "caro-kann-defense-680caeec",
+          "title": "Caro-Kann Defense: Panov Attack, Modern Defense, Mieses Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges pawns, leading to the Exchange or Panov Attack."
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture with the c-pawn to open the c-file and challenge the center."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White launches the Panov Attack to fight for space at the cost of an isolated d-pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/3p4/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop and bolster the d5 square immediately."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/3p4/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White attacks d5 again."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e6"
+              ],
+              "note": "Pressure d4 right away while developing your queenside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/2PP4/2N2N2/PP3PPP/R1BQKB1R b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White develops and defends d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/pp2pppp/2n2n2/3p4/2PP2b1/2N2N2/PP3PPP/R1BQKB1R w KQkq - 5 7",
+              "actor": "player",
+              "note": "Pin the f3 knight to intensify pressure on White's d4 pawn!"
+            }
+          ],
+          "idea": "Panov Attack: counter White's c4 push with ...Nf6, ...Nc6, and an active ...Bg4 pin against White's isolated d-pawn."
+        },
+        {
+          "id": "caro-kann-defense-837f8e13",
+          "title": "Caro-Kann Defense: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture toward the center to keep the e-pawn flexible and open the c-file."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop the knight naturally to control e5 and d4."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/1B1p4/3P4/5N2/PPP2PPP/RNBQK2R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White pins the c6 knight."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/1B1p4/3P2b1/5N2/PPP2PPP/RNBQK2R w KQkq - 3 6",
+              "actor": "player",
+              "note": "Pin the f3 knight immediately to counter White's Bb5 pin."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/1B1p4/3P2b1/5N2/PPP2PPP/RNBQ1RK1 b kq - 4 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkbnr/pp3ppp/2n1p3/1B1p4/3P2b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "player",
+              "note": "Lock in d5 and open the f8 bishop."
+            }
+          ],
+          "idea": "Against Bb5 in the Exchange Caro-Kann, pin the f3 knight with ...Bg4 and solidify with ...e6."
+        },
+        {
+          "id": "caro-kann-defense-0efc0074",
+          "title": "Caro-Kann Defense: Tartakower Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White defends e4 actively with the knight (Main Line)."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Release tension on e4 so White's knight is lured into the center."
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8f5"
+              ],
+              "note": "Challenge the e4 knight immediately (Tartakower / Bronstein-Larsen)."
+            },
+            {
+              "uci": "e4f6",
+              "san": "Nxf6+",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades off knights, forcing you to recapture."
+            },
+            {
+              "uci": "e7f6",
+              "san": "exf6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2p2/8/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture toward the center! The doubled f-pawns control key central squares and open the e-file (Tartakower)."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2p2/8/3P4/2P5/PP3PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White builds a solid d4-c3 chain."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1p2/8/3P4/2P5/PP3PPP/R1BQKBNR w KQkq - 1 7",
+              "actor": "player",
+              "note": "Develop the bishop to its best diagonal, eyeing h2 and preparing ...O-O."
+            }
+          ],
+          "idea": "When White plays c3 instead of Nf3 in the Tartakower, post the dark-squared bishop aggressively on d6."
+        },
+        {
+          "id": "caro-kann-defense-e0c11c5f",
+          "title": "Caro-Kann Defense: Two Knights Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White defends e4, entering the Two Knights Attack."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/4p3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Take on e4 to simplify before White expands."
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/4N3/5N2/PPPP1PPP/R1BQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/4N3/5N2/PPPP1PPP/R1BQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Challenge the e4 knight directly."
+            },
+            {
+              "uci": "d1e2",
+              "san": "Qe2",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/4N3/5N2/PPPPQPPP/R1B1KB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White sets a sneaky smothered-mate trap if Black plays carelessly (...Nbd7?? Nd6#)."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p5/8/4n3/5N2/PPPPQPPP/R1B1KB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Take the e4 knight cleanly so the e-file pin trap never works."
+            },
+            {
+              "uci": "e2e4",
+              "san": "Qxe4",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p5/8/4Q3/5N2/PPPP1PPP/R1B1KB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White recaptures with the queen."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nd7",
+              "fenAfter": "r1bqkb1r/pp1npppp/2p5/8/4Q3/5N2/PPPP1PPP/R1B1KB1R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Prepare ...Nf6 with tempo against White's exposed queen."
+            }
+          ],
+          "idea": "Against White's Two Knights 5. Qe2 trap, trade knights cleanly with ...Nxe4 and defend with ...Nd7."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "caro-kann-defense-4e094d73",
+          "title": "Caro-Kann Defense: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture toward the center to keep the e-pawn flexible and open the c-file."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop the knight naturally to control e5 and d4."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/1B1p4/3P4/5N2/PPP2PPP/RNBQK2R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White pins the c6 knight."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/1B1p4/3P2b1/5N2/PPP2PPP/RNBQK2R w KQkq - 3 6",
+              "actor": "player",
+              "note": "Pin the f3 knight immediately to counter White's Bb5 pin."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/1B1p4/3P2b1/5N1P/PPP2PP1/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White challenges the g4 bishop."
+            },
+            {
+              "uci": "g4f3",
+              "san": "Bxf3",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/1B1p4/3P4/5b1P/PPP2PP1/RNBQK2R w KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "g4h5"
+              ],
+              "note": "Trade off the knight so White's d4 pawn loses a key defender."
+            }
+          ],
+          "idea": "After 5. Bb5 Bg4 6. h3 in the Exchange Variation, trade bishop for knight on f3 to ease your queenside game."
+        },
+        {
+          "id": "caro-kann-defense-47596ecc",
+          "title": "Caro-Kann Defense: Advance Variation, Tal Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White grabs kingside space and closes the center (Advance Variation)."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Always bring the light-squared bishop outside the pawn chain before playing ...e6!"
+            },
+            {
+              "uci": "h2h4",
+              "san": "h4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White threatens h5 to trap your f5 bishop (Tal Variation)."
+            },
+            {
+              "uci": "h7h5",
+              "san": "h5",
+              "fenAfter": "rn1qkbnr/pp2ppp1/2p5/3pPb1p/3P3P/8/PPP2PP1/RNBQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "h7h6"
+              ],
+              "note": "Stop h5 completely and secure the f5 bishop's diagonal."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rn1qkbnr/pp2ppp1/2p5/3pPb1p/3P3P/3B4/PPP2PP1/RNBQK1NR b KQkq - 1 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f5d3",
+              "san": "Bxd3",
+              "fenAfter": "rn1qkbnr/pp2ppp1/2p5/3pP2p/3P3P/3b4/PPP2PP1/RNBQK1NR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "d1d3",
+              "san": "Qxd3",
+              "fenAfter": "rn1qkbnr/pp2ppp1/2p5/3pP2p/3P3P/3Q4/PPP2PP1/RNB1K1NR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/pp3pp1/2p1p3/3pP2p/3P3P/3Q4/PPP2PP1/RNB1K1NR w KQkq - 0 7",
+              "actor": "player"
+            }
+          ],
+          "idea": "Meet the aggressive Tal Variation (4. h4) accurately with 4...h5, stopping h5 and freeing ...Bf5-d3."
+        },
+        {
+          "id": "caro-kann-defense-51570590",
+          "title": "Line vs Nf3 / e5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3pP3/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White pushes past while d4 isn't played yet."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/6b1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 1 4",
+              "actor": "player",
+              "note": "Because White hasn't played d4 yet, pin the f3 knight actively!"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/3P2b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Now that the bishop is outside the chain, close with ...e6 and prepare ...c5."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P2b1/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White unpins calmly."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rn1qkbnr/pp3ppp/4p3/2ppP3/3P2b1/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Attack the base of White's pawn chain right away."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rn1qkbnr/pp3ppp/4p3/2ppP3/3P2b1/2P2N2/PP2BPPP/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r2qkbnr/pp3ppp/2n1p3/2ppP3/3P2b1/2P2N2/PP2BPPP/RNBQK2R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Keep piling pressure onto d4."
+            }
+          ],
+          "idea": "Against 2. Nf3 d5 3. e5, activate your bishop immediately with ...Bg4 before playing ...e6 and ...c5."
+        },
+        {
+          "id": "caro-kann-defense-be934da1",
+          "title": "Caro-Kann Defense: Exchange Variation, Rubinstein Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges pawns, leading to the Exchange or Panov Attack."
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture with the c-pawn to open the c-file and challenge the center."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/3B4/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White develops calmly (Rubinstein Exchange)."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/3B4/PPP2PPP/RNBQK1NR w KQkq - 2 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop with pressure on d4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/2PB4/PP3PPP/RNBQK1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White shields d4 solidly."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB4/PP3PPP/RNBQK1NR w KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop the knight before deciding on the c8 bishop."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P1B2/2PB4/PP3PPP/RN1QK1NR b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White places the bishop on an active diagonal."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/2PB4/PP3PPP/RN1QK1NR w KQkq - 3 7",
+              "actor": "player",
+              "note": "Develop the bishop actively with tempo against the queen."
+            }
+          ],
+          "idea": "Exchange Rubinstein line: develop ...Nc6 and ...Nf6, and counter Bf4 by pinning f3 or pressuring d4 with ...Bg4."
+        },
+        {
+          "id": "caro-kann-defense-98001883",
+          "title": "Caro-Kann Defense: Advance Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White grabs kingside space and closes the center (Advance Variation)."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Always bring the light-squared bishop outside the pawn chain before playing ...e6!"
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/3B4/PPP2PPP/RNBQK1NR b KQkq - 2 4",
+              "actor": "opponent",
+              "note": "White immediately challenges your active f5 bishop."
+            },
+            {
+              "uci": "f5d3",
+              "san": "Bxd3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/3P4/3b4/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Trade off your light-squared bishop cleanly before White plays ...e6."
+            },
+            {
+              "uci": "d1d3",
+              "san": "Qxd3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/3P4/3Q4/PPP2PPP/RNB1K1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures with the queen."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P4/3Q4/PPP2PPP/RNB1K1NR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Now that the bishop is traded, lock in a solid pawn chain and prepare ...c5."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P1P2/3Q4/PPP3PP/RNB1K1NR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White builds an aggressive pawn wedge."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rn1qkbnr/pp3ppp/4p3/2ppP3/3P1P2/3Q4/PPP3PP/RNB1K1NR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Challenge White's d4 pawn at once before White consolidates."
+            }
+          ],
+          "idea": "When White pushes f4 in the Advance Caro-Kann, counterattack the d4 base right away with ...c5."
+        },
+        {
+          "id": "caro-kann-defense-87c2a865",
+          "title": "Caro-Kann Defense: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges pawns, leading to the Exchange or Panov Attack."
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture with the c-pawn to open the c-file and challenge the center."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/3B4/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White develops calmly (Rubinstein Exchange)."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/3B4/PPP2PPP/RNBQK1NR w KQkq - 2 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop with pressure on d4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/2PB4/PP3PPP/RNBQK1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White shields d4 solidly."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB4/PP3PPP/RNBQK1NR w KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop the knight before deciding on the c8 bishop."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2PB3P/PP3PP1/RNBQK1NR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White prevents ...Bg4."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkb1r/pp2pp1p/2n2np1/3p4/3P4/2PB3P/PP3PP1/RNBQK1NR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Fianchetto the dark-squared bishop to neutralize White's d3 bishop via ...Bf5."
+            }
+          ],
+          "idea": "If White stops ...Bg4 with h3 in the Exchange Caro-Kann, fianchetto smoothly with ...g6 and ...Bg7."
+        },
+        {
+          "id": "caro-kann-defense-396bd79a",
+          "title": "Caro-Kann Defense: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture toward the center to keep the e-pawn flexible and open the c-file."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop the knight naturally to control e5 and d4."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3p4/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White mirrors knight development."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3p4/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop actively and pin the f3 knight before closing the chain with ...e6."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/1B1p4/3P2b1/2N2N2/PPP2PPP/R1BQK2R b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White pins the c6 knight."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkbnr/pp3ppp/2n1p3/1B1p4/3P2b1/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Reinforce d5 and prepare ...Bd6 or ...Nge7."
+            }
+          ],
+          "idea": "Meet 5. Nc3 Bg4 6. Bb5 calmly with ...e6, keeping a solid grip on d5 and f5."
+        },
+        {
+          "id": "caro-kann-defense-3835b496",
+          "title": "Caro-Kann Defense: Main Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White defends e4 actively with the knight (Main Line)."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Release tension on e4 so White's knight is lured into the center."
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8f5"
+              ],
+              "note": "Challenge the e4 knight immediately (Tartakower / Bronstein-Larsen)."
+            },
+            {
+              "uci": "e4g3",
+              "san": "Ng3",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White avoids the trade and drops the knight back."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkb1r/pp2pppp/2p2n2/8/3P2b1/6N1/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "h7h5"
+              ],
+              "note": "Develop the light-squared bishop actively and challenge e2 or d1."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn1qkb1r/pp2pppp/2p2n2/8/3P2b1/6N1/PPP1BPPP/R1BQK1NR b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White offers a bishop trade."
+            },
+            {
+              "uci": "g4e2",
+              "san": "Bxe2",
+              "fenAfter": "rn1qkb1r/pp2pppp/2p2n2/8/3P4/6N1/PPP1bPPP/R1BQK1NR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Trade off your light-squared bishop cleanly."
+            }
+          ],
+          "idea": "Against 5. Ng3 in the Tartakower, pin with ...Bg4 and trade off the bishop on e2."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "caro-kann-defense-8a92fc9b",
+          "title": "Caro-Kann Defense: Two Knights Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White defends e4, entering the Two Knights Attack."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/4p3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Take on e4 to simplify before White expands."
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/4N3/5N2/PPPP1PPP/R1BQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/4N3/5N2/PPPP1PPP/R1BQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Challenge the e4 knight directly."
+            },
+            {
+              "uci": "e4f6",
+              "san": "Nxf6+",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2N2/8/8/5N2/PPPP1PPP/R1BQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades off knights."
+            },
+            {
+              "uci": "e7f6",
+              "san": "exf6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2p2/8/8/5N2/PPPP1PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture toward the center and free the dark-squared bishop."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2p2/8/2B5/5N2/PPPP1PPP/R1BQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White points the bishop at f7."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1p2/8/2B5/5N2/PPPP1PPP/R1BQK2R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Develop actively and prepare to castle cleanly."
+            }
+          ],
+          "idea": "In the Two Knights 5. Nxf6+ exf6 line, develop the bishop actively to d6 against White's Bc4."
+        },
+        {
+          "id": "caro-kann-defense-602abb00",
+          "title": "Caro-Kann Defense: Main Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn directly in the center."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White defends e4 actively with the knight (Main Line)."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Release tension on e4 so White's knight is lured into the center."
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8f5"
+              ],
+              "note": "Challenge the e4 knight immediately (Tartakower / Bronstein-Larsen)."
+            },
+            {
+              "uci": "e4g3",
+              "san": "Ng3",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White avoids the trade and drops the knight back."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkb1r/pp2pppp/2p2n2/8/3P2b1/6N1/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "h7h5"
+              ],
+              "note": "Develop the light-squared bishop actively and challenge e2 or d1."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rn1qkb1r/pp2pppp/2p2n2/8/3P2b1/5NN1/PPP2PPP/R1BQKB1R b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White develops and shields the queen."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkb1r/pp3ppp/2p1pn2/8/3P2b1/5NN1/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Solidify the position and prepare ...Bd6 and ...c5."
+            }
+          ],
+          "idea": "When White plays 6. Nf3 after ...Bg4, close the e7-g5 diagonal solidly with ...e6."
+        },
+        {
+          "id": "caro-kann-defense-413a2a28",
+          "title": "Caro-Kann Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the queenside knight, often leading into Two Knights or Exchange lines."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Push ...d5 to contest the center immediately."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture toward the center."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a classical central pawn."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/3p4/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Develop the knight and defend d5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/3p4/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+              "actor": "player",
+              "note": "Develop the queenside knight to match White's development."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/1B1p4/3P4/2N2N2/PPP2PPP/R1BQK2R b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White pins the c6 knight."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/pp2pppp/2n2n2/1B1p4/3P2b1/2N2N2/PPP2PPP/R1BQK2R w KQkq - 5 7",
+              "actor": "player",
+              "note": "Counter-pin the f3 knight actively."
+            }
+          ],
+          "idea": "Against 2. Nc3 d5 3. exd5 cxd5, develop cleanly with ...Nf6, ...Nc6, and ...Bg4."
+        },
+        {
+          "id": "caro-kann-defense-c7276d30",
+          "title": "Caro-Kann Defense: Hillbilly Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White plays the aggressive Hillbilly Attack, targeting f7 early."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Hit both the e4 pawn and the c4 bishop at the same time!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3P4/2B5/8/PPPP1PPP/RNBQK1NR b KQkq - 0 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c6d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/2B5/8/PPPP1PPP/RNBQK1NR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture with tempo against the c4 bishop!"
+            },
+            {
+              "uci": "c4b3",
+              "san": "Bb3",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3p4/8/1B6/PPPP1PPP/RNBQK1NR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White retreats the bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/3p4/8/1B6/PPPP1PPP/RNBQK1NR w KQkq - 2 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Develop cleanly and control e4."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/3p4/3P4/1B6/PPP2PPP/RNBQK1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White stakes out central space."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/1B6/PPP2PPP/RNBQK1NR w KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop the knight to pressure d4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/1B3N2/PPP2PPP/RNBQK2R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/pp2pppp/2n2n2/3p4/3P2b1/1B3N2/PPP2PPP/RNBQK2R w KQkq - 3 7",
+              "actor": "player",
+              "note": "Pin the f3 knight and prepare ...e6 with an effortless game."
+            }
+          ],
+          "idea": "Punish the Hillbilly Attack (2. Bc4) by pushing ...d5 immediately, winning a tempo and developing ...Nf6, ...Nc6, ...Bg4."
+        },
+        {
+          "id": "caro-kann-defense-0bf55f2e",
+          "title": "Line vs Nf3 / e5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3pP3/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White pushes past while d4 isn't played yet."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/6b1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 1 4",
+              "actor": "player",
+              "note": "Because White hasn't played d4 yet, pin the f3 knight actively!"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/3P2b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Now that the bishop is outside the chain, close with ...e6 and prepare ...c5."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P2b1/5N1P/PPP2PP1/RNBQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White asks the bishop where it wants to go."
+            },
+            {
+              "uci": "g4h5",
+              "san": "Bh5",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP2b/3P4/5N1P/PPP2PP1/RNBQKB1R w KQkq - 1 6",
+              "actor": "player",
+              "altValidUcis": [
+                "g4f3"
+              ],
+              "note": "Keep the pin alive instead of giving up the bishop pair right away."
+            },
+            {
+              "uci": "g2g4",
+              "san": "g4",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP2b/3P2P1/5N1P/PPP2P2/RNBQKB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White chases the bishop aggressively at the cost of kingside weaknesses."
+            },
+            {
+              "uci": "h5g6",
+              "san": "Bg6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p1b1/3pP3/3P2P1/5N1P/PPP2P2/RNBQKB1R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Tuck the bishop safely onto g6, eyeing e4 and c2 while White's kingside is overextended."
+            }
+          ],
+          "idea": "When White chases your g4 bishop with h3 and g4 in the 3. e5 line, tuck it onto g6 eyeing d3 and e4."
+        },
+        {
+          "id": "caro-kann-defense-fa4b0604",
+          "title": "Line vs Nf3 / e5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3pP3/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White pushes past while d4 isn't played yet."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/6b1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 1 4",
+              "actor": "player",
+              "note": "Because White hasn't played d4 yet, pin the f3 knight actively!"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/3P2b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Now that the bishop is outside the chain, close with ...e6 and prepare ...c5."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P2b1/5N1P/PPP2PP1/RNBQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White asks the bishop where it wants to go."
+            },
+            {
+              "uci": "g4h5",
+              "san": "Bh5",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP2b/3P4/5N1P/PPP2PP1/RNBQKB1R w KQkq - 1 6",
+              "actor": "player",
+              "altValidUcis": [
+                "g4f3"
+              ],
+              "note": "Keep the pin alive instead of giving up the bishop pair right away."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP2b/3P4/5N1P/PPP1BPP1/RNBQK2R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White unpins calmly."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rn1qkbnr/pp3ppp/4p3/2ppP2b/3P4/5N1P/PPP1BPP1/RNBQK2R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Strike the d4 pawn immediately before White consolidates."
+            }
+          ],
+          "idea": "After 5. h3 Bh5 6. Be2 in the 2. Nf3 e5 line, strike White's d4 center immediately with ...c5."
+        },
+        {
+          "id": "caro-kann-defense-f811c24e",
+          "title": "Line vs Nf3 / e5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Prepare ...d5 while leaving the c8 bishop's path completely open."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White develops the knight before committing d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the e4 pawn right away."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3pP3/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White pushes past while d4 isn't played yet."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/6b1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 1 4",
+              "actor": "player",
+              "note": "Because White hasn't played d4 yet, pin the f3 knight actively!"
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/6b1/5N1P/PPPP1PP1/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White challenges the g4 bishop immediately."
+            },
+            {
+              "uci": "g4f3",
+              "san": "Bxf3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/8/5b1P/PPPP1PP1/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g4h5"
+              ],
+              "note": "Trade off the knight so White's queen is deflected and d4 loses a defender."
+            },
+            {
+              "uci": "d1f3",
+              "san": "Qxf3",
+              "fenAfter": "rn1qkbnr/pp2pppp/2p5/3pP3/8/5Q1P/PPPP1PP1/RNB1KB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures with the queen."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/8/5Q1P/PPPP1PP1/RNB1KB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Lock in the pawn chain and prepare ...c5 with tempo."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3pP3/3P4/5Q1P/PPP2PP1/RNB1KB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White grabs the center."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rn1qkbnr/pp3ppp/4p3/2ppP3/3P4/5Q1P/PPP2PP1/RNB1KB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Undermine d4 immediately and develop ...Nc6 next."
+            }
+          ],
+          "idea": "When White plays h3 before d4 in the 3. e5 line, take on f3, solidify with ...e6, and hit d4 with ...c5."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Play 1...c6 and 2...d5 to challenge e4 while keeping the c8-h3 diagonal open for your light-squared bishop.",
+    "In the Advance Variation (3. e5), bring the bishop out with 3...Bf5 before playing ...e6 and undermining d4 with ...c5.",
+    "In the Classical 3. Nc3 dxe4 4. Nxe4, recapture actively or develop ...Nf6 / ...Bf5 for solid endgame-ready structures."
+  ]
+}

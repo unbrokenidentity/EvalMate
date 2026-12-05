@@ -779,6 +779,99 @@ export function useBotGame({
     ]
   );
 
+  const startGameFromMoves = useCallback(
+    (
+      moves: Array<{ from: string; to: string; promotion?: string }>,
+      chosenSide: 'w' | 'b',
+      selectedBotId: BotLevelId = botId
+    ) => {
+      gameSessionRef.current += 1;
+      cancelBotMove();
+      clearAnalysisQueue();
+      cancelReview();
+      setIsBotThinking(false);
+      setWinDismissedForFen(null);
+      setResignedSide(null);
+      setHintState(null);
+      setIsHintLoading(false);
+      setIsReviewAnalyzing(false);
+      setReviewReport(null);
+      setReviewProgress(0);
+      clearPendingPremoves();
+      setVariation(null);
+      lastMoveAtRef.current = Date.now();
+
+      const botPreset = BOT_PRESETS.find((b) => b.id === selectedBotId) ?? BOT_PRESETS[2];
+      const freshGame = new Chess();
+      const snapshots: PositionSnapshot[] = [
+        {
+          fen: freshGame.fen(),
+          san: null,
+          from: null,
+          to: null,
+          classification: null,
+          classificationReason: null,
+          bestMoveSan: null,
+          openingName: null,
+        },
+      ];
+
+      for (const m of moves) {
+        try {
+          const mv = freshGame.move({
+            from: m.from,
+            to: m.to,
+            promotion: (m.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+          });
+          snapshots.push({
+            fen: freshGame.fen(),
+            san: mv.san,
+            from: mv.from,
+            to: mv.to,
+            classification: null,
+            classificationReason: null,
+            bestMoveSan: null,
+            openingName: null,
+          });
+        } catch {
+          break;
+        }
+      }
+
+      gameRef.current = freshGame;
+      const currentFen = freshGame.fen();
+
+      latestRef.current.playerColor = chosenSide;
+      latestRef.current.currentBot = botPreset;
+      latestRef.current.isViewingHistory = false;
+      latestRef.current.resignedSide = null;
+
+      setBotId(botPreset.id);
+      setPlayerColor(chosenSide);
+      setBoardOrientation(chosenSide === 'w' ? 'white' : 'black');
+      setHistoryState({
+        snapshots,
+        viewIndex: snapshots.length - 1,
+      });
+      setHasActiveGame(true);
+      onGameStarted();
+      playSound('game-start', latestRef.current.soundEnabled);
+
+      if (!freshGame.isGameOver() && freshGame.turn() !== chosenSide) {
+        triggerBotTurn(currentFen, botPreset);
+      }
+    },
+    [
+      botId,
+      cancelBotMove,
+      cancelReview,
+      clearAnalysisQueue,
+      clearPendingPremoves,
+      onGameStarted,
+      triggerBotTurn,
+    ]
+  );
+
   const handleUndo = useCallback(() => {
     gameSessionRef.current += 1;
     cancelBotMove();
@@ -927,6 +1020,7 @@ export function useBotGame({
     reviewTotalPlies,
     reviewReport,
     startNewGame,
+    startGameFromMoves,
     handlePlayerMove,
     handleAnalysisMove,
     handleHint,

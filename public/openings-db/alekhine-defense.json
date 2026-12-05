@@ -1,0 +1,1657 @@
+{
+  "id": "alekhine-defense",
+  "title": "Alekhine Defense",
+  "eco": "B02",
+  "side": "b",
+  "category": "vs-e4",
+  "description": "Provoke White's central pawns forward with 1...Nf6 and undermine them later.",
+  "previewFen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+  "previewLastMove": {
+    "from": "g8",
+    "to": "f6"
+  },
+  "linesCount": 16,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "alekhine-defense-67c49b35",
+          "title": "Alekhine Defense: Scandinavian Variation",
+          "frequencyPct": 4,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "opponent",
+              "note": "White declines the chase and defends e4 cleanly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the center right away before White cements e4!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3P4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3n4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture centrally with the knight.",
+              "mistakeNotes": {
+                "c7c6": "3...c6? surrenders central space unnecessarily when you can cleanly centralize with 3...Nxd5!"
+              }
+            },
+            {
+              "uci": "c3d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3N4/8/8/PPPP1PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White trades off knights."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kb1r/ppp1pppp/8/3q4/8/8/PPPP1PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; it sits strongly on d5 without easy knight attacks."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kb1r/ppp1pppp/8/3q4/8/5N2/PPPP1PPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kb1r/ppp1pppp/8/3q4/6b1/5N2/PPPP1PPP/R1BQKB1R w KQkq - 2 6",
+              "actor": "player",
+              "note": "Pin the f3 knight immediately to apply pressure along the d1-h5 diagonal."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn2kb1r/ppp1pppp/8/3q4/6b1/5N2/PPPPBPPP/R1BQK2R b KQkq - 3 6",
+              "actor": "opponent",
+              "note": "White unpins calmly."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r3kb1r/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/R1BQK2R w KQkq - 4 7",
+              "actor": "player",
+              "note": "Develop actively and prepare ...O-O-O with strong central pressure."
+            }
+          ],
+          "idea": "2. Nc3 Scandinavian Variation: counter immediately with 2...d5, centralize ...Qxd5 after Nxd5, pin f3 with ...Bg4, and develop ...Nc6."
+        },
+        {
+          "id": "alekhine-defense-fe7055ee",
+          "title": "French Defense: Steinitz Variation",
+          "frequencyPct": 4,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "opponent",
+              "note": "White declines the chase and defends e4 cleanly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the center right away before White cements e4!"
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3pP3/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White pushes past, transposing toward a Steinitz French structure."
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbqkb1r/pppnpppp/8/3pP3/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Retreat to d7 so you can undermine White's e5-d4 chain with ...e6 and ...c5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppnpppp/8/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White supports e5 with d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c5"
+              ],
+              "note": "Solidify d5 and open the f8 bishop before striking with ...c5."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P1P2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White builds a rigid French-style pawn wedge."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P1P2/2N5/PPP3PP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Attack the base of White's pawn chain at d4 right away!"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P1P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops and reinforces d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P1P2/2N2N2/PPP3PP/R1BQKB1R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Pile pressure onto d4 and prepare ...Qb6 or ...cxd4."
+            }
+          ],
+          "idea": "When White meets 2...d5 with 3. e5 (Steinitz French structure), retreat ...Nfd7 and strike White's d4-f4 chain with ...e6, ...c5, and ...Nc6."
+        },
+        {
+          "id": "alekhine-defense-ceec0baf",
+          "title": "Alekhine Defense: Four Pawns Attack",
+          "frequencyPct": 3,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White chases the knight again to claim massive space."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2P5/8/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Step back to b6, keeping pressure on the c4 pawn so White must decide between d4 or c5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad pawn center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Strike immediately at White's advanced e5 pawn!"
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White launches the aggressive Four Pawns Attack."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n6/4p3/2PP1P2/8/PP4PP/RNBQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Open the center at once so White's four-pawn front becomes a target."
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White recaptures with the f-pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+              "actor": "player",
+              "note": "Attack d4 immediately with tempo! Next you can play ...Bf5 and ...e6 or ...Qd7."
+            }
+          ],
+          "idea": "Four Pawns Attack: provoke White's pawns all the way to c4-d4-e5-f4, then immediately blow open the center with ...d6, ...dxe5, and ...Nc6!",
+          "checkpoint": {
+            "question": "In the Four Pawns Attack (1. e4 Nf6 2. e5 Nd5 3. c4 Nb6 4. d4 d6 5. f4 dxe5 6. fxe5), what is Black's key follow-up?",
+            "options": [
+              {
+                "label": "6...Nc6, developing with tempo against d4 and aiming at White's overextended center",
+                "correct": true,
+                "feedback": "Spot on! The core idea of Alekhine's Defense is to provoke White's pawns forward and immediately attack d4 and e5 with pieces."
+              },
+              {
+                "label": "6...e6 to build a closed wall and never challenge d4",
+                "correct": false,
+                "feedback": "Playing passively lets White consolidate the huge center; 6...Nc6 immediately targets d4 and prepares ...Bf5 / ...Bg4."
+              }
+            ]
+          }
+        },
+        {
+          "id": "alekhine-defense-9b68ab5c",
+          "title": "Alekhine Defense: Exchange Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White chases the knight again to claim massive space."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2P5/8/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Step back to b6, keeping pressure on the c4 pawn so White must decide between d4 or c5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad pawn center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Strike immediately at White's advanced e5 pawn!"
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n1P4/8/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades off the e5 pawn (Exchange Variation)."
+            },
+            {
+              "uci": "c7d6",
+              "san": "cxd6",
+              "fenAfter": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e7d6"
+              ],
+              "note": "Recapture toward the center with ...cxd6! It keeps the e-file closed and creates rich asymmetrical counterplay.",
+              "mistakeNotes": {
+                "b8c6": "5...Nc6? lets White keep a strong d6 wedge or play d5 with tempo; recapture immediately with 5...cxd6!"
+              }
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops and eyes Be3 or Nf3."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pp2pp1p/1n1p2p1/8/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Fianchetto on g7 to target White's d4 pawn and keep ...Bg4 ideas ready."
+            }
+          ],
+          "idea": "Exchange Variation vs Nc3: after 5. exd6, recapture toward the center with 5...cxd6 to keep an open c-file and fianchetto smoothly with ...g6 + ...Bg7.",
+          "checkpoint": {
+            "question": "In the Exchange Variation after 5. exd6, why does Black usually recapture 5...cxd6 instead of 5...exd6?",
+            "options": [
+              {
+                "label": "To keep the e-file closed, maintain an asymmetrical pawn majority, and open the c-file",
+                "correct": true,
+                "feedback": "Exactly! Capturing with the c-pawn creates dynamic imbalance and prepares ...g6 + ...Bg7 pressure against d4."
+              },
+              {
+                "label": "Because 5...exd6 drops the d5 square immediately",
+                "correct": false,
+                "feedback": "5...exd6 is playable, but 5...cxd6 avoids a symmetrical structure and gives Black active counterplay."
+              }
+            ]
+          }
+        },
+        {
+          "id": "alekhine-defense-1021f3a4",
+          "title": "Alekhine Defense: Exchange Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White chases the knight again to claim massive space."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2P5/8/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Step back to b6, keeping pressure on the c4 pawn so White must decide between d4 or c5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad pawn center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Strike immediately at White's advanced e5 pawn!"
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/1n1P4/8/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades off the e5 pawn (Exchange Variation)."
+            },
+            {
+              "uci": "c7d6",
+              "san": "cxd6",
+              "fenAfter": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e7d6"
+              ],
+              "note": "Recapture toward the center with ...cxd6! It keeps the e-file closed and creates rich asymmetrical counterplay.",
+              "mistakeNotes": {
+                "b8c6": "5...Nc6? lets White keep a strong d6 wedge or play d5 with tempo; recapture immediately with 5...cxd6!"
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/5N2/PP3PPP/RNBQKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops the kingside knight."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pp2pp1p/1n1p2p1/8/2PP4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Prepare ...Bg7 and ...O-O to strike at White's central pawns later."
+            }
+          ],
+          "idea": "Exchange Variation vs Nf3: recapture 5...cxd6 to block White's e-file pressure and activate your dark-squared bishop on g7 via ...g6."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "alekhine-defense-70564bbd",
+          "title": "Alekhine Defense: Scandinavian Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "opponent",
+              "note": "White declines the chase and defends e4 cleanly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the center right away before White cements e4!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3P4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3n4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture centrally with the knight.",
+              "mistakeNotes": {
+                "c7c6": "3...c6? surrenders central space unnecessarily when you can cleanly centralize with 3...Nxd5!"
+              }
+            },
+            {
+              "uci": "c3d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3N4/8/8/PPPP1PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White trades off knights."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kb1r/ppp1pppp/8/3q4/8/8/PPPP1PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Centralize the queen cleanly; it sits strongly on d5 without easy knight attacks."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnb1kb1r/ppp1pppp/8/3q4/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1b1kb1r/ppp1pppp/2n5/3q4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+              "actor": "player",
+              "note": "Put immediate pressure on d4 with tempo."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1b1kb1r/ppp1pppp/2n5/3q4/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White develops and guards d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r3kb1r/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP2PPP/R1BQKB1R w KQkq - 3 7",
+              "actor": "player",
+              "note": "Pin the f3 knight to intensify pressure on White's d4 pawn!"
+            }
+          ],
+          "idea": "When White pushes d4 before Nf3 after 4...Qxd5, attack d4 actively with ...Nc6 and pin f3 with ...Bg4."
+        },
+        {
+          "id": "alekhine-defense-555aaa32",
+          "title": "Alekhine Defense: Modern Variation, Main Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White plays the restrained Modern Variation."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Immediately undermine White's advanced e5 pawn."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White develops and prepares Be2."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkb1r/ppp1pppp/3p4/3nP3/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Develop actively and pin the f3 knight before closing with ...e6!"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn1qkb1r/ppp1pppp/3p4/3nP3/3P2b1/5N2/PPP1BPPP/RNBQK2R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White unpins calmly."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkb1r/ppp2ppp/3pp3/3nP3/3P2b1/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Now that the bishop is outside the chain, solidify d5 and open the f8 bishop."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rn1qkb1r/ppp2ppp/3pp3/3nP3/3P2b1/5N2/PPP1BPPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rn1qk2r/ppp1bppp/3pp3/3nP3/3P2b1/5N2/PPP1BPPP/RNBQ1RK1 w kq - 2 7",
+              "actor": "player",
+              "note": "Develop smoothly and prepare to castle cleanly."
+            }
+          ],
+          "idea": "Modern Variation Main Line: counter White's d4-e5 center with ...d6, pin f3 immediately with ...Bg4, solidify with ...e6, and develop ...Be7."
+        },
+        {
+          "id": "alekhine-defense-267531b6",
+          "title": "Alekhine Defense: Scandinavian Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "opponent",
+              "note": "White declines the chase and defends e4 cleanly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the center right away before White cements e4!"
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3pP3/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White pushes past, transposing toward a Steinitz French structure."
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbqkb1r/pppnpppp/8/3pP3/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Retreat to d7 so you can undermine White's e5-d4 chain with ...e6 and ...c5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppnpppp/8/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White supports e5 with d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c5"
+              ],
+              "note": "Solidify d5 and open the f8 bishop before striking with ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White develops and supports d4."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Strike White's d4 base immediately."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/2N1BN2/PPP2PPP/R2QKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White defends d4 with the bishop."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P4/2N1BN2/PPP2PPP/R2QKB1R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Develop actively and increase pressure on d4."
+            }
+          ],
+          "idea": "Against the quiet 5. Nf3 + 6. Be3 in the 2. Nc3 d5 3. e5 line, keep piling pressure onto d4 with ...c5 and ...Nc6."
+        },
+        {
+          "id": "alekhine-defense-764ed46a",
+          "title": "Alekhine Defense: Scandinavian Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "opponent",
+              "note": "White declines the chase and defends e4 cleanly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the center right away before White cements e4!"
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3pP3/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White pushes past, transposing toward a Steinitz French structure."
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbqkb1r/pppnpppp/8/3pP3/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Retreat to d7 so you can undermine White's e5-d4 chain with ...e6 and ...c5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppnpppp/8/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White supports e5 with d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c5"
+              ],
+              "note": "Solidify d5 and open the f8 bishop before striking with ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pppn1ppp/4p3/3pP3/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White develops and supports d4."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/2ppP3/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Strike White's d4 base immediately."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "rnbqkb1r/pp1n1ppp/4p3/1BppP3/3P4/2N2N2/PPP2PPP/R1BQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White pins the c6 square in advance."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp1n1ppp/2n1p3/1BppP3/3P4/2N2N2/PPP2PPP/R1BQK2R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Contest d4 and prepare ...a6 or ...cxd4."
+            }
+          ],
+          "idea": "When White plays 6. Bb5 in the 2. Nc3 d5 3. e5 line, develop ...Nc6 naturally to maintain central pressure on d4."
+        },
+        {
+          "id": "alekhine-defense-f73b74e9",
+          "title": "Alekhine Defense: Normal Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/2B5/8/PPPP1PPP/RNBQK1NR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White hits the knight immediately with the bishop."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2B5/8/PPPP1PPP/RNBQK1NR w KQkq - 3 4",
+              "actor": "player",
+              "note": "Attack the c4 bishop immediately with tempo!",
+              "mistakeNotes": {
+                "d5f4": "3...Nf4? leaves f7 exposed and allows 4. d4 Nxg2+ 5. Kf1 Nh4 6. Qg4 or 4. Qf3 winning huge time; play 3...Nb6!",
+                "d5e3": "3...Ne3?? walks into 4. Bxf7+ Kxf7 5. fxe3 or 4. Qf3 losing material; step back with tempo to 3...Nb6."
+              }
+            },
+            {
+              "uci": "c4b3",
+              "san": "Bb3",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/8/1B6/PPPP1PPP/RNBQK1NR b KQkq - 4 4",
+              "actor": "opponent",
+              "note": "White retreats to keep the bishop on the a2-g8 diagonal."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1ppppp/1n6/2p1P3/8/1B6/PPPP1PPP/RNBQK1NR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Claim space on the queenside and threaten ...c4 to trap or drive back the b3 bishop!"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqkb1r/pp1ppppp/1n6/2p1P3/8/1BP5/PP1P1PPP/RNBQK1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White creates a retreat square on c2."
+            },
+            {
+              "uci": "c5c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pp1ppppp/1n6/4P3/2p5/1BP5/PP1P1PPP/RNBQK1NR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Lock down White's queenside and drive the bishop back to c2."
+            },
+            {
+              "uci": "b3c2",
+              "san": "Bc2",
+              "fenAfter": "rnbqkb1r/pp1ppppp/1n6/4P3/2p5/2P5/PPBP1PPP/RNBQK1NR b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White retreats to c2."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp1ppppp/1nn5/4P3/2p5/2P5/PPBP1PPP/RNBQK1NR w KQkq - 2 7",
+              "actor": "player",
+              "note": "Attack the e5 pawn immediately while White's queenside is cramped!"
+            }
+          ],
+          "idea": "Against 3. Bc4 Nb6 4. Bb3, push ...c5 and ...c4 with tempo to trap or restrict White's light-squared bishop on c2 before developing ...Nc6.",
+          "checkpoint": {
+            "question": "After 1. e4 Nf6 2. e5 Nd5 3. Bc4 Nb6 4. Bb3 c5 5. c3, why does Black play 5...c4?",
+            "options": [
+              {
+                "label": "To gain queenside space and push the b3 bishop passively back to c2",
+                "correct": true,
+                "feedback": "Correct! Pushing ...c4 cramps White's queenside and forces Bc2, after which 6...Nc6 attacks e5 right away."
+              },
+              {
+                "label": "To sacrifice a pawn for a quick mate on f2",
+                "correct": false,
+                "feedback": "c4 isn't a sacrifice - White cannot take it profitably, and Black gains space while pushing the bishop back."
+              }
+            ]
+          }
+        },
+        {
+          "id": "alekhine-defense-51d6c5c9",
+          "title": "Alekhine Defense: Two Pawns Attack, Lasker Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White chases the knight again to claim massive space."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2P5/8/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Step back to b6, keeping pressure on the c4 pawn so White must decide between d4 or c5."
+            },
+            {
+              "uci": "c4c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/2P1P3/8/8/PP1P1PPP/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White pushes past immediately (Two Pawns / Lasker Attack)."
+            },
+            {
+              "uci": "b6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/2PnP3/8/8/PP1P1PPP/RNBQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Return triumphantly to d5! Now White's c5 and e5 pawns are overextended and rigid."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/2PnP3/2B5/8/PP1P1PPP/RNBQK1NR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White challenges the d5 knight immediately."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4p3/2PnP3/2B5/8/PP1P1PPP/RNBQK1NR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Reinforce d5 solidly and prepare ...d6 or ...Bxc5.",
+              "mistakeNotes": {
+                "d7d6": "5...d6? fails tactically to 6. Bxd5 dxc5 7. Bxf7+! Kxf7 8. Qf3+ with a crushing attack; anchor d5 first with 5...e6!"
+              }
+            },
+            {
+              "uci": "c4d5",
+              "san": "Bxd5",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4p3/2PBP3/8/8/PP1P1PPP/RNBQK1NR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White trades off the dark-squared bishop for your knight."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/pppp1ppp/8/2PpP3/8/8/PP1P1PPP/RNBQK1NR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center! You gain the bishop pair and an immediate attack on the c5 pawn via ...d6 or ...Bxc5."
+            }
+          ],
+          "idea": "Two Pawns Attack (Lasker Variation): after 4. c5 Nd5 5. Bc4, anchor the knight with ...e6 and recapture ...exd5 cleanly when White trades bishops."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "alekhine-defense-57db5dae",
+          "title": "Alekhine Defense: Scandinavian Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "opponent",
+              "note": "White declines the chase and defends e4 cleanly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the center right away before White cements e4!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3P4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3n4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture centrally with the knight.",
+              "mistakeNotes": {
+                "c7c6": "3...c6? surrenders central space unnecessarily when you can cleanly centralize with 3...Nxd5!"
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3n4/8/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White keeps tension and develops the kingside knight."
+            },
+            {
+              "uci": "d5c3",
+              "san": "Nxc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/8/8/2n2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Trade knights to double White's c-pawns and clear lines for your dark-squared bishop."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/8/8/2P2N2/P1PP1PPP/R1BQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures toward the center."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/6p1/8/8/2P2N2/P1PP1PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Fianchetto on g7 to target White's d4 pawn and weakened queenside."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/6p1/8/3P4/2P2N2/P1P2PPP/R1BQKB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/6p1/8/3P4/2P2N2/P1P2PPP/R1BQKB1R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Activate the bishop onto the long diagonal, aiming straight at c3 and d4."
+            }
+          ],
+          "idea": "When White avoids 4. Nxd5 and plays 4. Nf3 in the 2. Nc3 d5 line, trade ...Nxc3 bxc3 and fianchetto with ...g6 and ...Bg7 to target d4."
+        },
+        {
+          "id": "alekhine-defense-a74e62eb",
+          "title": "Alekhine Defense: Kmoch Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/2B5/8/PPPP1PPP/RNBQK1NR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White hits the knight immediately with the bishop."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2B5/8/PPPP1PPP/RNBQK1NR w KQkq - 3 4",
+              "actor": "player",
+              "note": "Attack the c4 bishop immediately with tempo!",
+              "mistakeNotes": {
+                "d5f4": "3...Nf4? leaves f7 exposed and allows 4. d4 Nxg2+ 5. Kf1 Nh4 6. Qg4 or 4. Qf3 winning huge time; play 3...Nb6!",
+                "d5e3": "3...Ne3?? walks into 4. Bxf7+ Kxf7 5. fxe3 or 4. Qf3 losing material; step back with tempo to 3...Nb6."
+              }
+            },
+            {
+              "uci": "c4b3",
+              "san": "Bb3",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/8/1B6/PPPP1PPP/RNBQK1NR b KQkq - 4 4",
+              "actor": "opponent",
+              "note": "White retreats to keep the bishop on the a2-g8 diagonal."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp1ppppp/1n6/2p1P3/8/1B6/PPPP1PPP/RNBQK1NR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Claim space on the queenside and threaten ...c4 to trap or drive back the b3 bishop!"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnbqkb1r/pp1ppppp/1n6/2p1P3/8/1B1P4/PPP2PPP/RNBQK1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White plays quietly to protect e5."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp1ppppp/1nn5/2p1P3/8/1B1P4/PPP2PPP/RNBQK1NR w KQkq - 1 6",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Develop actively and put pressure on e5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/pp1ppppp/1nn5/2p1P3/8/1B1P1N2/PPP2PPP/RNBQK2R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White develops and defends e5."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkb1r/pp2pppp/1nn5/2ppP3/8/1B1P1N2/PPP2PPP/RNBQK2R w KQkq d6 0 7",
+              "actor": "player",
+              "note": "Claim central space and open your light-squared bishop cleanly."
+            }
+          ],
+          "idea": "Kmoch / restrained 5. d3 against ...c5: develop ...Nc6 and seize central space immediately with ...d5."
+        },
+        {
+          "id": "alekhine-defense-be358fc6",
+          "title": "Alekhine Defense: Two Pawns Attack, Lasker Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White chases the knight again to claim massive space."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/4P3/2P5/8/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Step back to b6, keeping pressure on the c4 pawn so White must decide between d4 or c5."
+            },
+            {
+              "uci": "c4c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pppppppp/1n6/2P1P3/8/8/PP1P1PPP/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White pushes past immediately (Two Pawns / Lasker Attack)."
+            },
+            {
+              "uci": "b6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/2PnP3/8/8/PP1P1PPP/RNBQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Return triumphantly to d5! Now White's c5 and e5 pawns are overextended and rigid."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/2PnP3/2B5/8/PP1P1PPP/RNBQK1NR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White challenges the d5 knight immediately."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4p3/2PnP3/2B5/8/PP1P1PPP/RNBQK1NR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Reinforce d5 solidly and prepare ...d6 or ...Bxc5.",
+              "mistakeNotes": {
+                "d7d6": "5...d6? fails tactically to 6. Bxd5 dxc5 7. Bxf7+! Kxf7 8. Qf3+ with a crushing attack; anchor d5 first with 5...e6!"
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppp1ppp/4p3/2PnP3/2BP4/8/PP3PPP/RNBQK1NR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White reinforces c5/e5 with d4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/3pp3/2PnP3/2BP4/8/PP3PPP/RNBQK1NR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Strike White's overextended pawn chain right away!"
+            }
+          ],
+          "idea": "When White plays 6. d4 instead of Bxd5 in the Two Pawns Attack, strike back immediately against the c5-e5 wedge with 6...d6!"
+        },
+        {
+          "id": "alekhine-defense-d88b4d6f",
+          "title": "Alekhine Defense: Modern Variation, Main Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the challenge and chases your knight forward."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 where it forces White to commit more pawns.",
+              "mistakeNotes": {
+                "f6g8": "2...Ng8? retreats passively and wastes two tempos right at the start; jump actively to 2...Nd5!",
+                "f6e4": "2...Ne4? allows 3. d3 Nc5 4. d4, giving White effortless central space with tempo; play 2...Nd5."
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkb1r/pppppppp/8/3nP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White plays the restrained Modern Variation."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Immediately undermine White's advanced e5 pawn."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White develops and prepares Be2."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkb1r/ppp1pppp/3p4/3nP3/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Develop actively and pin the f3 knight before closing with ...e6!"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn1qkb1r/ppp1pppp/3p4/3nP3/3P2b1/5N2/PPP1BPPP/RNBQK2R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White unpins calmly."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkb1r/ppp2ppp/3pp3/3nP3/3P2b1/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Now that the bishop is outside the chain, solidify d5 and open the f8 bishop."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rn1qkb1r/ppp2ppp/3pp3/3nP3/2PP2b1/5N2/PP2BPPP/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White challenges the d5 knight."
+            },
+            {
+              "uci": "d5b6",
+              "san": "Nb6",
+              "fenAfter": "rn1qkb1r/ppp2ppp/1n1pp3/4P3/2PP2b1/5N2/PP2BPPP/RNBQK2R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Retreat to b6, keeping pressure on c4 and preparing ...Be7 and ...O-O."
+            }
+          ],
+          "idea": "When White challenges your centralized knight with 6. c4 in the Modern Variation, drop calmly to b6 keeping pressure on d4 and c4."
+        },
+        {
+          "id": "alekhine-defense-6b01930e",
+          "title": "Alekhine Defense: Scandinavian Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Attack e4 immediately, daring White's pawns to overextend."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 2 2",
+              "actor": "opponent",
+              "note": "White declines the chase and defends e4 cleanly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Strike the center right away before White cements e4!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3P4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White exchanges in the center."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3n4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Recapture centrally with the knight.",
+              "mistakeNotes": {
+                "c7c6": "3...c6? surrenders central space unnecessarily when you can cleanly centralize with 3...Nxd5!"
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/3n4/8/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White keeps tension and develops the kingside knight."
+            },
+            {
+              "uci": "d5c3",
+              "san": "Nxc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/8/8/2n2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Trade knights to double White's c-pawns and clear lines for your dark-squared bishop."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/8/8/8/2P2N2/P1PP1PPP/R1BQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures toward the center."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/6p1/8/8/2P2N2/P1PP1PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Fianchetto on g7 to target White's d4 pawn and weakened queenside."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/6p1/8/2B5/2P2N2/P1PP1PPP/R1BQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White points the bishop at f7."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/6p1/8/2B5/2P2N2/P1PP1PPP/R1BQK2R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Complete the fianchetto and prepare ...O-O and ...c5."
+            }
+          ],
+          "idea": "When White chooses 6. Bc4 after ...Nxc3 bxc3 ...g6, complete your kingside fianchetto with ...Bg7 before castling."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Black's plan: lure White's central pawns forward with 1...Nf6 2. e5 Nd5, then systematically undermine and attack the overextended pawn chain with ...d6, ...c5, ...Nc6, and ...Bg4.",
+    "White's plan: either build a massive center with the Four Pawns Attack (c4 + d4 + f4) or Exchange Variation (c4 + d4 + exd6), keep a restrained central edge in the Modern (d4 + Nf3), or avoid e5 with 2. Nc3.",
+    "Handling deviations: against 2. Nc3, strike the center immediately with 2...d5 (Scandinavian/Steinitz structures); against 3. Bc4 Nb6 4. Bb3, push ...c5 and ...c4 or ...Nc6 + ...d5 to gain queenside space."
+  ]
+}

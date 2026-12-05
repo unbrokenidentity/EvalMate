@@ -1,0 +1,2533 @@
+{
+  "id": "kings-indian-defense",
+  "title": "King's Indian Defense",
+  "eco": "E60",
+  "side": "b",
+  "category": "vs-d4",
+  "description": "Fianchetto on g7 and launch sharp kingside attacks against 1.d4.",
+  "previewFen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+  "previewLastMove": {
+    "from": "g7",
+    "to": "g6"
+  },
+  "linesCount": 22,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "kings-indian-defense-591a9d56",
+          "title": "King's Indian Defense: Four Pawns Attack, Dynamic Attack",
+          "frequencyPct": 4,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White launches the sharp Four Pawns Attack."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle kingside safely before tearing into White's overextended center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPP2/2N2N2/PP4PP/R1BQKB1R b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White develops and defends d4/e5."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2p5/2PPPP2/2N2N2/PP4PP/R1BQKB1R w KQ - 0 7",
+              "actor": "player",
+              "note": "Undermine White's huge center at once! The g7 bishop blasts down the diagonal."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2pP4/2P1PP2/2N2N2/PP4PP/R1BQKB1R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White pushes past to close the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1rk1/pp3pbp/3ppnp1/2pP4/2P1PP2/2N2N2/PP4PP/R1BQKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Challenge the advanced d5 pawn immediately to open the e-file against White's uncastled king!",
+              "mistakeNotes": {
+                "e7e5": "7...e5? blocks your own ...c5 break and allows 8. fxe5 dxe5 or 8. dxe6 Bxe6 leaving d6 backward; challenge d5 at once with 7...e6!"
+              }
+            }
+          ],
+          "idea": "Four Pawns Attack: let White overextend with e4 and f4, castle early, then counterattack the center immediately with ...c5 and ...e6!",
+          "checkpoint": {
+            "question": "Against the Four Pawns Attack (5. f4 O-O 6. Nf3), why does Black immediately strike with 6...c5 and 7...e6?",
+            "options": [
+              {
+                "label": "To undermine White's overextended center and open files while White's king is still uncastled",
+                "correct": true,
+                "feedback": "Spot on! White's four-pawn front looks scary, so hitting it immediately with ...c5 and ...e6 exposes White's lack of development."
+              },
+              {
+                "label": "To lock the center permanently and play only on the h-file",
+                "correct": false,
+                "feedback": "In the Four Pawns Attack, Black opens the center (Benoni/e-file play) rather than locking it with ...e5."
+              }
+            ]
+          }
+        },
+        {
+          "id": "kings-indian-defense-0e251d96",
+          "title": "King's Indian Defense: Sämisch Variation, Closed Variation",
+          "frequencyPct": 3,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "f2f3",
+              "san": "f3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces e4 solidly (Sämisch Variation)."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early before launching your central pawn break."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White reinforces d4 and prepares Qd2 + O-O-O."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Strike the center with ...e5 to challenge d4 and fight for space."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N1BP2/PP4PP/R2QKBNR b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White locks the center to prepare queenside or kingside expansion."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 8",
+              "actor": "player",
+              "note": "Undermine White's d5 wedge at once and open queenside counterplay."
+            }
+          ],
+          "idea": "Sämisch Closed Variation (5. f3): strike with ...e5 and follow d5 with ...c6 to open the c-file or counterplay on the queenside."
+        },
+        {
+          "id": "kings-indian-defense-3a2d58c4",
+          "title": "King's Indian Defense: Orthodox Variation, Aronin-Taimanov Defense",
+          "frequencyPct": 3,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White enters the Classical Orthodox setup."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+              "actor": "player",
+              "note": "Castle kingside safely."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+              "actor": "opponent",
+              "note": "White plays the Classical Orthodox system."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Challenge White's center immediately with the thematic ...e5 push!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 1 7",
+              "actor": "opponent",
+              "note": "White castles while maintaining central tension."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1rk1/ppp2pbp/2np1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 2 8",
+              "actor": "player",
+              "note": "Put direct pressure on d4, inviting White to push d5 so you can launch ...Ne7 and ...f5!"
+            }
+          ],
+          "idea": "Classical Orthodox Main Line: strike the center with ...e5 and develop ...Nc6 to pressure d4 and prepare classic kingside ...Nh5/...f5 play."
+        },
+        {
+          "id": "kings-indian-defense-09a9bc9e",
+          "title": "King's Indian Defense: Petrosian Variation, Stein Defense",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White enters the Classical Orthodox setup."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+              "actor": "player",
+              "note": "Castle kingside safely."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ - 3 6",
+              "actor": "opponent",
+              "note": "White plays the Classical Orthodox system."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Challenge White's center immediately with the thematic ...e5 push!"
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White closes the center (Petrosian System)."
+            },
+            {
+              "uci": "a7a5",
+              "san": "a5",
+              "fenAfter": "rnbq1rk1/1pp2pbp/3p1np1/p2Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Clamp down on b4 and secure the c5 square for your knight before White plays b4."
+            }
+          ],
+          "idea": "Petrosian/Stein Defense vs d5: fix the queenside immediately with ...a5 to secure the c5 outpost for a knight before launching ...f5.",
+          "checkpoint": {
+            "question": "After White closes the center with 7. d5 in the Classical KID, what is the point of playing 7...a5?",
+            "options": [
+              {
+                "label": "To stop White's b4 expansion and secure the c5 outpost for a knight (...Na6-c5)",
+                "correct": true,
+                "feedback": "Exactly! Preventing b4 slows down White's queenside counterplay and anchors a strong knight on c5."
+              },
+              {
+                "label": "To prepare ...Ra6-g6 kingside rook lift",
+                "correct": false,
+                "feedback": "...a5 is a queenside prophylactic and positional move aimed at stopping b4 and holding c5."
+              }
+            ]
+          }
+        },
+        {
+          "id": "kings-indian-defense-8a8eb87f",
+          "title": "King's Indian Defense: Normal Variation, Rare Defenses",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White enters the Classical Orthodox setup."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+              "actor": "player",
+              "note": "Castle kingside safely."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2NB1N2/PP3PPP/R1BQK2R b KQ - 3 6",
+              "actor": "opponent",
+              "note": "White posts the bishop actively toward e4 and h7."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2NB1N2/PP3PPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Strike at d4 right away while e4 is under scrutiny."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2NB1N2/PP3PPP/R1BQK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White closes the center."
+            },
+            {
+              "uci": "a7a5",
+              "san": "a5",
+              "fenAfter": "rnbq1rk1/1pp2pbp/3p1np1/p2Pp3/2P1P3/2NB1N2/PP3PPP/R1BQK2R w KQ - 0 8",
+              "actor": "player",
+              "altValidUcis": [
+                "b8d7"
+              ],
+              "note": "Prevent b4 expansion and secure c5 for ...Na6-c5."
+            }
+          ],
+          "idea": "Against 6. Bd3 + 7. d5, clamp down on the queenside dark squares immediately with ...a5 before relocating ...Na6-c5."
+        },
+        {
+          "id": "kings-indian-defense-d5a49f14",
+          "title": "King's Indian Defense: Sämisch Variation, Orthodox Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "f2f3",
+              "san": "f3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces e4 solidly (Sämisch Variation)."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early before launching your central pawn break."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White reinforces d4 and prepares Qd2 + O-O-O."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Strike the center with ...e5 to challenge d4 and fight for space."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP2N1PP/R2QKB1R b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White keeps central tension flexible."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1rk1/ppp2pbp/2np1np1/4p3/2PPP3/2N1BP2/PP2N1PP/R2QKB1R w KQ - 2 8",
+              "actor": "player",
+              "note": "Pile pressure onto d4 and force White to clarify the center."
+            }
+          ],
+          "idea": "Sämisch Orthodox (7. Nge2): when White avoids d5, increase pressure on d4 right away with ...Nc6!"
+        },
+        {
+          "id": "kings-indian-defense-4d690f5b",
+          "title": "King's Indian Defense: Four Pawns Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White launches the sharp Four Pawns Attack."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle kingside safely before tearing into White's overextended center."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/4P3/2PP1P2/2N5/PP4PP/R1BQKBNR b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White tries to break through prematurely in the center."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/5np1/4p3/2PP1P2/2N5/PP4PP/R1BQKBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Capture on e5 first so you don't get cramped on the kingside.",
+              "mistakeNotes": {
+                "f6d7": "Retreating 6...Nfd7? before trading allows 7. exd6 or 7. Nf3 with a cramping wedge on e5; capture 6...dxe5 first!"
+              }
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/5np1/4P3/2PP4/2N5/PP4PP/R1BQKBNR b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White recaptures with tempo against f6."
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbq1rk1/pppnppbp/6p1/4P3/2PP4/2N5/PP4PP/R1BQKBNR w KQ - 1 8",
+              "actor": "player",
+              "note": "Retreat to d7 to target the exposed e5 pawn and prepare ...c5!",
+              "mistakeNotes": {
+                "f6e8": "7...Ne8? is overly passive and blocks your pieces; jump actively to 7...Nfd7 to attack e5 and prepare ...c5!"
+              }
+            }
+          ],
+          "idea": "Against the immediate 6. e5 breakthrough in the Four Pawns Attack, liquidate with ...dxe5 and retreat ...Nfd7 to target White's overextended e5 pawn."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "kings-indian-defense-cd3dedea",
+          "title": "King's Indian Defense: Fianchetto Variation, Uhlmann-Szabo System",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops calmly, keeping Fianchetto or e3 setups open."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Activate the dark-squared bishop along the long diagonal."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White enters the Fianchetto Variation."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/5NP1/PP2PP1P/RNBQKB1R w KQ - 1 5",
+              "actor": "player",
+              "note": "Castle kingside safely before choosing your central break."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R b KQ - 2 5",
+              "actor": "opponent",
+              "note": "White completes the fianchetto."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 0 6",
+              "actor": "player",
+              "note": "Prepare ...e5 or ...c5 cleanly."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 7",
+              "actor": "player",
+              "note": "Develop actively and add pressure to d4 to prepare ...e5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/8/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 3 7",
+              "actor": "opponent",
+              "note": "White develops and covers e4/d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/ppp2pbp/2np1np1/4p3/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 8",
+              "actor": "player",
+              "note": "Strike in the center to contest d4 and activate your pieces!"
+            }
+          ],
+          "idea": "Fianchetto Variation (Uhlmann-Szabo): develop ...d6 and ...Nc6 to prepare the clean ...e5 central break."
+        },
+        {
+          "id": "kings-indian-defense-104511ff",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White pins f6 and delays e4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Reinforce e5 and prepare ...Nbd7 + ...e5 or ...h6."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White plays solidly without e4."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7",
+              "actor": "player",
+              "note": "Prepare ...e5 or ...c5 flexibly without blocking the c-pawn."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/2NBPN2/PP3PPP/R2QK2R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White develops toward the kingside."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/pppn1pbp/3p1np1/4p1B1/2PP4/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Seize central space and free your c8 bishop."
+            }
+          ],
+          "idea": "Against White's solid 5. Bg5 + 6. e3 + 7. Bd3, develop ...Nbd7 and challenge the center smoothly with ...e5."
+        },
+        {
+          "id": "kings-indian-defense-70e13dea",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White pins f6 and delays e4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Reinforce e5 and prepare ...Nbd7 + ...e5 or ...h6."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White plays solidly without e4."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7",
+              "actor": "player",
+              "note": "Prepare ...e5 or ...c5 flexibly without blocking the c-pawn."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/2N1PN2/PP2BPPP/R2QK2R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White develops quietly."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "r1bq1rk1/pp1nppbp/3p1np1/2p3B1/2PP4/2N1PN2/PP2BPPP/R2QK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Challenge White's d4 pawn directly along the long diagonal."
+            }
+          ],
+          "idea": "When White develops Be2 after 5. Bg5 + 6. e3, strike White's d4 center from the flank with ...c5!"
+        },
+        {
+          "id": "kings-indian-defense-0a9167a1",
+          "title": "King's Indian Defense: Normal Variation, Rare Defenses",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds a broad central pawn front."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Stop e5 pushes and prepare ...O-O followed by ...e5 or ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White enters the Classical Orthodox setup."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+              "actor": "player",
+              "note": "Castle kingside safely."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2NB1N2/PP3PPP/R1BQK2R b KQ - 3 6",
+              "actor": "opponent",
+              "note": "White posts the bishop actively toward e4 and h7."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2NB1N2/PP3PPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Strike at d4 right away while e4 is under scrutiny."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4P3/2P1P3/2NB1N2/PP3PPP/R1BQK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White liquidates in the center to keep a slight structural edge."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/5np1/4p3/2P1P3/2NB1N2/PP3PPP/R1BQK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Recapture cleanly with the pawn to keep e4/d4 under control and open the d-file.",
+              "mistakeNotes": {
+                "f6g4": "7...Ng4? before recapturing lets White defend e5 cleanly or play 8. exd6 winning a pawn; take 7...dxe5 first!"
+              }
+            }
+          ],
+          "idea": "When White releases central tension with 7. dxe5 after Bd3, recapture ...dxe5 to keep a rock-solid central structure and open the d-file."
+        },
+        {
+          "id": "kings-indian-defense-f8f8f7fe",
+          "title": "King's Indian Defense: Zinnowitz Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White pins f6 and delays e4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Reinforce e5 and prepare ...Nbd7 + ...e5 or ...h6."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N2N2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbq1rk1/ppp1ppb1/3p1npp/6B1/2PPP3/2N2N2/PP3PPP/R2QKB1R w KQ - 0 7",
+              "actor": "player",
+              "note": "Question the g5 bishop immediately before choosing between ...g5 or ...e5."
+            },
+            {
+              "uci": "g5h4",
+              "san": "Bh4",
+              "fenAfter": "rnbq1rk1/ppp1ppb1/3p1npp/8/2PPP2B/2N2N2/PP3PPP/R2QKB1R b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White maintains the pin on f6."
+            },
+            {
+              "uci": "g6g5",
+              "san": "g5",
+              "fenAfter": "rnbq1rk1/ppp1ppb1/3p1n1p/6p1/2PPP2B/2N2N2/PP3PPP/R2QKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Break the pin aggressively and prepare ...Nh5-f4!"
+            }
+          ],
+          "idea": "Averbakh/Zinnowitz with h6 & g5: if White steps back with Bh4 after ...h6, break the pin aggressively with ...g5 and aim for ...Nh5-f4."
+        },
+        {
+          "id": "kings-indian-defense-ea96ff88",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White develops the bishop actively."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Guard e5 and prepare ...Nbd7 + ...e5."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White builds a solid structure."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7",
+              "actor": "player",
+              "note": "Develop the knight to support an eventual ...e5 push."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP1B2/2N1PN2/PP2BPPP/R2QK2R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White prepares castling."
+            },
+            {
+              "uci": "f8e8",
+              "san": "Re8",
+              "fenAfter": "r1bqr1k1/pppnppbp/3p1np1/8/2PP1B2/2N1PN2/PP2BPPP/R2QK2R w KQ - 3 8",
+              "actor": "player",
+              "note": "Back up the e5 break along the e-file."
+            }
+          ],
+          "idea": "Against White's Bf4 + e3 + Be2 setup, play ...Nbd7 and ...Re8 to support a timely ...e5 break."
+        },
+        {
+          "id": "kings-indian-defense-afbfed3c",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White develops the bishop actively."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Guard e5 and prepare ...Nbd7 + ...e5."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White builds a solid structure."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7",
+              "actor": "player",
+              "note": "Develop the knight to support an eventual ...e5 push."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP1B2/2NBPN2/PP3PPP/R2QK2R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White activates the bishop toward e4."
+            },
+            {
+              "uci": "f8e8",
+              "san": "Re8",
+              "fenAfter": "r1bqr1k1/pppnppbp/3p1np1/8/2PP1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 8",
+              "actor": "player",
+              "note": "Prepare ...e5 with tempo against the d3 bishop."
+            }
+          ],
+          "idea": "Against Bf4 + e3 + Bd3, anchor ...Nbd7 and ...Re8 so ...e5 comes with full support and tempo against the bishop."
+        },
+        {
+          "id": "kings-indian-defense-85c40ba3",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/6B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 before playing e3 or e4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle to safety before pushing ...d6 and ...e5 or ...c5."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQ - 0 5",
+              "actor": "opponent",
+              "note": "White plays solidly."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 0 6",
+              "actor": "player",
+              "note": "Establish control over e5."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2NBP3/PP3PPP/R2QK1NR b KQ - 1 6",
+              "actor": "opponent",
+              "note": "White develops the bishop actively."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/2NBP3/PP3PPP/R2QK1NR w KQ - 2 7",
+              "actor": "player",
+              "note": "Prepare ...e5 flexibly."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/6B1/2PP4/2NBP3/PP2NPPP/R2QK2R b KQ - 3 7",
+              "actor": "opponent",
+              "note": "White puts the knight on e2 to avoid ...Bg4 annoyance and keep f3 ready."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/pppn1pbp/3p1np1/4p1B1/2PP4/2NBP3/PP2NPPP/R2QK2R w KQ - 0 8",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c5"
+              ],
+              "note": "Claim central space and open the c8 bishop."
+            }
+          ],
+          "idea": "Against 4. Bg5 + 5. e3 + 6. Bd3 + 7. Nge2, develop ...Nbd7 and immediately contest the center with ...e5."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "kings-indian-defense-8c7c73f2",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/6B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 before playing e3 or e4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle to safety before pushing ...d6 and ...e5 or ...c5."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PPP3/2N5/PP3PPP/R2QKBNR b KQ - 0 5",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N5/PP3PPP/R2QKBNR w KQ - 0 6",
+              "actor": "player",
+              "note": "Guard e5 and prepare ...c5."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qd2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N5/PP1Q1PPP/R3KBNR b KQ - 1 6",
+              "actor": "opponent",
+              "note": "White sets up Bh6 and O-O-O."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2p3B1/2PPP3/2N5/PP1Q1PPP/R3KBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Strike d4 right away while White's kingside pieces are still undeveloped."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2pP2B1/2P1P3/2N5/PP1Q1PPP/R3KBNR b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White pushes past to claim space."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1rk1/pp3pbp/3ppnp1/2pP2B1/2P1P3/2N5/PP1Q1PPP/R3KBNR w KQ - 0 8",
+              "actor": "player",
+              "note": "Challenge the advanced d5 pawn immediately (Benoni structure) before White consolidates."
+            }
+          ],
+          "idea": "Against the aggressive 4. Bg5 + 5. e4 + 6. Qd2 setup, strike immediately with ...c5 and challenge d5 with ...e6."
+        },
+        {
+          "id": "kings-indian-defense-1471f040",
+          "title": "King's Indian Defense: Zinnowitz Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White pins f6 and delays e4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Reinforce e5 and prepare ...Nbd7 + ...e5 or ...h6."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N2N2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White claims the full center."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbq1rk1/ppp1ppb1/3p1npp/6B1/2PPP3/2N2N2/PP3PPP/R2QKB1R w KQ - 0 7",
+              "actor": "player",
+              "note": "Question the g5 bishop immediately before choosing between ...g5 or ...e5."
+            },
+            {
+              "uci": "g5e3",
+              "san": "Be3",
+              "fenAfter": "rnbq1rk1/ppp1ppb1/3p1npp/8/2PPP3/2N1BN2/PP3PPP/R2QKB1R b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White drops back to e3, leaving g4 vulnerable."
+            },
+            {
+              "uci": "f6g4",
+              "san": "Ng4",
+              "fenAfter": "rnbq1rk1/ppp1ppb1/3p2pp/8/2PPP1n1/2N1BN2/PP3PPP/R2QKB1R w KQ - 2 8",
+              "actor": "player",
+              "note": "Jump into g4 right away to trade off White's strong dark-squared bishop!",
+              "mistakeNotes": {
+                "g6g5": "With White's bishop on e3 instead of h4, 7...g5? weakens your kingside without gaining a tempo; jump straight to 7...Ng4!"
+              }
+            }
+          ],
+          "idea": "Punish 7. Be3 after ...h6 by jumping straight to ...Ng4 to capture White's active dark-squared bishop!",
+          "checkpoint": {
+            "question": "After 5. Bg5 d6 6. e4 h6 7. Be3, why does Black play 7...Ng4?",
+            "options": [
+              {
+                "label": "To eliminate White's strong dark-squared bishop on e3 and win the bishop pair",
+                "correct": true,
+                "feedback": "Correct! Since White retreated to e3 instead of h4, ...Ng4 attacks the bishop immediately and secures dark-square control."
+              },
+              {
+                "label": "To attack the c2 pawn with ...Nc2+",
+                "correct": false,
+                "feedback": "A knight on g4 doesn't threaten c2 - it hunts down White's valuable e3 bishop."
+              }
+            ]
+          }
+        },
+        {
+          "id": "kings-indian-defense-8d57218f",
+          "title": "King's Indian Defense: Semi-Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops calmly, keeping Fianchetto or e3 setups open."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Activate the dark-squared bishop along the long diagonal."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White plays a quiet Semi-Classical setup."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle early."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 2 5",
+              "actor": "opponent",
+              "note": "White develops the queenside knight."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Cover e5 and prepare ...Nbd7 + ...e5."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/2N1PN2/PP2BPPP/R1BQK2R b KQ - 1 6",
+              "actor": "opponent",
+              "note": "White prepares castling."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/2N1PN2/PP2BPPP/R1BQK2R w KQ - 2 7",
+              "actor": "player",
+              "note": "Prepare ...e5 cleanly without obstructing the g7 bishop."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 b - - 3 7",
+              "actor": "opponent",
+              "note": "White castles kingside."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/pppn1pbp/3p1np1/4p3/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 0 8",
+              "actor": "player",
+              "note": "Claim central space and open the c8 bishop smoothly."
+            }
+          ],
+          "idea": "Semi-Classical (3. Nf3 + 4. e3): develop ...d6, ...Nbd7, and claim central space cleanly with ...e5."
+        },
+        {
+          "id": "kings-indian-defense-40270e22",
+          "title": "King's Indian Defense: Normal Variation, King's Knight Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops calmly, keeping Fianchetto or e3 setups open."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Activate the dark-squared bishop along the long diagonal."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White plays a quiet Semi-Classical setup."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle early."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQ - 2 5",
+              "actor": "opponent",
+              "note": "White develops the queenside knight."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Cover e5 and prepare ...Nbd7 + ...e5."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/2NBPN2/PP3PPP/R1BQK2R b KQ - 1 6",
+              "actor": "opponent",
+              "note": "White points the bishop toward the kingside."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 2 7",
+              "actor": "player",
+              "note": "Support the upcoming ...e5 break."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/2NBPN2/PP3PPP/R1BQ1RK1 b - - 3 7",
+              "actor": "opponent",
+              "note": "White castles kingside."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/pppn1pbp/3p1np1/4p3/2PP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 8",
+              "actor": "player",
+              "note": "Push ...e5 to claim central space and equalize comfortably."
+            }
+          ],
+          "idea": "Against White's quiet e3 + Bd3 setup, build smoothly with ...d6, ...Nbd7, and break with ...e5."
+        },
+        {
+          "id": "kings-indian-defense-229d998f",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White develops the bishop actively."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Guard e5 and prepare ...Nbd7 + ...e5."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPB2/2N2N2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White takes the full center."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PPPB2/2N2N2/PP3PPP/R2QKB1R w KQ - 1 7",
+              "actor": "player",
+              "note": "Prepare ...e5 smoothly without blocking the g7 bishop."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PPPB2/2NB1N2/PP3PPP/R2QK2R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White aims at e4 and h7."
+            },
+            {
+              "uci": "f8e8",
+              "san": "Re8",
+              "fenAfter": "r1bqr1k1/pppnppbp/3p1np1/8/2PPPB2/2NB1N2/PP3PPP/R2QK2R w KQ - 3 8",
+              "actor": "player",
+              "note": "Prepare ...e5 to contest the center."
+            }
+          ],
+          "idea": "Against 5. Bf4 + 6. e4 + 7. Bd3, place your rook on e8 after ...Nbd7 to launch ...e5 with tempo."
+        },
+        {
+          "id": "kings-indian-defense-2bc7a7fd",
+          "title": "King's Indian Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops and prepares e4."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Place the bishop on the long diagonal to pressure d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops without committing e4 yet."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle kingside before committing your central pawns."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+              "actor": "opponent",
+              "note": "White develops the bishop actively."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+              "actor": "player",
+              "note": "Guard e5 and prepare ...Nbd7 + ...e5."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPB2/2N2N2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White takes the full center."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PPPB2/2N2N2/PP3PPP/R2QKB1R w KQ - 1 7",
+              "actor": "player",
+              "note": "Prepare ...e5 smoothly without blocking the g7 bishop."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PPPB2/2N2N2/PP2BPPP/R2QK2R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White defends solidly."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "r1bq1rk1/pp1nppbp/3p1np1/2p5/2PPPB2/2N2N2/PP2BPPP/R2QK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Undermine d4 directly along the long diagonal."
+            }
+          ],
+          "idea": "When White plays 5. Bf4 + 6. e4 + 7. Be2, hit d4 directly with ...c5 to open lines for your g7 bishop."
+        },
+        {
+          "id": "kings-indian-defense-0a352d0a",
+          "title": "King's Indian Defense: Normal Variation, King's Knight Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop flexibly and stop White from playing e4 immediately."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White claims more queenside and central space."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Prepare the King's Indian fianchetto onto g7 before deciding on central pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops calmly, keeping Fianchetto or e3 setups open."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Activate the dark-squared bishop along the long diagonal."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppppppbp/5np1/8/2PP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White plays a quiet Semi-Classical setup."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/4PN2/PP3PPP/RNBQKB1R w KQ - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Castle early."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rnbq1rk1/ppppppbp/5np1/8/2PP4/4PN2/PP2BPPP/RNBQK2R b KQ - 2 5",
+              "actor": "opponent",
+              "note": "White develops quietly."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/4PN2/PP2BPPP/RNBQK2R w KQ - 0 6",
+              "actor": "player",
+              "note": "Prepare ...Nbd7 and ...e5."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/4PN2/PP2BPPP/RNBQ1RK1 b - - 1 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/4PN2/PP2BPPP/RNBQ1RK1 w - - 2 7",
+              "actor": "player",
+              "note": "Develop the knight to back up ...e5."
+            },
+            {
+              "uci": "b2b3",
+              "san": "b3",
+              "fenAfter": "r1bq1rk1/pppnppbp/3p1np1/8/2PP4/1P2PN2/P3BPPP/RNBQ1RK1 b - - 0 7",
+              "actor": "opponent",
+              "note": "White prepares Bb2."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/pppn1pbp/3p1np1/4p3/2PP4/1P2PN2/P3BPPP/RNBQ1RK1 w - - 0 8",
+              "actor": "player",
+              "note": "Claim the center with ...e5 since White spent a tempo on b3."
+            }
+          ],
+          "idea": "Against White's quiet e3 + Be2 + b3 setup, establish an unchallenged central foothold with ...Nbd7 and ...e5."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Black's plan: fianchetto on g7, castle early, then strike White's center with ...e5 (preparing ...f5 kingside storms when White locks the center with d5) or ...c5 (Benoni-style queenside counterplay).",
+    "White's plan: either build a massive center with Nc3 + e4 (Orthodox Be2, aggressive Sämisch f3, or sharp Four Pawns Attack f4) or keep it positional with a g3 + Bg2 Fianchetto or e3 + Be2 setup.",
+    "Handling deviations: if White locks the center with d5 after ...c5 (Four Pawns or Qd2), counter immediately with ...e6; if White puts the bishop on e3 without Bh4 after ...h6, jump straight to ...Ng4 to win the bishop pair."
+  ]
+}

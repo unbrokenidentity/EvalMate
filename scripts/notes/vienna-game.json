@@ -1,0 +1,185 @@
+{
+  "courseId": "vienna-game",
+  "ideas": [
+    "White's plan: develop Nc3 first so e4 is shielded and f2-f4 can be launched without allowing ...Qh4+ checks (Vienna Gambit), or combine Bc4 + d3 + f4 for a controlled kingside attack.",
+    "Black's plan: meet 2. Nc3 with 2...Nf6 (inviting the Vienna Gambit or 3...d5 central break), or mirror with 2...Nc6 and challenge with ...Bc5 / ...Nf6.",
+    "Handling deviations: against 3. f4 exf4, push 4. e5 immediately to send Black's knight back to g8; against 3. f4 d5, take 4. fxe5 Nxe4 5. Qf3 to pressure f7 and d5; against 2...Nc6 3. Bc4 Bc5, strike with 4. Qg4 targeting g7."
+  ],
+  "lineIdeas": {
+    "vienna-game-9b888927": "Vienna Gambit Accepted: push 4. e5 to kick the knight back to g8, build the center with Nf3 + d4, and defend e5 with Qe2.",
+    "vienna-game-03d9292c": "Vienna Gambit Declined (3...Nc6): capture 4. fxe5, seize the center with d4, drive the knights back with e5, and develop Nf3.",
+    "vienna-game-babc3c69": "Vienna Hybrid (2...Nc6 3. Bc4 Nf6): build solidly with d3 and f4, develop Nf3, and hunt Black's c5 bishop with 7. Na4!",
+    "vienna-game-6705e5c0": "When Black drops the knight to g6 instead of c6 after 5. d4, push 6. e5 to send f6 back to g8 and claim huge central space.",
+    "vienna-game-6697c663": "Against 4...Qe7 after 4. e5 in the Vienna Gambit Accepted, break the e-file pin with 5. Qe2 and take central control with Nf3 + d4.",
+    "vienna-game-84a43deb": "When Black plays 6...d6 against Qe2 + Nf3, leap straight into 7. Nd5! forking the e7 queen and c7.",
+    "vienna-game-08a9c169": "If Black takes 5...exf4 in the Vienna Hybrid, recapture actively with Bxf4 and complete kingside development with Nf3.",
+    "vienna-game-5152d13e": "Max Lange Defense (4. Qg4 g6): drop cleanly to f3 and jump 6. Nd5! after ...Qf6 to win space and trade queens on your terms.",
+    "vienna-game-b7ccff15": "Meitner-Mieses Gambit (4. Qg4 Qf6): leap 5. Nd5!, sidestep ...Qxf2+ calmly with 6. Kd1, and smash g7 with Qxg7!",
+    "vienna-game-f5b7c2c0": "When Black castles rather than pinning f3 in the Vienna Hybrid, push 7. f5 to lock down the kingside and launch a pawn storm.",
+    "vienna-game-0f972218": "Against 5...Nf6 in the Max Lange Defense, place your knight on e2 (avoiding ...Bg4 pins) and stop ...Bg4 with 7. h3.",
+    "vienna-game-ce225f14": "Paulsen Attack (3. f4 d5): trade 4. fxe5, target f7 and e4 with 5. Qf3, recapture bxc3, and claim the center with d4.",
+    "vienna-game-24d49e98": "Max Lange vs 6...O-O: after Nge2, defend e4 calmly with 7. d3 to prepare Bg5 or h3.",
+    "vienna-game-8a3bd571": "When Black defends with 6...Nf6 after 5...Qxf2+ 6. Kd1, still snatch g7 with 7. Qxg7 to win the h8 rook or crush the kingside.",
+    "vienna-game-7455f281": "When Black plays 6...Be6 after 5. Qf3 Nxc3 6. bxc3, immediately claim central space with 7. d4.",
+    "vienna-game-86be9634": "If Black defends e4 with 5...Nc6 instead of taking on c3, pin c6 with 6. Bb5 and recapture dxc3 cleanly."
+  },
+  "stepNotes": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|e2e4": "Open central lines for your queen and bishop.",
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -|e7e5": "Black claims an equal share of the center.",
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|b1c3": "Enter the Vienna Game! You guard e4 and prepare f4 without allowing ...Qh4+ checks.",
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq -|g8f6": "Black attacks e4, inviting the Vienna Gambit.",
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq -|b8c6": "Black mirrors development and guards e5.",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq -|f2f4": "Launch the aggressive Vienna Gambit!",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq -|e5f4": "Black accepts the gambit pawn, allowing e5 with tempo.",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq -|b8c6": "Black declines the pawn and defends e5.",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq -|d7d5": "Black counterstrikes in the center immediately.",
+    "rnbqkb1r/pppp1ppp/5n2/8/4Pp2/2N5/PPPP2PP/R1BQKBNR w KQkq -|e4e5": "Chase Black's f6 knight right away - it has no good forward square!",
+    "rnbqkb1r/pppp1ppp/5n2/4P3/5p2/2N5/PPPP2PP/R1BQKBNR b KQkq -|f6g8": "Black retreats all the way back to g8.",
+    "rnbqkb1r/pppp1ppp/5n2/4P3/5p2/2N5/PPPP2PP/R1BQKBNR b KQkq -|d8e7": "Black pins your e5 pawn along the e-file.",
+    "rnbqkbnr/pppp1ppp/8/4P3/5p2/2N5/PPPP2PP/R1BQKBNR w KQkq -|g1f3": "Develop smoothly and stop any ...Qh4+ ideas.",
+    "rnbqkbnr/pppp1ppp/8/4P3/5p2/2N2N2/PPPP2PP/R1BQKB1R b KQkq -|d7d6": "Black challenges your advanced e5 pawn.",
+    "rnbqkbnr/ppp2ppp/3p4/4P3/5p2/2N2N2/PPPP2PP/R1BQKB1R w KQkq -|d2d4": "Claim the center immediately and open the c1 bishop to take f4.",
+    "rnbqkbnr/ppp2ppp/3p4/4P3/3P1p2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|d6e5": "Black trades on e5.",
+    "rnbqkbnr/ppp2ppp/8/4p3/3P1p2/2N2N2/PPP3PP/R1BQKB1R w KQkq -|d1e2": "Pin e5 along the e-file instead of rushing Nxe5 (which allows ...Qxd1+).",
+    "rnb1kb1r/ppppqppp/5n2/4P3/5p2/2N5/PPPP2PP/R1BQKBNR w KQkq -|d1e2": "Break the pin and threaten exf6!",
+    "rnb1kb1r/ppppqppp/5n2/4P3/5p2/2N5/PPPPQ1PP/R1B1KBNR b KQkq -|f6g8": "Black retreats to g8.",
+    "rnb1kbnr/ppppqppp/8/4P3/5p2/2N5/PPPPQ1PP/R1B1KBNR w KQkq -|g1f3": "Develop naturally and prepare d4.",
+    "rnb1kbnr/ppppqppp/8/4P3/5p2/2N2N2/PPPPQ1PP/R1B1KB1R b KQkq -|b8c6": "Black develops and attacks e5.",
+    "rnb1kbnr/ppppqppp/8/4P3/5p2/2N2N2/PPPPQ1PP/R1B1KB1R b KQkq -|d7d6": "Black tries to undermine e5, overlooking Nd5!",
+    "r1b1kbnr/ppppqppp/2n5/4P3/5p2/2N2N2/PPPPQ1PP/R1B1KB1R w KQkq -|d2d4": "Seize central space and prepare Bxf4.",
+    "rnb1kbnr/ppp1qppp/3p4/4P3/5p2/2N2N2/PPPPQ1PP/R1B1KB1R w KQkq -|c3d5": "Fork Black's queen and c7 square with tempo!",
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq -|f4e5": "Open the f-file and gain central tempo.",
+    "r1bqkb1r/pppp1ppp/2n2n2/4P3/4P3/2N5/PPPP2PP/R1BQKBNR b KQkq -|c6e5": "Black recaptures centrally.",
+    "r1bqkb1r/pppp1ppp/5n2/4n3/4P3/2N5/PPPP2PP/R1BQKBNR w KQkq -|d2d4": "Claim the full center and kick the e5 knight immediately!",
+    "r1bqkb1r/pppp1ppp/5n2/4n3/3PP3/2N5/PPP3PP/R1BQKBNR b KQkq -|e5c6": "Black retreats to c6.",
+    "r1bqkb1r/pppp1ppp/5n2/4n3/3PP3/2N5/PPP3PP/R1BQKBNR b KQkq -|e5g6": "Black drops back to g6.",
+    "r1bqkb1r/pppp1ppp/2n2n2/8/3PP3/2N5/PPP3PP/R1BQKBNR w KQkq -|e4e5": "Send the other knight packing to g8!",
+    "r1bqkb1r/pppp1ppp/2n2n2/4P3/3P4/2N5/PPP3PP/R1BQKBNR b KQkq -|f6g8": "Black is forced back to g8.",
+    "r1bqkbnr/pppp1ppp/2n5/4P3/3P4/2N5/PPP3PP/R1BQKBNR w KQkq -|g1f3": "Develop smoothly with an overwhelming space and development lead.",
+    "r1bqkb1r/pppp1ppp/5nn1/8/3PP3/2N5/PPP3PP/R1BQKBNR w KQkq -|e4e5": "Push e5 with tempo to drive f6 back to g8.",
+    "r1bqkb1r/pppp1ppp/5nn1/4P3/3P4/2N5/PPP3PP/R1BQKBNR b KQkq -|f6g8": "Black retreats to g8.",
+    "r1bqkbnr/pppp1ppp/6n1/4P3/3P4/2N5/PPP3PP/R1BQKBNR w KQkq -|g1f3": "Develop smoothly and prepare Bc4/Bd3 + O-O.",
+    "rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq -|f4e5": "Capture on e5 to open the f-file and expose Black's knight.",
+    "rnbqkb1r/ppp2ppp/5n2/3pP3/4P3/2N5/PPPP2PP/R1BQKBNR b KQkq -|f6e4": "Black jumps into e4.",
+    "rnbqkb1r/ppp2ppp/8/3pP3/4n3/2N5/PPPP2PP/R1BQKBNR w KQkq -|d1f3": "Target the e4 knight, d5 pawn, and f7 square all at once (Paulsen Attack)!",
+    "rnbqkb1r/ppp2ppp/8/3pP3/4n3/2N2Q2/PPPP2PP/R1B1KBNR b KQkq -|e4c3": "Black trades on c3.",
+    "rnbqkb1r/ppp2ppp/8/3pP3/4n3/2N2Q2/PPPP2PP/R1B1KBNR b KQkq -|b8c6": "Black develops and attacks e5.",
+    "rnbqkb1r/ppp2ppp/8/3pP3/8/2n2Q2/PPPP2PP/R1B1KBNR w KQkq -|b2c3": "Recapture toward the center to bolster d4 and open the b-file.",
+    "rnbqkb1r/ppp2ppp/8/3pP3/8/2P2Q2/P1PP2PP/R1B1KBNR b KQkq -|b8c6": "Black develops.",
+    "rnbqkb1r/ppp2ppp/8/3pP3/8/2P2Q2/P1PP2PP/R1B1KBNR b KQkq -|c8e6": "Black guards d5 solidly.",
+    "r1bqkb1r/ppp2ppp/2n5/3pP3/8/2P2Q2/P1PP2PP/R1B1KBNR w KQkq -|d2d4": "Anchor e5 and seize central space.",
+    "rn1qkb1r/ppp2ppp/4b3/3pP3/8/2P2Q2/P1PP2PP/R1B1KBNR w KQkq -|d2d4": "Establish a strong central pawn chain.",
+    "r1bqkb1r/ppp2ppp/2n5/3pP3/4n3/2N2Q2/PPPP2PP/R1B1KBNR w KQkq -|f1b5": "Pin c6 immediately to keep pressure on d5 and e4.",
+    "r1bqkb1r/ppp2ppp/2n5/1B1pP3/4n3/2N2Q2/PPPP2PP/R1B1K1NR b KQkq -|e4c3": "Black trades knights.",
+    "r1bqkb1r/ppp2ppp/2n5/1B1pP3/8/2n2Q2/PPPP2PP/R1B1K1NR w KQkq -|d2c3": "Recapture cleanly with the d-pawn to activate your c1 bishop!",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq -|f1c4": "Target f7 directly along the a2-g8 diagonal.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq -|g8f6": "Black develops actively.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq -|f8c5": "Black mirrors your bishop placement (Max Lange Defense).",
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq -|d2d3": "Guard e4 solidly and prepare f4.",
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2NP4/PPP2PPP/R1BQK1NR b KQkq -|f8c5": "Black develops actively to c5.",
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP4/PPP2PPP/R1BQK1NR w KQkq -|f2f4": "Launch a controlled King's Gambit-style f4 push!",
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1PP2/2NP4/PPP3PP/R1BQK1NR b KQkq -|d7d6": "Black defends e5 solidly.",
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1PP2/2NP4/PPP3PP/R1BQK1NR b KQkq -|e5f4": "Black accepts the f-pawn.",
+    "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1PP2/2NP4/PPP3PP/R1BQK1NR w KQkq -|g1f3": "Develop smoothly and prepare Na4 or f5.",
+    "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1PP2/2NP1N2/PPP3PP/R1BQK2R b KQkq -|c8g4": "Black pins your f3 knight.",
+    "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1PP2/2NP1N2/PPP3PP/R1BQK2R b KQkq -|e8g8": "Black castles kingside.",
+    "r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1PPb1/2NP1N2/PPP3PP/R1BQK2R w KQkq -|c3a4": "Immediately hunt down Black's active c5 bishop to claim the bishop pair!",
+    "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1PP2/2NP1N2/PPP3PP/R1BQK2R w KQ -|f4f5": "Lock in kingside space and launch Bg5 + Qe1-h4 attacks!",
+    "r1bqk2r/pppp1ppp/2n2n2/2b5/2B1Pp2/2NP4/PPP3PP/R1BQK1NR w KQkq -|c1f4": "Recapture cleanly with active piece development.",
+    "r1bqk2r/pppp1ppp/2n2n2/2b5/2B1PB2/2NP4/PPP3PP/R2QK1NR b KQkq -|d7d6": "Black opens the c8 bishop.",
+    "r1bqk2r/ppp2ppp/2np1n2/2b5/2B1PB2/2NP4/PPP3PP/R2QK1NR w KQkq -|g1f3": "Develop smoothly and prepare Qd2 or O-O.",
+    "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq -|d1g4": "Immediately attack g7 while Black's dark squares are undefended!",
+    "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P1Q1/2N5/PPPP1PPP/R1B1K1NR b KQkq -|g7g6": "Black blocks g7, weakening the f6/h6 dark squares.",
+    "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P1Q1/2N5/PPPP1PPP/R1B1K1NR b KQkq -|d8f6": "Black counterattacks f2 while guarding g7.",
+    "r1bqk1nr/pppp1p1p/2n3p1/2b1p3/2B1P1Q1/2N5/PPPP1PPP/R1B1K1NR w KQkq -|g4f3": "Drop to f3, eyeing f7 and keeping Nd5 ready.",
+    "r1bqk1nr/pppp1p1p/2n3p1/2b1p3/2B1P3/2N2Q2/PPPP1PPP/R1B1K1NR b KQkq -|d8f6": "Black offers a queen trade.",
+    "r1bqk1nr/pppp1p1p/2n3p1/2b1p3/2B1P3/2N2Q2/PPPP1PPP/R1B1K1NR b KQkq -|g8f6": "Black blocks f7 and develops.",
+    "r1b1k1nr/pppp1p1p/2n2qp1/2b1p3/2B1P3/2N2Q2/PPPP1PPP/R1B1K1NR w KQkq -|c3d5": "Jump straight to d5, attacking the queen and c7!",
+    "r1b1k1nr/pppp1p1p/2n2qp1/2bNp3/2B1P3/5Q2/PPPP1PPP/R1B1K1NR b KQkq -|f6f3": "Black trades queens.",
+    "r1b1k1nr/pppp1p1p/2n3p1/2bNp3/2B1P3/5q2/PPPP1PPP/R1B1K1NR w KQkq -|g1f3": "Recapture with development while threatening Nxc7+!",
+    "r1bqk2r/pppp1p1p/2n2np1/2b1p3/2B1P3/2N2Q2/PPPP1PPP/R1B1K1NR w KQkq -|g1e2": "Develop cleanly to e2 so ...Bg4 cannot pin you.",
+    "r1bqk2r/pppp1p1p/2n2np1/2b1p3/2B1P3/2N2Q2/PPPPNPPP/R1B1K2R b KQkq -|d7d6": "Black opens the c8 bishop.",
+    "r1bqk2r/pppp1p1p/2n2np1/2b1p3/2B1P3/2N2Q2/PPPPNPPP/R1B1K2R b KQkq -|e8g8": "Black castles kingside.",
+    "r1bqk2r/ppp2p1p/2np1np1/2b1p3/2B1P3/2N2Q2/PPPPNPPP/R1B1K2R w KQkq -|h2h3": "Stop ...Bg4 pins cleanly before playing d3.",
+    "r1bq1rk1/pppp1p1p/2n2np1/2b1p3/2B1P3/2N2Q2/PPPPNPPP/R1B1K2R w KQ -|d2d3": "Open the c1 bishop to target Black's weakened dark squares via Bg5.",
+    "r1b1k1nr/pppp1ppp/2n2q2/2b1p3/2B1P1Q1/2N5/PPPP1PPP/R1B1K1NR w KQkq -|c3d5": "Ignore f2 and launch the sharp Meitner-Mieses Gambit!",
+    "r1b1k1nr/pppp1ppp/2n2q2/2bNp3/2B1P1Q1/8/PPPP1PPP/R1B1K1NR b KQkq -|f6f2": "Black accepts the f2 pawn with check.",
+    "r1b1k1nr/pppp1ppp/2n5/2bNp3/2B1P1Q1/8/PPPP1qPP/R1B1K1NR w KQkq -|e1d1": "Step calmly to d1 - Black's g7 pawn is completely hanging!",
+    "r1b1k1nr/pppp1ppp/2n5/2bNp3/2B1P1Q1/8/PPPP1qPP/R1BK2NR b kq -|d7d6": "Black opens the c8 bishop to counterattack.",
+    "r1b1k1nr/pppp1ppp/2n5/2bNp3/2B1P1Q1/8/PPPP1qPP/R1BK2NR b kq -|g8f6": "Black tries to defend g7 and chase your queen.",
+    "r1b1k1nr/ppp2ppp/2np4/2bNp3/2B1P1Q1/8/PPPP1qPP/R1BK2NR w kq -|g4g7": "Win the g7 pawn and unleash a crushing attack on h8 and f7!",
+    "r1b1k2r/pppp1ppp/2n2n2/2bNp3/2B1P1Q1/8/PPPP1qPP/R1BK2NR w kq -|g4g7": "Capture on g7 anyway! Ignoring the attacks on g4 and d5 leads to a crushing assault against h8 and f7.",
+  },
+  "mistakeNotes": {
+    "rnbqkb1r/pppp1ppp/5n2/8/4Pp2/2N5/PPPP2PP/R1BQKBNR w KQkq -|e4e5": {
+      "g1f3": "4. Nf3? allows 4...g5 or 4...d5, letting Black equalize easily; push 4. e5! immediately to chase Black's knight back to g8."
+    },
+    "rnbqkbnr/ppp2ppp/8/4p3/3P1p2/2N2N2/PPP3PP/R1BQKB1R w KQkq -|d1e2": {
+      "f3e5": "7. Nxe5? lets Black play 7...Qh4+! or 7...Qxd1+; pin e5 first with 7. Qe2!"
+    },
+    "rnb1kbnr/ppp1qppp/3p4/4P3/5p2/2N2N2/PPPPQ1PP/R1B1KB1R w KQkq -|c3d5": {
+      "e5d6": "Trading 7. exd6? lets Black escape cleanly with ...Qxe2+; leap into 7. Nd5! forking the queen and c7!"
+    },
+    "r1b1k1nr/pppp1p1p/2n2qp1/2b1p3/2B1P3/2N2Q2/PPPP1PPP/R1B1K1NR w KQkq -|c3d5": {
+      "f3f6": "Trading 6. Qxf6? helps Black develop with ...Nxf6; jump 6. Nd5! with tempo on the queen and c7!"
+    },
+    "r1b1k1nr/pppp1ppp/2n5/2bNp3/2B1P1Q1/8/PPPP1qPP/R1B1K1NR w KQkq -|e1d1": {
+      "g4f3": "5. Qf3? trades queens and lets Black equalize effortlessly; ignore f2 and leap into 5. Nd5!"
+    },
+    "r1b1k2r/pppp1ppp/2n2n2/2bNp3/2B1P1Q1/8/PPPP1qPP/R1BK2NR w kq -|g4g7": {
+      "d5f6": "7. Nxf6+? gxf6 (or ...Qxf6) solves Black's problems and defends g7; smash 7. Qxg7! immediately!",
+      "g4e2": "7. Qe2? trades queens and lets Black consolidate up a pawn; ignore the attack and capture 7. Qxg7!"
+    },
+    "r1b1k1nr/ppp2ppp/2np4/2bNp3/2B1P1Q1/8/PPPP1qPP/R1BK2NR w kq -|g4g7": {
+      "g4e2": "7. Qe2? trades queens and gives up the attack; capture 7. Qxg7! to hit h8 and f7.",
+      "g1h3": "7. Nh3? Bxh3 8. Qxh3 loses all attacking momentum; strike immediately with 7. Qxg7!"
+    }
+  },
+  "lineCheckpoints": {
+    "vienna-game-9b888927": {
+      "question": "After 1. e4 e5 2. Nc3 Nf6 3. f4 exf4, why is 4. e5 so strong in the Vienna Gambit?",
+      "options": [
+        {
+          "label": "The f6 knight has no safe forward square and is forced all the way back to g8",
+          "correct": true,
+          "feedback": "Spot on! Because Nc3 already guards d5 and e4 is gone, Black's knight must retreat passively to g8."
+        },
+        {
+          "label": "It wins the f4 pawn on the next move with check",
+          "correct": false,
+          "feedback": "e5 doesn't win f4 immediately - its power comes from driving Black's knight back to g8 and seizing huge space."
+        }
+      ]
+    },
+    "vienna-game-b7ccff15": {
+      "question": "In the Meitner-Mieses Gambit (4. Qg4 Qf6 5. Nd5 Qxf2+ 6. Kd1), why isn't White worried about losing castling rights?",
+      "options": [
+        {
+          "label": "Black's g7 pawn hangs with lethal threats against h8 and f7 after 7. Qxg7",
+          "correct": true,
+          "feedback": "Exactly! White's attack on g7, h8, and c7 completely overwhelms Black's uncoordinated pieces."
+        },
+        {
+          "label": "Because White can still castle queenside on move 7",
+          "correct": false,
+          "feedback": "Once the king moves to d1, castling is lost, but 7. Qxg7 launches a winning kingside attack."
+        }
+      ]
+    },
+    "vienna-game-ce225f14": {
+      "question": "Against 3. f4 d5 4. fxe5 Nxe4 in the Vienna Gambit, what is White's sharpest reply?",
+      "options": [
+        {
+          "label": "5. Qf3, attacking e4 and preparing d3/d4 with pressure on d5 and f7",
+          "correct": true,
+          "feedback": "Correct! 5. Qf3 (or 5. Nf3) puts immediate pressure on Black's e4 knight and central pawns."
+        },
+        {
+          "label": "5. Nxe4 dxe4, giving up your lead in development",
+          "correct": false,
+          "feedback": "Trading on e4 allows 5...dxe4 with an exposed e4 wedge or ...Qd4 tricks; 5. Qf3 keeps the initiative."
+        }
+      ]
+    }
+  }
+}

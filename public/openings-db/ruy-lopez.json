@@ -1,0 +1,3042 @@
+{
+  "id": "ruy-lopez",
+  "title": "Ruy Lopez",
+  "eco": "C60",
+  "side": "w",
+  "category": "1.e4",
+  "description": "Classic Spanish pressure on the c6 knight defending e5.",
+  "previewFen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "previewLastMove": {
+    "from": "f1",
+    "to": "b5"
+  },
+  "linesCount": 25,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "ruy-lopez-09ba2aa4",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 4,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B6/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black surrenders the center to avoid losing a pawn."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B6/3NP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture centrally with the knight, piling pressure on c6."
+            },
+            {
+              "uci": "c8d7",
+              "san": "Bd7",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B6/3NP3/8/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black breaks the pin on c6."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B6/3NP3/2N5/PPP2PPP/R1BQK2R b KQkq - 2 6",
+              "actor": "player",
+              "note": "Develop naturally and maintain huge central control."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r2qkbnr/pppb1ppp/3p4/1B6/3nP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black trades knights to simplify."
+            },
+            {
+              "uci": "b5d7",
+              "san": "Bxd7+",
+              "fenAfter": "r2qkbnr/pppB1ppp/3p4/8/3nP3/2N5/PPP2PPP/R1BQK2R b KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "d1d4"
+              ],
+              "note": "Trade off the d7 bishop first so Qxd4 keeps the queen centralized cleanly."
+            },
+            {
+              "uci": "d8d7",
+              "san": "Qxd7",
+              "fenAfter": "r3kbnr/pppq1ppp/3p4/8/3nP3/2N5/PPP2PPP/R1BQK2R w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black recaptures with the queen."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "r3kbnr/pppq1ppp/3p4/8/3QP3/2N5/PPP2PPP/R1B1K2R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Centralize your queen with a clear space advantage and easy development."
+            }
+          ],
+          "idea": "Steinitz Defense: open the center immediately with 4. d4, recapture Nxd4, develop Nc3, and centralize Qxd4 after trading on d7."
+        },
+        {
+          "id": "ruy-lopez-9c4d4b72",
+          "title": "Ruy Lopez: Closed",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black challenges your b5 bishop immediately (Morphy Defense)."
+            },
+            {
+              "uci": "b5a4",
+              "san": "Ba4",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Keep the bishop on the active a4-e8 diagonal.",
+              "mistakeNotes": {
+                "b5c6": "Trading 4. Bxc6? so early gives up the bishop pair without compensation after 4...dxc6 (and 5. Nxe5? runs into 5...Qd4!)."
+              }
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "note": "Castle kingside! Notice e4 is indirectly defended by Re1."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+              "actor": "opponent",
+              "note": "Black plays the solid Closed Ruy Lopez."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+              "actor": "player",
+              "note": "Protect e4 solidly and threaten Bxc6 followed by Nxe5."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black kicks the bishop before castling."
+            },
+            {
+              "uci": "a4b3",
+              "san": "Bb3",
+              "fenAfter": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq - 1 7",
+              "actor": "player",
+              "note": "Tuck the bishop onto b3 aiming at f7."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w - - 2 8",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b - - 0 8",
+              "actor": "player",
+              "note": "Build a retreat square on c2 for the bishop and prepare d4!"
+            }
+          ],
+          "idea": "Closed Ruy Lopez Main Line: preserve the bishop via Ba4 and Bb3, castle early, support e4 with Re1, and prepare d4 with c3."
+        },
+        {
+          "id": "ruy-lopez-18a336bf",
+          "title": "Ruy Lopez: Berlin Defense, Rio Gambit Accepted",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Nxe4",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black snatches the e4 pawn (Berlin Defense Main Line)."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Pin the e4 knight along the open e-file (Rio Gambit Accepted)."
+            },
+            {
+              "uci": "e4d6",
+              "san": "Nd6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+              "actor": "opponent",
+              "note": "Black retreats and attacks the b5 bishop."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 6",
+              "actor": "player",
+              "note": "Win back the e5 pawn immediately! Taking the b5 bishop allows Nxc6+ discovery tricks.",
+              "mistakeNotes": {
+                "b5a4": "Retreating 6. Ba4? lets Black consolidate the extra pawn comfortably; strike back with 6. Nxe5!"
+              }
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/3n4/1B2n3/8/8/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black trades knights."
+            },
+            {
+              "uci": "e1e5",
+              "san": "Rxe5+",
+              "fenAfter": "r1bqkb1r/pppp1ppp/3n4/1B2R3/8/8/PPPP1PPP/RNBQ2K1 b kq - 0 7",
+              "actor": "player",
+              "note": "Recapture with check and strong initiative along the e-file!"
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppppbppp/3n4/1B2R3/8/8/PPPP1PPP/RNBQ2K1 w kq - 1 8",
+              "actor": "opponent",
+              "note": "Black blocks the check."
+            },
+            {
+              "uci": "b5f1",
+              "san": "Bf1",
+              "fenAfter": "r1bqk2r/ppppbppp/3n4/4R3/8/8/PPPP1PPP/RNBQ1BK1 b kq - 2 8",
+              "actor": "player",
+              "note": "Drop the bishop safely out of ...Nxb5 reach while keeping d4 and Nc3 ready."
+            }
+          ],
+          "idea": "Berlin Defense (Rio Gambit Accepted): meet 4...Nxe4 with 5. Re1 Nd6 6. Nxe5! and 7. Rxe5+, retreating Bf1 cleanly to keep an open e-file.",
+          "checkpoint": {
+            "question": "In the Rio Gambit Accepted (4. O-O Nxe4 5. Re1 Nd6), why does White play 6. Nxe5 instead of retreating the b5 bishop?",
+            "options": [
+              {
+                "label": "If Black plays 6...Nxb5??, White wins the queen with the discovered check 7. Nxc6+!",
+                "correct": true,
+                "feedback": "Correct! Because the e-file is open against Black's king, 6...Nxb5?? runs into 7. Nxc6+ winning the queen."
+              },
+              {
+                "label": "Because the b5 bishop cannot move backwards",
+                "correct": false,
+                "feedback": "Ba4/Bf1 are legal, but 6. Nxe5 is a classic tactical motif exploiting the pinned e-file."
+              }
+            ]
+          }
+        },
+        {
+          "id": "ruy-lopez-531f96bb",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B6/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black surrenders the center to avoid losing a pawn."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B6/3NP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture centrally with the knight, piling pressure on c6."
+            },
+            {
+              "uci": "c8d7",
+              "san": "Bd7",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B6/3NP3/8/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black breaks the pin on c6."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B6/3NP3/2N5/PPP2PPP/R1BQK2R b KQkq - 2 6",
+              "actor": "player",
+              "note": "Develop naturally and maintain huge central control."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r2qkb1r/pppb1ppp/2np1n2/1B6/3NP3/2N5/PPP2PPP/R1BQK2R w KQkq - 3 7",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkb1r/pppb1ppp/2np1n2/1B6/3NP3/2N5/PPP2PPP/R1BQ1RK1 b kq - 4 7",
+              "actor": "player",
+              "note": "Castle kingside and bring your rook to e1."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r2qk2r/pppbbppp/2np1n2/1B6/3NP3/2N5/PPP2PPP/R1BQ1RK1 w kq - 5 8",
+              "actor": "opponent",
+              "note": "Black prepares kingside castling."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r2qk2r/pppbbppp/2np1n2/1B6/3NP3/2N5/PPP2PPP/R1BQR1K1 b kq - 6 8",
+              "actor": "player",
+              "note": "Place the rook on the e-file, preparing Bf1/Nde2 or b3 + Bb2."
+            }
+          ],
+          "idea": "Steinitz Defense vs ...Nf6: play d4, Nxd4, Nc3, O-O, and seize the half-open e-file with Re1 while enjoying a big space lead."
+        },
+        {
+          "id": "ruy-lopez-3edf09f6",
+          "title": "Ruy Lopez: Closed",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black challenges your b5 bishop immediately (Morphy Defense)."
+            },
+            {
+              "uci": "b5a4",
+              "san": "Ba4",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Keep the bishop on the active a4-e8 diagonal.",
+              "mistakeNotes": {
+                "b5c6": "Trading 4. Bxc6? so early gives up the bishop pair without compensation after 4...dxc6 (and 5. Nxe5? runs into 5...Qd4!)."
+              }
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "note": "Castle kingside! Notice e4 is indirectly defended by Re1."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+              "actor": "opponent",
+              "note": "Black plays the solid Closed Ruy Lopez."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6",
+              "actor": "player",
+              "note": "Protect e4 solidly and threaten Bxc6 followed by Nxe5."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black kicks the bishop before castling."
+            },
+            {
+              "uci": "a4b3",
+              "san": "Bb3",
+              "fenAfter": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq - 1 7",
+              "actor": "player",
+              "note": "Tuck the bishop onto b3 aiming at f7."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w kq - 0 8",
+              "actor": "opponent",
+              "note": "Black guards e5 solidly before castling."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b kq - 0 8",
+              "actor": "player",
+              "note": "Prepare d4 and give the b3 bishop a safe haven on c2."
+            }
+          ],
+          "idea": "Closed Ruy Lopez vs 7...d6: safeguard the bishop on b3 and play c3 to prepare d4 and Nbd2-f1-g3."
+        },
+        {
+          "id": "ruy-lopez-1c538bd4",
+          "title": "Ruy Lopez: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black develops the dark-squared bishop actively to c5 (Classical Variation)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "c2c3"
+              ],
+              "note": "Castle early and prepare c3 + d4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black guards e5."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "player",
+              "note": "Prepare d4 with tempo."
+            },
+            {
+              "uci": "c8d7",
+              "san": "Bd7",
+              "fenAfter": "r2qk1nr/pppb1ppp/2np4/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 1 6",
+              "actor": "opponent",
+              "note": "Black unpins c6."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r2qk1nr/pppb1ppp/2np4/1Bb1p3/3PP3/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "note": "Strike in the center immediately."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r2qk1nr/pppb1ppp/2np4/1Bb5/3pP3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black exchanges."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r2qk1nr/pppb1ppp/2np4/1Bb5/3PP3/5N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Recapture with tempo on c5."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r2qk1nr/pppb1ppp/1bnp4/1B6/3PP3/5N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r2qk1nr/pppb1ppp/1bnp4/1B6/3PP3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 2 8",
+              "actor": "player",
+              "note": "Develop smoothly and protect d4."
+            }
+          ],
+          "idea": "Classical Defense (3...Bc5): castle early, prepare d4 with c3, establish the e4-d4 pawn duo, and develop Nc3 smoothly."
+        },
+        {
+          "id": "ruy-lopez-ef1b49a0",
+          "title": "Ruy Lopez: Classical Variation, Zukertort Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5 instead of taking e4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "player",
+              "note": "Prepare d4 with tempo against c5."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w - - 1 6",
+              "actor": "opponent",
+              "note": "Black castles."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/1Bb1p3/3PP3/2P2N2/PP3PPP/RNBQ1RK1 b - - 0 6",
+              "actor": "player",
+              "note": "Open the center immediately with tempo against the c5 bishop."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/1Bb5/3pP3/2P2N2/PP3PPP/RNBQ1RK1 w - - 0 7",
+              "actor": "opponent",
+              "note": "Black captures."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/1Bb5/3PP3/5N2/PP3PPP/RNBQ1RK1 b - - 0 7",
+              "actor": "player",
+              "note": "Recapture to build a strong pawn center."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bq1rk1/pppp1ppp/1bn2n2/1B6/3PP3/5N2/PP3PPP/RNBQ1RK1 w - - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/pppp1ppp/1bn2n2/1B2P3/3P4/5N2/PP3PPP/RNBQ1RK1 b - - 0 8",
+              "actor": "player",
+              "note": "Push forward with tempo to displace the f6 knight!"
+            }
+          ],
+          "idea": "Berlin/Classical Zukertort Gambit: strike the center with c3 + d4, recapture cxd4 with tempo against Bc5, and push e5 to displace f6."
+        },
+        {
+          "id": "ruy-lopez-d8d2f19d",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "c8d7",
+              "san": "Bd7",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black unpins the c6 knight cleanly."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B2p3/3PP3/2N2N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+              "actor": "player",
+              "note": "Develop smoothly and keep central tension."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r2qkbnr/1ppb1ppp/p1np4/1B2p3/3PP3/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black forces your bishop's decision."
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6",
+              "fenAfter": "r2qkbnr/1ppb1ppp/p1Bp4/4p3/3PP3/2N2N2/PPP2PPP/R1BQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Trade on c6 now so you can immediately open the center with dxe5!"
+            },
+            {
+              "uci": "d7c6",
+              "san": "Bxc6",
+              "fenAfter": "r2qkbnr/1pp2ppp/p1bp4/4p3/3PP3/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures with the bishop."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r2qkbnr/1pp2ppp/p1bp4/4P3/4P3/2N2N2/PPP2PPP/R1BQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Open the d-file to trade queens and target Black's weak structure!"
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "r2qkbnr/1pp2ppp/p1b5/4p3/4P3/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center."
+            },
+            {
+              "uci": "d1d8",
+              "san": "Qxd8+",
+              "fenAfter": "r2Qkbnr/1pp2ppp/p1b5/4p3/4P3/2N2N2/PPP2PPP/R1B1K2R b KQkq - 0 8",
+              "actor": "player",
+              "note": "Force Black's king to move or lose castling rights with a clean endgame edge."
+            }
+          ],
+          "idea": "Steinitz vs 5...a6: trade Bxc6 immediately, open the center with dxe5, and trade queens with Qxd8+ to strip Black of castling rights."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "ruy-lopez-22395bff",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1pp2ppp/p1np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black asks the b5 bishop to move (Modern Steinitz)."
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6+",
+              "fenAfter": "r1bqkbnr/1pp2ppp/p1Bp4/4p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Capture on c6 with check to fracture Black's queenside pawns before opening the center!"
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkbnr/2p2ppp/p1pp4/4p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the b-pawn."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/2p2ppp/p1pp4/4P3/4P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Open the center immediately while Black's king isn't castled!"
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/2p2ppp/p1p5/4p3/4P3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures, leading into a forced queen trade."
+            },
+            {
+              "uci": "d1d8",
+              "san": "Qxd8+",
+              "fenAfter": "r1bQkbnr/2p2ppp/p1p5/4p3/4P3/5N2/PPP2PPP/RNB1K2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Trade queens to leave Black's king stuck on d8 and the e5 pawn undefended!",
+              "mistakeNotes": {
+                "f3e5": "Taking 7. Nxe5?? drops the d1 queen! Trade queens first with 7. Qxd8+ Kxd8, then win e5."
+              }
+            },
+            {
+              "uci": "e8d8",
+              "san": "Kxd8",
+              "fenAfter": "r1bk1bnr/2p2ppp/p1p5/4p3/4P3/5N2/PPP2PPP/RNB1K2R w KQ - 0 8",
+              "actor": "opponent",
+              "note": "Black must recapture with the king."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bk1bnr/2p2ppp/p1p5/4N3/4P3/8/PPP2PPP/RNB1K2R b KQ - 0 8",
+              "actor": "player",
+              "note": "Win the free e5 pawn while attacking f7!"
+            }
+          ],
+          "idea": "Modern Steinitz (4...a6): give check with 5. Bxc6+ bxc6, open the d-file with dxe5, force ...Kxd8 with Qxd8+, and win the e5 pawn cleanly!",
+          "checkpoint": {
+            "question": "In the Modern Steinitz (3...d6 4. d4 a6 5. Bxc6+ bxc6 6. dxe5 dxe5), why is 7. Qxd8+ Kxd8 8. Nxe5 completely sound for White?",
+            "options": [
+              {
+                "label": "Because Black's king loses castling rights, c6/c7 are weak, and White attacks f7 immediately",
+                "correct": true,
+                "feedback": "Spot on! White wins a clean central pawn while Black's structure and king position remain awkward."
+              },
+              {
+                "label": "Because Black cannot recapture on d8",
+                "correct": false,
+                "feedback": "Black recaptures with ...Kxd8, forfeiting castling and leaving e5 unprotected."
+              }
+            ]
+          }
+        },
+        {
+          "id": "ruy-lopez-e7e41858",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/1B2p3/3PP1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black pins your f3 knight prematurely before dealing with d5."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/1B1Pp3/4P1b1/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d4e5"
+              ],
+              "note": "Push d5 immediately! Because c6 is pinned to the king, Black's knight cannot move."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r2qkbnr/1pp2ppp/p1np4/1B1Pp3/4P1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black tries to counterattack the b5 bishop."
+            },
+            {
+              "uci": "d5c6",
+              "san": "dxc6",
+              "fenAfter": "r2qkbnr/1pp2ppp/p1Pp4/1B2p3/4P1b1/5N2/PPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Take the c6 knight first - Black loses material!",
+              "mistakeNotes": {
+                "b5a4": "Retreating 6. Ba4?? allows 6...b5 7. Bb3 Nd4!, throwing away the winning tactical strike 6. dxc6!"
+              }
+            },
+            {
+              "uci": "a6b5",
+              "san": "axb5",
+              "fenAfter": "r2qkbnr/1pp2ppp/2Pp4/1p2p3/4P1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black takes the bishop rather than losing a piece without compensation."
+            },
+            {
+              "uci": "c6b7",
+              "san": "cxb7",
+              "fenAfter": "r2qkbnr/1Pp2ppp/3p4/1p2p3/4P1b1/5N2/PPP2PPP/RNBQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Capture on b7 with a discovered attack/promotion threat against the a8 rook!"
+            },
+            {
+              "uci": "a8b8",
+              "san": "Rb8",
+              "fenAfter": "1r1qkbnr/1Pp2ppp/3p4/1p2p3/4P1b1/5N2/PPP2PPP/RNBQK2R w KQk - 1 8",
+              "actor": "opponent",
+              "note": "Black defends the rook."
+            },
+            {
+              "uci": "d1d5",
+              "san": "Qd5",
+              "fenAfter": "1r1qkbnr/1Pp2ppp/3p4/1p1Qp3/4P1b1/5N2/PPP2PPP/RNB1K2R b KQk - 2 8",
+              "actor": "player",
+              "note": "Centralize the queen and protect b7/b5 targets up a decisive pawn!"
+            }
+          ],
+          "idea": "Punish 4...Bg4 in the Steinitz Defense by pushing 5. d5! After ...a6, play 6. dxc6 axb5 7. cxb7 and centralize Qd5.",
+          "checkpoint": {
+            "question": "After 3...d6 4. d4 Bg4 5. d5 a6, what is White's winning tactical reply?",
+            "options": [
+              {
+                "label": "6. dxc6! axb5 7. cxb7, winning material against the trapped a8 rook",
+                "correct": true,
+                "feedback": "Exactly! Because the c6 knight was pinned, 6. dxc6 axb5 7. cxb7 wins a rook or huge material."
+              },
+              {
+                "label": "6. Ba4 to keep the bishop pair",
+                "correct": false,
+                "feedback": "Retreating lets Black escape with ...b5; taking 6. dxc6 immediately wins material!"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ruy-lopez-3f0ef72f",
+          "title": "Ruy Lopez: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black develops the dark-squared bishop actively to c5 (Classical Variation)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "c2c3"
+              ],
+              "note": "Castle early and prepare c3 + d4."
+            },
+            {
+              "uci": "g8e7",
+              "san": "Nge7",
+              "fenAfter": "r1bqk2r/ppppnppp/2n5/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+              "actor": "opponent",
+              "note": "Black prepares ...O-O without allowing Bg5."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/ppppnppp/2n5/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "player",
+              "note": "Prepare d4 with tempo."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/ppppnppp/2n5/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w - - 1 6",
+              "actor": "opponent",
+              "note": "Black castles."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bq1rk1/ppppnppp/2n5/1Bb1p3/3PP3/2P2N2/PP3PPP/RNBQ1RK1 b - - 0 6",
+              "actor": "player",
+              "note": "Claim central space immediately."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bq1rk1/ppppnppp/2n5/1Bb5/3pP3/2P2N2/PP3PPP/RNBQ1RK1 w - - 0 7",
+              "actor": "opponent",
+              "note": "Black exchanges pawns."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1rk1/ppppnppp/2n5/1Bb5/3PP3/5N2/PP3PPP/RNBQ1RK1 b - - 0 7",
+              "actor": "player",
+              "note": "Recapture to build a broad center."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bq1rk1/ppppnppp/1bn5/1B6/3PP3/5N2/PP3PPP/RNBQ1RK1 w - - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "r1bq1rk1/ppppnppp/1bn5/1B1P4/4P3/5N2/PP3PPP/RNBQ1RK1 b - - 0 8",
+              "actor": "player",
+              "note": "Gain space and kick the c6 knight back!"
+            }
+          ],
+          "idea": "Classical vs 4...Nge7: build c3 and d4 cleanly, recapture cxd4, and seize central space with 8. d5 after ...Bb6."
+        },
+        {
+          "id": "ruy-lopez-91507ec0",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B6/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black surrenders the center to avoid losing a pawn."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B6/3NP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture centrally with the knight, piling pressure on c6."
+            },
+            {
+              "uci": "c8d7",
+              "san": "Bd7",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B6/3NP3/8/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black breaks the pin on c6."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r2qkbnr/pppb1ppp/2np4/1B6/3NP3/2N5/PPP2PPP/R1BQK2R b KQkq - 2 6",
+              "actor": "player",
+              "note": "Develop naturally and maintain huge central control."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r2qkb1r/pppb1ppp/2np1n2/1B6/3NP3/2N5/PPP2PPP/R1BQK2R w KQkq - 3 7",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkb1r/pppb1ppp/2np1n2/1B6/3NP3/2N5/PPP2PPP/R1BQ1RK1 b kq - 4 7",
+              "actor": "player",
+              "note": "Castle kingside and bring your rook to e1."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nxd4",
+              "fenAfter": "r2qkb1r/pppb1ppp/3p1n2/1B6/3nP3/2N5/PPP2PPP/R1BQ1RK1 w kq - 0 8",
+              "actor": "opponent",
+              "note": "Black simplifies knights."
+            },
+            {
+              "uci": "b5d7",
+              "san": "Bxd7+",
+              "fenAfter": "r2qkb1r/pppB1ppp/3p1n2/8/3nP3/2N5/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+              "actor": "player",
+              "altValidUcis": [
+                "d1d4"
+              ],
+              "note": "Eliminate the d7 bishop with check before recapturing on d4."
+            }
+          ],
+          "idea": "Steinitz Defense when Black delays ...Be7 and takes ...Nxd4 after O-O: give check with Bxd7+ to keep fluid piece coordination."
+        },
+        {
+          "id": "ruy-lopez-e9f14658",
+          "title": "Ruy Lopez: Morphy Defense, Neo-Arkhangelsk Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black challenges your b5 bishop immediately (Morphy Defense)."
+            },
+            {
+              "uci": "b5a4",
+              "san": "Ba4",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Keep the bishop on the active a4-e8 diagonal.",
+              "mistakeNotes": {
+                "b5c6": "Trading 4. Bxc6? so early gives up the bishop pair without compensation after 4...dxc6 (and 5. Nxe5? runs into 5...Qd4!)."
+              }
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "note": "Castle kingside! Notice e4 is indirectly defended by Re1."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black immediately challenges the a4 bishop (Arkhangelsk / Neo-Arkhangelsk)."
+            },
+            {
+              "uci": "a4b3",
+              "san": "Bb3",
+              "fenAfter": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Retreat safely onto the a2-g8 diagonal."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/2pp1ppp/p1n2n2/1pb1p3/4P3/1B3N2/PPPP1PPP/RNBQ1RK1 w kq - 2 7",
+              "actor": "opponent",
+              "note": "Black places the bishop actively toward f2."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/2pp1ppp/p1n2n2/1pb1p3/4P3/1BP2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Prepare d4 with tempo against the c5 bishop."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk2r/2p2ppp/p1np1n2/1pb1p3/4P3/1BP2N2/PP1P1PPP/RNBQ1RK1 w kq - 0 8",
+              "actor": "opponent",
+              "note": "Black reinforces e5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/2p2ppp/p1np1n2/1pb1p3/3PP3/1BP2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+              "actor": "player",
+              "note": "Strike in the center immediately while c5 is a target!"
+            }
+          ],
+          "idea": "Neo-Arkhangelsk (6...Bc5 7...d6): build c3 and immediately strike the center with 8. d4 to challenge Black's active bishop."
+        },
+        {
+          "id": "ruy-lopez-9ce33569",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1pp2ppp/p1np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black asks the b5 bishop to move (Modern Steinitz)."
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6+",
+              "fenAfter": "r1bqkbnr/1pp2ppp/p1Bp4/4p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Capture on c6 with check to fracture Black's queenside pawns before opening the center!"
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkbnr/2p2ppp/p1pp4/4p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the b-pawn."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/2p2ppp/p1pp4/4P3/4P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Open the center immediately while Black's king isn't castled!"
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/2p2ppp/p1pp4/4P3/4P1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black pins f3 instead of taking on e5 immediately."
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "r2qkbnr/2p2ppp/p1pP4/8/4P1b1/5N2/PPP2PPP/RNBQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Clarify the center to saddle Black with isolated queenside pawns."
+            },
+            {
+              "uci": "c7d6",
+              "san": "cxd6",
+              "fenAfter": "r2qkbnr/5ppp/p1pp4/8/4P1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black recaptures with the pawn."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkbnr/5ppp/p1pp4/8/4P1b1/5N2/PPP2PPP/RNBQ1RK1 b kq - 1 8",
+              "actor": "player",
+              "altValidUcis": [
+                "h2h3"
+              ],
+              "note": "Castle kingside with a healthier structure and safer king."
+            }
+          ],
+          "idea": "Modern Steinitz when Black tries 6...Bg4: take 7. exd6 cxd6 and castle calmly into a strong structural advantage."
+        },
+        {
+          "id": "ruy-lopez-c58e373d",
+          "title": "Ruy Lopez: Classical Variation, Zukertort Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5 instead of taking e4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "player",
+              "note": "Prepare d4 with tempo against c5."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black guards e5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/1Bb1p3/3PP3/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "note": "Strike in the center immediately."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/1Bb5/3pP3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black exchanges pawns."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk2r/ppp2ppp/2np1n2/1Bb5/3PP3/5N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Recapture with a broad center."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk2r/ppp2ppp/1bnp1n2/1B6/3PP3/5N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "r1bqk2r/ppp2ppp/1bnp1n2/1B1P4/4P3/5N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+              "actor": "player",
+              "note": "Push d5 to exploit the pin on c6 and win space!"
+            }
+          ],
+          "idea": "When Black plays 5...d6 instead of ...O-O in the 4...Bc5 Berlin, push d4, recapture cxd4, and grab space with 8. d5!"
+        },
+        {
+          "id": "ruy-lopez-2f6c02af",
+          "title": "Ruy Lopez: Berlin Defense, Rio Gambit Accepted",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Nxe4",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black snatches the e4 pawn (Berlin Defense Main Line)."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Pin the e4 knight along the open e-file (Rio Gambit Accepted)."
+            },
+            {
+              "uci": "e4d6",
+              "san": "Nd6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+              "actor": "opponent",
+              "note": "Black retreats and attacks the b5 bishop."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 6",
+              "actor": "player",
+              "note": "Win back the e5 pawn immediately! Taking the b5 bishop allows Nxc6+ discovery tricks.",
+              "mistakeNotes": {
+                "b5a4": "Retreating 6. Ba4? lets Black consolidate the extra pawn comfortably; strike back with 6. Nxe5!"
+              }
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppppbppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black unpins the e-file first."
+            },
+            {
+              "uci": "b5f1",
+              "san": "Bf1",
+              "fenAfter": "r1bqk2r/ppppbppp/2nn4/4N3/8/8/PPPP1PPP/RNBQRBK1 b kq - 2 7",
+              "actor": "player",
+              "note": "Save the bishop calmly while keeping pressure on the e-file."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/ppppbppp/2nn4/4N3/8/8/PPPP1PPP/RNBQRBK1 w - - 3 8",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bq1rk1/ppppbppp/2nn4/4N3/3P4/8/PPP2PPP/RNBQRBK1 b - - 0 8",
+              "actor": "player",
+              "note": "Claim central space and protect the e5 knight."
+            }
+          ],
+          "idea": "Berlin Defense when Black plays 6...Be7 instead of ...Nxe5: retreat Bf1 safely and seize the center immediately with d4."
+        },
+        {
+          "id": "ruy-lopez-44830ba0",
+          "title": "Ruy Lopez: Berlin Defense, Rio Gambit Accepted",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Nxe4",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black snatches the e4 pawn (Berlin Defense Main Line)."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Pin the e4 knight along the open e-file (Rio Gambit Accepted)."
+            },
+            {
+              "uci": "e4f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+              "actor": "opponent",
+              "note": "Black retreats passively to f6."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2N3/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "b5c6"
+              ],
+              "note": "Recover the e5 pawn cleanly with strong e-file pressure."
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/1B2n3/8/8/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black trades knights."
+            },
+            {
+              "uci": "e1e5",
+              "san": "Rxe5+",
+              "fenAfter": "r1bqkb1r/pppp1ppp/5n2/1B2R3/8/8/PPPP1PPP/RNBQ2K1 b kq - 0 7",
+              "actor": "player",
+              "note": "Recapture with check!"
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppppbppp/5n2/1B2R3/8/8/PPPP1PPP/RNBQ2K1 w kq - 1 8",
+              "actor": "opponent",
+              "note": "Black blocks the check."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/ppppbppp/5n2/1B2R3/3P4/8/PPP2PPP/RNBQ2K1 b kq - 0 8",
+              "actor": "player",
+              "note": "Seize central space and prepare Nc3/Bg5 with a clear development lead."
+            }
+          ],
+          "idea": "Punish 5...Nf6? after Re1 by grabbing 6. Nxe5! Nxe5 7. Rxe5+ Be7 and seizing the full center with d4."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "ruy-lopez-d7fe7cce",
+          "title": "Ruy Lopez: Berlin Defense, Improved Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black plays solidly (Improved Steinitz)."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Defend e4 and threaten Bxc6 followed by Nxe5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppp1bppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+              "actor": "opponent",
+              "note": "Black prepares to castle."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/ppp1bppp/2np1n2/1B2p3/4P3/2P2N2/PP1P1PPP/RNBQR1K1 b kq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "h2h3"
+              ],
+              "note": "Prepare d4 and give the bishop a retreat on c2."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/ppp1bppp/2np1n2/1B2p3/4P3/2P2N2/PP1P1PPP/RNBQR1K1 w - - 1 7",
+              "actor": "opponent",
+              "note": "Black castles."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r1bq1rk1/ppp1bppp/2np1n2/1B2p3/4P3/2P2N1P/PP1P1PP1/RNBQR1K1 b - - 0 7",
+              "actor": "player",
+              "note": "Stop ...Bg4 pins before pushing d4."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bq1rk1/1pp1bppp/p1np1n2/1B2p3/4P3/2P2N1P/PP1P1PP1/RNBQR1K1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black questions the b5 bishop."
+            },
+            {
+              "uci": "b5a4",
+              "san": "Ba4",
+              "fenAfter": "r1bq1rk1/1pp1bppp/p1np1n2/4p3/B3P3/2P2N1P/PP1P1PP1/RNBQR1K1 b - - 1 8",
+              "actor": "player",
+              "note": "Drop back to a4 to maintain tension and aim for d4."
+            }
+          ],
+          "idea": "Improved Steinitz via Berlin (4...d6): reinforce e4 with Re1, play c3 and h3 to prevent ...Bg4, and tuck the bishop onto a4."
+        },
+        {
+          "id": "ruy-lopez-160413b1",
+          "title": "Ruy Lopez: Morphy Defense, Neo-Arkhangelsk Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black challenges your b5 bishop immediately (Morphy Defense)."
+            },
+            {
+              "uci": "b5a4",
+              "san": "Ba4",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Keep the bishop on the active a4-e8 diagonal.",
+              "mistakeNotes": {
+                "b5c6": "Trading 4. Bxc6? so early gives up the bishop pair without compensation after 4...dxc6 (and 5. Nxe5? runs into 5...Qd4!)."
+              }
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "note": "Castle kingside! Notice e4 is indirectly defended by Re1."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black immediately challenges the a4 bishop (Arkhangelsk / Neo-Arkhangelsk)."
+            },
+            {
+              "uci": "a4b3",
+              "san": "Bb3",
+              "fenAfter": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Retreat safely onto the a2-g8 diagonal."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/2pp1ppp/p1n2n2/1pb1p3/4P3/1B3N2/PPPP1PPP/RNBQ1RK1 w kq - 2 7",
+              "actor": "opponent",
+              "note": "Black places the bishop actively toward f2."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/2pp1ppp/p1n2n2/1pb1p3/4P3/1BP2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Prepare d4 with tempo against the c5 bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/2pp1ppp/p1n2n2/1pb1p3/4P3/1BP2N2/PP1P1PPP/RNBQ1RK1 w - - 1 8",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bq1rk1/2pp1ppp/p1n2n2/1pb1p3/3PP3/1BP2N2/PP3PPP/RNBQ1RK1 b - - 0 8",
+              "actor": "player",
+              "note": "Claim the full central pawn duo with tempo against c5."
+            }
+          ],
+          "idea": "Neo-Arkhangelsk vs 7...O-O: after c3, open the center immediately with 8. d4 to contest the c5 bishop's diagonal."
+        },
+        {
+          "id": "ruy-lopez-d5ff4560",
+          "title": "Ruy Lopez: Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends e5 solidly with a pawn (Steinitz Defense), cramping the f8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Strike in the center immediately! Since c6 is pinned, Black struggles to hold e5."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1pp2ppp/p1np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black asks the b5 bishop to move (Modern Steinitz)."
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6+",
+              "fenAfter": "r1bqkbnr/1pp2ppp/p1Bp4/4p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Capture on c6 with check to fracture Black's queenside pawns before opening the center!"
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkbnr/2p2ppp/p1pp4/4p3/3PP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with the b-pawn."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "r1bqkbnr/2p2ppp/p1pp4/4P3/4P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Open the center immediately while Black's king isn't castled!"
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/2p2ppp/p1pp4/4P3/4P1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black pins f3 instead of taking on e5 immediately."
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "r2qkbnr/2p2ppp/p1pP4/8/4P1b1/5N2/PPP2PPP/RNBQK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Clarify the center to saddle Black with isolated queenside pawns."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bxd6",
+              "fenAfter": "r2qk1nr/2p2ppp/p1pb4/8/4P1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 0 8",
+              "actor": "opponent",
+              "note": "Black recaptures with the bishop."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qk1nr/2p2ppp/p1pb4/8/4P1b1/5N2/PPP2PPP/RNBQ1RK1 b kq - 1 8",
+              "actor": "player",
+              "note": "Castle kingside and enjoy a clear queenside pawn-structure advantage."
+            }
+          ],
+          "idea": "Modern Steinitz with 6...Bg4 7. exd6 Bxd6: castle cleanly and maintain a strong central presence against Black's split queenside pawns."
+        },
+        {
+          "id": "ruy-lopez-001a4863",
+          "title": "Ruy Lopez: Berlin Defense, Improved Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black plays solidly (Improved Steinitz)."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Defend e4 and threaten Bxc6 followed by Nxe5."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/ppp2ppp/2np1n2/1B2p3/4P1b1/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+              "actor": "opponent",
+              "note": "Black pins f3."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r2qkb1r/ppp2ppp/2np1n2/1B2p3/4P1b1/2P2N2/PP1P1PPP/RNBQR1K1 b kq - 0 6",
+              "actor": "player",
+              "note": "Support d4 solidly."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r2qk2r/ppp1bppp/2np1n2/1B2p3/4P1b1/2P2N2/PP1P1PPP/RNBQR1K1 w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black prepares to castle."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r2qk2r/ppp1bppp/2np1n2/1B2p3/4P1b1/2P2N1P/PP1P1PP1/RNBQR1K1 b kq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Ask the g4 bishop where it wants to go."
+            },
+            {
+              "uci": "g4h5",
+              "san": "Bh5",
+              "fenAfter": "r2qk2r/ppp1bppp/2np1n2/1B2p2b/4P3/2P2N1P/PP1P1PP1/RNBQR1K1 w kq - 1 8",
+              "actor": "opponent",
+              "note": "Black keeps the pin."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r2qk2r/ppp1bppp/2np1n2/1B2p2b/3PP3/2P2N1P/PP3PP1/RNBQR1K1 b kq - 0 8",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Take over the center immediately."
+            }
+          ],
+          "idea": "Improved Steinitz vs 5...Bg4: build c3, question the bishop with h3, and take the full center with d4."
+        },
+        {
+          "id": "ruy-lopez-a78d4c35",
+          "title": "Ruy Lopez: Morphy Defense, Møller Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black challenges your b5 bishop immediately (Morphy Defense)."
+            },
+            {
+              "uci": "b5a4",
+              "san": "Ba4",
+              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Keep the bishop on the active a4-e8 diagonal.",
+              "mistakeNotes": {
+                "b5c6": "Trading 4. Bxc6? so early gives up the bishop pair without compensation after 4...dxc6 (and 5. Nxe5? runs into 5...Qd4!)."
+              }
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "note": "Castle kingside! Notice e4 is indirectly defended by Re1."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/1ppp1ppp/p1n2n2/2b1p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+              "actor": "opponent",
+              "note": "Black develops actively to c5 (Møller Variation)."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/1ppp1ppp/p1n2n2/2b1p3/B3P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "note": "Prepare d4 and create a retreat for the bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/1ppp1ppp/p1n2n2/2b1p3/B3P3/2P2N2/PP1P1PPP/RNBQ1RK1 w - - 1 7",
+              "actor": "opponent",
+              "note": "Black castles."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bq1rk1/1ppp1ppp/p1n2n2/2b1p3/B2PP3/2P2N2/PP3PPP/RNBQ1RK1 b - - 0 7",
+              "actor": "player",
+              "note": "Seize the full center with tempo against the c5 bishop."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bq1rk1/1ppp1ppp/p1n2n2/2b5/B2pP3/2P2N2/PP3PPP/RNBQ1RK1 w - - 0 8",
+              "actor": "opponent",
+              "note": "Black captures to relieve tension."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1rk1/1ppp1ppp/p1n2n2/2b5/B2PP3/5N2/PP3PPP/RNBQ1RK1 b - - 0 8",
+              "actor": "player",
+              "note": "Recapture to establish a commanding two-pawn center with tempo."
+            }
+          ],
+          "idea": "Møller Variation (5...Bc5): after c3 O-O, push d4 immediately and recapture cxd4 with tempo on Black's c5 bishop."
+        },
+        {
+          "id": "ruy-lopez-818db164",
+          "title": "Ruy Lopez: Berlin Defense, Improved Steinitz Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black plays solidly (Improved Steinitz)."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Defend e4 and threaten Bxc6 followed by Nxe5."
+            },
+            {
+              "uci": "c8d7",
+              "san": "Bd7",
+              "fenAfter": "r2qkb1r/pppb1ppp/2np1n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+              "actor": "opponent",
+              "note": "Black breaks the pin on c6."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r2qkb1r/pppb1ppp/2np1n2/1B2p3/4P3/2P2N2/PP1P1PPP/RNBQR1K1 b kq - 0 6",
+              "actor": "player",
+              "note": "Prepare d4 cleanly."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r2qk2r/pppbbppp/2np1n2/1B2p3/4P3/2P2N2/PP1P1PPP/RNBQR1K1 w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black develops."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r2qk2r/pppbbppp/2np1n2/1B2p3/3PP3/2P2N2/PP3PPP/RNBQR1K1 b kq - 0 7",
+              "actor": "player",
+              "note": "Claim central space."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r2qk2r/pppbbppp/2np1n2/1B6/3pP3/2P2N2/PP3PPP/RNBQR1K1 w kq - 0 8",
+              "actor": "opponent",
+              "note": "Black exchanges pawns."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r2qk2r/pppbbppp/2np1n2/1B6/3PP3/5N2/PP3PPP/RNBQR1K1 b kq - 0 8",
+              "actor": "player",
+              "note": "Recapture to establish a commanding e4-d4 center."
+            }
+          ],
+          "idea": "Improved Steinitz vs 5...Bd7: reinforce e4 with Re1, play c3, push d4, and recapture cxd4 for a broad pawn center."
+        },
+        {
+          "id": "ruy-lopez-ae824152",
+          "title": "Ruy Lopez: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black develops the dark-squared bishop actively to c5 (Classical Variation)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "c2c3"
+              ],
+              "note": "Castle early and prepare c3 + d4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+              "actor": "opponent",
+              "note": "Black guards e5."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2np4/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "player",
+              "note": "Prepare d4 with tempo."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqk1nr/1pp2ppp/p1np4/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black chases the bishop."
+            },
+            {
+              "uci": "b5a4",
+              "san": "Ba4",
+              "fenAfter": "r1bqk1nr/1pp2ppp/p1np4/2b1p3/B3P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 1 6",
+              "actor": "player",
+              "note": "Retreat to keep the diagonal active."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "r1bqk1nr/2p2ppp/p1np4/1pb1p3/B3P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black expands on the queenside."
+            },
+            {
+              "uci": "a4b3",
+              "san": "Bb3",
+              "fenAfter": "r1bqk1nr/2p2ppp/p1np4/1pb1p3/4P3/1BP2N2/PP1P1PPP/RNBQ1RK1 b kq - 1 7",
+              "actor": "player",
+              "note": "Place the bishop on b3 targeting f7."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qk1nr/2p2ppp/p1np4/1pb1p3/4P1b1/1BP2N2/PP1P1PPP/RNBQ1RK1 w kq - 2 8",
+              "actor": "opponent",
+              "note": "Black pins f3."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r2qk1nr/2p2ppp/p1np4/1pb1p3/4P1b1/1BP2N1P/PP1P1PP1/RNBQ1RK1 b kq - 0 8",
+              "actor": "player",
+              "note": "Question the g4 bishop before pushing d3/d4."
+            }
+          ],
+          "idea": "Classical with 5...a6 6. Ba4 b5 7. Bb3 Bg4: stop ...Bxf3 pressure or force a commitment with 8. h3."
+        },
+        {
+          "id": "ruy-lopez-f44a8860",
+          "title": "Ruy Lopez: Classical Variation, Zukertort Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space and open diagonals for your queen and bishop."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black stakes an equal claim in the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "player",
+              "note": "Develop the knight and attack e5 immediately."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black defends e5 naturally."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "player",
+              "note": "Launch the Ruy Lopez! Pressure the c6 defender of e5 and prepare rapid castling."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+              "actor": "opponent",
+              "note": "Black attacks e4 right away (Berlin Defense)."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d3"
+              ],
+              "note": "Castle early and invite Black into the Berlin Defense."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/1Bb1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+              "actor": "opponent",
+              "note": "Black develops actively to c5 instead of taking e4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/1Bb1p3/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "player",
+              "note": "Prepare d4 with tempo against c5."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Nxe4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/1Bb1p3/4n3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black snatches the e4 pawn."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/1Bb1p3/3Pn3/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "note": "Blow open the center at once while Black's king is still uncastled!",
+              "mistakeNotes": {
+                "f1e1": "6. Re1? allows 6...Bxf2+! winning an exchange/pawn; open the center immediately with 6. d4!"
+              }
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/1Bb5/3pn3/2P2N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "opponent",
+              "note": "Black captures."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n5/1Bb5/3Pn3/5N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Recapture with tempo against the c5 bishop."
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn5/1B6/3Pn3/5N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqk2r/pppp1ppp/1bn5/1B6/3Pn3/5N2/PP3PPP/RNBQR1K1 b kq - 2 8",
+              "actor": "player",
+              "altValidUcis": [
+                "d4d5"
+              ],
+              "note": "Pin the e4 knight along the open e-file for a fierce initiative!"
+            }
+          ],
+          "idea": "Punish 5...Nxe4 in the 4...Bc5 Berlin: blow open the center with d4, recapture cxd4, and seize the e-file against Black's uncastled king with 8. Re1!"
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "White's plan: put lasting pressure on Black's e5 pawn via Bb5, castle early, defend e4 with Re1, prepare c3 + d4 for a broad center, and preserve the Spanish bishop along the b3-g8 diagonal.",
+    "Black's plan: either drive the bishop with 3...a6 4. Ba4 Nf6 5...Be7 + ...b5 (Closed Ruy Lopez) or ...Bc5 (Neo-Arkhangelsk/Møller), play the solid Berlin (3...Nf6), or hold e5 directly with 3...d6 (Steinitz).",
+    "Handling deviations: against 3...d6 (Steinitz), strike at once with 4. d4 and open lines; against 3...Nf6 4. O-O Nxe4, hit e4 along the e-file with 5. Re1 and follow with Nxe5 and d4; against 3...Bc5, build c3 + d4 with tempo."
+  ]
+}

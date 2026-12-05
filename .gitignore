@@ -7,4 +7,6 @@ dist
 
 android
 
+scripts/.cache/
+
 README.md

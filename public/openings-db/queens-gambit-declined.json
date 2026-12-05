@@ -1,0 +1,2437 @@
+{
+  "id": "queens-gambit-declined",
+  "title": "Queen's Gambit Declined",
+  "eco": "D30",
+  "side": "b",
+  "category": "vs-d4",
+  "description": "Maintain a firm foothold on d5 with ...e6 and aim for timely ...c5 breaks.",
+  "previewFen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+  "previewLastMove": {
+    "from": "e7",
+    "to": "e6"
+  },
+  "linesCount": 22,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "queens-gambit-declined-8cf4e12f",
+          "title": "Queen's Gambit Declined: Tartakower Defense",
+          "frequencyPct": 5,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 to increase pressure on d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Unpin the f6 knight immediately so White cannot win d5 with cxd5 and Bxf6!"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces d4 and opens the f1 bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early to get the king safe before challenging White's center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White develops the kingside knight."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pn1p/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 7",
+              "actor": "player",
+              "note": "Force the g5 bishop to declare itself before launching your queenside counterplay."
+            },
+            {
+              "uci": "g5h4",
+              "san": "Bh4",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White keeps the pin along the h4-d8 diagonal."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Play the thematic Tartakower fianchetto! You free the c8 bishop via b7 and prepare ...c5 without cramping your pieces."
+            }
+          ],
+          "idea": "Tartakower Defense: after O-O, put the question to White's bishop with ...h6 and immediately prepare ...Bb7 + ...c5 with ...b6.",
+          "checkpoint": {
+            "question": "In the Tartakower QGD after 6...h6 7. Bh4, what is the purpose of 7...b6?",
+            "options": [
+              {
+                "label": "To activate the c8 bishop on b7 and prepare the thematic ...c5 break",
+                "correct": true,
+                "feedback": "Spot on! The c8 bishop is Black's hardest piece to develop in the QGD, and ...b6 solves it cleanly."
+              },
+              {
+                "label": "To stop White from playing Qa4+",
+                "correct": false,
+                "feedback": "White's queen isn't threatening a4; ...b6 is all about freeing the c8 bishop and preparing ...c5."
+              }
+            ]
+          }
+        },
+        {
+          "id": "queens-gambit-declined-75c0e439",
+          "title": "Queen's Gambit Declined: Exchange Variation, Positional Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White releases tension early, heading into the Exchange Variation."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture toward the center and finally liberate your c8 bishop along the c8-h3 diagonal!"
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White pins f6."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 2 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Unpin the f6 knight smoothly and prepare castling."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White opens the f1 bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/5n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Castle kingside and get ready to reinforce d5 with ...c6."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/5n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White places the bishop actively toward h7."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR w KQ - 0 8",
+              "actor": "player",
+              "altValidUcis": [
+                "h7h6"
+              ],
+              "note": "Lock down d5 solidly against White's minority attack and prepare ...Nbd7 + ...Re8."
+            }
+          ],
+          "idea": "Positional Exchange QGD: recapture ...exd5 to free the c8 bishop, castle, and fortify d5 with ...c6 while keeping ...Bf5 or ...Re8 ready."
+        },
+        {
+          "id": "queens-gambit-declined-d1fec96f",
+          "title": "Queen's Gambit Declined: Three Knights Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White avoids Bg5 and develops solidly."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and prepare castling before committing ...c5 or ...dxc4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle kingside before opening lines in the center."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R b KQ - 4 6",
+              "actor": "opponent",
+              "note": "White develops the bishop to an active square, allowing ...dxc4 to win a tempo!"
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Wait for White's f1 bishop to move once before taking on c4 - now White loses a tempo recapturing!"
+            },
+            {
+              "uci": "d3c4",
+              "san": "Bxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2BP4/2N1PN2/PP3PPP/R1BQK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White recaptures with the bishop."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "rnbq1rk1/1pp1bppp/p3pn2/8/2BP4/2N1PN2/PP3PPP/R1BQK2R w KQ - 0 8",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c5"
+              ],
+              "note": "Prepare ...b5 with tempo against the c4 bishop, followed by ...Bb7 and ...c5!"
+            }
+          ],
+          "idea": "Three Knights QGD: once White commits Bd3 without Bg5, immediately capture ...dxc4 to win a tempo on the bishop and expand with ...a6 + ...b5 or ...c5.",
+          "checkpoint": {
+            "question": "Why does Black often wait for White's Bd3 before capturing 6...dxc4 in the QGD?",
+            "options": [
+              {
+                "label": "So White has to move the bishop twice (Bd3 then Bxc4), losing a tempo",
+                "correct": true,
+                "feedback": "Exactly! Saving that tempo lets Black immediately seize queenside counterplay with ...a6 + ...b5 or ...c5."
+              },
+              {
+                "label": "Because ...dxc4 is illegal before White plays Bd3",
+                "correct": false,
+                "feedback": "It's legal earlier, but waiting until Bd3 forces White to waste a tempo recapturing on c4."
+              }
+            ]
+          }
+        },
+        {
+          "id": "queens-gambit-declined-cebde1f2",
+          "title": "Queen's Gambit Declined: Harrwitz Attack, Fianchetto Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops first before deciding between Bg5 or Bf4."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5",
+              "actor": "player",
+              "note": "Develop flexibly and prepare castling."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R b KQkq - 5 5",
+              "actor": "opponent",
+              "note": "White launches the Harrwitz Attack, controlling e5 and c7."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 6 6",
+              "actor": "player",
+              "note": "Castle early before undermining White's center."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 7",
+              "actor": "player",
+              "note": "Prepare ...Bb7 and ...c5; if White trades cxd5, ...Nxd5 hits the f4 bishop with tempo!"
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3P4/3P1B2/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White clarifies the center."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2p3/3n4/3P1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Recapture with the knight! You attack both c3 and the f4 bishop with tempo."
+            }
+          ],
+          "idea": "Harrwitz Attack (Bf4): prepare ...Bb7 with ...b6 and meet cxd5 by recapturing ...Nxd5, attacking f4 with tempo!",
+          "checkpoint": {
+            "question": "Against White's Harrwitz Attack (Bf4) and 6...b6 7. cxd5, why does Black recapture 7...Nxd5 instead of ...exd5?",
+            "options": [
+              {
+                "label": "It hits the f4 bishop with tempo and opens the long diagonal for ...Bb7",
+                "correct": true,
+                "feedback": "Correct! Attacking f4 gains time and keeps the long a8-h1 diagonal open for Black's bishop."
+              },
+              {
+                "label": "Because ...exd5 loses a pawn immediately",
+                "correct": false,
+                "feedback": "...exd5 doesn't lose a pawn, but ...Nxd5 is much more active because it attacks f4 and opens the bishop."
+              }
+            ]
+          }
+        },
+        {
+          "id": "queens-gambit-declined-374b6435",
+          "title": "Queen's Gambit Declined: Harrwitz Attack, Fianchetto Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops first before deciding between Bg5 or Bf4."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5",
+              "actor": "player",
+              "note": "Develop flexibly and prepare castling."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R b KQkq - 5 5",
+              "actor": "opponent",
+              "note": "White launches the Harrwitz Attack, controlling e5 and c7."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 6 6",
+              "actor": "player",
+              "note": "Castle early before undermining White's center."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 7",
+              "actor": "player",
+              "note": "Prepare ...Bb7 and ...c5; if White trades cxd5, ...Nxd5 hits the f4 bishop with tempo!"
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP1B2/2NBPN2/PP3PPP/R2QK2R b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White develops without releasing central tension."
+            },
+            {
+              "uci": "c8b7",
+              "san": "Bb7",
+              "fenAfter": "rn1q1rk1/pbp1bppp/1p2pn2/3p4/2PP1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 2 8",
+              "actor": "player",
+              "altValidUcis": [
+                "d5c4"
+              ],
+              "note": "Fianchetto the bishop to control e4 and support ...c5."
+            }
+          ],
+          "idea": "When White plays Bd3 instead of cxd5 against ...b6 in the Harrwitz Attack, complete the fianchetto with ...Bb7 to control e4 and prepare ...c5."
+        },
+        {
+          "id": "queens-gambit-declined-76a335ce",
+          "title": "Queen's Gambit Declined: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White releases tension early, heading into the Exchange Variation."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture toward the center and finally liberate your c8 bishop along the c8-h3 diagonal!"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White develops before choosing a square for the c1 bishop."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Anchor d5 solidly before deciding where to place the f8 bishop."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White pins f6."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Break the pin and prepare castling."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 7",
+              "actor": "opponent",
+              "note": "White solidifies the center."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 8",
+              "actor": "player",
+              "note": "Castle cleanly; next you can play ...Bf5 or ...Nbd7 + ...Re8."
+            }
+          ],
+          "idea": "Exchange QGD with Nf3: support d5 cleanly with ...c6 before developing ...Be7 and castling."
+        },
+        {
+          "id": "queens-gambit-declined-9b71a1ca",
+          "title": "Queen's Gambit Declined: Anti-Tartakower Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 to increase pressure on d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Unpin the f6 knight immediately so White cannot win d5 with cxd5 and Bxf6!"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces d4 and opens the f1 bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early to get the king safe before challenging White's center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White develops the kingside knight."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pn1p/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 7",
+              "actor": "player",
+              "note": "Force the g5 bishop to declare itself before launching your queenside counterplay."
+            },
+            {
+              "uci": "g5f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pB1p/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White avoids the Tartakower by trading on f6 (Anti-Tartakower)."
+            },
+            {
+              "uci": "e7f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbq1rk1/ppp2pp1/4pb1p/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Recapture cleanly with the bishop so your kingside pawns stay intact and f6 gets active play."
+            }
+          ],
+          "idea": "Anti-Tartakower (7. Bxf6): recapture cleanly with ...Bxf6 so your kingside remains intact and your dark-squared bishop gains a strong diagonal."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "queens-gambit-declined-437f939f",
+          "title": "Catalan Opening: Open Defense, Classical Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops without committing the b1 knight (Catalan or Traditional QGD)."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop naturally, keeping ...Be7, ...dxc4, and ...c5 options open."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White fianchettoes into the Catalan Opening."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Keep d5 defended for now and develop calmly before opening the g2 diagonal."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White completes the Catalan fianchetto."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle kingside first so your king is safe before taking ...dxc4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 4 6",
+              "actor": "opponent",
+              "note": "White castles too."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 0 7",
+              "actor": "player",
+              "note": "Open the Catalan (Open Defense): grab c4 now that White's king is castled and make White spend time winning it back!"
+            },
+            {
+              "uci": "d1c2",
+              "san": "Qc2",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 b - - 1 7",
+              "actor": "opponent",
+              "note": "White targets c4 and e4."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "rnbq1rk1/1pp1bppp/p3pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 w - - 0 8",
+              "actor": "player",
+              "note": "Prepare ...b5 to defend c4 or gain space on the queenside with ...Bb7!"
+            }
+          ],
+          "idea": "Open Catalan deviation: wait until White castles before taking ...dxc4, then protect or challenge the queenside with ...a6 + ...b5 against Qc2."
+        },
+        {
+          "id": "queens-gambit-declined-c56e4b68",
+          "title": "Catalan Opening: Open Defense, Classical Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops without committing the b1 knight (Catalan or Traditional QGD)."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop naturally, keeping ...Be7, ...dxc4, and ...c5 options open."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White fianchettoes into the Catalan Opening."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Keep d5 defended for now and develop calmly before opening the g2 diagonal."
+            },
+            {
+              "uci": "f1g2",
+              "san": "Bg2",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White completes the Catalan fianchetto."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle kingside first so your king is safe before taking ...dxc4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 4 6",
+              "actor": "opponent",
+              "note": "White castles too."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 0 7",
+              "actor": "player",
+              "note": "Open the Catalan (Open Defense): grab c4 now that White's king is castled and make White spend time winning it back!"
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/4N3/2pP4/6P1/PP2PPBP/RNBQ1RK1 b - - 1 7",
+              "actor": "opponent",
+              "note": "White jumps into e5 to regain c4 with tempo."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1rk1/ppp1bppp/2n1pn2/4N3/2pP4/6P1/PP2PPBP/RNBQ1RK1 w - - 2 8",
+              "actor": "player",
+              "note": "Develop actively and strike d4/e5 immediately instead of clinging passively to c4!"
+            }
+          ],
+          "idea": "When White jumps 7. Ne5 in the Open Catalan, develop ...Nc6 right away to attack d4 and challenge the e5 knight."
+        },
+        {
+          "id": "queens-gambit-declined-7807e0c5",
+          "title": "Queen's Gambit Declined",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 to increase pressure on d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Unpin the f6 knight immediately so White cannot win d5 with cxd5 and Bxf6!"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces d4 and opens the f1 bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early to get the king safe before challenging White's center."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2NBP3/PP3PPP/R2QK1NR b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White develops the bishop first to keep Ne2 or Nf3 flexible."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pn1p/3p2B1/2PP4/2NBP3/PP3PPP/R2QK1NR w KQ - 0 7",
+              "actor": "player",
+              "note": "Test the g5 bishop immediately before developing the queenside."
+            },
+            {
+              "uci": "g5h4",
+              "san": "Bh4",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2NBP3/PP3PPP/R2QK1NR b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White retreats to maintain the pin."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/2PP3B/2NBP3/PP3PPP/R2QK1NR w KQ - 0 8",
+              "actor": "player",
+              "note": "Activate the problem c8 bishop to b7 and prepare ...c5 or ...Ne4."
+            }
+          ],
+          "idea": "Against 6. Bd3 (delaying Nf3), still test the g5 bishop with ...h6 and prepare the Tartakower ...b6 + ...Bb7 fianchetto."
+        },
+        {
+          "id": "queens-gambit-declined-42ad7cdf",
+          "title": "Queen's Gambit Declined: Three Knights Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White avoids Bg5 and develops solidly."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and prepare castling before committing ...c5 or ...dxc4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle kingside before opening lines in the center."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQK2R b KQ - 4 6",
+              "actor": "opponent",
+              "note": "White plays quietly, avoiding tempo loss on ...dxc4."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Fianchetto your c8 bishop onto b7 to contest e4 and prepare ...c5."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 b - - 1 7",
+              "actor": "opponent",
+              "note": "White castles kingside."
+            },
+            {
+              "uci": "c8b7",
+              "san": "Bb7",
+              "fenAfter": "rn1q1rk1/pbp1bppp/1p2pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 2 8",
+              "actor": "player",
+              "note": "Place the bishop on the long a8-h1 diagonal, neutralizing White's center."
+            }
+          ],
+          "idea": "Against White's quiet Be2 setup, play ...b6 and ...Bb7 smoothly to fight for the e4 square and prepare ...c5."
+        },
+        {
+          "id": "queens-gambit-declined-c6468f30",
+          "title": "Queen's Gambit Declined: Modern Variation, Heral Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 to increase pressure on d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Unpin the f6 knight immediately so White cannot win d5 with cxd5 and Bxf6!"
+            },
+            {
+              "uci": "g5f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pB2/3p4/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades early (Heral Variation) to avoid ...h6 or ...Ne4."
+            },
+            {
+              "uci": "e7f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pb2/3p4/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture with the bishop; it exerts strong pressure along the h8-a1 diagonal toward d4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pb2/3P4/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White trades in the center."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqk2r/ppp2ppp/5b2/3p4/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center to free your light-squared bishop."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp2ppp/5b2/3p4/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 7",
+              "actor": "opponent",
+              "note": "White supports d4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp2ppp/5b2/3p4/3P4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 8",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Castle early and prepare ...c6 + ...Bf5/g4."
+            }
+          ],
+          "idea": "When White combines Bxf6 with cxd5, recapture ...exd5 to free the c8 bishop and castle before challenging the center."
+        },
+        {
+          "id": "queens-gambit-declined-1ee7d463",
+          "title": "Queen's Gambit Declined: Modern Variation, Heral Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 to increase pressure on d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Unpin the f6 knight immediately so White cannot win d5 with cxd5 and Bxf6!"
+            },
+            {
+              "uci": "g5f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pB2/3p4/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades early (Heral Variation) to avoid ...h6 or ...Ne4."
+            },
+            {
+              "uci": "e7f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pb2/3p4/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture with the bishop; it exerts strong pressure along the h8-a1 diagonal toward d4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pb2/3p4/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp2ppp/4pb2/3p4/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 7",
+              "actor": "player",
+              "note": "Castle kingside before striking the center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/ppp2ppp/4pb2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp3ppp/4pb2/2pp4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Strike immediately at White's d4 pawn while White's dark squares are unguarded!"
+            }
+          ],
+          "idea": "When White avoids cxd5 after Bxf6 and develops Nf3, strike at White's center immediately with ...c5!"
+        },
+        {
+          "id": "queens-gambit-declined-65c4f296",
+          "title": "Queen's Gambit Declined: Normal Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White avoids Bg5 and develops solidly."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and prepare castling before committing ...c5 or ...dxc4."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2NBP3/PP3PPP/R1BQK1NR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White places the bishop on d3 to enable Nge2."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2NBP3/PP3PPP/R1BQK1NR w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle early."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2NBP3/PP2NPPP/R1BQK2R b KQ - 4 6",
+              "actor": "opponent",
+              "note": "White puts the knight on e2 to prepare f3/e4."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP4/2NBP3/PP2NPPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Prepare ...Bb7 and ...c5 to counter White's central e4 ambitions."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP4/2NBP3/PP2NPPP/R1BQ1RK1 b - - 1 7",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "c8b7",
+              "san": "Bb7",
+              "fenAfter": "rn1q1rk1/pbp1bppp/1p2pn2/3p4/2PP4/2NBP3/PP2NPPP/R1BQ1RK1 w - - 2 8",
+              "actor": "player",
+              "note": "Activate the bishop on the long diagonal to fight for e4."
+            }
+          ],
+          "idea": "Against Bd3 + Nge2 (Botvinnik-style), fianchetto your c8 bishop via ...b6 + ...Bb7 to eye e4 and contest the dark squares."
+        },
+        {
+          "id": "queens-gambit-declined-beed3cfa",
+          "title": "Queen's Gambit Declined: Traditional Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops without committing the b1 knight (Catalan or Traditional QGD)."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop naturally, keeping ...Be7, ...dxc4, and ...c5 options open."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/5N2/PP2PPPP/RN1QKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White chooses the Traditional QGD without Nc3 yet."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/5N2/PP2PPPP/RN1QKB1R w KQkq - 4 5",
+              "actor": "player",
+              "note": "Break the pin calmly."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/4PN2/PP3PPP/RN1QKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/4PN2/PP3PPP/RN1QKB1R w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle kingside."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/3BPN2/PP3PPP/RN1QK2R b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White develops the bishop."
+            },
+            {
+              "uci": "d5c4",
+              "san": "dxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/6B1/2pP4/3BPN2/PP3PPP/RN1QK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Wait until Bd3 moves once before taking on c4 so White loses a tempo recapturing."
+            },
+            {
+              "uci": "d3c4",
+              "san": "Bxc4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/6B1/2BP4/4PN2/PP3PPP/RN1QK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White recaptures with the bishop."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp2bppp/4pn2/2p3B1/2BP4/4PN2/PP3PPP/RN1QK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Strike the center immediately with ...c5 to create equal play!"
+            }
+          ],
+          "idea": "Traditional QGD without Nc3: wait for Bd3, then take ...dxc4 and immediately break White's center with ...c5!"
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "queens-gambit-declined-d0ea7393",
+          "title": "Queen's Gambit Declined: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White releases tension early, heading into the Exchange Variation."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture toward the center and finally liberate your c8 bishop along the c8-h3 diagonal!"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White plays quietly, leaving Bg5 out."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2N1P3/PP3PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Solidify d5 before developing your dark-squared bishop."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1n2/3p4/3P4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Because White hasn't pinned f6 with Bg5, post your bishop actively on d6!"
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1n2/3p4/3P4/2NBPN2/PP3PPP/R1BQK2R b KQkq - 3 7",
+              "actor": "opponent",
+              "note": "White challenges the b1-h7 diagonal."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp3ppp/2pb1n2/3p4/3P4/2NBPN2/PP3PPP/R1BQK2R w KQ - 4 8",
+              "actor": "player",
+              "note": "Castle to safety with zero weaknesses and easy ...Re8 / ...Bg4 play."
+            }
+          ],
+          "idea": "Against an early Exchange without Bg5, develop your dark-squared bishop aggressively to d6 before castling."
+        },
+        {
+          "id": "queens-gambit-declined-2677c28f",
+          "title": "Queen's Gambit Declined",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 to increase pressure on d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Unpin the f6 knight immediately so White cannot win d5 with cxd5 and Bxf6!"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces d4 and opens the f1 bishop."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early to get the king safe before challenging White's center."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2NBP3/PP3PPP/R2QK1NR b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White develops the bishop first to keep Ne2 or Nf3 flexible."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pn1p/3p2B1/2PP4/2NBP3/PP3PPP/R2QK1NR w KQ - 0 7",
+              "actor": "player",
+              "note": "Test the g5 bishop immediately before developing the queenside."
+            },
+            {
+              "uci": "g5f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbq1rk1/ppp1bpp1/4pB1p/3p4/2PP4/2NBP3/PP3PPP/R2QK1NR b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White trades on f6 before playing Nf3 or Nge2."
+            },
+            {
+              "uci": "e7f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbq1rk1/ppp2pp1/4pb1p/3p4/2PP4/2NBP3/PP3PPP/R2QK1NR w KQ - 0 8",
+              "actor": "player",
+              "note": "Take with the bishop to preserve your pawn shield and eye d4."
+            }
+          ],
+          "idea": "After 6. Bd3 h6 7. Bxf6, recapture with ...Bxf6 to prepare ...c5 or ...c6 with a rock-solid kingside."
+        },
+        {
+          "id": "queens-gambit-declined-93473cc6",
+          "title": "Queen's Gambit Declined: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White avoids Bg5 and develops solidly."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N1P3/PP3PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop smoothly and prepare castling before committing ...c5 or ...dxc4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3P4/3P4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White exchanges pawns."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqk2r/ppp1bppp/5n2/3p4/3P4/2N1P3/PP3PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture toward the center to open your c8 bishop."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1bppp/5n2/3p4/3P4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/5n2/3p4/3P4/2N1PN2/PP3PPP/R1BQKB1R w KQ - 2 7",
+              "actor": "player",
+              "note": "Castle early."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1bppp/5n2/3p4/3P4/2NBPN2/PP3PPP/R1BQK2R b KQ - 3 7",
+              "actor": "opponent",
+              "note": "White places the bishop actively."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp2bppp/2p2n2/3p4/3P4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Anchor d5 solidly before routing the b8 knight via d7 to f8-g6 or e6."
+            }
+          ],
+          "idea": "If White plays e3 before exchanging on d5, play ...Be7, recapture ...exd5, castle, and fortify d5 with ...c6."
+        },
+        {
+          "id": "queens-gambit-declined-99fd3d51",
+          "title": "Queen's Gambit Declined: Modern Variation, Heral Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White pins f6 to increase pressure on d5."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Unpin the f6 knight immediately so White cannot win d5 with cxd5 and Bxf6!"
+            },
+            {
+              "uci": "g5f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pB2/3p4/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades early (Heral Variation) to avoid ...h6 or ...Ne4."
+            },
+            {
+              "uci": "e7f6",
+              "san": "Bxf6",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pb2/3p4/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture with the bishop; it exerts strong pressure along the h8-a1 diagonal toward d4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqk2r/ppp2ppp/4pb2/3P4/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White trades in the center."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqk2r/ppp2ppp/5b2/3p4/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center to free your light-squared bishop."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp2ppp/5b2/3p4/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 7",
+              "actor": "opponent",
+              "note": "White develops the knight."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp2ppp/5b2/3p4/3P4/2N2N2/PP2PPPP/R2QKB1R w KQ - 2 8",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Castle cleanly; Black has easy piece development."
+            }
+          ],
+          "idea": "After Bxf6 and cxd5 exd5, develop smoothly and castle kingside to keep the king safe while activating ...c6 / ...Be6."
+        },
+        {
+          "id": "queens-gambit-declined-41678fda",
+          "title": "Line vs e3 / Nf3",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White plays a quiet Colle/QGD setup, opening the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Control e4 and prepare ...Be7 and ...O-O."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 2 4",
+              "actor": "opponent",
+              "note": "White develops smoothly."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R w KQkq - 3 5",
+              "actor": "player",
+              "note": "Develop solidly and prepare castling."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/3BPN2/PP3PPP/RNBQK2R b KQkq - 4 5",
+              "actor": "opponent",
+              "note": "White places the bishop on d3."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/3BPN2/PP3PPP/RNBQK2R w KQ - 5 6",
+              "actor": "player",
+              "note": "Castle to safety."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/3BPN2/PP3PPP/RNBQ1RK1 b - - 6 6",
+              "actor": "opponent",
+              "note": "White castles too."
+            },
+            {
+              "uci": "b7b6",
+              "san": "b6",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP4/3BPN2/PP3PPP/RNBQ1RK1 w - - 0 7",
+              "actor": "player",
+              "note": "Fianchetto on b7 to contest e4 and prepare ...c5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbq1rk1/p1p1bppp/1p2pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQ1RK1 b - - 1 7",
+              "actor": "opponent",
+              "note": "White develops the queenside knight."
+            },
+            {
+              "uci": "c8b7",
+              "san": "Bb7",
+              "fenAfter": "rn1q1rk1/pbp1bppp/1p2pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 2 8",
+              "actor": "player",
+              "note": "Place the bishop on the long diagonal for clean equality."
+            }
+          ],
+          "idea": "When White plays a quiet Colle/QGD setup (e3 + Nf3 + Bd3 + O-O), fianchetto cleanly with ...b6 and ...Bb7 to neutralize White's center."
+        },
+        {
+          "id": "queens-gambit-declined-d8147b9f",
+          "title": "Queen's Gambit Declined: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White releases tension early, heading into the Exchange Variation."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture toward the center and finally liberate your c8 bishop along the c8-h3 diagonal!"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White develops before choosing a square for the c1 bishop."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Anchor d5 solidly before deciding where to place the f8 bishop."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White challenges the b8-h2 diagonal."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1n2/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+              "actor": "player"
+            },
+            {
+              "uci": "f4d6",
+              "san": "Bxd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pB1n2/3p4/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 0 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d8d6",
+              "san": "Qxd6",
+              "fenAfter": "rnb1k2r/pp3ppp/2pq1n2/3p4/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 8",
+              "actor": "player"
+            }
+          ],
+          "idea": "When White tries Bf4 in the Exchange QGD, challenge the bishop directly with ...Bd6 and recapture ...Qxd6 cleanly."
+        },
+        {
+          "id": "queens-gambit-declined-d60f61a4",
+          "title": "Queen's Gambit Declined: Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White claims central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Stake an equal claim in the center and stop White from playing e4 next."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the c4 pawn to deflect your d5 pawn away from the center."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Reinforce d5 solidly with a pawn rather than capturing c4 prematurely, keeping a firm central foothold."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White increases pressure on d5 and covers e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop the kingside knight to fortify d5 and control e4."
+            },
+            {
+              "uci": "c4d5",
+              "san": "cxd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White releases tension early, heading into the Exchange Variation."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture toward the center and finally liberate your c8 bishop along the c8-h3 diagonal!"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N1P3/PP3PPP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White plays quietly, leaving Bg5 out."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2N1P3/PP3PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Solidify d5 before developing your dark-squared bishop."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2NBP3/PP3PPP/R1BQK1NR b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1n2/3p4/3P4/2NBP3/PP3PPP/R1BQK1NR w KQkq - 2 7",
+              "actor": "player",
+              "note": "Post the bishop actively on d6 toward White's kingside."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbqk2r/pp3ppp/2pb1n2/3p4/3P4/2NBP3/PP2NPPP/R1BQK2R b KQkq - 3 7",
+              "actor": "opponent",
+              "note": "White plays Nge2 to prepare f3 + e4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp3ppp/2pb1n2/3p4/3P4/2NBP3/PP2NPPP/R1BQK2R w KQ - 4 8",
+              "actor": "player",
+              "note": "Castle smoothly and prepare ...Re8 + ...Bg4 to challenge White's center."
+            }
+          ],
+          "idea": "Against Bd3 + Nge2 in the Exchange QGD, post the bishop actively on d6 and castle before preparing ...Re8 or ...Bg4."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Black's plan: hold d5 solidly with ...e6, unpin with ...Be7 and ...O-O, then free your queenside with ...b6 + ...Bb7 (Tartakower), ...dxc4 + ...c5, or ...c6 + minority counterplay.",
+    "White's plan: keep pressure on d5 with Nc3 and Bg5/Bf4, or release with cxd5 exd5 to play a Carlsbad minority attack (b4-b5) or central e4 break.",
+    "Handling deviations: if White switches to the Catalan (g3 + Bg2), take ...dxc4 and follow with ...a6 or ...Nc6; if White avoids Bg5 with Nf3 + Bf4 (Harrwitz), challenge the center via ...b6 + ...Bb7 or ...c5."
+  ]
+}

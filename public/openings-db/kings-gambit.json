@@ -1,0 +1,1706 @@
+{
+  "id": "kings-gambit",
+  "title": "King's Gambit",
+  "eco": "C30",
+  "side": "w",
+  "category": "gambit",
+  "description": "Sharp tactical gambit sacrificing the f-pawn for rapid central and f-file play.",
+  "previewFen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+  "previewLastMove": {
+    "from": "f2",
+    "to": "f4"
+  },
+  "linesCount": 16,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "kings-gambit-aa7c7151",
+          "title": "King's Gambit Accepted: Muzio Gambit, Sarratt Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "e5f4",
+              "san": "exf4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black accepts the gambit pawn, opening the f-file for White's future rook."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3",
+              "actor": "player",
+              "note": "Develop the knight and immediately prevent Black's deadly 3...Qh4+ check."
+            },
+            {
+              "uci": "g7g5",
+              "san": "g5",
+              "fenAfter": "rnbqkbnr/pppp1p1p/8/6p1/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black defends the f4 pawn aggressively and threatens ...g4 to chase your f3 knight."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/pppp1p1p/8/6p1/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Target Black's weakened f7 square immediately and prepare O-O even if Black pushes ...g4!"
+            },
+            {
+              "uci": "g5g4",
+              "san": "g4",
+              "fenAfter": "rnbqkbnr/pppp1p1p/8/8/2B1Ppp1/5N2/PPPP2PP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black attacks your f3 knight, forcing you to either sacrifice it (Muzio) or play sharp Polerio lines."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbqkbnr/pppp1p1p/8/8/2B1Ppp1/5N2/PPPP2PP/RNBQ1RK1 b kq - 1 5",
+              "actor": "player",
+              "note": "The fearless Muzio Gambit! Sacrifice the knight to unleash your queen and rook down the open f-file against f7."
+            },
+            {
+              "uci": "g4f3",
+              "san": "gxf3",
+              "fenAfter": "rnbqkbnr/pppp1p1p/8/8/2B1Pp2/5p2/PPPP2PP/RNBQ1RK1 w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black accepts the sacrificed knight, falling far behind in development."
+            },
+            {
+              "uci": "d1f3",
+              "san": "Qxf3",
+              "fenAfter": "rnbqkbnr/pppp1p1p/8/8/2B1Pp2/5Q2/PPPP2PP/RNB2RK1 b kq - 0 6",
+              "actor": "player",
+              "note": "Recapture with the queen, creating a massive battery on the f-file aimed at f4 and f7."
+            },
+            {
+              "uci": "d8f6",
+              "san": "Qf6",
+              "fenAfter": "rnb1kbnr/pppp1p1p/5q2/8/2B1Pp2/5Q2/PPPP2PP/RNB2RK1 w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black activates the queen to defend f4 and prepare ...Qd4+ or ...Bh6."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnb1kbnr/pppp1p1p/5q2/4P3/2B2p2/5Q2/PPPP2PP/RNB2RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Push e5 with tempo! This deflects Black's queen away from f4/f7 and opens the e-file toward Black's king."
+            }
+          ],
+          "idea": "Muzio Gambit: when Black chases the f3 knight with ...g4, sacrifice it cleanly with 5. O-O! After ...gxf3 Qxf3, every piece targets Black's exposed f7 and open f-file.",
+          "checkpoint": {
+            "question": "In the Muzio Gambit after 4. Bc4 g4, why does White castle (5. O-O!) and sacrifice the knight?",
+            "options": [
+              {
+                "label": "To launch a crushing f-file attack with Qxf3, e5, and Bc4 targeting f7",
+                "correct": true,
+                "feedback": "Exactly! Black has zero developed pieces while White's queen, rook, and bishop converge on f7."
+              },
+              {
+                "label": "Because the f3 knight has no legal square to retreat to",
+                "correct": false,
+                "feedback": "The knight could go to g1 or d4, but retreating gives Black time to consolidate. 5. O-O keeps lethal initiative."
+              }
+            ]
+          }
+        },
+        {
+          "id": "kings-gambit-0287643b",
+          "title": "King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit Accepted",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3pp3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black declines the pawn and counterstrikes in the center immediately (Falkbeer Countergambit)."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3Pp3/5P2/8/PPPP2PP/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take on d5! Never take on e5 here because ...Qh4+ would crush your king."
+            },
+            {
+              "uci": "e5e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/4pP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black pushes past to cramp your g1 knight and prevent easy development."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/4pP2/3P4/PPP3PP/RNBQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Challenge Black's cramping e4 pawn immediately before Black builds around it with ...Nf6 and ...Bc5."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3P4/4pP2/3P4/PPP3PP/RNBQKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black develops and defends e4, inviting you to open the center."
+            },
+            {
+              "uci": "d3e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3P4/4PP2/8/PPP3PP/RNBQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Remove Black's e4 wedge cleanly so your knights and bishops can develop freely."
+            },
+            {
+              "uci": "f6e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/3P4/4nP2/8/PPP3PP/RNBQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures centrally with the knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/8/3P4/4nP2/5N2/PPP3PP/RNBQKB1R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop the knight and stop ...Qh4+ checks before pinning or attacking e4."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "rnbqk2r/ppp2ppp/8/2bP4/4nP2/5N2/PPP3PP/RNBQKB1R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black activates the bishop against your weakened f2 square."
+            },
+            {
+              "uci": "d1e2",
+              "san": "Qe2",
+              "fenAfter": "rnbqk2r/ppp2ppp/8/2bP4/4nP2/5N2/PPP1Q1PP/RNB1KB1R b KQkq - 3 7",
+              "actor": "player",
+              "note": "Pin the e4 knight to Black's king and guard f2/c4 simultaneously!"
+            }
+          ],
+          "idea": "Falkbeer Charousek Accepted: break Black's e4 wedge with d3, develop Nf3, and meet ...Bc5 with Qe2 to pin the e4 knight against Black's king.",
+          "checkpoint": {
+            "question": "Against the Falkbeer Countergambit (2...d5), why must White play 3. exd5 instead of 3. fxe5?",
+            "options": [
+              {
+                "label": "3. fxe5?? allows 3...Qh4+ followed by ...Qxe4+, winning material or crushing White's king",
+                "correct": true,
+                "feedback": "Spot on! Opening the e1-h4 diagonal when f4 is gone is fatal against ...Qh4+."
+              },
+              {
+                "label": "Because 3. fxe5 loses a pawn immediately to ...dxe4",
+                "correct": false,
+                "feedback": "The real reason is the deadly queen check 3...Qh4+ 4. g3 Qxe4+, forking king and rook."
+              }
+            ]
+          }
+        },
+        {
+          "id": "kings-gambit-491623b2",
+          "title": "King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3pp3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black declines the pawn and counterstrikes in the center immediately (Falkbeer Countergambit)."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3Pp3/5P2/8/PPPP2PP/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take on d5! Never take on e5 here because ...Qh4+ would crush your king."
+            },
+            {
+              "uci": "e5e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/4pP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black pushes past to cramp your g1 knight and prevent easy development."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/4pP2/3P4/PPP3PP/RNBQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Challenge Black's cramping e4 pawn immediately before Black builds around it with ...Nf6 and ...Bc5."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp2ppp/8/3q4/4pP2/3P4/PPP3PP/RNBQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black restores material equality early with the queen."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp2ppp/8/3q4/4pP2/2NP4/PPP3PP/R1BQKBNR b KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop with tempo against Black's exposed queen."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "rnb1k1nr/ppp2ppp/8/3q4/1b2pP2/2NP4/PPP3PP/R1BQKBNR w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black pins your knight to neutralize the attack on the queen."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnb1k1nr/ppp2ppp/8/3q4/1b2pP2/2NP4/PPPB2PP/R2QKBNR b KQkq - 3 6",
+              "actor": "player",
+              "note": "Break the pin cleanly while adding a defender to c3."
+            },
+            {
+              "uci": "b4c3",
+              "san": "Bxc3",
+              "fenAfter": "rnb1k1nr/ppp2ppp/8/3q4/4pP2/2bP4/PPPB2PP/R2QKBNR w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black trades off the dark-squared bishop to simplify."
+            },
+            {
+              "uci": "d2c3",
+              "san": "Bxc3",
+              "fenAfter": "rnb1k1nr/ppp2ppp/8/3q4/4pP2/2BP4/PPP3PP/R2QKBNR b KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture with the bishop! You seize the long a1-h8 diagonal, hitting g7 and forcing Black on the defensive."
+            }
+          ],
+          "idea": "When Black takes 4...Qxd5 instead of ...Nf6 in the Falkbeer, gain tempo with Nc3 and answer ...Bb4 with Bd2 and Bxc3 to keep a lead in development."
+        },
+        {
+          "id": "kings-gambit-952b4f84",
+          "title": "King's Gambit Declined: Queen's Knight Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent",
+              "note": "Black develops smoothly and delays committing the center pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop the knight and guard against ...Qh4+ while pressuring e5."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/4PP2/5N2/PPPP2PP/RNBQKB1R w KQkq - 3 4",
+              "actor": "opponent",
+              "note": "Black targets the weakened a7-g1 diagonal rather than playing ...d6."
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1P3/4P3/5N2/PPPP2PP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Capture on e5 to open the f-file and prepare d4 with tempo against the c5 bishop."
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/2b1n3/4P3/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black recaptures, aiming for a cheeky ...Qh4+ counterattack."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/8/2b1N3/4P3/8/PPPP2PP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Take the knight! If Black plays ...Qh4+, g3 forces the queen back or trades into a huge center for White."
+            },
+            {
+              "uci": "d8h4",
+              "san": "Qh4+",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/2b1N3/4P2q/8/PPPP2PP/RNBQKB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black tries ...Qh4+ looking for a fork on e4."
+            },
+            {
+              "uci": "g2g3",
+              "san": "g3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/2b1N3/4P2q/6P1/PPPP3P/RNBQKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Block the check! Black's ...Qxe4+ check is completely harmless after Qe2."
+            },
+            {
+              "uci": "h4e4",
+              "san": "Qxe4+",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/2b1N3/4q3/6P1/PPPP3P/RNBQKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black wins back the pawn with check, hoping to pick up the h1 rook."
+            },
+            {
+              "uci": "d1e2",
+              "san": "Qe2",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/2b1N3/4q3/6P1/PPPPQ2P/RNB1KB1R b KQkq - 1 7",
+              "actor": "player",
+              "note": "Block the check and counterattack the queen! Because Qxe2+ Bxe2 leaves you ahead in development and center control, Black must retreat or trade into a worse endgame."
+            }
+          ],
+          "idea": "Refute Black's ...Nc6 + ...Bc5 + ...Qh4+ counterattack by sliding g3 and blocking cleanly with Qe2, leaving Black's queen exposed."
+        },
+        {
+          "id": "kings-gambit-db4205db",
+          "title": "King's Gambit Accepted: Cunningham Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "e5f4",
+              "san": "exf4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black accepts the gambit pawn, opening the f-file for White's future rook."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3",
+              "actor": "player",
+              "note": "Develop the knight and immediately prevent Black's deadly 3...Qh4+ check."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk1nr/ppppbppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq - 2 4",
+              "actor": "opponent",
+              "note": "Black sets up the Cunningham Defense, threatening ...Bh4+ to strip you of castling rights."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqk1nr/ppppbppp/8/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 3 4",
+              "actor": "player",
+              "note": "Develop actively against f7; allow ...Bh4+ because Kf1 keeps Black's bishop misplaced."
+            },
+            {
+              "uci": "e7h4",
+              "san": "Bh4+",
+              "fenAfter": "rnbqk1nr/pppp1ppp/8/8/2B1Pp1b/5N2/PPPP2PP/RNBQK2R w KQkq - 4 5",
+              "actor": "opponent",
+              "note": "Black forces your king to move, forfeiting castling."
+            },
+            {
+              "uci": "e1f1",
+              "san": "Kf1",
+              "fenAfter": "rnbqk1nr/pppp1ppp/8/8/2B1Pp1b/5N2/PPPP2PP/RNBQ1K1R b kq - 5 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g2g3"
+              ],
+              "note": "Step calmly to f1! The h4 bishop is exposed to future attacks and your rook can activate via g3/Kg2 or h3."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk1nr/ppp2ppp/3p4/8/2B1Pp1b/5N2/PPPP2PP/RNBQ1K1R w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black opens lines for the c8 bishop."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqk1nr/ppp2ppp/3p4/8/2BPPp1b/5N2/PPP3PP/RNBQ1K1R b kq - 0 6",
+              "actor": "player",
+              "note": "Claim the full pawn center and open the c1 bishop to win back the f4 pawn."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qk1nr/ppp2ppp/3p4/8/2BPPpbb/5N2/PPP3PP/RNBQ1K1R w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black pins f3 to stop Nxh4."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bxf4",
+              "fenAfter": "rn1qk1nr/ppp2ppp/3p4/8/2BPPBbb/5N2/PPP3PP/RN1Q1K1R b kq - 0 7",
+              "actor": "player",
+              "note": "Reclaim the f4 pawn with active development and a massive central presence."
+            }
+          ],
+          "idea": "Cunningham Defense: calmly sidestep 4...Bh4+ with 5. Kf1, reclaim central control with d4, and win back the f4 pawn with Bxf4."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "kings-gambit-d4ffa109",
+          "title": "King's Gambit Accepted: Abbazia Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3pp3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black declines the pawn and counterstrikes in the center immediately (Falkbeer Countergambit)."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3Pp3/5P2/8/PPPP2PP/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take on d5! Never take on e5 here because ...Qh4+ would crush your king."
+            },
+            {
+              "uci": "e5f4",
+              "san": "exf4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/5p2/8/PPPP2PP/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black recaptures the f-pawn instead of pushing ...e4, transposing to the Abbazia Defense."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/5p2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop the knight and defend against ...Qh4+ while eyeing d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3P4/5p2/5N2/PPPP2PP/RNBQKB1R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black attacks d5 instead of pushing ...Qxd5."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3P4/2P2p2/5N2/PP1P2PP/RNBQKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Hold on to your extra central d5 pawn by reinforcing it from c4."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2p2n2/3P4/2P2p2/5N2/PP1P2PP/RNBQKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black undermines your advanced d5 pawn."
+            },
+            {
+              "uci": "d5c6",
+              "san": "dxc6",
+              "fenAfter": "rnbqkb1r/pp3ppp/2P2n2/8/2P2p2/5N2/PP1P2PP/RNBQKB1R b KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Open the center and avoid giving Black an isolated target; Black's c6 recapture costs time."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n2n2/8/2P2p2/5N2/PP1P2PP/RNBQKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures actively with the knight."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n2n2/8/2PP1p2/5N2/PP4PP/RNBQKB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Grab the center at once while Black's f4 pawn blocks nothing and will soon fall to Bxf4."
+            }
+          ],
+          "idea": "Abbazia Defense: when Black takes ...exf4 after 2...d5 3. exd5, hold the extra d5 wedge or trade dxc6 and seize the center with c4 + d4."
+        },
+        {
+          "id": "kings-gambit-d6ef76c0",
+          "title": "King's Gambit Declined: Queen's Knight Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent",
+              "note": "Black develops smoothly and delays committing the center pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop the knight and guard against ...Qh4+ while pressuring e5."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black solidifies e5 and opens the c8-h3 diagonal."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1PP2/5N2/PPPP2PP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop actively against f7 and prepare O-O."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/4p3/2B1PPb1/5N2/PPPP2PP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black pins f3 to control d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/4p3/2B1PPb1/5N2/PPPP2PP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c2c3"
+              ],
+              "note": "Castle kingside! This sets a sneaky trap if Black jumps ...Nd4."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nd4",
+              "fenAfter": "r2qkbnr/ppp2ppp/3p4/4p3/2BnPPb1/5N2/PPPP2PP/RNBQ1RK1 w kq - 4 6",
+              "actor": "opponent",
+              "note": "Black falls into a famous trap, piling up on the pinned f3 knight!"
+            },
+            {
+              "uci": "c4f7",
+              "san": "Bxf7+",
+              "fenAfter": "r2qkbnr/ppp2Bpp/3p4/4p3/3nPPb1/5N2/PPPP2PP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "note": "Punish 5...Nd4?! immediately! The Legal-style sacrifice strips Black's king of castling rights."
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "r2q1bnr/ppp2kpp/3p4/4p3/3nPPb1/5N2/PPPP2PP/RNBQ1RK1 w - - 0 7",
+              "actor": "opponent",
+              "note": "Black takes the bishop, stepping onto the open f-file and losing protection of g5."
+            },
+            {
+              "uci": "f3g5",
+              "san": "Ng5+",
+              "fenAfter": "r2q1bnr/ppp2kpp/3p4/4p1N1/3nPPb1/8/PPPP2PP/RNBQ1RK1 b - - 1 7",
+              "actor": "player",
+              "note": "Discovered attack! Your queen hits g4 while your knight checks the king - you win the g4 bishop with a crushing attack!"
+            }
+          ],
+          "idea": "Punish Black's 5...Nd4? blunder in the 3...d6 KGD with the lethal tactical combo 6. Bxf7+! Kxf7 7. Ng5+, winning the g4 bishop."
+        },
+        {
+          "id": "kings-gambit-ffe0e3cf",
+          "title": "King's Gambit Accepted: Fischer Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "e5f4",
+              "san": "exf4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black accepts the gambit pawn, opening the f-file for White's future rook."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3",
+              "actor": "player",
+              "note": "Develop the knight and immediately prevent Black's deadly 3...Qh4+ check."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3p4/8/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black chooses Bobby Fischer's solid defense, preventing ...g5 weaknesses for now while guarding e5."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3p4/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Develop smoothly against f7 before pushing d4."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "rnbqk1nr/ppp1bppp/3p4/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black prepares ...Nf6 and ...O-O safely."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbqk1nr/ppp1bppp/3p4/8/2B1Pp2/5N2/PPPP2PP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "note": "Castle early so the rook joins the f-file."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqk2r/ppp1bppp/3p1n2/8/2B1Pp2/5N2/PPPP2PP/RNBQ1RK1 w kq - 4 6",
+              "actor": "opponent",
+              "note": "Black develops the knight to pressure e4."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqk2r/ppp1bppp/3p1n2/8/2B1Pp2/2N2N2/PPPP2PP/R1BQ1RK1 b kq - 5 6",
+              "actor": "player",
+              "note": "Guard e4 naturally and prepare d4 to take over the center."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1bppp/3p1n2/8/2B1Pp2/2N2N2/PPPP2PP/R1BQ1RK1 w - - 6 7",
+              "actor": "opponent",
+              "note": "Black castles to safety."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbq1rk1/ppp1bppp/3p1n2/8/2BPPp2/2N2N2/PPP3PP/R1BQ1RK1 b - - 0 7",
+              "actor": "player",
+              "note": "Seize the full center and prepare Bxf4 to recover the pawn with huge compensation."
+            }
+          ],
+          "idea": "Fischer Defense: against Black's solid ...d6 + ...Be7 + ...O-O setup, develop Bc4, O-O, Nc3, and claim the full center with d4."
+        },
+        {
+          "id": "kings-gambit-43e15b06",
+          "title": "King's Gambit Declined: Queen's Knight Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent",
+              "note": "Black develops smoothly and delays committing the center pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop the knight and guard against ...Qh4+ while pressuring e5."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2n5/3pp3/4PP2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black strikes the center late, allowing you to open lines favorably."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2n5/3Pp3/5P2/5N2/PPPP2PP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Open the center against Black's premature ...d5."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "r1b1kbnr/ppp2ppp/2n5/3qp3/5P2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black recaptures with the queen."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1b1kbnr/ppp2ppp/2n5/3qp3/5P2/2N2N2/PPPP2PP/R1BQKB1R b KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop with tempo by attacking Black's centralized queen."
+            },
+            {
+              "uci": "d5e6",
+              "san": "Qe6",
+              "fenAfter": "r1b1kbnr/ppp2ppp/2n1q3/4p3/5P2/2N2N2/PPPP2PP/R1BQKB1R w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black drops the queen to e6, pinning e4."
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "r1b1kbnr/ppp2ppp/2n1q3/4P3/8/2N2N2/PPPP2PP/R1BQKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Capture on e5 to clear the f-file and gain central space."
+            },
+            {
+              "uci": "c6e5",
+              "san": "Nxe5",
+              "fenAfter": "r1b1kbnr/ppp2ppp/4q3/4n3/8/2N2N2/PPPP2PP/R1BQKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures with the knight."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5",
+              "fenAfter": "r1b1kbnr/ppp2ppp/4q3/4N3/8/2N5/PPPP2PP/R1BQKB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Trade knights cleanly; after ...Qxe5+ Be2, you lead in development with easy targets on the e-file."
+            }
+          ],
+          "idea": "When Black puts the queen on e6 after 3...d5 4. exd5 Qxd5 5. Nc3, liquidate the center with fxe5 and Nxe5."
+        },
+        {
+          "id": "kings-gambit-847af6ed",
+          "title": "Line vs d6 / Bg4",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3p4/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black guards e5 solidly, choosing a cautious Queen's Knight / Philidor-like decline."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3p4/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3",
+              "actor": "player",
+              "note": "Develop naturally and prepare Bc4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn1qkbnr/ppp2ppp/3p4/4p3/4PPb1/5N2/PPPP2PP/RNBQKB1R w KQkq - 2 4",
+              "actor": "opponent",
+              "note": "Black pins f3 prematurely before defending f7."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rn1qkbnr/ppp2ppp/3p4/4p3/2B1PPb1/5N2/PPPP2PP/RNBQK2R b KQkq - 3 4",
+              "actor": "player",
+              "note": "Aim at f7! Black must already watch out for fxe5 followed by Bxf7+."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rn1qkb1r/ppp2ppp/3p1n2/4p3/2B1PPb1/5N2/PPPP2PP/RNBQK2R w KQkq - 4 5",
+              "actor": "opponent",
+              "note": "Black develops casually, overlooking the Bxf7+ tactic!"
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "rn1qkb1r/ppp2ppp/3p1n2/4P3/2B1P1b1/5N2/PPPP2PP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Open the f-file and deflect Black's d6 pawn before springing Bxf7+."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P1b1/5N2/PPPP2PP/RNBQK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures, walking straight into Bxf7+!"
+            },
+            {
+              "uci": "c4f7",
+              "san": "Bxf7+",
+              "fenAfter": "rn1qkb1r/ppp2Bpp/5n2/4p3/4P1b1/5N2/PPPP2PP/RNBQK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Sacrifice on f7! After ...Kxf7, Nxe5+ wins the g4 bishop back with check and a ruined Black king!"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rn1q1b1r/ppp2kpp/5n2/4p3/4P1b1/5N2/PPPP2PP/RNBQK2R w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures, forced to step into the knight fork."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Nxe5+",
+              "fenAfter": "rn1q1b1r/ppp2kpp/5n2/4N3/4P1b1/8/PPPP2PP/RNBQK2R b KQ - 0 7",
+              "actor": "player",
+              "note": "Fork king and bishop! You win a clean pawn while Black's king is stranded in the center."
+            }
+          ],
+          "idea": "Punish 2...d6 3. Nf3 Bg4 4. Bc4 Nf6? cleanly: capture fxe5, then unleash 6. Bxf7+! Kxf7 7. Nxe5+ to win the g4 bishop and expose the king.",
+          "checkpoint": {
+            "question": "After 2...d6 3. Nf3 Bg4 4. Bc4 Nf6? 5. fxe5 dxe5, why must White play 6. Bxf7+ before Nxe5?",
+            "options": [
+              {
+                "label": "Because 6. Nxe5 loses the queen to ...Bxd1, whereas 6. Bxf7+ Kxf7 7. Nxe5+ wins with check!",
+                "correct": true,
+                "feedback": "Correct! Deflecting the king onto f7 turns 7. Nxe5+ into a royal fork on the king and g4 bishop."
+              },
+              {
+                "label": "To stop Black from playing ...Bc5 next move",
+                "correct": false,
+                "feedback": "It's a direct tactical sequence: f3 is pinned to the queen, so Bxf7+ clears the pin with tempo."
+              }
+            ]
+          }
+        },
+        {
+          "id": "kings-gambit-bc9f6796",
+          "title": "King's Gambit Accepted: MacLeod Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "e5f4",
+              "san": "exf4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black accepts the gambit pawn, opening the f-file for White's future rook."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3",
+              "actor": "player",
+              "note": "Develop the knight and immediately prevent Black's deadly 3...Qh4+ check."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq - 2 4",
+              "actor": "opponent",
+              "note": "Black develops quickly to pressure d4 and avoid sharp kingside pawn advances."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 3 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Develop actively against f7 and prepare d4."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1Pp2/5N2/PPPP2PP/RNBQK2R w KQkq - 4 5",
+              "actor": "opponent",
+              "note": "Black mirrors Italian-style development, leaving d4 uncontested."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b5/2BPPp2/5N2/PPP3PP/RNBQK2R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Kick the c5 bishop with tempo and seize the full center!"
+            },
+            {
+              "uci": "c5b6",
+              "san": "Bb6",
+              "fenAfter": "r1bqk1nr/pppp1ppp/1bn5/8/2BPPp2/5N2/PPP3PP/RNBQK2R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black retreats the bishop out of danger."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bxf4",
+              "fenAfter": "r1bqk1nr/pppp1ppp/1bn5/8/2BPPB2/5N2/PPP3PP/RN1QK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Win back the f4 pawn cleanly while dominating the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/1bnp4/8/2BPPB2/5N2/PPP3PP/RN1QK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black opens the c8 bishop and covers e5."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/ppp2ppp/1bnp4/8/2BPPB2/2P2N2/PP4PP/RN1QK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Reinforce d4 solidly before Black plays ...Bg4 and ...Nf6."
+            }
+          ],
+          "idea": "MacLeod Defense (3...Nc6): stop ...g5 ideas by playing Bc4 and d4 immediately, recovering the f4 pawn with Bxf4 and c3."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "kings-gambit-04437222",
+          "title": "King's Gambit Declined: Queen's Knight Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent",
+              "note": "Black develops smoothly and delays committing the center pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop the knight and guard against ...Qh4+ while pressuring e5."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black solidifies e5 and opens the c8-h3 diagonal."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1PP2/5N2/PPPP2PP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop actively against f7 and prepare O-O."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/4p3/2B1PPb1/5N2/PPPP2PP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black pins f3 to control d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/4p3/2B1PPb1/5N2/PPPP2PP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c2c3"
+              ],
+              "note": "Castle kingside! This sets a sneaky trap if Black jumps ...Nd4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2np1n2/4p3/2B1PPb1/5N2/PPPP2PP/RNBQ1RK1 w kq - 4 6",
+              "actor": "opponent",
+              "note": "Black develops safely instead of walking into Bxf7+."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r2qkb1r/ppp2ppp/2np1n2/4p3/2B1PPb1/3P1N2/PPP3PP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Support e4 solidly and prepare c3 to untangle the queenside."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r2qk2r/ppp1bppp/2np1n2/4p3/2B1PPb1/3P1N2/PPP3PP/RNBQ1RK1 w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black prepares to castle safely."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r2qk2r/ppp1bppp/2np1n2/4p3/2B1PPb1/2PP1N2/PP4PP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Blunt ...Nd4 jumps, give the c4 bishop a retreat on b3, and prepare Nbd2."
+            }
+          ],
+          "idea": "When Black plays solidly with ...Be7 against 5. O-O in the ...Nc6 + ...d6 line, reinforce d4 quietly with d3 and c3."
+        },
+        {
+          "id": "kings-gambit-b70be4ec",
+          "title": "King's Gambit Declined: Queen's Knight Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent",
+              "note": "Black develops smoothly and delays committing the center pawns."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop the knight and guard against ...Qh4+ while pressuring e5."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/4PP2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black solidifies e5 and opens the c8-h3 diagonal."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1PP2/5N2/PPPP2PP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop actively against f7 and prepare O-O."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/4p3/2B1PPb1/5N2/PPPP2PP/RNBQK2R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black pins f3 to control d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkbnr/ppp2ppp/2np4/4p3/2B1PPb1/5N2/PPPP2PP/RNBQ1RK1 b kq - 3 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c2c3"
+              ],
+              "note": "Castle kingside! This sets a sneaky trap if Black jumps ...Nd4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2np1n2/4p3/2B1PPb1/5N2/PPPP2PP/RNBQ1RK1 w kq - 4 6",
+              "actor": "opponent",
+              "note": "Black develops safely instead of walking into Bxf7+."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r2qkb1r/ppp2ppp/2np1n2/4p3/2B1PPb1/3P1N2/PPP3PP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Support e4 solidly and prepare c3 to untangle the queenside."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nd4",
+              "fenAfter": "r2qkb1r/ppp2ppp/3p1n2/4p3/2BnPPb1/3P1N2/PPP3PP/RNBQ1RK1 w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black increases pressure on the pinned f3 knight."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbd2",
+              "fenAfter": "r2qkb1r/ppp2ppp/3p1n2/4p3/2BnPPb1/3P1N2/PPPN2PP/R1BQ1RK1 b kq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f4e5"
+              ],
+              "note": "Reinforce f3 solidly! Since Black already played ...Nf6, Bxf7+ is less strong, so Nbd2 holds everything calmly."
+            }
+          ],
+          "idea": "If Black plays 6...Nd4 cleanly with ...Nf6 already guarding g5, don't sacrifice on f7 - defend calmly with Nbd2 and keep pressure on f4."
+        },
+        {
+          "id": "kings-gambit-e038fdf4",
+          "title": "King's Gambit Declined: Falkbeer Countergambit Accepted",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3pp3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black declines the pawn and counterstrikes in the center immediately (Falkbeer Countergambit)."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3Pp3/5P2/8/PPPP2PP/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take on d5! Never take on e5 here because ...Qh4+ would crush your king."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp2ppp/8/3qp3/5P2/8/PPPP2PP/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black recaptures the d5 pawn right away, bringing the queen out early."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp2ppp/8/3qp3/5P2/2N5/PPPP2PP/R1BQKBNR b KQkq - 1 4",
+              "actor": "player"
+            },
+            {
+              "uci": "d5e6",
+              "san": "Qe6",
+              "fenAfter": "rnb1kbnr/ppp2ppp/4q3/4p3/5P2/2N5/PPPP2PP/R1BQKBNR w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black pins your e4 pawn along the e-file."
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "rnb1kbnr/ppp2ppp/4q3/4P3/8/2N5/PPPP2PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Capture on e5 to open the f-file and force Black's queen into the line of fire."
+            },
+            {
+              "uci": "e6e5",
+              "san": "Qxe5+",
+              "fenAfter": "rnb1kbnr/ppp2ppp/8/4q3/8/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black recaptures with check, trying to simplify."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rnb1kbnr/ppp2ppp/8/4q3/8/2N5/PPPPB1PP/R1BQK1NR b KQkq - 1 6",
+              "actor": "player",
+              "note": "Block the check cleanly and prepare d4 + Nf3 with huge tempo on the queen!"
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kbnr/ppp2ppp/8/4q3/6b1/2N5/PPPPB1PP/R1BQK1NR w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black pins the e2 bishop to slow down Nf3."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rn2kbnr/ppp2ppp/8/4q3/3P2b1/2N5/PPP1B1PP/R1BQK1NR b KQkq - 0 7",
+              "actor": "player",
+              "note": "Strike the center with tempo against the queen and activate your c1 bishop!"
+            }
+          ],
+          "idea": "Falkbeer Accepted (3...Qxd5): develop Nc3 with tempo, trade on e5, block ...Qxe5+ with Be2, and seize central space with d4."
+        },
+        {
+          "id": "kings-gambit-4efcc288",
+          "title": "King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3pp3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black declines the pawn and counterstrikes in the center immediately (Falkbeer Countergambit)."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3Pp3/5P2/8/PPPP2PP/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take on d5! Never take on e5 here because ...Qh4+ would crush your king."
+            },
+            {
+              "uci": "e5e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/4pP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black pushes past to cramp your g1 knight and prevent easy development."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/4pP2/3P4/PPP3PP/RNBQKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Challenge Black's cramping e4 pawn immediately before Black builds around it with ...Nf6 and ...Bc5."
+            },
+            {
+              "uci": "e4d3",
+              "san": "exd3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/5P2/3p4/PPP3PP/RNBQKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black exchanges on d3, helping your bishop develop with tempo."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bxd3",
+              "fenAfter": "rnbqkbnr/ppp2ppp/8/3P4/5P2/3B4/PPP3PP/RNBQK1NR b KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture with development! Your dark squares and quick Nf3 + O-O give great play."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3P4/5P2/3B4/PPP3PP/RNBQK1NR w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black develops and attacks d5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/5n2/3P4/5P2/3B1N2/PPP3PP/RNBQK2R b KQkq - 2 6",
+              "actor": "player",
+              "note": "Develop smoothly and defend d5 while keeping O-O and Qe2+ ready."
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "rnbqk2r/ppp2ppp/5n2/2bP4/5P2/3B1N2/PPP3PP/RNBQK2R w KQkq - 3 7",
+              "actor": "opponent",
+              "note": "Black aims at g1 to delay your castling."
+            },
+            {
+              "uci": "d1e2",
+              "san": "Qe2+",
+              "fenAfter": "rnbqk2r/ppp2ppp/5n2/2bP4/5P2/3B1N2/PPP1Q1PP/RNB1K2R b KQkq - 4 7",
+              "actor": "player",
+              "note": "Check the king so Black must either give up castling or drop the c5 bishop's momentum via ...Qe7!"
+            }
+          ],
+          "idea": "When Black captures 4...exd3 in the Falkbeer, recapture with Bxd3 for effortless development, then check with Qe2+ to disrupt Black's castling."
+        },
+        {
+          "id": "kings-gambit-47e40292",
+          "title": "King's Gambit Accepted: Fischer Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Open central lines for your queen and f1 bishop and fight for d5."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Sacrifice the f-pawn to lure Black's e5 pawn away from the center, opening the f-file and enabling an uncontested d4."
+            },
+            {
+              "uci": "e5f4",
+              "san": "exf4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black accepts the gambit pawn, opening the f-file for White's future rook."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3",
+              "actor": "player",
+              "note": "Develop the knight and immediately prevent Black's deadly 3...Qh4+ check."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3p4/8/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black chooses Bobby Fischer's solid defense, preventing ...g5 weaknesses for now while guarding e5."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3p4/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 1 4",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Develop smoothly against f7 before pushing d4."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkbnr/ppp2pp1/3p3p/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black stops Ng5 and prepares ...g5 cleanly."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbqkbnr/ppp2pp1/3p3p/8/2B1Pp2/5N2/PPPP2PP/RNBQ1RK1 b kq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d2d4"
+              ],
+              "note": "Castle kingside to activate the rook on f1 before opening the center with d4."
+            },
+            {
+              "uci": "g7g5",
+              "san": "g5",
+              "fenAfter": "rnbqkbnr/ppp2p2/3p3p/6p1/2B1Pp2/5N2/PPPP2PP/RNBQ1RK1 w kq - 0 6",
+              "actor": "opponent",
+              "note": "Black tries to hold the f4 pawn permanently with ...g5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp2p2/3p3p/6p1/2BPPp2/5N2/PPP3PP/RNBQ1RK1 b kq - 0 6",
+              "actor": "player",
+              "note": "Strike in the center immediately while Black's kingside pawns are overextended and pieces undeveloped."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk1nr/ppp2pb1/3p3p/6p1/2BPPp2/5N2/PPP3PP/RNBQ1RK1 w kq - 1 7",
+              "actor": "opponent",
+              "note": "Black fianchettoes to defend the kingside and pressure d4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqk1nr/ppp2pb1/3p3p/6p1/2BPPp2/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 7",
+              "actor": "player",
+              "note": "Reinforce d4 solidly so your center stays rock-solid while you prepare Qb3 or g3."
+            }
+          ],
+          "idea": "When Black prepares ...g5 with 4...h6 in the Fischer Defense, castle early, strike the center with d4, and reinforce it with c3."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "White's plan: sacrifice the f4 pawn to deflect Black's e5 pawn from the center, open the f-file after O-O, and build an unopposed e4-d4 pawn center.",
+    "Black's plan: either accept the gambit and cling to f4 with ...g5 or counterattack with ...d6 and ...g5 (Fischer Defense), or decline actively with 2...d5 (Falkbeer Countergambit) to target White's weakened kingside.",
+    "Handling deviations: against 2...d5 (Falkbeer), take 3. exd5 and meet 3...e4 with 4. d3 to strip Black's wedge; against 2...Nc6, stay flexible with Nf3 + Bc4 and watch for Bxf7+ tactics when Black pins f3."
+  ]
+}

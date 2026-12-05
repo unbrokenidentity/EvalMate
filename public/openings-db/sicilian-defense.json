@@ -1,0 +1,2964 @@
+{
+  "id": "sicilian-defense",
+  "title": "Sicilian Defense",
+  "eco": "B20",
+  "side": "b",
+  "category": "vs-e4",
+  "description": "Fight asymmetrically against 1.e4 for counterattacking chances on the c-file.",
+  "previewFen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "previewLastMove": {
+    "from": "c7",
+    "to": "c5"
+  },
+  "linesCount": 30,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "sicilian-defense-4153dc49",
+          "title": "Sicilian Defense: Lasker-Pelikan Variation",
+          "frequencyPct": 9,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White opens the center immediately."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Trade your flank c-pawn for White's central d-pawn! This gives you an extra central pawn and an open c-file."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop with tempo by attacking White's e4 pawn immediately!"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White defends e4 naturally."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Launch the Sveshnikov! Kick the d4 knight out of the center and seize central space at the cost of a d5 hole."
+            },
+            {
+              "uci": "d4b5",
+              "san": "Ndb5",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n2n2/1N2p3/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White jumps toward the weak d6 square."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2np1n2/1N2p3/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Stop Nd6+ and reinforce e5 while preparing ...a6 to kick the b5 knight back!"
+            }
+          ],
+          "idea": "Sveshnikov / Lasker-Pelikan: strike e4 with 5...e5 to gain central space and chase the d4 knight, then protect the d5 hole with ...d6.",
+          "checkpoint": {
+            "question": "In the Sveshnikov Sicilian (5...e5 6. Ndb5), why must Black play 6...d6 immediately?",
+            "options": [
+              {
+                "label": "To prevent 7. Nd6+ and reinforce the e5 pawn before kicking the knight with ...a6",
+                "correct": true,
+                "feedback": "Spot on! Stopping Nd6+ is essential before driving the b5 knight back with ...a6."
+              },
+              {
+                "label": "To prepare ...Bg4 pin on move 7",
+                "correct": false,
+                "feedback": "6...d6 is primarily defensive and structural: it stops 7. Nd6+ and anchors e5."
+              }
+            ]
+          }
+        },
+        {
+          "id": "sicilian-defense-b7ef79bd",
+          "title": "Sicilian Defense: Lasker-Pelikan Variation, Exchange Variation",
+          "frequencyPct": 3,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White opens the center immediately."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Trade your flank c-pawn for White's central d-pawn! This gives you an extra central pawn and an open c-file."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop with tempo by attacking White's e4 pawn immediately!"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White defends e4 naturally."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Launch the Sveshnikov! Kick the d4 knight out of the center and seize central space at the cost of a d5 hole."
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2N2n2/4p3/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White avoids Ndb5 complications and trades on c6."
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkb1r/p2p1ppp/2p2n2/4p3/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Always recapture toward the center with ...bxc6! It strengthens d5, prepares ...d5, and opens the b-file."
+            }
+          ],
+          "idea": "When White trades 6. Nxc6 instead of jumping to b5 in the Sveshnikov, recapture ...bxc6 toward the center to bolster d5 and open the b-file."
+        },
+        {
+          "id": "sicilian-defense-f15866f0",
+          "title": "Sicilian Defense: Smith-Morra Gambit Accepted, Paulsen Formation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the Smith-Morra Gambit pawn or prepares Qxd4."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/8/3pP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Accept the trade cleanly; in the Sicilian, trading c5 for d4 always favors Black's structure."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White offers the Smith-Morra Gambit pawn for rapid development."
+            },
+            {
+              "uci": "d4c3",
+              "san": "dxc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/8/4P3/2p5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Accept the gambit! With solid development (...Nc6, ...e6, ...a6), Black safely neutralizes White's attack up a full pawn."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nxc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures with rapid piece play."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/4P3/2N5/PP3PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e6"
+              ],
+              "note": "Control d4 and e5 while preparing the solid ...e6 + ...a6 setup."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/4P3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White develops and eyes Bg5 or Bc4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/4P3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Blunt White's future c4 bishop against f7 and prepare ...Nge7 or ...a6 + ...Qc7."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/2B1P3/2N2N2/PP3PPP/R1BQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White points the bishop at e6/f7."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1p1p1ppp/p1n1p3/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Prevent Nb5 jumps to d6, prepare ...b5, and keep your extra pawn safe!"
+            }
+          ],
+          "idea": "Smith-Morra Gambit Accepted: accept the gambit pawn cleanly, develop ...Nc6 and ...e6 to shield f7, and stop Nb5 jumps with ...a6."
+        },
+        {
+          "id": "sicilian-defense-bab56928",
+          "title": "Sicilian Defense: Alapin Variation, Barmen Defense",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White prepares d4 with a pawn (Delayed Alapin)."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Strike the center immediately! Since White spent a move on c3, ...d5 is the cleanest equalizer."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2pP4/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White exchanges pawns."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "r1b1kbnr/pp2pppp/2n5/2pq4/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture centrally! White cannot kick your queen with Nc3 because c3 is occupied by a pawn."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1b1kbnr/pp2pppp/2n5/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r3kbnr/pp2pppp/2n5/2pq4/3P2b1/2P2N2/PP3PPP/RNBQKB1R w KQkq - 1 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c5d4"
+              ],
+              "note": "Pin the f3 knight immediately to increase pressure on White's isolated d4 pawn!"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r3kbnr/pp2pppp/2n5/2pq4/3P2b1/2P2N2/PP2BPPP/RNBQK2R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White unpins."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r3kbnr/pp3ppp/2n1p3/2pq4/3P2b1/2P2N2/PP2BPPP/RNBQK2R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Solidify your center and prepare ...cxd4 + ...Bb4 or ...Nf6 with easy play."
+            }
+          ],
+          "idea": "Delayed Alapin (3. c3): strike the center at once with ...d5, centralize ...Qxd5, and pin the f3 knight actively with ...Bg4."
+        },
+        {
+          "id": "sicilian-defense-a02e0059",
+          "title": "Sicilian Defense: Open",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White opens the center immediately."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Trade your flank c-pawn for White's central d-pawn! This gives you an extra central pawn and an open c-file."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Develop with tempo by attacking White's e4 pawn immediately!"
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White trades off knights early instead of defending e4 with Nc3."
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkb1r/p2ppppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture toward the center to build a huge pawn mass and open lines for your pieces."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r1bqkb1r/p2ppppp/2p2n2/8/4P3/3B4/PPP2PPP/RNBQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops and protects e4."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bqkb1r/p2p1ppp/2p2n2/4p3/4P3/3B4/PPP2PPP/RNBQK2R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Grab central space and open your dark-squared bishop while stopping White from playing e5!"
+            }
+          ],
+          "idea": "When White trades 5. Nxc6 prematurely in the Open Sicilian, take ...bxc6 toward the center and seize central space immediately with ...e5!",
+          "checkpoint": {
+            "question": "After 5. Nxc6 in the Open Sicilian, why does Black recapture 5...bxc6 instead of 5...dxc6?",
+            "options": [
+              {
+                "label": "To reinforce d5, prepare ...d5/...e5 central control, and keep queens on the board",
+                "correct": true,
+                "feedback": "Exactly! Recapturing toward the center gives Black a massive pawn center and avoids a dry endgame after Qxd8+."
+              },
+              {
+                "label": "Because ...dxc6 is illegal here",
+                "correct": false,
+                "feedback": "...dxc6 is legal, but ...bxc6 builds a much stronger center and opens the b-file."
+              }
+            ]
+          }
+        },
+        {
+          "id": "sicilian-defense-2b9688cd",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White places the bishop actively, aiming at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Blunt the c4 bishop's diagonal and prepare ...d5 with tempo!"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n1p3/2pp4/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Strike the center at once while White's c4 bishop becomes a target!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n1p3/2pP4/2B5/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White captures in the center."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n5/2pp4/2B5/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture with tempo against the c4 bishop and open the c8 bishop!"
+            },
+            {
+              "uci": "c4b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n5/1Bpp4/8/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White pins c6 instead of retreating to b3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n2n2/1Bpp4/8/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Develop smoothly and prepare ...Bd6 or ...Be7 and ...O-O."
+            }
+          ],
+          "idea": "Old Sicilian vs Bc4 + c3: punish White's slow setup by immediately striking the center with ...d5 and developing ...Nf6."
+        },
+        {
+          "id": "sicilian-defense-d7785325",
+          "title": "Sicilian Defense: Bowdler Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White plays the Bowdler Attack, aiming at f7 instead of fighting for d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Blunt the c4 bishop cleanly and prepare ...a6 + ...b5 or ...d5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "rnbqkbnr/1p1p1ppp/p3p3/2p5/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Prepare ...b5 to gain queenside space with tempo against the c4 bishop!"
+            },
+            {
+              "uci": "a2a3",
+              "san": "a3",
+              "fenAfter": "rnbqkbnr/1p1p1ppp/p3p3/2p5/2B1P3/P1N5/1PPP1PPP/R1BQK1NR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White gives the bishop an escape square on a2."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1pp5/2B1P3/P1N5/1PPP1PPP/R1BQK1NR w KQkq - 0 5",
+              "actor": "player",
+              "note": "Kick the bishop back and claim queenside space!"
+            },
+            {
+              "uci": "c4a2",
+              "san": "Ba2",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1pp5/4P3/P1N5/BPPP1PPP/R1BQK1NR b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White retreats to a2."
+            },
+            {
+              "uci": "c8b7",
+              "san": "Bb7",
+              "fenAfter": "rn1qkbnr/1b1p1ppp/p3p3/1pp5/4P3/P1N5/BPPP1PPP/R1BQK1NR w KQkq - 2 6",
+              "actor": "player",
+              "note": "Fianchetto onto b7, putting immediate pressure on e4!"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rn1qkbnr/1b1p1ppp/p3p3/1pp5/4P3/P1NP4/BPP2PPP/R1BQK1NR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White defends e4 passively."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rn1qkb1r/1b1p1ppp/p3pn2/1pp5/4P3/P1NP4/BPP2PPP/R1BQK1NR w KQkq - 1 7",
+              "actor": "player",
+              "note": "Develop naturally and prepare ...d5 or ...Be7."
+            }
+          ],
+          "idea": "Bowdler Attack (2. Bc4): blunt the bishop with ...e6, then expand on the queenside with tempo using ...a6, ...b5, and ...Bb7.",
+          "checkpoint": {
+            "question": "Against the Bowdler Attack (2. Bc4), what is Black's strategic plan with 2...e6, 3...a6, 4...b5, and 5...Bb7?",
+            "options": [
+              {
+                "label": "Blunt White's c4 bishop, gain queenside space with tempo, and hit e4 from b7",
+                "correct": true,
+                "feedback": "Correct! White's c4 bishop becomes a target for ...b5 and ...d5, giving Black effortless initiative."
+              },
+              {
+                "label": "To sacrifice the b5 pawn for an attack on h2",
+                "correct": false,
+                "feedback": "b5 isn't a sacrifice - it's supported by a6 and gains tempo against Ba2."
+              }
+            ]
+          }
+        },
+        {
+          "id": "sicilian-defense-b0929fe1",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White places the bishop actively, aiming at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Blunt the c4 bishop's diagonal and prepare ...d5 with tempo!"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White opens the center immediately."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Trade c5 for d4 cleanly."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/2BNP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures with the knight."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/8/2BNP3/8/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "player",
+              "note": "Attack e4 with tempo! If White trades Nxc6, ...bxc6 gives you a great center."
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2N1pn2/8/2B1P3/8/PPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White trades knights."
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkb1r/p2p1ppp/2p1pn2/8/2B1P3/8/PPP2PPP/RNBQK2R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center and prepare ...d5 with tempo!"
+            }
+          ],
+          "idea": "When White combines Bc4 with d4 and trades on c6, recapture ...bxc6 to strengthen d5 and gain a powerful central pawn mass."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "sicilian-defense-e314d2d3",
+          "title": "Sicilian Defense: Accelerated Dragon, Modern Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White enters the Closed Sicilian, Grand Prix Attack, or delays d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop naturally and keep ...g6 or ...e6 flexible."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Fianchetto early (Accelerated Dragon) to pressure d4 and stay flexible."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White opens the center."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/8/3pP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Exchange on d4 so your g7 bishop gets a wide-open diagonal."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+              "actor": "player",
+              "note": "Attack the d4 knight immediately with tempo!"
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White defends d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n2np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 3 7",
+              "actor": "player",
+              "note": "Develop and attack e4, threatening ...Ng4 against the e3 bishop!"
+            }
+          ],
+          "idea": "Accelerated Dragon: fianchetto early with ...g6 and ...Bg7 to blast down the long diagonal before developing ...Nf6."
+        },
+        {
+          "id": "sicilian-defense-12e7e9c6",
+          "title": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White avoids the Open Sicilian with the Rossolimo Attack, threatening Bxc6."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Fianchetto on g7 to counter the Rossolimo by dominating d4 and the long diagonal!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 1 4",
+              "actor": "opponent",
+              "note": "White castles without trading on c6."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 5",
+              "actor": "player"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/1Bp5/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "opponent",
+              "note": "White prepares d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n2np1/1Bp5/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 1 6",
+              "actor": "player",
+              "note": "Attack e4 immediately so White must spend time defending or pushing e5."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n2np1/1Bp5/4P3/2P2N2/PP1P1PPP/RNBQR1K1 b kq - 2 6",
+              "actor": "opponent",
+              "note": "White guards e4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pp1pppbp/2n2np1/1Bp5/4P3/2P2N2/PP1P1PPP/RNBQR1K1 w - - 3 7",
+              "actor": "player",
+              "note": "Castle cleanly and prepare ...d6 or ...d5."
+            }
+          ],
+          "idea": "Rossolimo Attack (3. Bb5): fianchetto smoothly with ...g6 and ...Bg7, then attack e4 with ...Nf6 and castle cleanly."
+        },
+        {
+          "id": "sicilian-defense-5efa4b1d",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White places the bishop actively, aiming at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Blunt the c4 bishop's diagonal and prepare ...d5 with tempo!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 1 4",
+              "actor": "opponent",
+              "note": "White castles before committing central pawns."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 5",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "opponent",
+              "note": "White plays quietly."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "f8e7"
+              ],
+              "note": "Strike the center immediately with tempo against the c4 bishop!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pP4/2B5/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "opponent",
+              "note": "White trades."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n2n2/2pp4/2B5/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "player",
+              "note": "Recapture with tempo on the c4 bishop and enjoy free central play."
+            }
+          ],
+          "idea": "When White plays quietly with Bc4 + O-O + d3, strike in the center with ...d5 and recapture ...exd5 for an effortless game."
+        },
+        {
+          "id": "sicilian-defense-90238904",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White places the bishop actively, aiming at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Blunt the c4 bishop's diagonal and prepare ...d5 with tempo!"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n1p3/2pp4/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Strike the center at once while White's c4 bishop becomes a target!"
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n1p3/2pP4/2B5/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White captures in the center."
+            },
+            {
+              "uci": "e6d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n5/2pp4/2B5/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture with tempo against the c4 bishop and open the c8 bishop!"
+            },
+            {
+              "uci": "c4b3",
+              "san": "Bb3",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n5/2pp4/8/1BP2N2/PP1P1PPP/RNBQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White steps back to b3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n2n2/2pp4/8/1BP2N2/PP1P1PPP/RNBQK2R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Develop naturally and guard d5."
+            }
+          ],
+          "idea": "When White retreats Bb3 after ...d5 exd5 exd5 in the Old Sicilian, develop ...Nf6 and enjoy free central piece play."
+        },
+        {
+          "id": "sicilian-defense-0028ca8a",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White places the bishop actively, aiming at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Blunt the c4 bishop's diagonal and prepare ...d5 with tempo!"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White opens the center immediately."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Trade c5 for d4 cleanly."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/2BNP3/8/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures with the knight."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/8/2BNP3/8/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "player",
+              "note": "Attack e4 with tempo! If White trades Nxc6, ...bxc6 gives you a great center."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/8/2BNP3/2N5/PPP2PPP/R1BQK2R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White develops and defends e4."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "r1bqk2r/pp1p1ppp/2n1pn2/8/1bBNP3/2N5/PPP2PPP/R1BQK2R w KQkq - 3 7",
+              "actor": "player",
+              "note": "Pin the c3 knight to put immediate pressure on White's e4 pawn!"
+            }
+          ],
+          "idea": "After 3. Bc4 e6 4. d4 cxd4 Nxd4 Nf6 5. Nc3, pin the c3 knight immediately with ...Bb4 to target e4!"
+        },
+        {
+          "id": "sicilian-defense-e50660b6",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White prepares d4 with a pawn (Delayed Alapin)."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Strike the center immediately! Since White spent a move on c3, ...d5 is the cleanest equalizer."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White pushes past to claim space."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Pin the f3 knight immediately before playing ...e6 so your c8 bishop stays active!"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/2ppP3/3P2b1/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White builds the pawn center."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3pP3/3p2b1/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e6"
+              ],
+              "note": "Open the c-file right away to expose White's d4 pawn."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3pP3/3P2b1/5N2/PP3PPP/RNBQKB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White recaptures."
+            },
+            {
+              "uci": "g4f3",
+              "san": "Bxf3",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3pP3/3P4/5b2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Trade off the f3 knight! Now d4 loses a key defender and Black plays ...e6 + ...Qb6."
+            }
+          ],
+          "idea": "Against 3. c3 d5 4. e5, activate the bishop outside the chain with ...Bg4, trade ...cxd4, and wreck White's f3 control with ...Bxf3."
+        },
+        {
+          "id": "sicilian-defense-8339b9a0",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White prepares d4 with a pawn (Delayed Alapin)."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Strike the center immediately! Since White spent a move on c3, ...d5 is the cleanest equalizer."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2pP4/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White exchanges pawns."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "r1b1kbnr/pp2pppp/2n5/2pq4/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Recapture centrally! White cannot kick your queen with Nc3 because c3 is occupied by a pawn."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r1b1kbnr/pp2pppp/2n5/2pq4/8/2P2N2/PP1PBPPP/RNBQK2R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White plays quietly without pushing d4 immediately."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1b1kb1r/pp2pppp/2n2n2/2pq4/8/2P2N2/PP1PBPPP/RNBQK2R w KQkq - 2 6",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e5"
+              ],
+              "note": "Develop smoothly and prepare ...e5 or ...Bg4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1b1kb1r/pp2pppp/2n2n2/2pq4/8/2P2N2/PP1PBPPP/RNBQ1RK1 b kq - 3 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1b1kb1r/pp3ppp/2n2n2/2pqp3/8/2P2N2/PP1PBPPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "player",
+              "note": "Claim central space since White delayed d4!"
+            }
+          ],
+          "idea": "When White plays passively with 5. Be2 in the Delayed Alapin, develop ...Nf6 and grab central space with ...e5!"
+        },
+        {
+          "id": "sicilian-defense-2f037eb4",
+          "title": "Sicilian Defense: Bowdler Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White plays the Bowdler Attack, aiming at f7 instead of fighting for d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Blunt the c4 bishop cleanly and prepare ...a6 + ...b5 or ...d5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops the kingside knight."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "rnbqkbnr/1p1p1ppp/p3p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "a2a3",
+              "san": "a3",
+              "fenAfter": "rnbqkbnr/1p1p1ppp/p3p3/2p5/2B1P3/P4N2/1PPP1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White saves the c4 bishop from ...b5."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1pp5/2B1P3/P4N2/1PPP1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Advance ...b5 with tempo against the c4 bishop."
+            },
+            {
+              "uci": "c4a2",
+              "san": "Ba2",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1pp5/4P3/P4N2/BPPP1PPP/RNBQK2R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White retreats."
+            },
+            {
+              "uci": "c8b7",
+              "san": "Bb7",
+              "fenAfter": "rn1qkbnr/1b1p1ppp/p3p3/1pp5/4P3/P4N2/BPPP1PPP/RNBQK2R w KQkq - 2 6",
+              "actor": "player",
+              "note": "Put your bishop on the long diagonal to attack e4 immediately!"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rn1qkbnr/1b1p1ppp/p3p3/1pp5/4P3/P2P1N2/BPP2PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White guards e4 solidly."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r2qkbnr/1b1p1ppp/p1n1p3/1pp5/4P3/P2P1N2/BPP2PPP/RNBQK2R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Develop actively and fight for d4."
+            }
+          ],
+          "idea": "Against 2. Bc4 + 3. Nf3, follow the exact ...e6, ...a6, ...b5, ...Bb7, and ...Nc6 plan to dominate the long diagonal."
+        },
+        {
+          "id": "sicilian-defense-6a301839",
+          "title": "Sicilian Defense: Closed, Traditional",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White enters the Closed Sicilian, Grand Prix Attack, or delays d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop naturally and keep ...g6 or ...e6 flexible."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White pins c6 immediately."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nd4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/8/1Bp5/3nP3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 4",
+              "actor": "player",
+              "note": "Jump to d4 immediately! You challenge the b5 bishop and eliminate White's bishop pair or gain tempo."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/8/1Bp5/3nP3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "d4b5",
+              "san": "Nxb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/8/1np5/4P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Take the bishop cleanly to claim the bishop pair."
+            },
+            {
+              "uci": "c3b5",
+              "san": "Nxb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/8/1Np5/4P3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "r1bqkbnr/1p1ppppp/p7/1Np5/4P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Kick the knight back to regain central balance."
+            },
+            {
+              "uci": "b5c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkbnr/1p1ppppp/p7/2p5/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White retreats."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/1p1p1ppp/p3p3/2p5/4P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Open the dark-squared bishop and control d5 while preparing ...Nf6 or ...b5."
+            }
+          ],
+          "idea": "Closed/Rossolimo 3. Bb5: jump ...Nd4 immediately, trade off White's bishop, kick the knight with ...a6, and solidify with ...e6."
+        },
+        {
+          "id": "sicilian-defense-0be3a8d0",
+          "title": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White avoids the Open Sicilian with the Rossolimo Attack, threatening Bxc6."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Fianchetto on g7 to counter the Rossolimo by dominating d4 and the long diagonal!"
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2B3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White trades bishop for knight to double your c-pawns."
+            },
+            {
+              "uci": "d7c6",
+              "san": "dxc6",
+              "fenAfter": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b7c6"
+              ],
+              "note": "Recapture away from the center with ...dxc6 so your c8 bishop opens immediately and you control d4!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 1 5",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 6",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "opponent",
+              "note": "White supports e4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pp2ppbp/2p2np1/2p5/4P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e5"
+              ],
+              "note": "Develop smoothly and prepare ...O-O and ...e5."
+            }
+          ],
+          "idea": "When White trades 4. Bxc6 in the Rossolimo, recapture ...dxc6 to open the c8 bishop and develop ...Bg7 + ...Nf6 smoothly."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "sicilian-defense-39df6c87",
+          "title": "Sicilian Defense: Smith-Morra Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White offers the Smith-Morra Gambit pawn or prepares Qxd4."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/8/3pP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Accept the trade cleanly; in the Sicilian, trading c5 for d4 always favors Black's structure."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/8/3QP3/8/PPP2PPP/RNB1KBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White declines the gambit and recaptures with the queen."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/3QP3/8/PPP2PPP/RNB1KBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Attack the exposed queen immediately to win a free development tempo!"
+            },
+            {
+              "uci": "d4d1",
+              "san": "Qd1",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/8/4P3/8/PPP2PPP/RNBQKBNR b KQkq - 2 4",
+              "actor": "opponent",
+              "note": "White retreats the queen."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2n2n2/8/4P3/8/PPP2PPP/RNBQKBNR w KQkq - 3 5",
+              "actor": "player",
+              "note": "Develop actively and attack e4."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkb1r/pp1ppppp/2n2n2/8/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 4 5",
+              "actor": "opponent",
+              "note": "White defends e4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/8/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Solidify d5 and prepare ...Bb4 to counterattack White's center."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/8/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "r1bqk2r/pp1p1ppp/2n1pn2/8/1b2P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 7",
+              "actor": "player",
+              "note": "Pin the c3 knight to threaten ...Nxe4 and prepare ...d5!"
+            }
+          ],
+          "idea": "When White declines the Morra with 3. Qxd4, win tempo with ...Nc6, develop ...Nf6 and ...e6, and pin c3 with ...Bb4."
+        },
+        {
+          "id": "sicilian-defense-1ede7fa7",
+          "title": "Sicilian Defense: Grand Prix Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White enters the Closed Sicilian, Grand Prix Attack, or delays d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop naturally and keep ...g6 or ...e6 flexible."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White launches the Grand Prix Attack on the kingside."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e6"
+              ],
+              "note": "Fianchetto on g7 to blunt White's kingside attack and control d4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4PP2/2N2N2/PPPP2PP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/4PP2/2N2N2/PPPP2PP/R1BQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Activate the bishop along the long diagonal."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/1Bp5/4PP2/2N2N2/PPPP2PP/R1BQK2R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White tries to trade off c6 or disrupt your queenside."
+            },
+            {
+              "uci": "c6d4",
+              "san": "Nd4",
+              "fenAfter": "r1bqk1nr/pp1pppbp/6p1/1Bp5/3nPP2/2N2N2/PPPP2PP/R1BQK2R w KQkq - 4 6",
+              "actor": "player",
+              "note": "Leap into d4 immediately! You challenge b5 and fight for the center."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/pp1pppbp/6p1/1Bp5/3nPP2/2N2N2/PPPP2PP/R1BQ1RK1 b kq - 5 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "d4b5",
+              "san": "Nxb5",
+              "fenAfter": "r1bqk1nr/pp1pppbp/6p1/1np5/4PP2/2N2N2/PPPP2PP/R1BQ1RK1 w kq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "a7a6"
+              ],
+              "note": "Trade off White's active bishop to ease your game and prepare ...e6 + ...Ne7."
+            }
+          ],
+          "idea": "Grand Prix Attack (3. f4): fianchetto with ...g6 + ...Bg7, hop into d4 with ...Nd4, and trade off White's active bishop with ...Nxb5."
+        },
+        {
+          "id": "sicilian-defense-230f906b",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White places the bishop actively, aiming at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Blunt the c4 bishop's diagonal and prepare ...d5 with tempo!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 1 4",
+              "actor": "opponent",
+              "note": "White castles before committing central pawns."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 5",
+              "actor": "player"
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2B1P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 3 5",
+              "actor": "opponent",
+              "note": "White defends e4."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/pp1pbppp/2n1pn2/2p5/2B1P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 4 6",
+              "actor": "player",
+              "note": "Develop solidly and prepare to castle before pushing ...d5."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk2r/pp1pbppp/2n1pn2/2p5/2B1P3/2P2N2/PP1P1PPP/RNBQR1K1 b kq - 0 6",
+              "actor": "opponent",
+              "note": "White prepares d4."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pp1pbppp/2n1pn2/2p5/2B1P3/2P2N2/PP1P1PPP/RNBQR1K1 w - - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d5"
+              ],
+              "note": "Castle cleanly; you are ready for ...d5 next."
+            }
+          ],
+          "idea": "Against White's quiet Bc4 + O-O + Re1 + c3 setup, finish kingside development with ...Be7 and ...O-O before hitting d5."
+        },
+        {
+          "id": "sicilian-defense-c4bfaf49",
+          "title": "Sicilian Defense: Bowdler Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White plays the Bowdler Attack, aiming at f7 instead of fighting for d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Blunt the c4 bishop cleanly and prepare ...a6 + ...b5 or ...d5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops the kingside knight."
+            },
+            {
+              "uci": "a7a6",
+              "san": "a6",
+              "fenAfter": "rnbqkbnr/1p1p1ppp/p3p3/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/1p1p1ppp/p3p3/2p5/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White opens the center without moving a3."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1pp5/2BPP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c5d4"
+              ],
+              "note": "Gain space on the queenside with tempo against White's c4 bishop!"
+            },
+            {
+              "uci": "c4e2",
+              "san": "Be2",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1pp5/3PP3/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
+              "actor": "opponent",
+              "note": "White drops the bishop back."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1p6/3pP3/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Trade flank c5 for d4 cleanly."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "rnbqkbnr/3p1ppp/p3p3/1p6/3NP3/8/PPP1BPPP/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White recaptures."
+            },
+            {
+              "uci": "c8b7",
+              "san": "Bb7",
+              "fenAfter": "rn1qkbnr/1b1p1ppp/p3p3/1p6/3NP3/8/PPP1BPPP/RNBQK2R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Develop the bishop actively to attack e4 immediately!"
+            }
+          ],
+          "idea": "If White pushes d4 early in the Bowdler Attack, kick the bishop with ...b5, take ...cxd4, and aim straight at e4 with ...Bb7!"
+        },
+        {
+          "id": "sicilian-defense-dc8c6956",
+          "title": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White avoids the Open Sicilian with the Rossolimo Attack, threatening Bxc6."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Fianchetto on g7 to counter the Rossolimo by dominating d4 and the long diagonal!"
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2B3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White trades bishop for knight to double your c-pawns."
+            },
+            {
+              "uci": "d7c6",
+              "san": "dxc6",
+              "fenAfter": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b7c6"
+              ],
+              "note": "Recapture away from the center with ...dxc6 so your c8 bishop opens immediately and you control d4!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 1 5",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 6",
+              "actor": "player"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "opponent",
+              "note": "White builds a c3-d4 setup."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pp2ppbp/2p2np1/2p5/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e5"
+              ],
+              "note": "Develop naturally and prepare ...O-O and ...e5."
+            }
+          ],
+          "idea": "Against Bxc6 dxc6 followed by c3 in the Rossolimo, complete your kingside development with ...Bg7 and ...Nf6."
+        },
+        {
+          "id": "sicilian-defense-4d324c63",
+          "title": "Sicilian Defense: Old Sicilian",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White prepares d4 with a pawn (Delayed Alapin)."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Strike the center immediately! Since White spent a move on c3, ...d5 is the cleanest equalizer."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White pushes past to claim space."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "player",
+              "note": "Pin the f3 knight immediately before playing ...e6 so your c8 bishop stays active!"
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White pins c6."
+            },
+            {
+              "uci": "d8b6",
+              "san": "Qb6",
+              "fenAfter": "r3kbnr/pp2pppp/1qn5/1BppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 3 6",
+              "actor": "player",
+              "note": "Unpin immediately, attack the b5 bishop, and pressure b2!"
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6+",
+              "fenAfter": "r3kbnr/pp2pppp/1qB5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White gives check."
+            },
+            {
+              "uci": "b6c6",
+              "san": "Qxc6",
+              "fenAfter": "r3kbnr/pp2pppp/2q5/2ppP3/6b1/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "b7c6"
+              ],
+              "note": "Recapture with the queen to keep your queenside pawns healthy and keep pressure on f3 and e5."
+            }
+          ],
+          "idea": "When White tries 5. Bb5 against ...Bg4 in the Delayed Alapin, counterattack immediately with 5...Qb6 and recapture 6...Qxc6!"
+        },
+        {
+          "id": "sicilian-defense-7cba9420",
+          "title": "Sicilian Defense: Grand Prix Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White enters the Closed Sicilian, Grand Prix Attack, or delays d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop naturally and keep ...g6 or ...e6 flexible."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White launches the Grand Prix Attack on the kingside."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e6"
+              ],
+              "note": "Fianchetto on g7 to blunt White's kingside attack and control d4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4PP2/2N2N2/PPPP2PP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/4PP2/2N2N2/PPPP2PP/R1BQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Activate the bishop along the long diagonal."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/2B1PP2/2N2N2/PPPP2PP/R1BQK2R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White aims at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/2B1PP2/2N2N2/PPPP2PP/R1BQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Blunt White's c4 bishop and prepare ...Nge7 so your f6 square isn't hit by e5."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/2B1PP2/2N2N2/PPPP2PP/R1BQ1RK1 b kq - 1 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "g8e7",
+              "san": "Nge7",
+              "fenAfter": "r1bqk2r/pp1pnpbp/2n1p1p1/2p5/2B1PP2/2N2N2/PPPP2PP/R1BQ1RK1 w kq - 2 7",
+              "actor": "player",
+              "note": "Develop to e7 so your bishop on g7 stays open and you can strike with ...d5 next!"
+            }
+          ],
+          "idea": "Against White's Bc4 + O-O Grand Prix setup, block the c4 bishop with ...e6 and develop ...Nge7 to support ...d5."
+        },
+        {
+          "id": "sicilian-defense-762cc9b2",
+          "title": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White avoids the Open Sicilian with the Rossolimo Attack, threatening Bxc6."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Fianchetto on g7 to counter the Rossolimo by dominating d4 and the long diagonal!"
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2B3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White trades bishop for knight to double your c-pawns."
+            },
+            {
+              "uci": "d7c6",
+              "san": "dxc6",
+              "fenAfter": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b7c6"
+              ],
+              "note": "Recapture away from the center with ...dxc6 so your c8 bishop opens immediately and you control d4!"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqkbnr/pp2pp1p/2p3p1/2p5/4P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White guards e4 solidly."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "player"
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r1bqk1nr/pp2ppbp/2p3p1/2p5/4P3/3P1N1P/PPP2PP1/RNBQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White stops ...Bg4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pp2ppbp/2p2np1/2p5/4P3/3P1N1P/PPP2PP1/RNBQK2R w KQkq - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e5"
+              ],
+              "note": "Develop cleanly toward ...O-O and ...e5."
+            }
+          ],
+          "idea": "Against White's d3 + h3 Rossolimo setup, develop smoothly with ...Bg7 and ...Nf6, ready for ...O-O and ...e5."
+        },
+        {
+          "id": "sicilian-defense-b795c0ea",
+          "title": "Sicilian Defense: Grand Prix Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White enters the Closed Sicilian, Grand Prix Attack, or delays d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop naturally and keep ...g6 or ...e6 flexible."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White launches the Grand Prix Attack on the kingside."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e6"
+              ],
+              "note": "Fianchetto on g7 to blunt White's kingside attack and control d4."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4PP2/2N2N2/PPPP2PP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/4PP2/2N2N2/PPPP2PP/R1BQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Activate the bishop along the long diagonal."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/2p5/2B1PP2/2N2N2/PPPP2PP/R1BQK2R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White aims at f7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/2B1PP2/2N2N2/PPPP2PP/R1BQK2R w KQkq - 0 6",
+              "actor": "player",
+              "note": "Blunt White's c4 bishop and prepare ...Nge7 so your f6 square isn't hit by e5."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/2B1PP2/2NP1N2/PPP3PP/R1BQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White supports e4."
+            },
+            {
+              "uci": "g8e7",
+              "san": "Nge7",
+              "fenAfter": "r1bqk2r/pp1pnpbp/2n1p1p1/2p5/2B1PP2/2NP1N2/PPP3PP/R1BQK2R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Route the knight to e7 to support ...d5 and keep the g7 diagonal open."
+            }
+          ],
+          "idea": "When White plays d3 before castling in the Grand Prix, continue your flexible ...e6 + ...Nge7 plan to prepare ...d5."
+        },
+        {
+          "id": "sicilian-defense-99665f11",
+          "title": "Sicilian Defense: Accelerated Dragon, Modern Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White enters the Closed Sicilian, Grand Prix Attack, or delays d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop naturally and keep ...g6 or ...e6 flexible."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Fianchetto early (Accelerated Dragon) to pressure d4 and stay flexible."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White opens the center."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/8/3pP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Exchange on d4 so your g7 bishop gets a wide-open diagonal."
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+              "actor": "player",
+              "note": "Attack the d4 knight immediately with tempo!"
+            },
+            {
+              "uci": "d4c6",
+              "san": "Nxc6",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2N3p1/8/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White trades knights."
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqk1nr/p2pppbp/2p3p1/8/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Always recapture toward the center with ...bxc6, reinforcing d5 and opening the b-file!"
+            }
+          ],
+          "idea": "If White trades 6. Nxc6 in the Accelerated Dragon, recapture ...bxc6 toward the center to bolster ...d5 and open the b-file."
+        },
+        {
+          "id": "sicilian-defense-b21ce56c",
+          "title": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White prepares d4 for an Open Sicilian."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "actor": "player",
+              "altValidUcis": [
+                "d7d6"
+              ],
+              "note": "Develop the knight toward d4 and e5, steering toward the Sveshnikov, Accelerated Dragon, or Rossolimo."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+              "actor": "opponent",
+              "note": "White avoids the Open Sicilian with the Rossolimo Attack, threatening Bxc6."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+              "actor": "player",
+              "note": "Fianchetto on g7 to counter the Rossolimo by dominating d4 and the long diagonal!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 1 4",
+              "actor": "opponent",
+              "note": "White castles without trading on c6."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 5",
+              "actor": "player"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqk1nr/pp1pppbp/2n3p1/1Bp5/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 5",
+              "actor": "opponent",
+              "note": "White prepares d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n2np1/1Bp5/4P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 1 6",
+              "actor": "player",
+              "note": "Attack e4 immediately so White must spend time defending or pushing e5."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n2np1/1Bp1P3/8/2P2N2/PP1P1PPP/RNBQ1RK1 b kq - 0 6",
+              "actor": "opponent",
+              "note": "White chases the f6 knight."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "r1bqk2r/pp1pppbp/2n3p1/1BpnP3/8/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 1 7",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5 instead of retreating passively!"
+            }
+          ],
+          "idea": "When White pushes 6. e5 in the Rossolimo, leap to d5 to blockade the center and keep the g7 diagonal open."
+        },
+        {
+          "id": "sicilian-defense-c651c1ab",
+          "title": "Sicilian Defense: Bowdler Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Fight asymmetrically for d4! You steer clear of symmetrical ...e5 play and set up c-file counterplay."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White plays the Bowdler Attack, aiming at f7 instead of fighting for d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Blunt the c4 bishop cleanly and prepare ...a6 + ...b5 or ...d5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/2p5/2BPP3/8/PPP2PPP/RNBQK1NR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White plays d4 right away."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/8/2BpP3/8/PPP2PPP/RNBQK1NR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Trade the flank c5 pawn for White's d4 pawn."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "rnbqkbnr/pp1p1ppp/4p3/8/2BQP3/8/PPP2PPP/RNB1K1NR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures with the queen."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/2BQP3/8/PPP2PPP/RNB1K1NR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Attack the exposed queen immediately to gain a free tempo."
+            },
+            {
+              "uci": "d4d1",
+              "san": "Qd1",
+              "fenAfter": "r1bqkbnr/pp1p1ppp/2n1p3/8/2B1P3/8/PPP2PPP/RNBQK1NR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White retreats the queen."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/8/2B1P3/8/PPP2PPP/RNBQK1NR w KQkq - 3 6",
+              "actor": "player",
+              "note": "Develop actively and prepare ...Bb4 or ...d5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkb1r/pp1p1ppp/2n1pn2/8/2B1P3/2N5/PPP2PPP/R1BQK1NR b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "r1bqk2r/pp1p1ppp/2n1pn2/8/1bB1P3/2N5/PPP2PPP/R1BQK1NR w KQkq - 5 7",
+              "actor": "player",
+              "note": "Pin the c3 knight to threaten ...Nxe4 and win space!"
+            }
+          ],
+          "idea": "Punish an immediate 3. d4 in the Bowdler Attack by taking ...cxd4, hitting the queen with ...Nc6, and pinning c3 with ...Bb4."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Black's plan: trade the flank c5 pawn for White's central d4 pawn to gain a 2-to-1 central pawn majority, use the half-open c-file for rooks/queen, and counterattack on the queenside.",
+    "White's plan: build a lead in development in the Open Sicilian (Nf3 + d4 + Nc3) to attack Black's king, or steer into anti-Sicilians like the Alapin (c3), Rossolimo (Bb5), or Grand Prix (f4).",
+    "Handling deviations: against c3 (Alapin), counter immediately with ...d5; against Bb5 (Rossolimo), fianchetto ...g6 + ...Bg7; against Bc4 (Bowdler), gain space with ...e6 + ...a6 + ...b5."
+  ]
+}

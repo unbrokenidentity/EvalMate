@@ -1,0 +1,191 @@
+{
+  "courseId": "london-system",
+  "ideas": [
+    "White's plan: place the dark-squared bishop outside the pawn chain on f4 before playing e3 and c3, build a solid d4-e3-c3 pyramid, tuck the bishop to g3 on ...Bd6, and plant a knight on e5.",
+    "Black's plan: challenge the center early with ...c5 (often with ...Nc6 and ...Qb6 targeting b2), oppose the f4 bishop with ...Bd6 or ...Bf5, or pin f3 with ...Bg4.",
+    "Handling deviations: if Black plays ...Bf5 early, switch to Queen's Gambit style with c4 + Nc3 + Qb3 to pressure b7 and d5; if Black plays ...Nc6 + ...Bf5 and jumps ...Nb4, defend c2 calmly with Na3 and kick with c3 + Nb5."
+  ],
+  "lineIdeas": {
+    "london-system-f6b38fb9": "Standard London vs ...Nc6 + ...Bg4: unpin calmly with Be2, reinforce f3 with Nbd2, and jump into 7. Ne5 once Black plays ...Bd6.",
+    "london-system-203ef49b": "Refute Black's ...Nc6 + ...Bf5 + ...Nb4 jump: shield c2 with 5. Na3, drive the knight away with c3, and leap into b5 with tempo!",
+    "london-system-34b7661b": "When Black trades bishops on d3 after ...Nc6 + ...Bf5, recapture actively with Qxd3 and complete your solid pyramid with c3.",
+    "london-system-529a6540": "Anti-London ...Bf5 + ...c6: punish Black's early bishop move by switching to c4 + Nc3 + Qb3, then push c5 when Black offers a queen trade on b6.",
+    "london-system-970f1066": "Against ...Bf5 + ...e6 + ...Bb4 after c4 + Nc3, pressure b7 with Qb3 and recapture bxc3 after ...Bxc3+ to reinforce d4.",
+    "london-system-e0caabc4": "Against the ...c5 + ...Qb6 counterattack, anchor d4 with c3, defend b2 flexibly with Qb3, and slide Qc2 after ...c4 to keep e4 plans alive.",
+    "london-system-b3490f7b": "Against ...c5 + ...Nc6 + ...Bf5, develop solidly with Nd2 and Ngf3, then pin c6 actively with 7. Bb5!",
+    "london-system-5133c7e3": "Classic London vs ...Bd6: tuck your bishop back to g3; if Black trades ...Bxg3, recapture hxg3 to open the h-file for your rook!",
+    "london-system-fbeb61da": "Against ...Bg4 + ...Bb4 after Be2 + Nbd2, block cleanly with 7. c3 to solidify d4 and question the b4 bishop.",
+    "london-system-fec69b8a": "If Black plays ...e6 instead of taking on d3 after Bd3, capture 6. Bxf5 exf5 to leave Black with doubled f-pawns and castle cleanly.",
+    "london-system-7cad8412": "When Black castles rather than taking on g3 after Bg3, place your light-squared bishop on its prime d3 diagonal.",
+    "london-system-309db351": "Against 4. c4 e6 5. Nc3 Bb4 6. Qb3 Nc6, kick the b4 bishop immediately with 7. a3.",
+    "london-system-5ae11e4e": "Against Black's classical ...e6 + ...c5 + ...Nc6 + ...Bd6 setup, reinforce the pyramid with c3 + Nbd2 and drop Bg3.",
+    "london-system-9a24fe25": "Against an early ...Bd6 before ...c5, retreat cleanly to g3, develop Bd3, and meet ...c5 with c3.",
+    "london-system-564e131e": "Against 2...Bf5 3. e3 e6 4. c4 c6 5. Nc3 Bd6, step back with 6. Bg3 and attack b7 immediately with 7. Qb3!",
+    "london-system-e94dda58": "When Black trades ...Bxf3 after Be2, recapture actively with Bxf3, develop Nd2, and seize the e4 break later."
+  },
+  "stepNotes": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|d2d4": "Claim central space along the d-file.",
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -|d7d5": "Black claims an equal share of the center.",
+    "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -|c1f4": "Enter the London System! Bring your bishop outside the pawn chain before playing e3.",
+    "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -|b8c6": "Black develops toward d4, blocking the c-pawn.",
+    "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -|g8f6": "Black develops flexibly and controls e4.",
+    "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -|c8f5": "Black mirrors your active bishop placement.",
+    "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq -|e2e3": "Solidify d4 and open the f1 bishop.",
+    "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -|g8f6": "Black develops the kingside knight.",
+    "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -|c8f5": "Black develops the light-squared bishop actively.",
+    "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq -|g1f3": "Control e5 and guard d4.",
+    "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -|c8g4": "Black pins your f3 knight.",
+    "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -|c8f5": "Black challenges the b8-h2 diagonal.",
+    "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -|e7e6": "Black builds a solid pawn chain.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP2PPP/RN1QKB1R w KQkq -|f1e2": "Break the pin calmly and prepare O-O.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R b KQkq -|e7e6": "Black opens the f8 bishop.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R b KQkq -|g4f3": "Black trades bishop for knight.",
+    "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R w KQkq -|b1d2": "Develop naturally and prepare Ne5 or c3.",
+    "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1Bb1/4PN2/PPPNBPPP/R2QK2R b KQkq -|f8d6": "Black challenges your f4 bishop.",
+    "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1Bb1/4PN2/PPPNBPPP/R2QK2R b KQkq -|f8b4": "Black pins d2 and eyes e4.",
+    "r2qk2r/ppp2ppp/2nbpn2/3p4/3P1Bb1/4PN2/PPPNBPPP/R2QK2R w KQkq -|f3e5": "Plant the knight on its classic e5 outpost, attacking g4 and c6!",
+    "r2qk2r/ppp2ppp/2n1pn2/3p4/1b1P1Bb1/4PN2/PPPNBPPP/R2QK2R w KQkq -|c2c3": "Reinforce d4 solidly and kick the b4 bishop.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4Pb2/PPP1BPPP/RN1QK2R w KQkq -|e2f3": "Recapture cleanly with the bishop, keeping e4 and the long diagonal under control.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PB2/PPP2PPP/RN1QK2R b KQkq -|e7e6": "Black solidifies d5.",
+    "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/4PB2/PPP2PPP/RN1QK2R w KQkq -|b1d2": "Develop smoothly and prepare c4 or c3 + O-O.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p1b2/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq -|f1d3": "Challenge Black's active f5 bishop directly.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p1b2/3P1B2/3BPN2/PPP2PPP/RN1QK2R b KQkq -|f5d3": "Black trades bishops.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p1b2/3P1B2/3BPN2/PPP2PPP/RN1QK2R b KQkq -|e7e6": "Black solidifies the center instead of trading.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/3bPN2/PPP2PPP/RN1QK2R w KQkq -|d1d3": "Recapture actively with the queen, keeping a3/Qb5 ideas ready.",
+    "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/3QPN2/PPP2PPP/RN2K2R b KQkq -|e7e6": "Black opens the dark-squared bishop.",
+    "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/3QPN2/PPP2PPP/RN2K2R w KQkq -|c2c3": "Build the solid London pawn pyramid and prepare Nbd2 + O-O.",
+    "r2qkb1r/ppp2ppp/2n1pn2/3p1b2/3P1B2/3BPN2/PPP2PPP/RN1QK2R w KQkq -|d3f5": "Trade off the active bishop to give Black awkward doubled f-pawns.",
+    "r2qkb1r/ppp2ppp/2n1pn2/3p1B2/3P1B2/4PN2/PPP2PPP/RN1QK2R b KQkq -|e6f5": "Black recaptures toward the center.",
+    "r2qkb1r/ppp2ppp/2n2n2/3p1p2/3P1B2/4PN2/PPP2PPP/RN1QK2R w KQkq -|e1g1": "Castle kingside cleanly and prepare c4 or Ne5.",
+    "r1bqkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq -|c2c3": "Complete the classic c3-d4-e3 pyramid.",
+    "r1bqkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq -|f8d6": "Black challenges your f4 bishop.",
+    "r1bqk2r/ppp2ppp/2nbpn2/3p4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq -|f4g3": "Step back to g3! If Black trades, hxg3 opens the h-file for your rook.",
+    "r1bqk2r/ppp2ppp/2nbpn2/3p4/3P4/2P1PNB1/PP3PPP/RN1QKB1R b KQkq -|d6g3": "Black captures on g3.",
+    "r1bqk2r/ppp2ppp/2nbpn2/3p4/3P4/2P1PNB1/PP3PPP/RN1QKB1R b KQkq -|e8g8": "Black castles instead of trading.",
+    "r1bqk2r/ppp2ppp/2n1pn2/3p4/3P4/2P1PNb1/PP3PPP/RN1QKB1R w KQkq -|h2g3": "Recapture toward the center! Your h1 rook gets an open h-file automatically.",
+    "r1bq1rk1/ppp2ppp/2nbpn2/3p4/3P4/2P1PNB1/PP3PPP/RN1QKB1R w KQ -|f1d3": "Place the bishop on its prime attacking diagonal toward h7.",
+    "r2qkbnr/ppp1pppp/2n5/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq -|g1f3": "Develop smoothly and watch out for ...Nb4.",
+    "r2qkbnr/ppp1pppp/2n5/3p1b2/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -|c6b4": "Black jumps in to attack c2.",
+    "r2qkbnr/ppp1pppp/8/3p1b2/1n1P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq -|b1a3": "Shield c2 calmly with the knight! You will kick b4 with c3 and jump to b5.",
+    "r2qkbnr/ppp1pppp/8/3p1b2/1n1P1B2/N3PN2/PPP2PPP/R2QKB1R b KQkq -|e7e6": "Black opens the f8 bishop.",
+    "r2qkbnr/ppp2ppp/4p3/3p1b2/1n1P1B2/N3PN2/PPP2PPP/R2QKB1R w KQkq -|c2c3": "Kick the b4 knight back while strengthening d4.",
+    "r2qkbnr/ppp2ppp/4p3/3p1b2/1n1P1B2/N1P1PN2/PP3PPP/R2QKB1R b KQkq -|b4c6": "Black retreats.",
+    "r2qkbnr/ppp2ppp/2n1p3/3p1b2/3P1B2/N1P1PN2/PP3PPP/R2QKB1R w KQkq -|a3b5": "Turn the tables! Your knight eyes c7 while Black's queen is tied down.",
+    "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq -|e2e3": "Solidify d4 and open the f1 bishop.",
+    "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -|c8f5": "Black brings the bishop out early, leaving b7 undefended.",
+    "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -|c7c5": "Black attacks d4 immediately.",
+    "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -|e7e6": "Black prepares ...c5 or ...Bd6.",
+    "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq -|c2c4": "Switch plans immediately! Push c4 to challenge d5 and prepare Qb3 targeting b7.",
+    "rn1qkb1r/ppp1pppp/5n2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR b KQkq -|c7c6": "Black reinforces d5 solidly.",
+    "rn1qkb1r/ppp1pppp/5n2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR b KQkq -|e7e6": "Black opens the f8 bishop.",
+    "rn1qkb1r/pp2pppp/2p2n2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq -|b1c3": "Develop actively and increase pressure on d5.",
+    "rn1qkb1r/pp2pppp/2p2n2/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR b KQkq -|e7e6": "Black solidifies the center.",
+    "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR w KQkq -|d1b3": "Attack the unprotected b7 pawn and pile pressure onto d5!",
+    "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/2PP1B2/1QN1P3/PP3PPP/R3KBNR b KQkq -|d8b6": "Black offers a queen trade to defend b7.",
+    "rn2kb1r/pp3ppp/1qp1pn2/3p1b2/2PP1B2/1QN1P3/PP3PPP/R3KBNR w KQkq -|c4c5": "Gain queenside space and challenge the b6 queen instead of trading queens!",
+    "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq -|b1c3": "Develop and pressure d5.",
+    "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR b KQkq -|f8b4": "Black pins your c3 knight.",
+    "rn1qk2r/ppp2ppp/4pn2/3p1b2/1bPP1B2/2N1P3/PP3PPP/R2QKBNR w KQkq -|d1b3": "Hit both the b4 bishop and the undefended b7 pawn at once!",
+    "rn1qk2r/ppp2ppp/4pn2/3p1b2/1bPP1B2/1QN1P3/PP3PPP/R3KBNR b KQkq -|b4c3": "Black trades on c3 to simplify.",
+    "rn1qk2r/ppp2ppp/4pn2/3p1b2/1bPP1B2/1QN1P3/PP3PPP/R3KBNR b KQkq -|b8c6": "Black defends b4 and develops.",
+    "rn1qk2r/ppp2ppp/4pn2/3p1b2/2PP1B2/1Qb1P3/PP3PPP/R3KBNR w KQkq -|b2c3": "Recapture toward the center! Your bishop pair and d4 support stay rock-solid.",
+    "r2qk2r/ppp2ppp/2n1pn2/3p1b2/1bPP1B2/1QN1P3/PP3PPP/R3KBNR w KQkq -|a2a3": "Force the b4 bishop to trade or retreat while keeping pressure on b7.",
+    "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq -|c2c3": "Anchor d4 solidly with the c-pawn.",
+    "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR b KQkq -|b8c6": "Black attacks d4 and prepares ...Qb6.",
+    "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR w KQkq -|b1d2": "Develop flexibly so c3 stays defended and Ngf3 remains smooth.",
+    "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1P3/PP1N1PPP/R2QKBNR b KQkq -|d8b6": "Black targets b2 directly.",
+    "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1P3/PP1N1PPP/R2QKBNR b KQkq -|c8f5": "Black develops the bishop actively outside the pawn chain.",
+    "r1b1kb1r/pp2pppp/1qn2n2/2pp4/3P1B2/2P1P3/PP1N1PPP/R2QKBNR w KQkq -|d1b3": "Meet ...Qb6 cleanly with Qb3! If Black trades, axb3 opens the a-file.",
+    "r1b1kb1r/pp2pppp/1qn2n2/2pp4/3P1B2/1QP1P3/PP1N1PPP/R3KBNR b KQkq -|c5c4": "Black pushes past to close the queenside.",
+    "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/1QP1P3/PP1N1PPP/R3KBNR w KQkq -|b3c2": "Drop back to c2 cleanly to prepare e4 and break open the center!",
+    "r2qkb1r/pp2pppp/2n2n2/2pp1b2/3P1B2/2P1P3/PP1N1PPP/R2QKBNR w KQkq -|g1f3": "Develop smoothly and guard d4/e5.",
+    "r2qkb1r/pp2pppp/2n2n2/2pp1b2/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R b KQkq -|e7e6": "Black solidifies d5.",
+    "r2qkb1r/pp3ppp/2n1pn2/2pp1b2/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq -|f1b5": "Pin the c6 knight actively and prepare Ne5 or Qa4!",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq -|g1f3": "Develop smoothly and control e5.",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -|c7c5": "Black attacks d4 immediately.",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -|f8d6": "Black challenges your f4 bishop.",
+    "rnbqkb1r/pp3ppp/4pn2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq -|c2c3": "Build the classic London pawn pyramid.",
+    "rnbqkb1r/pp3ppp/4pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq -|b8c6": "Black adds pressure to d4.",
+    "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq -|b1d2": "Reinforce c3/f3 solidly.",
+    "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R b KQkq -|f8d6": "Black offers a bishop trade.",
+    "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq -|f4g3": "Step back to g3 so ...Bxg3 hxg3 opens the h-file for White.",
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq -|f4g3": "Tuck the bishop onto g3, inviting ...Bxg3 hxg3.",
+    "rnbqk2r/ppp2ppp/3bpn2/3p4/3P4/4PNB1/PPP2PPP/RN1QKB1R b KQkq -|e8g8": "Black castles kingside.",
+    "rnbq1rk1/ppp2ppp/3bpn2/3p4/3P4/4PNB1/PPP2PPP/RN1QKB1R w KQ -|f1d3": "Post your light-squared bishop actively on d3 toward h7.",
+    "rnbq1rk1/ppp2ppp/3bpn2/3p4/3P4/3BPNB1/PPP2PPP/RN1QK2R b KQ -|c7c5": "Black challenges d4.",
+    "rnbq1rk1/pp3ppp/3bpn2/2pp4/3P4/3BPNB1/PPP2PPP/RN1QK2R w KQ -|c2c3": "Reinforce d4 solidly and prepare Nbd2 + Ne5.",
+    "rn1qkbnr/ppp1pppp/8/3p1b2/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq -|e2e3": "Open the f1 bishop and guard d4.",
+    "rn1qkbnr/ppp1pppp/8/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -|e7e6": "Black solidifies d5.",
+    "rn1qkbnr/ppp2ppp/4p3/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq -|c2c4": "Strike on c4 right away to target Black's exposed queenside!",
+    "rn1qkbnr/ppp2ppp/4p3/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR b KQkq -|c7c6": "Black reinforces d5.",
+    "rn1qkbnr/pp3ppp/2p1p3/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq -|b1c3": "Develop actively and prepare Qb3.",
+    "rn1qkbnr/pp3ppp/2p1p3/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR b KQkq -|f8d6": "Black challenges the f4 bishop.",
+    "rn1qk1nr/pp3ppp/2pbp3/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR w KQkq -|f4g3": "Step back to g3 to keep tension and avoid helping Black develop.",
+    "rn1qk1nr/pp3ppp/2pbp3/3p1b2/2PP4/2N1P1B1/PP3PPP/R2QKBNR b KQkq -|g8f6": "Black develops the knight.",
+    "rn1qk2r/pp3ppp/2pbpn2/3p1b2/2PP4/2N1P1B1/PP3PPP/R2QKBNR w KQkq -|d1b3": "Attack b7 immediately while keeping pressure on d5!"
+  },
+  "mistakeNotes": {
+    "r2qkbnr/ppp1pppp/8/3p1b2/1n1P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq -|b1a3": {
+      "b1c3": "5. Nc3?? blunders the c2 fork after 5...Nxc2+! Always guard c2 first with 5. Na3 (or 5. Bd3)."
+    },
+    "r1bqk2r/ppp2ppp/2n1pn2/3p4/3P4/2P1PNb1/PP3PPP/RN1QKB1R w KQkq -|h2g3": {
+      "f2g3": "7. fxg3? blocks your own e3 pawn and weakens the e3/e4 squares; open the h-file cleanly with 7. hxg3!"
+    },
+    "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/1QP1P3/PP1N1PPP/R3KBNR w KQkq -|b3c2": {
+      "b3b6": "Trading 7. Qxb6? axb6 opens the a-file for Black's rook and solves Black's queenside game; drop back to 7. Qc2!"
+    },
+    "rn2kb1r/pp3ppp/1qp1pn2/3p1b2/2PP1B2/1QN1P3/PP3PPP/R3KBNR w KQkq -|c4c5": {
+      "b3b6": "7. Qxb6? axb6 hands Black an open a-file for free; gain space with tempo using 7. c5!"
+    },
+    "r2qk2r/ppp2ppp/2nbpn2/3p4/3P1Bb1/4PN2/PPPNBPPP/R2QK2R w KQkq -|f3e5": {
+      "c2c4": "Playing 7. c4 before hopping into e5 misses your best outpost; plant 7. Ne5! right away."
+    }
+  },
+  "lineCheckpoints": {
+    "london-system-203ef49b": {
+      "question": "After 1. d4 d5 2. Bf4 Nc6 3. e3 Bf5 4. Nf3 Nb4, how should White defend c2?",
+      "options": [
+        {
+          "label": "5. Na3, guarding c2 and preparing c3 + Nb5 with tempo",
+          "correct": true,
+          "feedback": "Spot on! 5. Na3 protects c2 and turns Black's premature knight jump into a liability after c3."
+        },
+        {
+          "label": "5. Nc3 to counterattack d5 immediately",
+          "correct": false,
+          "feedback": "5. Nc3?? hangs the c2-a1 fork after 5...Nxc2+!"
+        }
+      ]
+    },
+    "london-system-5133c7e3": {
+      "question": "When Black challenges your f4 bishop with ...Bd6 and you play Bg3, why do you recapture 7. hxg3 if Black plays ...Bxg3?",
+      "options": [
+        {
+          "label": "It opens the h-file for your h1 rook while keeping your center intact",
+          "correct": true,
+          "feedback": "Exactly! An open h-file gives White free kingside pressure, whereas fxg3 weakens e3."
+        },
+        {
+          "label": "Because fxg3 is illegal in this position",
+          "correct": false,
+          "feedback": "fxg3 is legal, but hxg3 is far stronger because it opens the h-file and protects e3."
+        }
+      ]
+    },
+    "london-system-529a6540": {
+      "question": "When Black plays an early ...Bf5 in the London System, why does White switch to 4. c4 and 6. Qb3?",
+      "options": [
+        {
+          "label": "To immediately target the unprotected b7 pawn left behind by the c8 bishop",
+          "correct": true,
+          "feedback": "Correct! Since Black's light-squared bishop moved away from c8, b7 becomes an immediate tactical target."
+        },
+        {
+          "label": "To force an early queen trade on b6",
+          "correct": false,
+          "feedback": "White doesn't want to trade queens on b6 - after ...Qb6, White pushes c5 with tempo to gain space."
+        }
+      ]
+    }
+  }
+}

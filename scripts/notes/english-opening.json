@@ -1,0 +1,218 @@
+{
+  "courseId": "english-opening",
+  "ideas": [
+    "White's plan: control d5 from the flank with 1. c4, fianchetto on g2 to dominate the h1-a8 diagonal, and expand on the queenside (Rb1 + b4) or build a central clamp with e4 + Nge2.",
+    "Black's plan: either play a Reversed Sicilian with 1...e5, mirror symmetrically with 1...c5, or steer into Queen's Gambit / Indian structures with ...e6 + ...d5 or ...Nf6 + ...g6.",
+    "Handling deviations: against 1...Nf6 2. Nc3 e6 (Mikenas), strike immediately with 3. e4 and push e5 when challenged; against 1...e6 2. Nc3 d5, trade cxd5 exd5 and play a favorable QGD Exchange with d4."
+  ],
+  "lineIdeas": {
+    "english-opening-aaae4574": "Botvinnik/Anglo-Indian setup vs King's Indian: pair g3 + Bg2 with e4 and Nge2 to control d5 and avoid blocking the f-pawn or g2 diagonal.",
+    "english-opening-15addfc8": "Reversed Dragon: against 1...e5 + ...Nf6 + ...d5, trade cxd5, fianchetto Bg2, and recapture bxc3 on ...Nxc3 to reinforce d4 and open the b-file.",
+    "english-opening-73fac183": "When Black aims for QGD with 1...e6 + 2...d5, play cxd5 exd5 and d4 to enter the favorable Exchange QGD with Bg5 and e3.",
+    "english-opening-7847fd82": "Symmetrical English with double fianchetto: develop cleanly with g3, Bg2, Nf3, and O-O before striking on the queenside or in the center.",
+    "english-opening-a092a81e": "When Black keeps the knight on d5 and plays ...Be6 in the Reversed Dragon, develop Nf3 to target e5 and prepare O-O + d4.",
+    "english-opening-5b8df26f": "Against Black's solid ...c6 in the QGD Exchange structure, play e3 and prepare Bd3 + Qc2 for a minority attack.",
+    "english-opening-d99b7cbf": "When Black plays ...e6 instead of ...Nf6 in the Symmetrical Fianchetto, develop Nf3 and castle before contesting d4.",
+    "english-opening-c94ae11a": "Mikenas-Carls Attack: against 2...e6 3. e4 d5, push e5 and take exf6 on ...d4, recapturing bxc3 to dominate the center with d4.",
+    "english-opening-1921fcee": "When Black plays ...c6 instead of ...d6 in the Anglo-Indian Botvinnik setup, complete Nge2 smoothly to prepare d4 or f4.",
+    "english-opening-9855d509": "Reversed Closed Sicilian vs ...Bc5: develop e3 and Nge2 so your bishop on g2 stays unobstructed and you can push d4 cleanly.",
+    "english-opening-65fb67e1": "Meet 3...Bb4 in the Mikenas-Carls with e5, recapture bxc3 after ...Bxc3, and unleash Qg4 when Black jumps ...Ne4!",
+    "english-opening-61278bf0": "Against the Slav-like ...e6 + ...c6 structure after cxd5 exd5, develop Nf3 and Bg5 for classic Carlsbad minority-attack play.",
+    "english-opening-9d3a6a46": "Punish 4...Bb4 in the Reversed Sicilian by hopping 5. Nd5! When Black trades ...Nxd5, recapture cxd5 with tempo on c6.",
+    "english-opening-5dc47f7c": "Carls-Bremen vs ...Bc5: play e3 + Nge2 to neutralize Black's c5 bishop with a future d4 break.",
+    "english-opening-f1ad42af": "Keep the flexible e3 + Nge2 setup when Black castles early in the Reversed Closed Sicilian, preparing d4 or Rb1-b4.",
+    "english-opening-705848c4": "Smyslov System (3...Bb4): after ...Bxc3 bxc3 O-O, play d3 to guard c4 and build an e4 + f4 kingside expansion.",
+    "english-opening-194b2d47": "When Black retreats ...Nfd7 after 4. e5 in the Mikenas, stake out space with d4 and recapture Bxc4 smoothly.",
+    "english-opening-7d76a987": "When Black retreats 5...Ng8 after 4. e5 Bxc3 bxc3, strike g7 immediately with 6. Qg4!",
+    "english-opening-8995aef4": "When Black plays ...e6 + ...d5 in the Symmetrical English, capture cxd5 right away to leave Black with an isolated d-pawn after ...exd5.",
+    "english-opening-8f30d9c8": "If Black refuses ...d5 in the Mikenas and plays 3...d6, take the full center with d4, f4, and Nf3.",
+    "english-opening-303f492d": "When Black leaves the bishop on b4 and castles in the Smyslov System, develop Nf3 and O-O cleanly.",
+    "english-opening-9de2b9f1": "When Black counterstrikes 5...c5 after d4 in the Mikenas, capture cxd5 to keep a dangerous passed/central e5 wedge."
+  },
+  "stepNotes": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|c2c4": "Control the central d5 square from the flank while keeping d2-d4 and e2-e4 flexible.",
+    "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq -|g8f6": "Black develops flexibly without committing central pawns yet.",
+    "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq -|e7e5": "Black claims e5, creating a Reversed Sicilian where White plays with an extra tempo.",
+    "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq -|e7e6": "Black prepares ...d5 to steer into Queen's Gambit or Nimzo-like lines.",
+    "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq -|c7c5": "Black mirrors your flank move to stop d4 or fight directly for d4 (Symmetrical English).",
+    "rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq -|b1c3": "Increase control over d5 and e4 before deciding on g3 or e4.",
+    "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -|g7g6": "Black prepares a King's Indian/Grünfeld fianchetto.",
+    "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -|e7e6": "Black covers d5 and prepares ...d5 or ...Bb4 (Mikenas-Carls).",
+    "rnbqkb1r/pppppp1p/5np1/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -|g2g3": "Fianchetto your bishop to challenge Black's g7 bishop along the long diagonal.",
+    "rnbqkb1r/pppppp1p/5np1/8/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|f8g7": "Black completes the fianchetto.",
+    "rnbqk2r/ppppppbp/5np1/8/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|f1g2": "Complete your own fianchetto, locking down d5 and e4.",
+    "rnbqk2r/ppppppbp/5np1/8/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|e8g8": "Black castles before committing central pawns.",
+    "rnbq1rk1/ppppppbp/5np1/8/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQ -|e2e4": "Build the Botvinnik triangle (c4-d3-e4) or seize central space without blocking your g2 bishop!",
+    "rnbq1rk1/ppppppbp/5np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR b KQ -|d7d6": "Black locks down e5 and prepares ...e5 or ...c5.",
+    "rnbq1rk1/ppppppbp/5np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR b KQ -|c7c6": "Black prepares ...d5 to challenge your c4-e4 clamp.",
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR w KQ -|g1e2": "Develop to e2 instead of f3 so the g2 bishop stays open and f2-f4 remains possible!",
+    "rnbq1rk1/pp1pppbp/2p2np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR w KQ -|g1e2": "Place the knight on e2 to keep f4 and the g2 diagonal unobstructed.",
+    "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq -|b1c3": "Strengthen your grip on d5 and prepare g3 + Bg2.",
+    "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -|g8f6": "Black develops actively to prepare ...d5.",
+    "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -|b8c6": "Black reinforces e5 and prevents d4 without preparation.",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -|g2g3": "Prepare Bg2 to put relentless pressure on d5 along the h1-a8 diagonal.",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|d7d5": "Black strikes in the center, creating a Reversed Sicilian Dragon.",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|f8c5": "Black puts the bishop actively on c5 instead of pushing ...d5.",
+    "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|f8b4": "Black pins c3 to challenge your control of d5 and e4 (Smyslov System).",
+    "rnbqkb1r/ppp2ppp/5n2/3pp3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|c4d5": "Trade flank c-pawn for Black's central d-pawn! You gain a long-term c-file and central majority.",
+    "rnbqkb1r/ppp2ppp/5n2/3Pp3/8/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|f6d5": "Black recaptures centrally with the knight.",
+    "rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|f1g2": "Hit the d5 knight immediately with tempo and activate your bishop.",
+    "rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|d5c3": "Black trades knights to avoid retreating and losing time.",
+    "rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|c8e6": "Black defends d5 solidly with the bishop.",
+    "rnbqkb1r/ppp2ppp/8/4p3/8/2n3P1/PP1PPPBP/R1BQK1NR w KQkq -|b2c3": "Recapture toward the center! The b-file opens for Rb1 and your d2-d4 push gets extra support.",
+    "rn1qkb1r/ppp2ppp/4b3/3np3/8/2N3P1/PP1PPPBP/R1BQK1NR w KQkq -|g1f3": "Attack Black's e5 pawn immediately and prepare O-O and d4.",
+    "rnbqkbnr/pppp1ppp/4p3/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq -|b1c3": "Develop and fight for d5 before Black plays ...d5 freely.",
+    "rnbqkbnr/pppp1ppp/4p3/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -|d7d5": "Black stakes a claim in the center, inviting QGD structures.",
+    "rnbqkbnr/ppp2ppp/4p3/3p4/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -|c4d5": "Take on d5 immediately to enter a clean QGD Exchange structure.",
+    "rnbqkbnr/ppp2ppp/4p3/3P4/8/2N5/PP1PPPPP/R1BQKBNR b KQkq -|e6d5": "Black recaptures toward the center, opening the c8 bishop.",
+    "rnbqkbnr/ppp2ppp/8/3p4/8/2N5/PP1PPPPP/R1BQKBNR w KQkq -|d2d4": "Claim central space and establish the classic Carlsbad pawn structure.",
+    "rnbqkbnr/ppp2ppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq -|g8f6": "Black develops the knight to guard d5 and control e4.",
+    "rnbqkbnr/ppp2ppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq -|c7c6": "Black reinforces d5 solidly before developing the knight.",
+    "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq -|c1g5": "Pin the f6 knight actively outside your pawn chain before playing e3.",
+    "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq -|f8e7": "Black breaks the pin and prepares to castle.",
+    "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq -|c7c6": "Black bolsters d5 and keeps ...Be7 or ...Bf5 flexible.",
+    "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq -|e2e3": "Solidify d4 and open your light-squared bishop for Bd3 + Qc2 + O-O-O or minority attack.",
+    "rnbqkb1r/pp3ppp/2p2n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq -|e2e3": "Reinforce the center cleanly and prepare Bd3 + Nf3.",
+    "rnbqkbnr/pp1ppppp/8/2p5/2P5/8/PP1PPPPP/RNBQKBNR w KQkq -|b1c3": "Develop toward the center and control d5.",
+    "rnbqkbnr/pp1ppppp/8/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -|b8c6": "Black mirrors your knight development.",
+    "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -|g2g3": "Prepare Bg2 to dominate the long diagonal in the Symmetrical English.",
+    "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|g7g6": "Black mirrors the kingside fianchetto.",
+    "r1bqkbnr/pp1ppppp/2n5/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|e7e6": "Black prepares ...Nf6 and an early ...d5 central break.",
+    "r1bqkbnr/pp1ppp1p/2n3p1/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|f1g2": "Place the bishop on g2 to control d5 and e4.",
+    "r1bqkbnr/pp1ppp1p/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|f8g7": "Black mirrors with ...Bg7.",
+    "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq -|g1f3": "Develop smoothly and prepare O-O and d3/e3 or a3-b4.",
+    "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R b KQkq -|g8f6": "Black develops naturally.",
+    "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R b KQkq -|e7e6": "Black plays ...e6 to aim for ...Nge7 and ...d5.",
+    "r1bqk2r/pp1pppbp/2n2np1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R w KQkq -|e1g1": "Castle kingside safely before choosing between d4 or Rb1-b4 expansion.",
+    "r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R w KQkq -|e1g1": "Castle early and prepare d3/a3 or d4 against Black's ...d5 plan.",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -|e2e4": "Take the whole center at once! Since Black didn't play ...d5 yet, e4 launches the sharp Mikenas-Carls Attack.",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq -|d7d5": "Black counterstrikes in the center immediately.",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq -|f8b4": "Black pins c3 to attack e4.",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq -|d7d6": "Black plays cautiously, handing over central space.",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2P1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq -|e4e5": "Push past to drive Black's f6 knight or force ...d4!",
+    "rnbqkb1r/ppp2ppp/4pn2/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR b KQkq -|d5d4": "Black counterattacks your c3 knight instead of retreating f6.",
+    "rnbqkb1r/ppp2ppp/4pn2/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR b KQkq -|f6d7": "Black retreats the knight and eyes e5.",
+    "rnbqkb1r/ppp2ppp/4pn2/4P3/2Pp4/2N5/PP1P1PPP/R1BQKBNR w KQkq -|e5f6": "Take the f6 knight cleanly! After ...dxc3 bxc3, White's dark squares and open lines dominate.",
+    "rnbqkb1r/ppp2ppp/4pP2/8/2Pp4/2N5/PP1P1PPP/R1BQKBNR b KQkq -|d4c3": "Black accepts the knight sacrifice rather than ...Qxf6.",
+    "rnbqkb1r/ppp2ppp/4pP2/8/2P5/2p5/PP1P1PPP/R1BQKBNR w KQkq -|b2c3": "Recapture toward the center! Don't touch g7 right away - keep d4 and Nf3 ready while Black's king is exposed.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|g2g3": "Fianchetto on g2 to target d5 and e4.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|g1f3": "Develop first.",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -|g8f6": "Black develops naturally.",
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|f1g2": "Complete the fianchetto along the h1-a8 diagonal.",
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|f8c5": "Black places the bishop aggressively toward f2.",
+    "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|f8b4": "Black pins c3 to challenge d5/e4.",
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq -|e2e3": "Blunt the c5 bishop's diagonal and prepare Nge2 + d4!",
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR b KQkq -|d7d6": "Black opens the c8 bishop and covers e5.",
+    "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR b KQkq -|e8g8": "Black castles early.",
+    "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQkq -|g1e2": "Develop to e2 to support c3/d4 without blocking your g2 bishop.",
+    "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQ -|g1e2": "Develop cleanly to e2 and prepare O-O and d4.",
+    "rnbqk2r/pppp1ppp/4pn2/8/1bP1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq -|e4e5": "Kick the f6 knight immediately and seize space before Black castles.",
+    "rnbqk2r/pppp1ppp/4pn2/4P3/1bP5/2N5/PP1P1PPP/R1BQKBNR b KQkq -|b4c3": "Black trades on c3 rather than retreating the knight first.",
+    "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2b5/PP1P1PPP/R1BQKBNR w KQkq -|b2c3": "Recapture toward the center so your queen can hit g7 with Qg4!",
+    "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2P5/P2P1PPP/R1BQKBNR b KQkq -|f6e4": "Black jumps into e4 instead of retreating passively.",
+    "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2P5/P2P1PPP/R1BQKBNR b KQkq -|f6g8": "Black retreats all the way back to g8.",
+    "rnbqk2r/pppp1ppp/4p3/4P3/2P1n3/2P5/P2P1PPP/R1BQKBNR w KQkq -|d1g4": "Double-attack g7 and the e4 knight! Black's position collapses quickly.",
+    "rnbqk1nr/pppp1ppp/4p3/4P3/2P5/2P5/P2P1PPP/R1BQKBNR w KQkq -|d1g4": "Strike g7 immediately while Black's dark squares are completely defenseless!",
+    "rnbqkbnr/pp3ppp/2p5/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq -|g1f3": "Develop smoothly and keep Bg5 + e3 ready for a classic Carlsbad setup.",
+    "rnbqkbnr/pp3ppp/2p5/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R b KQkq -|g8f6": "Black develops the knight.",
+    "rnbqkb1r/pp3ppp/2p2n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -|c1g5": "Pin f6 actively before playing e3.",
+    "r1bqk2r/pppp1ppp/2n2n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq -|c3d5": "Jump straight to d5, attacking the b4 bishop and challenging Black's central knight!",
+    "r1bqk2r/pppp1ppp/2n2n2/3Np3/1bP5/6P1/PP1PPPBP/R1BQK1NR b KQkq -|f6d5": "Black trades knights to avoid losing the bishop pair.",
+    "r1bqk2r/pppp1ppp/2n5/3np3/1bP5/6P1/PP1PPPBP/R1BQK1NR w KQkq -|c4d5": "Recapture with tempo against the c6 knight and gain huge queenside space.",
+    "rnbqk2r/pppp1ppp/5n2/2b1p3/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq -|e2e3": "Protect d4 and prepare Nge2 so you can play d4 safely.",
+    "rnbq1rk1/pppp1ppp/5n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR b KQ -|c7c6": "Black prepares ...d5 to challenge your center.",
+    "rnbq1rk1/pp1p1ppp/2p2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQ -|g1e2": "Reinforce c3 and prepare d4 with tempo against Black's bishop.",
+    "rnbqk2r/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|f1g2": "Complete your fianchetto and guard c3 with the bishop.",
+    "rnbqk2r/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|b4c3": "Black damages your c-pawns before you play Nd5.",
+    "rnbqk2r/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|e8g8": "Black castles calmly instead of taking on c3.",
+    "rnbqk2r/pppp1ppp/5n2/4p3/2P5/2b3P1/PP1PPPBP/R1BQK1NR w KQkq -|b2c3": "Recapture toward the center so your bishop pair and d2-d4 break stay strong.",
+    "rnbq1rk1/pppp1ppp/5n2/4p3/2P5/2P3P1/P2PPPBP/R1BQK1NR w KQ -|d2d3": "Solidify c4 and open the c1 bishop while preparing e4 + f4.",
+    "rnbqkb1r/pppn1ppp/4p3/3pP3/2P5/2N5/PP1P1PPP/R1BQKBNR w KQkq -|d2d4": "Stake out a massive d4-e5 center while Black's knight retreated.",
+    "rnbqkb1r/pppn1ppp/4p3/3pP3/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq -|d5c4": "Black snatches the c4 pawn to relieve pressure.",
+    "rnbqkb1r/pppn1ppp/4p3/3pP3/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq -|c7c5": "Black attacks your d4 base immediately like a French Defense.",
+    "rnbqkb1r/pppn1ppp/4p3/4P3/2pP4/2N5/PP3PPP/R1BQKBNR w KQkq -|f1c4": "Recapture cleanly with development and keep a strong space edge.",
+    "rnbqkb1r/pp1n1ppp/4p3/2ppP3/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq -|c4d5": "Take on d5 so Black cannot easily win back central ground.",
+    "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq -|f1g2": "Fianchetto onto g2 to fight for d5.",
+    "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR b KQkq -|g8f6": "Black develops and supports ...d5.",
+    "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq -|g1f3": "Increase pressure on d5 and prepare O-O.",
+    "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R b KQkq -|d7d5": "Black strikes in the center.",
+    "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2P5/2N2NP1/PP1PPPBP/R1BQK2R w KQkq -|c4d5": "Exchange on d5! If Black plays ...exd5, d4 gives you a great IQP/Tarrasch battle.",
+    "rnbqkb1r/ppp2ppp/3ppn2/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq -|d2d4": "Claim the full central pawn duo since Black avoided ...d5.",
+    "rnbqkb1r/ppp2ppp/3ppn2/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq -|f8e7": "Black develops quietly toward a hedgehog or Old Indian setup.",
+    "rnbqk2r/ppp1bppp/3ppn2/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq -|f2f4": "Expand aggressively with f4! You get an ideal Four Pawns-style center.",
+    "rnbqk2r/ppp1bppp/3ppn2/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq -|e8g8": "Black castles and prepares ...c5 or ...e5.",
+    "rnbq1rk1/ppp1bppp/3ppn2/8/2PPPP2/2N5/PP4PP/R1BQKBNR w KQ -|g1f3": "Develop smoothly and guard e4/d4 while keeping Be2/Bd3 ready.",
+    "rnbq1rk1/pppp1ppp/5n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR w KQ -|g1f3": "Attack e5 right away and prepare O-O.",
+    "rnbq1rk1/pppp1ppp/5n2/4p3/1bP5/2N2NP1/PP1PPPBP/R1BQK2R b KQ -|d7d6": "Black guards e5 solidly.",
+    "rnbq1rk1/ppp2ppp/3p1n2/4p3/1bP5/2N2NP1/PP1PPPBP/R1BQK2R w KQ -|e1g1": "Castle kingside cleanly and prepare Nd5 or a3 to question the b4 bishop."
+  },
+  "mistakeNotes": {
+    "rnbq1rk1/ppp1ppbp/3p1np1/8/2P1P3/2N3P1/PP1P1PBP/R1BQK1NR w KQ -|g1e2": {
+      "g1f3": "Nf3 blocks your g2 bishop's diagonal and stops f2-f4 plans; Nge2 keeps the Botvinnik setup completely harmonious!"
+    },
+    "rnbqk2r/pppp1ppp/4pn2/8/1bP1P3/2N5/PP1P1PPP/R1BQKBNR w KQkq -|e4e5": {
+      "a2a3": "4. a3? allows 4...Bxc3+ 5. bxc3 Nxe4, losing the e4 pawn cleanly; push 4. e5 with tempo!",
+      "g1f3": "4. Nf3? leaves e4 undefended because c3 is pinned — 4...Nxe4! wins a central pawn. Push 4. e5 with tempo!"
+    },
+    "rnbqk2r/pppp1ppp/4p3/4P3/2P1n3/2P5/P2P1PPP/R1BQKBNR w KQkq -|d1g4": {
+      "d2d3": "6. d3? lets Black escape or counter with ...Nxc3; hit both e4 and g7 at once with 6. Qg4!",
+      "d2d4": "6. d4? gives Black time to save the e4 knight comfortably; unleash 6. Qg4! to attack e4 and g7 at once!"
+    },
+    "rnbqk2r/pppp1ppp/4pn2/4P3/2P5/2b5/PP1P1PPP/R1BQKBNR w KQkq -|b2c3": {
+      "d2d4": "5. d4?? leaves the c3 bishop on the board and drops a rook to 5...Bxa1! Always recapture 5. bxc3 first!"
+    },
+    "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQkq -|g1e2": {
+      "g1f3": "Nf3 invites ...Bg4 pins and blocks f2-f4; Nge2 supports Nc3 and prepares d4 smoothly."
+    },
+    "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2P5/2N1P1P1/PP1P1PBP/R1BQK1NR w KQ -|g1e2": {
+      "g1f3": "Nf3 invites ...Bg4 pins and blocks your g2 bishop; Nge2 keeps d4 and f4 plans open."
+    }
+  },
+  "lineCheckpoints": {
+    "english-opening-aaae4574": {
+      "question": "In the Botvinnik English (c4, Nc3, g3, Bg2, e4), why does White develop the knight to e2 instead of f3?",
+      "options": [
+        {
+          "label": "To keep the g2 bishop's diagonal open, avoid ...Bg4 pins, and keep f4 available",
+          "correct": true,
+          "feedback": "Spot on! Placing the knight on e2 keeps maximum flexibility for both the g2 bishop and the f-pawn."
+        },
+        {
+          "label": "Because f3 is illegal after e4 is pushed",
+          "correct": false,
+          "feedback": "Nf3 is legal, but it blocks the g2 bishop and gives Black easy counterplay with ...Bg4."
+        }
+      ]
+    },
+    "english-opening-65fb67e1": {
+      "question": "After 1. c4 Nf6 2. Nc3 e6 3. e4 Bb4 4. e5 Bxc3 5. bxc3 Ne4, what is White's strongest tactical reply?",
+      "options": [
+        {
+          "label": "6. Qg4, double-attacking the e4 knight and the unprotected g7 pawn",
+          "correct": true,
+          "feedback": "Exactly! Because Black's dark squares are undefended, Qg4 puts Black in immediate trouble."
+        },
+        {
+          "label": "6. Bd3 to chase the knight away calmly",
+          "correct": false,
+          "feedback": "6. Bd3 gives Black time to save both the knight and g7; 6. Qg4 hits both targets simultaneously."
+        }
+      ]
+    },
+    "english-opening-c94ae11a": {
+      "question": "In the Mikenas-Carls Attack (1. c4 Nf6 2. Nc3 e6 3. e4 d5 4. e5 d4), why does White capture 5. exf6?",
+      "options": [
+        {
+          "label": "After 5...dxc3 6. bxc3, White gains strong central play and exposes Black's kingside",
+          "correct": true,
+          "feedback": "Correct! Opening the position favors White's quick development and central d4-c4 presence."
+        },
+        {
+          "label": "To win a piece cleanly without compensation for Black",
+          "correct": false,
+          "feedback": "Black wins the c3 knight back with ...dxc3, so it's a positional/structural trade that favors White."
+        }
+      ]
+    }
+  }
+}

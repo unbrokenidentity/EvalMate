@@ -6,6 +6,7 @@ export type AppView =
   | 'game'
   | 'puzzles'
   | 'learn'
+  | 'openings'
   | 'studio'
   | 'import'
   | 'more'
@@ -32,7 +33,7 @@ export function TopNav({
 }: TopNavProps) {
   const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game';
   const isPuzzlesTab = activeView === 'puzzles';
-  const isLearnTab = activeView === 'learn';
+  const isLearnTab = activeView === 'learn' || activeView === 'openings';
   const isStudioTab = activeView === 'studio';
   const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import';
 
@@ -91,6 +92,13 @@ export function TopNav({
                 className={`lm-nav-link ${activeView === 'learn' ? 'active' : ''}`}
               >
                 Learn
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectView('openings')}
+                className={`lm-nav-link ${activeView === 'openings' ? 'active' : ''}`}
+              >
+                Openings
               </button>
               <button
                 type="button"

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "queens-gambit",
+    "title": "Queen's Gambit",
+    "eco": "D06",
+    "side": "w",
+    "category": "1.d4",
+    "maxLines": 25,
+    "description": "Fight for central dominance on move 2 by offering the c4 flank pawn.",
+    "rootMoves": ["d2d4", "d7d5", "c2c4"]
+  },
+  {
+    "id": "italian-game",
+    "title": "Italian Game",
+    "eco": "C50",
+    "side": "w",
+    "category": "1.e4",
+    "maxLines": 25,
+    "description": "Rapid development targeting f7 and fighting for the center with c3 and d4.",
+    "rootMoves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"]
+  },
+  {
+    "id": "ruy-lopez",
+    "title": "Ruy Lopez",
+    "eco": "C60",
+    "side": "w",
+    "category": "1.e4",
+    "maxLines": 25,
+    "description": "Classic Spanish pressure on the c6 knight defending e5.",
+    "rootMoves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1b5"]
+  },
+  {
+    "id": "london-system",
+    "title": "London System",
+    "eco": "D02",
+    "side": "w",
+    "category": "1.d4",
+    "maxLines": 16,
+    "description": "Solid pyramid setup with Bf4, e3, and c3 against almost any Black defense.",
+    "rootMoves": ["d2d4", "d7d5", "c1f4"]
+  },
+  {
+    "id": "scotch-game",
+    "title": "Scotch Game",
+    "eco": "C44",
+    "side": "w",
+    "category": "1.e4",
+    "maxLines": 16,
+    "description": "Open the center early on move 3 to seize space and active piece play.",
+    "rootMoves": ["e2e4", "e7e5", "g1f3", "b8c6", "d2d4"]
+  },
+  {
+    "id": "vienna-game",
+    "title": "Vienna Game",
+    "eco": "C25",
+    "side": "w",
+    "category": "1.e4",
+    "maxLines": 16,
+    "description": "Flexible 1.e4 repertoire preparing f4 or g3 setups while avoiding main-line theory.",
+    "rootMoves": ["e2e4", "e7e5", "b1c3"]
+  },
+  {
+    "id": "catalan-opening",
+    "title": "Catalan Opening",
+    "eco": "E01",
+    "side": "w",
+    "category": "1.d4",
+    "maxLines": 16,
+    "description": "Combine the Queen's Gambit with a fianchettoed g2 bishop for long-term pressure.",
+    "rootMoves": ["d2d4", "g8f6", "c2c4", "e7e6", "g2g3"]
+  },
+  {
+    "id": "english-opening",
+    "title": "English Opening",
+    "eco": "A10",
+    "side": "w",
+    "category": "flank",
+    "maxLines": 22,
+    "description": "Control d5 from the flank and play flexible reversed-Sicilian structures.",
+    "rootMoves": ["c2c4"]
+  },
+  {
+    "id": "nimzo-larsen-attack",
+    "title": "Nimzo-Larsen Attack",
+    "eco": "A01",
+    "side": "w",
+    "category": "flank",
+    "maxLines": 16,
+    "description": "Fianchetto the dark-squared bishop on b2 to target the central e5 and d4 squares.",
+    "rootMoves": ["b2b3"]
+  },
+  {
+    "id": "kings-gambit",
+    "title": "King's Gambit",
+    "eco": "C30",
+    "side": "w",
+    "category": "gambit",
+    "maxLines": 16,
+    "description": "Sharp tactical gambit sacrificing the f-pawn for rapid central and f-file play.",
+    "rootMoves": ["e2e4", "e7e5", "f2f4"]
+  },
+  {
+    "id": "french-defense",
+    "title": "French Defense",
+    "eco": "C00",
+    "side": "b",
+    "category": "vs-e4",
+    "maxLines": 25,
+    "description": "Solidly counter 1.e4 with ...e6 and ...d5, then attack White's pawn chain with ...c5.",
+    "rootMoves": ["e2e4", "e7e6"]
+  },
+  {
+    "id": "caro-kann-defense",
+    "title": "Caro-Kann Defense",
+    "eco": "B10",
+    "side": "b",
+    "category": "vs-e4",
+    "maxLines": 22,
+    "description": "Support ...d5 with ...c6 so your light-squared bishop stays active outside the pawn chain.",
+    "rootMoves": ["e2e4", "c7c6"]
+  },
+  {
+    "id": "sicilian-defense",
+    "title": "Sicilian Defense",
+    "eco": "B20",
+    "side": "b",
+    "category": "vs-e4",
+    "maxLines": 30,
+    "description": "Fight asymmetrically against 1.e4 for counterattacking chances on the c-file.",
+    "rootMoves": ["e2e4", "c7c5"]
+  },
+  {
+    "id": "pirc-defense",
+    "title": "Pirc Defense",
+    "eco": "B07",
+    "side": "b",
+    "category": "vs-e4",
+    "maxLines": 16,
+    "description": "Hypermodern defense inviting White forward before striking the center.",
+    "rootMoves": ["e2e4", "d7d6", "d2d4", "g8f6"]
+  },
+  {
+    "id": "scandinavian-defense",
+    "title": "Scandinavian Defense",
+    "eco": "B01",
+    "side": "b",
+    "category": "vs-e4",
+    "maxLines": 16,
+    "description": "Challenge White's e4 pawn immediately on move 1 to simplify into clean structures.",
+    "rootMoves": ["e2e4", "d7d5"]
+  },
+  {
+    "id": "alekhine-defense",
+    "title": "Alekhine Defense",
+    "eco": "B02",
+    "side": "b",
+    "category": "vs-e4",
+    "maxLines": 16,
+    "description": "Provoke White's central pawns forward with 1...Nf6 and undermine them later.",
+    "rootMoves": ["e2e4", "g8f6"]
+  },
+  {
+    "id": "queens-gambit-declined",
+    "title": "Queen's Gambit Declined",
+    "eco": "D30",
+    "side": "b",
+    "category": "vs-d4",
+    "maxLines": 22,
+    "description": "Maintain a firm foothold on d5 with ...e6 and aim for timely ...c5 breaks.",
+    "rootMoves": ["d2d4", "d7d5", "c2c4", "e7e6"]
+  },
+  {
+    "id": "slav-defense",
+    "title": "Slav Defense",
+    "eco": "D10",
+    "side": "b",
+    "category": "vs-d4",
+    "maxLines": 20,
+    "description": "Hold d5 with ...c6 while keeping the c8 bishop's diagonal open.",
+    "rootMoves": ["d2d4", "d7d5", "c2c4", "c7c6"]
+  },
+  {
+    "id": "kings-indian-defense",
+    "title": "King's Indian Defense",
+    "eco": "E60",
+    "side": "b",
+    "category": "vs-d4",
+    "maxLines": 25,
+    "description": "Fianchetto on g7 and launch sharp kingside attacks against 1.d4.",
+    "rootMoves": ["d2d4", "g8f6", "c2c4", "g7g6"]
+  },
+  {
+    "id": "dutch-defense",
+    "title": "Dutch Defense",
+    "eco": "A80",
+    "side": "b",
+    "category": "vs-d4",
+    "maxLines": 16,
+    "description": "Grab control of e4 from move 1 with ...f5 and build a kingside initiative.",
+    "rootMoves": ["d2d4", "f7f5"]
+  }
+]

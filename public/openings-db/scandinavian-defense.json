@@ -1,0 +1,1694 @@
+{
+  "id": "scandinavian-defense",
+  "title": "Scandinavian Defense",
+  "eco": "B01",
+  "side": "b",
+  "category": "vs-e4",
+  "description": "Challenge White's e4 pawn immediately on move 1 to simplify into clean structures.",
+  "previewFen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "previewLastMove": {
+    "from": "d7",
+    "to": "d5"
+  },
+  "linesCount": 16,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "scandinavian-defense-2a5f0539",
+          "title": "Scandinavian Defense: Main Line, Mieses Variation",
+          "frequencyPct": 3,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops with tempo against your queen."
+            },
+            {
+              "uci": "d5a5",
+              "san": "Qa5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+              "mistakeNotes": {
+                "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+                "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Develop actively and stop White from playing e4 or Ne5 ideas freely."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White unpins c3 to threaten Nd5 or Nb5."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Give the a5 queen a safe retreat on c7 and guard against Nd5/Nb5!",
+              "mistakeNotes": {
+                "b8c6": "5...Nc6? walks straight into 6. Nb5! Qb6 7. a4 or 6. d5!, harassing your queen; give your queen a c7 escape square with 5...c6!"
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N2N2/PPPB1PPP/R2QKB1R b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kb1r/pp2pppp/2p2n2/q7/3P2b1/2N2N2/PPPB1PPP/R2QKB1R w KQkq - 2 7",
+              "actor": "player",
+              "altValidUcis": [
+                "a5c7"
+              ],
+              "note": "Bring the c8 bishop outside the pawn chain before playing ...e6!"
+            }
+          ],
+          "idea": "Main Line Qa5 vs Bd2: bolster d5 with ...c6, develop ...Nf6, and pin f3 actively with ...Bg4 before closing with ...e6.",
+          "checkpoint": {
+            "question": "After 1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Bd2, why does Black play 5...c6?",
+            "options": [
+              {
+                "label": "To open a safe retreat on c7 for the queen and prevent Nb5/Nd5 jumps",
+                "correct": true,
+                "feedback": "Spot on! Once White unpins c3 with Bd2, 5...c6 prevents tactical jumps like Nb5 and lets the queen drop back to c7."
+              },
+              {
+                "label": "To prepare ...c5 immediately on the next move",
+                "correct": false,
+                "feedback": "In the Qa5 Scandinavian, ...c6 is a solidifying and prophylactic move protecting d5 and giving the queen c7."
+              }
+            ]
+          }
+        },
+        {
+          "id": "scandinavian-defense-ec5efc16",
+          "title": "Scandinavian Defense: Main Line, Mieses Variation",
+          "frequencyPct": 3,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops with tempo against your queen."
+            },
+            {
+              "uci": "d5a5",
+              "san": "Qa5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+              "mistakeNotes": {
+                "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+                "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Develop actively and stop White from playing e4 or Ne5 ideas freely."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+              "actor": "player",
+              "note": "Pin the f3 knight actively before closing with ...e6!"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N2/PPP1BPPP/R1BQK2R b KQkq - 4 6",
+              "actor": "opponent",
+              "note": "White breaks the pin."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r3kb1r/ppp1pppp/2n2n2/q7/3P2b1/2N2N2/PPP1BPPP/R1BQK2R w KQkq - 5 7",
+              "actor": "player",
+              "note": "Develop with pressure on d4 and prepare ...O-O-O!"
+            }
+          ],
+          "idea": "Main Line vs 5. Nf3: pin the knight right away with ...Bg4 and develop ...Nc6 to pressure d4 and prepare ...O-O-O."
+        },
+        {
+          "id": "scandinavian-defense-dae05121",
+          "title": "Scandinavian Defense: Main Line",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops with tempo against your queen."
+            },
+            {
+              "uci": "d5a5",
+              "san": "Qa5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+              "mistakeNotes": {
+                "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+                "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops before pushing d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/8/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Develop smoothly and guard d5/e4."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/2B5/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 5",
+              "actor": "opponent",
+              "note": "White points the bishop at f7."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 6",
+              "actor": "player",
+              "note": "Activate the light-squared bishop before locking in ...e6."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N2/PPPP1PPP/R1BQ1RK1 b kq - 7 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn2kb1r/ppp2ppp/4pn2/q7/2B3b1/2N2N2/PPPP1PPP/R1BQ1RK1 w kq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Blunt White's c4 bishop and open the f8 bishop for castling."
+            }
+          ],
+          "idea": "Against 4. Nf3 + 5. Bc4, pin with ...Bg4 and play ...e6 to blunt White's c4 bishop."
+        },
+        {
+          "id": "scandinavian-defense-f9ae9602",
+          "title": "Scandinavian Defense: Main Line, Mieses Variation",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops with tempo against your queen."
+            },
+            {
+              "uci": "d5a5",
+              "san": "Qa5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+              "mistakeNotes": {
+                "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+                "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Develop actively and stop White from playing e4 or Ne5 ideas freely."
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White unpins c3 to threaten Nd5 or Nb5."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Give the a5 queen a safe retreat on c7 and guard against Nd5/Nb5!",
+              "mistakeNotes": {
+                "b8c6": "5...Nc6? walks straight into 6. Nb5! Qb6 7. a4 or 6. d5!, harassing your queen; give your queen a c7 escape square with 5...c6!"
+              }
+            },
+            {
+              "uci": "c3e4",
+              "san": "Ne4",
+              "fenAfter": "rnb1kb1r/pp2pppp/2p2n2/q7/3PN3/8/PPPB1PPP/R2QKBNR b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White jumps forward, attacking your f6 knight."
+            },
+            {
+              "uci": "a5c7",
+              "san": "Qc7",
+              "fenAfter": "rnb1kb1r/ppq1pppp/2p2n2/8/3PN3/8/PPPB1PPP/R2QKBNR w KQkq - 2 7",
+              "actor": "player",
+              "note": "Tuck the queen safely onto c7 while watching e5 and h2."
+            }
+          ],
+          "idea": "When White jumps 6. Ne4 in the Bd2 line, drop the queen cleanly to c7, eyeing e5 and staying safe."
+        },
+        {
+          "id": "scandinavian-defense-5edc6b9c",
+          "title": "Scandinavian Defense: Main Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops with tempo against your queen."
+            },
+            {
+              "uci": "d5a5",
+              "san": "Qa5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+              "mistakeNotes": {
+                "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+                "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White develops before pushing d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/8/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Develop smoothly and guard d5/e4."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/2B5/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 5",
+              "actor": "opponent",
+              "note": "White points the bishop at f7."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 6",
+              "actor": "player",
+              "note": "Activate the light-squared bishop before locking in ...e6."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N1P/PPPP1PP1/R1BQK2R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White challenges the g4 bishop."
+            },
+            {
+              "uci": "g4h5",
+              "san": "Bh5",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q6b/2B5/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Keep the pin alive along the h5-d1 diagonal."
+            }
+          ],
+          "idea": "When White challenges your g4 bishop with 6. h3 in the Bc4 line, retreat calmly to h5 to keep the pin alive."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "scandinavian-defense-ec95628a",
+          "title": "Scandinavian Defense: Lasker Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops with tempo against your queen."
+            },
+            {
+              "uci": "d5a5",
+              "san": "Qa5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+              "mistakeNotes": {
+                "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+                "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White occupies d4."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Develop actively and stop White from playing e4 or Ne5 ideas freely."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+              "actor": "player",
+              "note": "Pin the f3 knight actively before closing with ...e6!"
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White questions the g4 bishop."
+            },
+            {
+              "uci": "g4h5",
+              "san": "Bh5",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q6b/3P4/2N2N1P/PPP2PP1/R1BQKB1R w KQkq - 1 7",
+              "actor": "player",
+              "note": "Keep the pin alive along the h5-d1 diagonal."
+            }
+          ],
+          "idea": "Lasker Variation (6. h3 Bh5): maintain the pin along the h5-d1 diagonal before developing ...e6 and ...Nbd7."
+        },
+        {
+          "id": "scandinavian-defense-4d3596cb",
+          "title": "Scandinavian Defense: Main Line",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops with tempo against your queen."
+            },
+            {
+              "uci": "d5a5",
+              "san": "Qa5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+              "actor": "player",
+              "note": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+              "mistakeNotes": {
+                "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+                "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+              }
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/q7/2B5/2N5/PPPP1PPP/R1BQK1NR b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White points the bishop at f7."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/2B5/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 5",
+              "actor": "player",
+              "note": "Develop and control e4."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnb1kb1r/ppp1pppp/5n2/q7/2B5/2NP4/PPP2PPP/R1BQK1NR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White defends e4 quietly."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2NP4/PPP2PPP/R1BQK1NR w KQkq - 1 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c7c6"
+              ],
+              "note": "Develop actively with tempo against White's queen."
+            },
+            {
+              "uci": "f2f3",
+              "san": "f3",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2NP1P2/PPP3PP/R1BQK1NR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White chases the bishop."
+            },
+            {
+              "uci": "g4h5",
+              "san": "Bh5",
+              "fenAfter": "rn2kb1r/ppp1pppp/5n2/q6b/2B5/2NP1P2/PPP3PP/R1BQK1NR w KQkq - 1 7",
+              "actor": "player",
+              "note": "Retreat safely while keeping ...e6, ...c6, and ...Nbd7 ready."
+            }
+          ],
+          "idea": "Against White's quiet Bc4 + d3 + f3 setup, tuck the g4 bishop cleanly onto h5 and prepare ...Nc6 and ...O-O-O."
+        },
+        {
+          "id": "scandinavian-defense-c0ff106b",
+          "title": "Zukertort Opening: Tennison Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White gambits the e4 pawn (Tennison Gambit)."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/8/4p3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Accept the gambit pawn cleanly!"
+            },
+            {
+              "uci": "f3g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/6N1/4p3/8/PPPP1PPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White targets e4 with the knight."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/4p3/8/PPPP1PPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop smoothly and prepare to give back the extra pawn for easy equality."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/4p3/3P4/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White tries to win back e4 with development."
+            },
+            {
+              "uci": "e4d3",
+              "san": "exd3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/8/3p4/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Return the extra pawn cleanly instead of clinging to it with ...Bf5 or ...Qd5.",
+              "mistakeNotes": {
+                "c8f5": "Clinging to the pawn with 4...Bf5? runs into 5. Nc3 exd3 6. Qf3! attacking b7 and f5; return it cleanly with 4...exd3."
+              }
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bxd3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/8/3B4/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/3B4/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop actively and control e5/d4."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/3B4/PPP2PPP/RNBQ1RK1 b kq - 2 6",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkb1r/ppp1ppp1/2n2n1p/6N1/8/3B4/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+              "actor": "player",
+              "note": "Kick the g5 knight immediately and prepare ...e5 or ...Bg4!"
+            }
+          ],
+          "idea": "Tennison Gambit (2. Nf3): accept 2...dxe4, return the pawn cleanly with ...Nf6 + ...exd3, develop ...Nc6, and kick g5 with ...h6.",
+          "checkpoint": {
+            "question": "Against the Tennison Gambit (1. e4 d5 2. Nf3 dxe4 3. Ng5 Nf6 4. d3), why does Black play 4...exd3 instead of defending the e4 pawn?",
+            "options": [
+              {
+                "label": "Returning the pawn allows smooth development without falling for tactical traps on f7/b7",
+                "correct": true,
+                "feedback": "Exactly! Clinging to e4 invites sharp attacks like Nc3 + Qf3/Qe2, whereas 4...exd3 gives Black effortless equality."
+              },
+              {
+                "label": "Because 4...Bf5 is illegal in this position",
+                "correct": false,
+                "feedback": "4...Bf5 is legal, but it gives White dangerous tactical play with 5. Nc3 exd3 6. Qf3."
+              }
+            ]
+          }
+        },
+        {
+          "id": "scandinavian-defense-8d22f687",
+          "title": "Scandinavian Defense: Mieses-Kotrč Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops first without kicking the queen."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kbnr/ppp1pppp/8/3q4/6b1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Since White didn't kick the queen with Nc3, immediately pin the f3 knight!"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn2kbnr/ppp1pppp/8/3q4/6b1/5N2/PPPPBPPP/RNBQK2R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White unpins."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQK2R w KQkq - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop actively and prepare ...O-O-O!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQ1RK1 b kq - 5 5",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "e8c8",
+              "san": "O-O-O",
+              "fenAfter": "2kr1bnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQ1RK1 w - - 6 6",
+              "actor": "player",
+              "note": "Castle queenside to put your rook directly on the open d-file!"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "2kr1bnr/ppp1pppp/2n5/3q4/6b1/2N2N2/PPPPBPPP/R1BQ1RK1 b - - 7 6",
+              "actor": "opponent",
+              "note": "White finally kicks the queen."
+            },
+            {
+              "uci": "d5d7",
+              "san": "Qd7",
+              "fenAfter": "2kr1bnr/pppqpppp/2n5/8/6b1/2N2N2/PPPPBPPP/R1BQ1RK1 w - - 8 7",
+              "actor": "player",
+              "note": "Tuck the queen cleanly onto d7, keeping the d-file open for your rook."
+            }
+          ],
+          "idea": "Against 3. Nf3 without Nc3, pin with ...Bg4, develop ...Nc6, castle queenside (...O-O-O), and tuck the queen back to d7."
+        },
+        {
+          "id": "scandinavian-defense-fe6ee959",
+          "title": "Scandinavian Defense: Mieses-Kotrč Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White develops first without kicking the queen."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "rn2kbnr/ppp1pppp/8/3q4/6b1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Since White didn't kick the queen with Nc3, immediately pin the f3 knight!"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "rn2kbnr/ppp1pppp/8/3q4/6b1/5N2/PPPPBPPP/RNBQK2R b KQkq - 3 4",
+              "actor": "opponent",
+              "note": "White unpins."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQK2R w KQkq - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Develop actively and prepare ...O-O-O!"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQ1RK1 b kq - 5 5",
+              "actor": "opponent",
+              "note": "White castles."
+            },
+            {
+              "uci": "e8c8",
+              "san": "O-O-O",
+              "fenAfter": "2kr1bnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQ1RK1 w - - 6 6",
+              "actor": "player",
+              "note": "Castle queenside to put your rook directly on the open d-file!"
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "2kr1bnr/ppp1pppp/2n5/3q4/6b1/3P1N2/PPP1BPPP/RNBQ1RK1 b - - 0 6",
+              "actor": "opponent",
+              "note": "White plays quietly."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "2kr1bnr/ppp2ppp/2n5/3qp3/6b1/3P1N2/PPP1BPPP/RNBQ1RK1 w - - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Claim central space and open the f8 bishop!"
+            }
+          ],
+          "idea": "When White plays a quiet 6. d3 after ...O-O-O, seize central space right away with 6...e5!"
+        },
+        {
+          "id": "scandinavian-defense-21e375a9",
+          "title": "Nimzowitsch Defense: Scandinavian Variation, Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White claims d4 before committing the b1 knight."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop with immediate pressure on White's d4 pawn!"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 4",
+              "actor": "opponent",
+              "note": "White defends d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 3 5",
+              "actor": "player",
+              "note": "Pin f3 to intensify pressure on d4 and prepare ...O-O-O."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP1BPPP/RNBQK2R b KQkq - 4 5",
+              "actor": "opponent",
+              "note": "White unpins calmly."
+            },
+            {
+              "uci": "e8c8",
+              "san": "O-O-O",
+              "fenAfter": "2kr1bnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP1BPPP/RNBQK2R w KQ - 5 6",
+              "actor": "player",
+              "note": "Castle queenside to maximize d-file pressure on d4!"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "2kr1bnr/ppp1pppp/2n5/3q4/3P2b1/2P2N2/PP2BPPP/RNBQK2R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "2kr1bnr/ppp2ppp/2n5/3qp3/3P2b1/2P2N2/PP2BPPP/RNBQK2R w KQ - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Strike in the center immediately while your d8 rook pins d4!"
+            }
+          ],
+          "idea": "Against 3. d4 without Nc3, pressure d4 immediately with ...Nc6 + ...Bg4, castle queenside, and strike with ...e5."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "scandinavian-defense-ac521047",
+          "title": "Line vs e5 / c3",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White pushes past to claim space."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/2ppP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Counterattack White's center immediately like a French Advance with an extra tempo!",
+              "mistakeNotes": {
+                "e7e6": "Playing 2...e6? lets White consolidate a comfortable French Advance without the ...c5 break; strike immediately with 2...c5!"
+              }
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/2ppP3/8/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White prepares d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Increase pressure on d4 and e5."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White builds the central pawn chain."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3pP3/3p4/2P5/PP3PPP/RNBQKBNR w KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "c8f5"
+              ],
+              "note": "Open the c-file immediately before White consolidates."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3pP3/3P4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3pPb2/3P4/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+              "actor": "player",
+              "note": "Bring your light-squared bishop outside the chain before playing ...e6!",
+              "mistakeNotes": {
+                "e7e6": "Playing 5...e6 before ...Bf5 locks your c8 bishop behind your pawns; bring it out with 5...Bf5 first!"
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/3pPb2/3P4/5N2/PP3PPP/RNBQKB1R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkbnr/pp3ppp/2n1p3/3pPb2/3P4/5N2/PP3PPP/RNBQKB1R w KQkq - 0 7",
+              "actor": "player",
+              "note": "Solidify d5 and prepare ...Qb6 or ...Nge7 with comfortable play."
+            }
+          ],
+          "idea": "Against 2. e5, strike the center with 2...c5, develop ...Nc6, trade ...cxd4, and bring the light-squared bishop out to f5 before ...e6!",
+          "checkpoint": {
+            "question": "When White pushes 2. e5 instead of taking on d5, why does Black immediately play 2...c5?",
+            "options": [
+              {
+                "label": "To undermine White's center right away while keeping the c8 bishop free for ...Bf5",
+                "correct": true,
+                "feedback": "Correct! Since Black hasn't played ...e6, Black gets a French Advance-style break with an active light-squared bishop."
+              },
+              {
+                "label": "To trap White's queen on d1",
+                "correct": false,
+                "feedback": "2...c5 directly challenges White's d4/e5 pawn chain before White can stabilize."
+              }
+            ]
+          }
+        },
+        {
+          "id": "scandinavian-defense-788256a9",
+          "title": "Nimzowitsch Defense: Scandinavian Variation, Exchange Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4d5",
+              "san": "exd5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White accepts the trade."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "altValidUcis": [
+                "g8f6"
+              ],
+              "note": "Recapture cleanly with the queen to open the center right away."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnb1kbnr/ppp1pppp/8/3q4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White claims d4 before committing the b1 knight."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop with immediate pressure on White's d4 pawn!"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 4",
+              "actor": "opponent",
+              "note": "White defends d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 3 5",
+              "actor": "player",
+              "note": "Pin f3 to intensify pressure on d4 and prepare ...O-O-O."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 4 5",
+              "actor": "opponent",
+              "note": "White hits the queen."
+            },
+            {
+              "uci": "d5h5",
+              "san": "Qh5",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/7q/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 5 6",
+              "actor": "player",
+              "note": "Swing the queen to h5, keeping pressure on the kingside before castling queenside."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r3kbnr/ppp1pppp/2n5/7q/3P2b1/2N2N2/PPP1BPPP/R1BQK2R b KQkq - 6 6",
+              "actor": "opponent",
+              "note": "White unpins."
+            },
+            {
+              "uci": "e8c8",
+              "san": "O-O-O",
+              "fenAfter": "2kr1bnr/ppp1pppp/2n5/7q/3P2b1/2N2N2/PPP1BPPP/R1BQK2R w KQ - 7 7",
+              "actor": "player",
+              "note": "Castle queenside with active piece play against White's center."
+            }
+          ],
+          "idea": "When White plays 5. Nc3 against ...Bg4 in the 3. d4 line, swing the queen to h5 and castle queenside with active play."
+        },
+        {
+          "id": "scandinavian-defense-e74c9480",
+          "title": "Zukertort Opening: Tennison Gambit",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "actor": "opponent",
+              "note": "White gambits the e4 pawn (Tennison Gambit)."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/8/4p3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+              "actor": "player",
+              "note": "Accept the gambit pawn cleanly!"
+            },
+            {
+              "uci": "f3g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/6N1/4p3/8/PPPP1PPP/RNBQKB1R b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White targets e4 with the knight."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/4p3/8/PPPP1PPP/RNBQKB1R w KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop smoothly and prepare to give back the extra pawn for easy equality."
+            },
+            {
+              "uci": "d2d3",
+              "san": "d3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/4p3/3P4/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White tries to win back e4 with development."
+            },
+            {
+              "uci": "e4d3",
+              "san": "exd3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/8/3p4/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "player",
+              "note": "Return the extra pawn cleanly instead of clinging to it with ...Bf5 or ...Qd5.",
+              "mistakeNotes": {
+                "c8f5": "Clinging to the pawn with 4...Bf5? runs into 5. Nc3 exd3 6. Qf3! attacking b7 and f5; return it cleanly with 4...exd3."
+              }
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bxd3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/6N1/8/3B4/PPP2PPP/RNBQK2R b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White recaptures."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/3B4/PPP2PPP/RNBQK2R w KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop actively and control e5/d4."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/2NB4/PPP2PPP/R1BQK2R b KQkq - 2 6",
+              "actor": "opponent",
+              "note": "White develops."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "r1bqkb1r/ppp1ppp1/2n2n1p/6N1/8/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ]
+            }
+          ],
+          "idea": "Tennison Gambit vs 6. Nc3: keep your pawn structure clean and drive the annoying g5 knight back with ...h6."
+        },
+        {
+          "id": "scandinavian-defense-2dcfaa90",
+          "title": "Line vs e5 / f4",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White pushes past to claim space."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/2ppP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Counterattack White's center immediately like a French Advance with an extra tempo!",
+              "mistakeNotes": {
+                "e7e6": "Playing 2...e6? lets White consolidate a comfortable French Advance without the ...c5 break; strike immediately with 2...c5!"
+              }
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/2ppP3/5P2/8/PPPP2PP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White builds a rigid pawn wedge."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2ppP3/5P2/8/PPPP2PP/RNBQKBNR w KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop actively and contest d4/e5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/2ppP3/5P2/5N2/PPPP2PP/RNBQKB1R b KQkq - 2 4",
+              "actor": "opponent",
+              "note": "White develops and guards e5."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/2ppP3/5Pb1/5N2/PPPP2PP/RNBQKB1R w KQkq - 3 5",
+              "actor": "player",
+              "note": "Pin the f3 knight outside the pawn chain before closing with ...e6!"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r2qkbnr/pp2pppp/2n5/2ppP3/5Pb1/5N2/PPPPB1PP/RNBQK2R b KQkq - 4 5",
+              "actor": "opponent",
+              "note": "White unpins."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkbnr/pp3ppp/2n1p3/2ppP3/5Pb1/5N2/PPPPB1PP/RNBQK2R w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkbnr/pp3ppp/2n1p3/2ppP3/5Pb1/5N2/PPPPB1PP/RNBQ1RK1 b kq - 1 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8e7",
+              "san": "Nge7",
+              "fenAfter": "r2qkb1r/pp2nppp/2n1p3/2ppP3/5Pb1/5N2/PPPPB1PP/RNBQ1RK1 w kq - 2 7",
+              "actor": "player"
+            }
+          ],
+          "idea": "When White plays 2. e5 c5 3. f4, develop ...Nc6, pin f3 with ...Bg4, solidify with ...e6, and route the knight to e7."
+        },
+        {
+          "id": "scandinavian-defense-64e5c5ee",
+          "title": "Line vs e5 / d4",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Challenge White's e4 pawn on move 1 to force immediate central simplification."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White pushes past to claim space."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/2ppP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Counterattack White's center immediately like a French Advance with an extra tempo!",
+              "mistakeNotes": {
+                "e7e6": "Playing 2...e6? lets White consolidate a comfortable French Advance without the ...c5 break; strike immediately with 2...c5!"
+              }
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/2ppP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "opponent",
+              "note": "White opens d4 immediately."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3pP3/3p4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Capture on d4 so White's queen is exposed on d4."
+            },
+            {
+              "uci": "d1d4",
+              "san": "Qxd4",
+              "fenAfter": "rnbqkbnr/pp2pppp/8/3pP3/3Q4/8/PPP2PPP/RNB1KBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures with the queen."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/3pP3/3Q4/8/PPP2PPP/RNB1KBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Attack the exposed queen immediately with tempo!"
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r1bqkbnr/pp2pppp/2n5/1B1pP3/3Q4/8/PPP2PPP/RNB1K1NR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White pins the c6 knight to keep the queen centralized."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkbnr/pp3ppp/2n1p3/1B1pP3/3Q4/8/PPP2PPP/RNB1K1NR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Reinforce d5 solidly and prepare ...Bd7 or ...Qb6."
+            },
+            {
+              "uci": "b5c6",
+              "san": "Bxc6+",
+              "fenAfter": "r1bqkbnr/pp3ppp/2B1p3/3pP3/3Q4/8/PPP2PPP/RNB1K1NR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White trades off the c6 knight."
+            },
+            {
+              "uci": "b7c6",
+              "san": "bxc6",
+              "fenAfter": "r1bqkbnr/p4ppp/2p1p3/3pP3/3Q4/8/PPP2PPP/RNB1K1NR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center! Your central pawn mass controls d5 and the b-file opens for ...Rb8."
+            }
+          ],
+          "idea": "Against 2. e5 c5 3. d4, open the c-file with ...cxd4, hit White's queen with ...Nc6, and recapture ...bxc6 after Bxc6+ for strong central pawns."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Black's plan: challenge e4 on move 1 with 1...d5, recapture with 2...Qxd5, tuck the queen onto a5 after 3. Nc3, and build a rock-solid Caro-Kann-style ...c6 + ...e6 + ...Bg4 structure.",
+    "White's plan: gain development tempo against Black's queen (Nc3, d4, Nf3, Bc4/Bd2), try to keep the queen off-balance, or avoid ...Qxd5 altogether with 2. e5 (Advance) or 2. Nf3 (Tennison Gambit).",
+    "Handling deviations: against 2. e5, counter immediately with 2...c5 + ...Nc6 + ...Bf5 (French-style break); against 2. Nf3 (Tennison), take 2...dxe4 and develop cleanly with ...Nf6, ...Nc6, and ...h6."
+  ]
+}

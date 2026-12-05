@@ -8,6 +8,8 @@ export interface AppRoute {
   learnCategoryId: string | null;
   learnLessonId: string | null;
   learnLevelId: string | null;
+  openingCourseId: string | null;
+  openingSectionId: string | null;
 }
 
 const VIEW_ORDER: Record<AppView, number> = {
@@ -16,10 +18,11 @@ const VIEW_ORDER: Record<AppView, number> = {
   game: 2,
   puzzles: 3,
   learn: 4,
-  studio: 5,
-  import: 6,
-  more: 7,
-  settings: 8,
+  openings: 5,
+  studio: 6,
+  import: 7,
+  more: 8,
+  settings: 9,
 };
 
 function buildRouteFromRaw(
@@ -41,6 +44,8 @@ function buildRouteFromRaw(
       learnCategoryId: null,
       learnLessonId: null,
       learnLevelId: null,
+      openingCourseId: null,
+      openingSectionId: null,
     };
   }
 
@@ -59,6 +64,26 @@ function buildRouteFromRaw(
       learnCategoryId,
       learnLessonId,
       learnLevelId,
+      openingCourseId: null,
+      openingSectionId: null,
+    };
+  }
+
+  if (head === 'openings') {
+    const openingCourseId = segments[1] || null;
+    const openingSectionId = openingCourseId ? segments[2] || null : null;
+    const parts = ['openings'];
+    if (openingCourseId) parts.push(encodeURIComponent(openingCourseId));
+    if (openingSectionId) parts.push(encodeURIComponent(openingSectionId));
+    return {
+      view: 'openings',
+      rawPath: parts.join('/'),
+      studioId: null,
+      learnCategoryId: null,
+      learnLessonId: null,
+      learnLevelId: null,
+      openingCourseId,
+      openingSectionId,
     };
   }
 
@@ -77,6 +102,8 @@ function buildRouteFromRaw(
     learnCategoryId: null,
     learnLessonId: null,
     learnLevelId: null,
+    openingCourseId: null,
+    openingSectionId: null,
   };
 }
 

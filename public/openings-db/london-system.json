@@ -1,0 +1,1725 @@
+{
+  "id": "london-system",
+  "title": "London System",
+  "eco": "D02",
+  "side": "w",
+  "category": "1.d4",
+  "description": "Solid pyramid setup with Bf4, e3, and c3 against almost any Black defense.",
+  "previewFen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+  "previewLastMove": {
+    "from": "c1",
+    "to": "f4"
+  },
+  "linesCount": 16,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "london-system-f6b38fb9",
+          "title": "Line vs Nc6 / Nf6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Control e5 and guard d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP2PPP/RN1QKB1R w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black pins your f3 knight."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R b KQkq - 4 5",
+              "actor": "player",
+              "note": "Break the pin calmly and prepare O-O."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black opens the f8 bishop."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbd2",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1Bb1/4PN2/PPPNBPPP/R2QK2R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop naturally and prepare Ne5 or c3."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "r2qk2r/ppp2ppp/2nbpn2/3p4/3P1Bb1/4PN2/PPPNBPPP/R2QK2R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black challenges your f4 bishop."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5",
+              "fenAfter": "r2qk2r/ppp2ppp/2nbpn2/3pN3/3P1Bb1/4P3/PPPNBPPP/R2QK2R b KQkq - 3 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f4g3"
+              ],
+              "note": "Plant the knight on its classic e5 outpost, attacking g4 and c6!",
+              "mistakeNotes": {
+                "c2c4": "Playing 7. c4 before hopping into e5 misses your best outpost; plant 7. Ne5! right away."
+              }
+            }
+          ],
+          "idea": "Standard London vs ...Nc6 + ...Bg4: unpin calmly with Be2, reinforce f3 with Nbd2, and jump into 7. Ne5 once Black plays ...Bd6."
+        },
+        {
+          "id": "london-system-203ef49b",
+          "title": "Line vs Nc6 / Bf5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "r2qkbnr/ppp1pppp/2n5/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the light-squared bishop actively."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r2qkbnr/ppp1pppp/2n5/3p1b2/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Develop smoothly and watch out for ...Nb4."
+            },
+            {
+              "uci": "c6b4",
+              "san": "Nb4",
+              "fenAfter": "r2qkbnr/ppp1pppp/8/3p1b2/1n1P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black jumps in to attack c2."
+            },
+            {
+              "uci": "b1a3",
+              "san": "Na3",
+              "fenAfter": "r2qkbnr/ppp1pppp/8/3p1b2/1n1P1B2/N3PN2/PPP2PPP/R2QKB1R b KQkq - 4 5",
+              "actor": "player",
+              "altValidUcis": [
+                "f1d3"
+              ],
+              "note": "Shield c2 calmly with the knight! You will kick b4 with c3 and jump to b5.",
+              "mistakeNotes": {
+                "b1c3": "5. Nc3?? blunders the c2 fork after 5...Nxc2+! Always guard c2 first with 5. Na3 (or 5. Bd3)."
+              }
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkbnr/ppp2ppp/4p3/3p1b2/1n1P1B2/N3PN2/PPP2PPP/R2QKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black opens the f8 bishop."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r2qkbnr/ppp2ppp/4p3/3p1b2/1n1P1B2/N1P1PN2/PP3PPP/R2QKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Kick the b4 knight back while strengthening d4."
+            },
+            {
+              "uci": "b4c6",
+              "san": "Nc6",
+              "fenAfter": "r2qkbnr/ppp2ppp/2n1p3/3p1b2/3P1B2/N1P1PN2/PP3PPP/R2QKB1R w KQkq - 1 7",
+              "actor": "opponent",
+              "note": "Black retreats."
+            },
+            {
+              "uci": "a3b5",
+              "san": "Nb5",
+              "fenAfter": "r2qkbnr/ppp2ppp/2n1p3/1N1p1b2/3P1B2/2P1PN2/PP3PPP/R2QKB1R b KQkq - 2 7",
+              "actor": "player",
+              "note": "Turn the tables! Your knight eyes c7 while Black's queen is tied down."
+            }
+          ],
+          "idea": "Refute Black's ...Nc6 + ...Bf5 + ...Nb4 jump: shield c2 with 5. Na3, drive the knight away with c3, and leap into b5 with tempo!",
+          "checkpoint": {
+            "question": "After 1. d4 d5 2. Bf4 Nc6 3. e3 Bf5 4. Nf3 Nb4, how should White defend c2?",
+            "options": [
+              {
+                "label": "5. Na3, guarding c2 and preparing c3 + Nb5 with tempo",
+                "correct": true,
+                "feedback": "Spot on! 5. Na3 protects c2 and turns Black's premature knight jump into a liability after c3."
+              },
+              {
+                "label": "5. Nc3 to counterattack d5 immediately",
+                "correct": false,
+                "feedback": "5. Nc3?? hangs the c2-a1 fork after 5...Nxc2+!"
+              }
+            ]
+          }
+        },
+        {
+          "id": "london-system-34b7661b",
+          "title": "Line vs Nc6 / Nf6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Control e5 and guard d4."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p1b2/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black challenges the b8-h2 diagonal."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p1b2/3P1B2/3BPN2/PPP2PPP/RN1QK2R b KQkq - 4 5",
+              "actor": "player",
+              "note": "Challenge Black's active f5 bishop directly."
+            },
+            {
+              "uci": "f5d3",
+              "san": "Bxd3",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/3bPN2/PPP2PPP/RN1QK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades bishops."
+            },
+            {
+              "uci": "d1d3",
+              "san": "Qxd3",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/3QPN2/PPP2PPP/RN2K2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture actively with the queen, keeping a3/Qb5 ideas ready."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/3QPN2/PPP2PPP/RN2K2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black opens the dark-squared bishop."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/2PQPN2/PP3PPP/RN2K2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Build the solid London pawn pyramid and prepare Nbd2 + O-O."
+            }
+          ],
+          "idea": "When Black trades bishops on d3 after ...Nc6 + ...Bf5, recapture actively with Qxd3 and complete your solid pyramid with c3."
+        },
+        {
+          "id": "london-system-529a6540",
+          "title": "Line vs Nf6 / Bf5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black brings the bishop out early, leaving b7 undefended."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rn1qkb1r/ppp1pppp/5n2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Switch plans immediately! Push c4 to challenge d5 and prepare Qb3 targeting b7."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rn1qkb1r/pp2pppp/2p2n2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black reinforces d5 solidly."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rn1qkb1r/pp2pppp/2p2n2/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d1b3"
+              ],
+              "note": "Develop actively and increase pressure on d5."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black solidifies the center."
+            },
+            {
+              "uci": "d1b3",
+              "san": "Qb3",
+              "fenAfter": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/2PP1B2/1QN1P3/PP3PPP/R3KBNR b KQkq - 1 6",
+              "actor": "player",
+              "note": "Attack the unprotected b7 pawn and pile pressure onto d5!"
+            },
+            {
+              "uci": "d8b6",
+              "san": "Qb6",
+              "fenAfter": "rn2kb1r/pp3ppp/1qp1pn2/3p1b2/2PP1B2/1QN1P3/PP3PPP/R3KBNR w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black offers a queen trade to defend b7."
+            },
+            {
+              "uci": "c4c5",
+              "san": "c5",
+              "fenAfter": "rn2kb1r/pp3ppp/1qp1pn2/2Pp1b2/3P1B2/1QN1P3/PP3PPP/R3KBNR b KQkq - 0 7",
+              "actor": "player",
+              "note": "Gain queenside space and challenge the b6 queen instead of trading queens!",
+              "mistakeNotes": {
+                "b3b6": "7. Qxb6? axb6 hands Black an open a-file for free; gain space with tempo using 7. c5!"
+              }
+            }
+          ],
+          "idea": "Anti-London ...Bf5 + ...c6: punish Black's early bishop move by switching to c4 + Nc3 + Qb3, then push c5 when Black offers a queen trade on b6.",
+          "checkpoint": {
+            "question": "When Black plays an early ...Bf5 in the London System, why does White switch to 4. c4 and 6. Qb3?",
+            "options": [
+              {
+                "label": "To immediately target the unprotected b7 pawn left behind by the c8 bishop",
+                "correct": true,
+                "feedback": "Correct! Since Black's light-squared bishop moved away from c8, b7 becomes an immediate tactical target."
+              },
+              {
+                "label": "To force an early queen trade on b6",
+                "correct": false,
+                "feedback": "White doesn't want to trade queens on b6 - after ...Qb6, White pushes c5 with tempo to gain space."
+              }
+            ]
+          }
+        },
+        {
+          "id": "london-system-970f1066",
+          "title": "Line vs Nf6 / Bf5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black brings the bishop out early, leaving b7 undefended."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rn1qkb1r/ppp1pppp/5n2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Switch plans immediately! Push c4 to challenge d5 and prepare Qb3 targeting b7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black opens the f8 bishop."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d1b3"
+              ],
+              "note": "Develop and pressure d5."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "rn1qk2r/ppp2ppp/4pn2/3p1b2/1bPP1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black pins your c3 knight."
+            },
+            {
+              "uci": "d1b3",
+              "san": "Qb3",
+              "fenAfter": "rn1qk2r/ppp2ppp/4pn2/3p1b2/1bPP1B2/1QN1P3/PP3PPP/R3KBNR b KQkq - 3 6",
+              "actor": "player",
+              "note": "Hit both the b4 bishop and the undefended b7 pawn at once!"
+            },
+            {
+              "uci": "b4c3",
+              "san": "Bxc3+",
+              "fenAfter": "rn1qk2r/ppp2ppp/4pn2/3p1b2/2PP1B2/1Qb1P3/PP3PPP/R3KBNR w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black trades on c3 to simplify."
+            },
+            {
+              "uci": "b2c3",
+              "san": "bxc3",
+              "fenAfter": "rn1qk2r/ppp2ppp/4pn2/3p1b2/2PP1B2/1QP1P3/P4PPP/R3KBNR b KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center! Your bishop pair and d4 support stay rock-solid."
+            }
+          ],
+          "idea": "Against ...Bf5 + ...e6 + ...Bb4 after c4 + Nc3, pressure b7 with Qb3 and recapture bxc3 after ...Bxc3+ to reinforce d4."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "london-system-e0caabc4",
+          "title": "Line vs Nf6 / c5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black attacks d4 immediately."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Anchor d4 solidly with the c-pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black attacks d4 and prepares ...Qb6."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nd2",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1P3/PP1N1PPP/R2QKBNR b KQkq - 2 5",
+              "actor": "player",
+              "note": "Develop flexibly so c3 stays defended and Ngf3 remains smooth."
+            },
+            {
+              "uci": "d8b6",
+              "san": "Qb6",
+              "fenAfter": "r1b1kb1r/pp2pppp/1qn2n2/2pp4/3P1B2/2P1P3/PP1N1PPP/R2QKBNR w KQkq - 3 6",
+              "actor": "opponent",
+              "note": "Black targets b2 directly."
+            },
+            {
+              "uci": "d1b3",
+              "san": "Qb3",
+              "fenAfter": "r1b1kb1r/pp2pppp/1qn2n2/2pp4/3P1B2/1QP1P3/PP1N1PPP/R3KBNR b KQkq - 4 6",
+              "actor": "player",
+              "note": "Meet ...Qb6 cleanly with Qb3! If Black trades, axb3 opens the a-file."
+            },
+            {
+              "uci": "c5c4",
+              "san": "c4",
+              "fenAfter": "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/1QP1P3/PP1N1PPP/R3KBNR w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black pushes past to close the queenside."
+            },
+            {
+              "uci": "b3c2",
+              "san": "Qc2",
+              "fenAfter": "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/2P1P3/PPQN1PPP/R3KBNR b KQkq - 1 7",
+              "actor": "player",
+              "note": "Drop back to c2 cleanly to prepare e4 and break open the center!",
+              "mistakeNotes": {
+                "b3b6": "Trading 7. Qxb6? axb6 opens the a-file for Black's rook and solves Black's queenside game; drop back to 7. Qc2!"
+              }
+            }
+          ],
+          "idea": "Against the ...c5 + ...Qb6 counterattack, anchor d4 with c3, defend b2 flexibly with Qb3, and slide Qc2 after ...c4 to keep e4 plans alive."
+        },
+        {
+          "id": "london-system-b3490f7b",
+          "title": "Line vs Nf6 / c5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black attacks d4 immediately."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Anchor d4 solidly with the c-pawn."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1P3/PP3PPP/RN1QKBNR w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black attacks d4 and prepares ...Qb6."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nd2",
+              "fenAfter": "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1P3/PP1N1PPP/R2QKBNR b KQkq - 2 5",
+              "actor": "player",
+              "note": "Develop flexibly so c3 stays defended and Ngf3 remains smooth."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "r2qkb1r/pp2pppp/2n2n2/2pp1b2/3P1B2/2P1P3/PP1N1PPP/R2QKBNR w KQkq - 3 6",
+              "actor": "opponent",
+              "note": "Black develops the bishop actively outside the pawn chain."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Ngf3",
+              "fenAfter": "r2qkb1r/pp2pppp/2n2n2/2pp1b2/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R b KQkq - 4 6",
+              "actor": "player",
+              "altValidUcis": [
+                "d1b3"
+              ],
+              "note": "Develop smoothly and guard d4/e5."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkb1r/pp3ppp/2n1pn2/2pp1b2/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black solidifies d5."
+            },
+            {
+              "uci": "f1b5",
+              "san": "Bb5",
+              "fenAfter": "r2qkb1r/pp3ppp/2n1pn2/1Bpp1b2/3P1B2/2P1PN2/PP1N1PPP/R2QK2R b KQkq - 1 7",
+              "actor": "player",
+              "note": "Pin the c6 knight actively and prepare Ne5 or Qa4!"
+            }
+          ],
+          "idea": "Against ...c5 + ...Nc6 + ...Bf5, develop solidly with Nd2 and Ngf3, then pin c6 actively with 7. Bb5!"
+        },
+        {
+          "id": "london-system-5133c7e3",
+          "title": "Line vs Nc6 / Nf6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Control e5 and guard d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black builds a solid pawn chain."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Complete the classic c3-d4-e3 pyramid."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2nbpn2/3p4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black challenges your f4 bishop."
+            },
+            {
+              "uci": "f4g3",
+              "san": "Bg3",
+              "fenAfter": "r1bqk2r/ppp2ppp/2nbpn2/3p4/3P4/2P1PNB1/PP3PPP/RN1QKB1R b KQkq - 2 6",
+              "actor": "player",
+              "note": "Step back to g3! If Black trades, hxg3 opens the h-file for your rook."
+            },
+            {
+              "uci": "d6g3",
+              "san": "Bxg3",
+              "fenAfter": "r1bqk2r/ppp2ppp/2n1pn2/3p4/3P4/2P1PNb1/PP3PPP/RN1QKB1R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black captures on g3."
+            },
+            {
+              "uci": "h2g3",
+              "san": "hxg3",
+              "fenAfter": "r1bqk2r/ppp2ppp/2n1pn2/3p4/3P4/2P1PNP1/PP3PP1/RN1QKB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center! Your h1 rook gets an open h-file automatically.",
+              "mistakeNotes": {
+                "f2g3": "7. fxg3? blocks your own e3 pawn and weakens the e3/e4 squares; open the h-file cleanly with 7. hxg3!"
+              }
+            }
+          ],
+          "idea": "Classic London vs ...Bd6: tuck your bishop back to g3; if Black trades ...Bxg3, recapture hxg3 to open the h-file for your rook!",
+          "checkpoint": {
+            "question": "When Black challenges your f4 bishop with ...Bd6 and you play Bg3, why do you recapture 7. hxg3 if Black plays ...Bxg3?",
+            "options": [
+              {
+                "label": "It opens the h-file for your h1 rook while keeping your center intact",
+                "correct": true,
+                "feedback": "Exactly! An open h-file gives White free kingside pressure, whereas fxg3 weakens e3."
+              },
+              {
+                "label": "Because fxg3 is illegal in this position",
+                "correct": false,
+                "feedback": "fxg3 is legal, but hxg3 is far stronger because it opens the h-file and protects e3."
+              }
+            ]
+          }
+        },
+        {
+          "id": "london-system-fbeb61da",
+          "title": "Line vs Nc6 / Nf6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Control e5 and guard d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP2PPP/RN1QKB1R w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black pins your f3 knight."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R b KQkq - 4 5",
+              "actor": "player",
+              "note": "Break the pin calmly and prepare O-O."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black opens the f8 bishop."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbd2",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1Bb1/4PN2/PPPNBPPP/R2QK2R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop naturally and prepare Ne5 or c3."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "r2qk2r/ppp2ppp/2n1pn2/3p4/1b1P1Bb1/4PN2/PPPNBPPP/R2QK2R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black pins d2 and eyes e4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r2qk2r/ppp2ppp/2n1pn2/3p4/1b1P1Bb1/2P1PN2/PP1NBPPP/R2QK2R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Reinforce d4 solidly and kick the b4 bishop."
+            }
+          ],
+          "idea": "Against ...Bg4 + ...Bb4 after Be2 + Nbd2, block cleanly with 7. c3 to solidify d4 and question the b4 bishop."
+        },
+        {
+          "id": "london-system-fec69b8a",
+          "title": "Line vs Nc6 / Nf6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Control e5 and guard d4."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p1b2/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black challenges the b8-h2 diagonal."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p1b2/3P1B2/3BPN2/PPP2PPP/RN1QK2R b KQkq - 4 5",
+              "actor": "player",
+              "note": "Challenge Black's active f5 bishop directly."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p1b2/3P1B2/3BPN2/PPP2PPP/RN1QK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black solidifies the center instead of trading."
+            },
+            {
+              "uci": "d3f5",
+              "san": "Bxf5",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p1B2/3P1B2/4PN2/PPP2PPP/RN1QK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Trade off the active bishop to give Black awkward doubled f-pawns."
+            },
+            {
+              "uci": "e6f5",
+              "san": "exf5",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n2n2/3p1p2/3P1B2/4PN2/PPP2PPP/RN1QK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black recaptures toward the center."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n2n2/3p1p2/3P1B2/4PN2/PPP2PPP/RN1Q1RK1 b kq - 1 7",
+              "actor": "player",
+              "note": "Castle kingside cleanly and prepare c4 or Ne5."
+            }
+          ],
+          "idea": "If Black plays ...e6 instead of taking on d3 after Bd3, capture 6. Bxf5 exf5 to leave Black with doubled f-pawns and castle cleanly."
+        },
+        {
+          "id": "london-system-7cad8412",
+          "title": "Line vs Nc6 / Nf6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Control e5 and guard d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black builds a solid pawn chain."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bqkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Complete the classic c3-d4-e3 pyramid."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2nbpn2/3p4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black challenges your f4 bishop."
+            },
+            {
+              "uci": "f4g3",
+              "san": "Bg3",
+              "fenAfter": "r1bqk2r/ppp2ppp/2nbpn2/3p4/3P4/2P1PNB1/PP3PPP/RN1QKB1R b KQkq - 2 6",
+              "actor": "player",
+              "note": "Step back to g3! If Black trades, hxg3 opens the h-file for your rook."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/ppp2ppp/2nbpn2/3p4/3P4/2P1PNB1/PP3PPP/RN1QKB1R w KQ - 3 7",
+              "actor": "opponent",
+              "note": "Black castles instead of trading."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r1bq1rk1/ppp2ppp/2nbpn2/3p4/3P4/2PBPNB1/PP3PPP/RN1QK2R b KQ - 4 7",
+              "actor": "player",
+              "altValidUcis": [
+                "b1d2"
+              ],
+              "note": "Place the bishop on its prime attacking diagonal toward h7."
+            }
+          ],
+          "idea": "When Black castles rather than taking on g3 after Bg3, place your light-squared bishop on its prime d3 diagonal."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "london-system-309db351",
+          "title": "Line vs Nf6 / Bf5",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black brings the bishop out early, leaving b7 undefended."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rn1qkb1r/ppp1pppp/5n2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Switch plans immediately! Push c4 to challenge d5 and prepare Qb3 targeting b7."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black opens the f8 bishop."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d1b3"
+              ],
+              "note": "Develop and pressure d5."
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "rn1qk2r/ppp2ppp/4pn2/3p1b2/1bPP1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black pins your c3 knight."
+            },
+            {
+              "uci": "d1b3",
+              "san": "Qb3",
+              "fenAfter": "rn1qk2r/ppp2ppp/4pn2/3p1b2/1bPP1B2/1QN1P3/PP3PPP/R3KBNR b KQkq - 3 6",
+              "actor": "player",
+              "note": "Hit both the b4 bishop and the undefended b7 pawn at once!"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r2qk2r/ppp2ppp/2n1pn2/3p1b2/1bPP1B2/1QN1P3/PP3PPP/R3KBNR w KQkq - 4 7",
+              "actor": "opponent",
+              "note": "Black defends b4 and develops."
+            },
+            {
+              "uci": "a2a3",
+              "san": "a3",
+              "fenAfter": "r2qk2r/ppp2ppp/2n1pn2/3p1b2/1bPP1B2/PQN1P3/1P3PPP/R3KBNR b KQkq - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "g1f3"
+              ],
+              "note": "Force the b4 bishop to trade or retreat while keeping pressure on b7."
+            }
+          ],
+          "idea": "Against 4. c4 e6 5. Nc3 Bb4 6. Qb3 Nc6, kick the b4 bishop immediately with 7. a3."
+        },
+        {
+          "id": "london-system-5ae11e4e",
+          "title": "Queen's Pawn Game: London System",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black prepares ...c5 or ...Bd6."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop smoothly and control e5."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black attacks d4 immediately."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Build the classic London pawn pyramid."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black adds pressure to d4."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nbd2",
+              "fenAfter": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R b KQkq - 2 6",
+              "actor": "player",
+              "altValidUcis": [
+                "f1d3"
+              ],
+              "note": "Reinforce c3/f3 solidly."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R w KQkq - 3 7",
+              "actor": "opponent",
+              "note": "Black offers a bishop trade."
+            },
+            {
+              "uci": "f4g3",
+              "san": "Bg3",
+              "fenAfter": "r1bqk2r/pp3ppp/2nbpn2/2pp4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R b KQkq - 4 7",
+              "actor": "player",
+              "note": "Step back to g3 so ...Bxg3 hxg3 opens the h-file for White."
+            }
+          ],
+          "idea": "Against Black's classical ...e6 + ...c5 + ...Nc6 + ...Bd6 setup, reinforce the pyramid with c3 + Nbd2 and drop Bg3."
+        },
+        {
+          "id": "london-system-9a24fe25",
+          "title": "Line vs Nf6 / e6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops flexibly and controls e4."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black prepares ...c5 or ...Bd6."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 1 4",
+              "actor": "player",
+              "note": "Develop smoothly and control e5."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 2 5",
+              "actor": "opponent",
+              "note": "Black challenges your f4 bishop."
+            },
+            {
+              "uci": "f4g3",
+              "san": "Bg3",
+              "fenAfter": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P4/4PNB1/PPP2PPP/RN1QKB1R b KQkq - 3 5",
+              "actor": "player",
+              "note": "Tuck the bishop onto g3, inviting ...Bxg3 hxg3."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp2ppp/3bpn2/3p4/3P4/4PNB1/PPP2PPP/RN1QKB1R w KQ - 4 6",
+              "actor": "opponent",
+              "note": "Black castles kingside."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp2ppp/3bpn2/3p4/3P4/3BPNB1/PPP2PPP/RN1QK2R b KQ - 5 6",
+              "actor": "player",
+              "altValidUcis": [
+                "b1d2"
+              ],
+              "note": "Post your light-squared bishop actively on d3 toward h7."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp3ppp/3bpn2/2pp4/3P4/3BPNB1/PPP2PPP/RN1QK2R w KQ - 0 7",
+              "actor": "opponent",
+              "note": "Black challenges d4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbq1rk1/pp3ppp/3bpn2/2pp4/3P4/2PBPNB1/PP3PPP/RN1QK2R b KQ - 0 7",
+              "actor": "player",
+              "note": "Reinforce d4 solidly and prepare Nbd2 + Ne5."
+            }
+          ],
+          "idea": "Against an early ...Bd6 before ...c5, retreat cleanly to g3, develop Bd3, and meet ...c5 with c3."
+        },
+        {
+          "id": "london-system-564e131e",
+          "title": "Line vs Bf5 / e6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "c8f5",
+              "san": "Bf5",
+              "fenAfter": "rn1qkbnr/ppp1pppp/8/3p1b2/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black mirrors your active bishop placement."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "rn1qkbnr/ppp1pppp/8/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Open the f1 bishop and guard d4."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rn1qkbnr/ppp2ppp/4p3/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black solidifies d5."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rn1qkbnr/ppp2ppp/4p3/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR b KQkq - 0 4",
+              "actor": "player",
+              "note": "Strike on c4 right away to target Black's exposed queenside!"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black reinforces d5."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rn1qkbnr/pp3ppp/2p1p3/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 1 5",
+              "actor": "player",
+              "altValidUcis": [
+                "d1b3"
+              ],
+              "note": "Develop actively and prepare Qb3."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rn1qk1nr/pp3ppp/2pbp3/3p1b2/2PP1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 2 6",
+              "actor": "opponent",
+              "note": "Black challenges the f4 bishop."
+            },
+            {
+              "uci": "f4g3",
+              "san": "Bg3",
+              "fenAfter": "rn1qk1nr/pp3ppp/2pbp3/3p1b2/2PP4/2N1P1B1/PP3PPP/R2QKBNR b KQkq - 3 6",
+              "actor": "player",
+              "altValidUcis": [
+                "f4d6"
+              ],
+              "note": "Step back to g3 to keep tension and avoid helping Black develop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rn1qk2r/pp3ppp/2pbpn2/3p1b2/2PP4/2N1P1B1/PP3PPP/R2QKBNR w KQkq - 4 7",
+              "actor": "opponent",
+              "note": "Black develops the knight."
+            },
+            {
+              "uci": "d1b3",
+              "san": "Qb3",
+              "fenAfter": "rn1qk2r/pp3ppp/2pbpn2/3p1b2/2PP4/1QN1P1B1/PP3PPP/R3KBNR b KQkq - 5 7",
+              "actor": "player",
+              "note": "Attack b7 immediately while keeping pressure on d5!"
+            }
+          ],
+          "idea": "Against 2...Bf5 3. e3 e6 4. c4 c6 5. Nc3 Bd6, step back with 6. Bg3 and attack b7 immediately with 7. Qb3!"
+        },
+        {
+          "id": "london-system-e94dda58",
+          "title": "Line vs Nc6 / Nf6",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim central space along the d-file."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "Black claims an equal share of the center."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+              "actor": "player",
+              "note": "Enter the London System! Bring your bishop outside the pawn chain before playing e3."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+              "actor": "opponent",
+              "note": "Black develops toward d4, blocking the c-pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqkbnr/ppp1pppp/2n5/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Solidify d4 and open the f1 bishop."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4",
+              "actor": "opponent",
+              "note": "Black develops the kingside knight."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 2 4",
+              "actor": "player",
+              "note": "Control e5 and guard d4."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP2PPP/RN1QKB1R w KQkq - 3 5",
+              "actor": "opponent",
+              "note": "Black pins your f3 knight."
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1Bb1/4PN2/PPP1BPPP/RN1QK2R b KQkq - 4 5",
+              "actor": "player",
+              "note": "Break the pin calmly and prepare O-O."
+            },
+            {
+              "uci": "g4f3",
+              "san": "Bxf3",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4Pb2/PPP1BPPP/RN1QK2R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black trades bishop for knight."
+            },
+            {
+              "uci": "e2f3",
+              "san": "Bxf3",
+              "fenAfter": "r2qkb1r/ppp1pppp/2n2n2/3p4/3P1B2/4PB2/PPP2PPP/RN1QK2R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Recapture cleanly with the bishop, keeping e4 and the long diagonal under control."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/4PB2/PPP2PPP/RN1QK2R w KQkq - 0 7",
+              "actor": "opponent",
+              "note": "Black solidifies d5."
+            },
+            {
+              "uci": "b1d2",
+              "san": "Nd2",
+              "fenAfter": "r2qkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/4PB2/PPPN1PPP/R2QK2R b KQkq - 1 7",
+              "actor": "player",
+              "altValidUcis": [
+                "e1g1"
+              ],
+              "note": "Develop smoothly and prepare c4 or c3 + O-O."
+            }
+          ],
+          "idea": "When Black trades ...Bxf3 after Be2, recapture actively with Bxf3, develop Nd2, and seize the e4 break later."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "White's plan: place the dark-squared bishop outside the pawn chain on f4 before playing e3 and c3, build a solid d4-e3-c3 pyramid, tuck the bishop to g3 on ...Bd6, and plant a knight on e5.",
+    "Black's plan: challenge the center early with ...c5 (often with ...Nc6 and ...Qb6 targeting b2), oppose the f4 bishop with ...Bd6 or ...Bf5, or pin f3 with ...Bg4.",
+    "Handling deviations: if Black plays ...Bf5 early, switch to Queen's Gambit style with c4 + Nc3 + Qb3 to pressure b7 and d5; if Black plays ...Nc6 + ...Bf5 and jumps ...Nb4, defend c2 calmly with Na3 and kick with c3 + Nb5."
+  ]
+}

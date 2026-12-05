@@ -1,0 +1,187 @@
+{
+  "courseId": "scandinavian-defense",
+  "ideas": [
+    "Black's plan: challenge e4 on move 1 with 1...d5, recapture with 2...Qxd5, tuck the queen onto a5 after 3. Nc3, and build a rock-solid Caro-Kann-style ...c6 + ...e6 + ...Bg4 structure.",
+    "White's plan: gain development tempo against Black's queen (Nc3, d4, Nf3, Bc4/Bd2), try to keep the queen off-balance, or avoid ...Qxd5 altogether with 2. e5 (Advance) or 2. Nf3 (Tennison Gambit).",
+    "Handling deviations: against 2. e5, counter immediately with 2...c5 + ...Nc6 + ...Bf5 (French-style break); against 2. Nf3 (Tennison), take 2...dxe4 and develop cleanly with ...Nf6, ...Nc6, and ...h6."
+  ],
+  "lineIdeas": {
+    "scandinavian-defense-2a5f0539": "Main Line Qa5 vs Bd2: bolster d5 with ...c6, develop ...Nf6, and pin f3 actively with ...Bg4 before closing with ...e6.",
+    "scandinavian-defense-ec5efc16": "Main Line vs 5. Nf3: pin the knight right away with ...Bg4 and develop ...Nc6 to pressure d4 and prepare ...O-O-O.",
+    "scandinavian-defense-dae05121": "Against 4. Nf3 + 5. Bc4, pin with ...Bg4 and play ...e6 to blunt White's c4 bishop.",
+    "scandinavian-defense-f9ae9602": "When White jumps 6. Ne4 in the Bd2 line, drop the queen cleanly to c7, eyeing e5 and staying safe.",
+    "scandinavian-defense-5edc6b9c": "When White challenges your g4 bishop with 6. h3 in the Bc4 line, retreat calmly to h5 to keep the pin alive.",
+    "scandinavian-defense-ec95628a": "Lasker Variation (6. h3 Bh5): maintain the pin along the h5-d1 diagonal before developing ...e6 and ...Nbd7.",
+    "scandinavian-defense-4d3596cb": "Against White's quiet Bc4 + d3 + f3 setup, tuck the g4 bishop cleanly onto h5 and prepare ...Nc6 and ...O-O-O.",
+    "scandinavian-defense-c0ff106b": "Tennison Gambit (2. Nf3): accept 2...dxe4, return the pawn cleanly with ...Nf6 + ...exd3, develop ...Nc6, and kick g5 with ...h6.",
+    "scandinavian-defense-8d22f687": "Against 3. Nf3 without Nc3, pin with ...Bg4, develop ...Nc6, castle queenside (...O-O-O), and tuck the queen back to d7.",
+    "scandinavian-defense-fe6ee959": "When White plays a quiet 6. d3 after ...O-O-O, seize central space right away with 6...e5!",
+    "scandinavian-defense-21e375a9": "Against 3. d4 without Nc3, pressure d4 immediately with ...Nc6 + ...Bg4, castle queenside, and strike with ...e5.",
+    "scandinavian-defense-ac521047": "Against 2. e5, strike the center with 2...c5, develop ...Nc6, trade ...cxd4, and bring the light-squared bishop out to f5 before ...e6!",
+    "scandinavian-defense-788256a9": "When White plays 5. Nc3 against ...Bg4 in the 3. d4 line, swing the queen to h5 and castle queenside with active play.",
+    "scandinavian-defense-e74c9480": "Tennison Gambit vs 6. Nc3: keep your pawn structure clean and drive the annoying g5 knight back with ...h6.",
+    "scandinavian-defense-2dcfaa90": "When White plays 2. e5 c5 3. f4, develop ...Nc6, pin f3 with ...Bg4, solidify with ...e6, and route the knight to e7.",
+    "scandinavian-defense-64e5c5ee": "Against 2. e5 c5 3. d4, open the c-file with ...cxd4, hit White's queen with ...Nc6, and recapture ...bxc6 after Bxc6+ for strong central pawns."
+  },
+  "stepNotes": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|e2e4": "White opens in the center.",
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -|d7d5": "Challenge White's e4 pawn on move 1 to force immediate central simplification.",
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|e4d5": "White accepts the trade.",
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|g1f3": "White gambits the e4 pawn (Tennison Gambit).",
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|e4e5": "White pushes past to claim space.",
+    "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq -|d8d5": "Recapture cleanly with the queen to open the center right away.",
+    "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -|b1c3": "White develops with tempo against your queen.",
+    "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -|g1f3": "White develops first without kicking the queen.",
+    "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -|d2d4": "White claims d4 before committing the b1 knight.",
+    "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq -|d5a5": "Tuck the queen safely onto a5! It pins the c3 knight if White plays d4 and keeps ...c6 / ...Bg4 ideas ready.",
+    "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -|d2d4": "White occupies d4.",
+    "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -|g1f3": "White develops before pushing d4.",
+    "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -|f1c4": "White points the bishop at f7.",
+    "rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq -|g8f6": "Develop actively and stop White from playing e4 or Ne5 ideas freely.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq -|c1d2": "White unpins c3 to threaten Nd5 or Nb5.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq -|g1f3": "White develops naturally.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR b KQkq -|c7c6": "Give the a5 queen a safe retreat on c7 and guard against Nd5/Nb5!",
+    "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR w KQkq -|g1f3": "White develops.",
+    "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR w KQkq -|c3e4": "White jumps forward, attacking your f6 knight.",
+    "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N2N2/PPPB1PPP/R2QKB1R b KQkq -|c8g4": "Bring the c8 bishop outside the pawn chain before playing ...e6!",
+    "rnb1kb1r/pp2pppp/2p2n2/q7/3PN3/8/PPPB1PPP/R2QKBNR b KQkq -|a5c7": "Tuck the queen safely onto c7 while watching e5 and h2.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|c8g4": "Pin the f3 knight actively before closing with ...e6!",
+    "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|f1e2": "White breaks the pin.",
+    "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|h2h3": "White questions the g4 bishop.",
+    "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N2/PPP1BPPP/R1BQK2R b KQkq -|b8c6": "Develop with pressure on d4 and prepare ...O-O-O!",
+    "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N1P/PPP2PP1/R1BQKB1R b KQkq -|g4h5": "Keep the pin alive along the h5-d1 diagonal.",
+    "rnb1kbnr/ppp1pppp/8/q7/8/2N2N2/PPPP1PPP/R1BQKB1R b KQkq -|g8f6": "Develop smoothly and guard d5/e4.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/8/2N2N2/PPPP1PPP/R1BQKB1R w KQkq -|f1c4": "White points the bishop at f7.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/2B5/2N2N2/PPPP1PPP/R1BQK2R b KQkq -|c8g4": "Activate the light-squared bishop before locking in ...e6.",
+    "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq -|e1g1": "White castles.",
+    "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq -|h2h3": "White challenges the g4 bishop.",
+    "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N2/PPPP1PPP/R1BQ1RK1 b kq -|e7e6": "Blunt White's c4 bishop and open the f8 bishop for castling.",
+    "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2N2N1P/PPPP1PP1/R1BQK2R b KQkq -|g4h5": "Keep the pin alive along the h5-d1 diagonal.",
+    "rnb1kbnr/ppp1pppp/8/q7/2B5/2N5/PPPP1PPP/R1BQK1NR b KQkq -|g8f6": "Develop and control e4.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/2B5/2N5/PPPP1PPP/R1BQK1NR w KQkq -|d2d3": "White defends e4 quietly.",
+    "rnb1kb1r/ppp1pppp/5n2/q7/2B5/2NP4/PPP2PPP/R1BQK1NR b KQkq -|c8g4": "Develop actively with tempo against White's queen.",
+    "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2NP4/PPP2PPP/R1BQK1NR w KQkq -|f2f3": "White chases the bishop.",
+    "rn2kb1r/ppp1pppp/5n2/q7/2B3b1/2NP1P2/PPP3PP/R1BQK1NR b KQkq -|g4h5": "Retreat safely while keeping ...e6, ...c6, and ...Nbd7 ready.",
+    "rnb1kbnr/ppp1pppp/8/3q4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq -|c8g4": "Since White didn't kick the queen with Nc3, immediately pin the f3 knight!",
+    "rn2kbnr/ppp1pppp/8/3q4/6b1/5N2/PPPP1PPP/RNBQKB1R w KQkq -|f1e2": "White unpins.",
+    "rn2kbnr/ppp1pppp/8/3q4/6b1/5N2/PPPPBPPP/RNBQK2R b KQkq -|b8c6": "Develop actively and prepare ...O-O-O!",
+    "r3kbnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQK2R w KQkq -|e1g1": "White castles.",
+    "r3kbnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQ1RK1 b kq -|e8c8": "Castle queenside to put your rook directly on the open d-file!",
+    "2kr1bnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQ1RK1 w - -|b1c3": "White finally kicks the queen.",
+    "2kr1bnr/ppp1pppp/2n5/3q4/6b1/5N2/PPPPBPPP/RNBQ1RK1 w - -|d2d3": "White plays quietly.",
+    "2kr1bnr/ppp1pppp/2n5/3q4/6b1/2N2N2/PPPPBPPP/R1BQ1RK1 b - -|d5d7": "Tuck the queen cleanly onto d7, keeping the d-file open for your rook.",
+    "2kr1bnr/ppp1pppp/2n5/3q4/6b1/3P1N2/PPP1BPPP/RNBQ1RK1 b - -|e7e5": "Claim central space and open the f8 bishop!",
+    "rnb1kbnr/ppp1pppp/8/3q4/3P4/8/PPP2PPP/RNBQKBNR b KQkq -|b8c6": "Develop with immediate pressure on White's d4 pawn!",
+    "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/8/PPP2PPP/RNBQKBNR w KQkq -|g1f3": "White defends d4.",
+    "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq -|c8g4": "Pin f3 to intensify pressure on d4 and prepare ...O-O-O.",
+    "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq -|f1e2": "White unpins calmly.",
+    "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP2PPP/RNBQKB1R w KQkq -|b1c3": "White hits the queen.",
+    "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP1BPPP/RNBQK2R b KQkq -|e8c8": "Castle queenside to maximize d-file pressure on d4!",
+    "2kr1bnr/ppp1pppp/2n5/3q4/3P2b1/5N2/PPP1BPPP/RNBQK2R w KQ -|c2c3": "White reinforces d4.",
+    "2kr1bnr/ppp1pppp/2n5/3q4/3P2b1/2P2N2/PP2BPPP/RNBQK2R b KQ -|e7e5": "Strike in the center immediately while your d8 rook pins d4!",
+    "r3kbnr/ppp1pppp/2n5/3q4/3P2b1/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d5h5": "Swing the queen to h5, keeping pressure on the kingside before castling queenside.",
+    "r3kbnr/ppp1pppp/2n5/7q/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|f1e2": "White unpins.",
+    "r3kbnr/ppp1pppp/2n5/7q/3P2b1/2N2N2/PPP1BPPP/R1BQK2R b KQkq -|e8c8": "Castle queenside with active piece play against White's center.",
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -|d5e4": "Accept the gambit pawn cleanly!",
+    "rnbqkbnr/ppp1pppp/8/8/4p3/5N2/PPPP1PPP/RNBQKB1R w KQkq -|f3g5": "White targets e4 with the knight.",
+    "rnbqkbnr/ppp1pppp/8/6N1/4p3/8/PPPP1PPP/RNBQKB1R b KQkq -|g8f6": "Develop smoothly and prepare to give back the extra pawn for easy equality.",
+    "rnbqkb1r/ppp1pppp/5n2/6N1/4p3/8/PPPP1PPP/RNBQKB1R w KQkq -|d2d3": "White tries to win back e4 with development.",
+    "rnbqkb1r/ppp1pppp/5n2/6N1/4p3/3P4/PPP2PPP/RNBQKB1R b KQkq -|e4d3": "Return the extra pawn cleanly instead of clinging to it with ...Bf5 or ...Qd5.",
+    "rnbqkb1r/ppp1pppp/5n2/6N1/8/3p4/PPP2PPP/RNBQKB1R w KQkq -|f1d3": "White recaptures.",
+    "rnbqkb1r/ppp1pppp/5n2/6N1/8/3B4/PPP2PPP/RNBQK2R b KQkq -|b8c6": "Develop actively and control e5/d4.",
+    "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/3B4/PPP2PPP/RNBQK2R w KQkq -|e1g1": "White castles.",
+    "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/3B4/PPP2PPP/RNBQK2R w KQkq -|b1c3": "White develops.",
+    "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/3B4/PPP2PPP/RNBQ1RK1 b kq -|h7h6": "Kick the g5 knight immediately and prepare ...e5 or ...Bg4!",
+    "r1bqkb1r/ppp1pppp/2n2n2/6N1/8/2NB4/PPP2PPP/R1BQK2R b kq -|h7h6": "Drive away the knight at once so you can develop smoothly with ...e6 or ...Bg4.",
+    "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq -|c7c5": "Counterattack White's center immediately like a French Advance with an extra tempo!",
+    "rnbqkbnr/pp2pppp/8/2ppP3/8/8/PPPP1PPP/RNBQKBNR w KQkq -|c2c3": "White prepares d4.",
+    "rnbqkbnr/pp2pppp/8/2ppP3/8/8/PPPP1PPP/RNBQKBNR w KQkq -|f2f4": "White builds a rigid pawn wedge.",
+    "rnbqkbnr/pp2pppp/8/2ppP3/8/8/PPPP1PPP/RNBQKBNR w KQkq -|d2d4": "White opens d4 immediately.",
+    "rnbqkbnr/pp2pppp/8/2ppP3/8/2P5/PP1P1PPP/RNBQKBNR b KQkq -|b8c6": "Increase pressure on d4 and e5.",
+    "r1bqkbnr/pp2pppp/2n5/2ppP3/8/2P5/PP1P1PPP/RNBQKBNR w KQkq -|d2d4": "White builds the central pawn chain.",
+    "r1bqkbnr/pp2pppp/2n5/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq -|c5d4": "Open the c-file immediately before White consolidates.",
+    "r1bqkbnr/pp2pppp/2n5/3pP3/3p4/2P5/PP3PPP/RNBQKBNR w KQkq -|c3d4": "White recaptures.",
+    "r1bqkbnr/pp2pppp/2n5/3pP3/3P4/8/PP3PPP/RNBQKBNR b KQkq -|c8f5": "Bring your light-squared bishop outside the chain before playing ...e6!",
+    "r2qkbnr/pp2pppp/2n5/3pPb2/3P4/8/PP3PPP/RNBQKBNR w KQkq -|g1f3": "White develops.",
+    "r2qkbnr/pp2pppp/2n5/3pPb2/3P4/5N2/PP3PPP/RNBQKB1R b KQkq -|e7e6": "Solidify d5 and prepare ...Qb6 or ...Nge7 with comfortable play.",
+    "rnbqkbnr/pp2pppp/8/2ppP3/5P2/8/PPPP2PP/RNBQKBNR b KQkq -|b8c6": "Develop actively and contest d4/e5.",
+    "r1bqkbnr/pp2pppp/2n5/2ppP3/5P2/8/PPPP2PP/RNBQKBNR w KQkq -|g1f3": "White develops and guards e5.",
+    "r1bqkbnr/pp2pppp/2n5/2ppP3/5P2/5N2/PPPP2PP/RNBQKB1R b KQkq -|c8g4": "Pin the f3 knight outside the pawn chain before closing with ...e6!",
+    "r2qkbnr/pp2pppp/2n5/2ppP3/5Pb1/5N2/PPPP2PP/RNBQKB1R w KQkq -|f1e2": "White unpins.",
+    "r2qkbnr/pp2pppp/2n5/2ppP3/5Pb1/5N2/PPPPBPPP/RNBQK2R b KQkq -|e7e6": "Solidify your center and open the dark-squared bishop.",
+    "r2qkbnr/pp3ppp/2n1p3/2ppP3/5Pb1/5N2/PPPPBPPP/RNBQK2R w KQkq -|e1g1": "White castles.",
+    "r2qkbnr/pp3ppp/2n1p3/2ppP3/5Pb1/5N2/PPPPBPPP/RNBQ1RK1 b kq -|g8e7": "Route the knight via e7 to f5 or g6 to attack White's center cleanly.",
+    "rnbqkbnr/pp2pppp/8/2ppP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq -|c5d4": "Capture on d4 so White's queen is exposed on d4.",
+    "rnbqkbnr/pp2pppp/8/3pP3/3p4/8/PPP2PPP/RNBQKBNR w KQkq -|d1d4": "White recaptures with the queen.",
+    "rnbqkbnr/pp2pppp/8/3pP3/3Q4/8/PPP2PPP/RNB1KBNR b KQkq -|b8c6": "Attack the exposed queen immediately with tempo!",
+    "r1bqkbnr/pp2pppp/2n5/3pP3/3Q4/8/PPP2PPP/RNB1KBNR w KQkq -|f1b5": "White pins the c6 knight to keep the queen centralized.",
+    "r1bqkbnr/pp2pppp/2n5/1B1pP3/3Q4/8/PPP2PPP/RNB1K1NR b KQkq -|e7e6": "Reinforce d5 solidly and prepare ...Bd7 or ...Qb6.",
+    "r1bqkbnr/pp3ppp/2n1p3/1B1pP3/3Q4/8/PPP2PPP/RNB1K1NR w KQkq -|b5c6": "White trades off the c6 knight.",
+    "r1bqkbnr/pp3ppp/2B1p3/3pP3/3Q4/8/PPP2PPP/RNB1K1NR b KQkq -|b7c6": "Recapture toward the center! Your central pawn mass controls d5 and the b-file opens for ...Rb8."
+  },
+  "mistakeNotes": {
+    "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq -|d5a5": {
+      "d5e5": "3...Qe5+?! walks into 4. Be2 and 5. Nf3, giving White even more free development tempos; retreat safely to 3...Qa5!",
+      "d5c5": "3...Qc5? leaves the queen exposed to 4. d4 and 5. Nf3/Be3; 3...Qa5 keeps pressure on c3 and avoids easy attacks."
+    },
+    "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPPB1PPP/R2QKBNR b KQkq -|c7c6": {
+      "b8c6": "5...Nc6? walks straight into 6. Nb5! Qb6 7. a4 or 6. d5!, harassing your queen; give your queen a c7 escape square with 5...c6!"
+    },
+    "r1bqkbnr/pp2pppp/2n5/3pP3/3P4/8/PP3PPP/RNBQKBNR b KQkq -|c8f5": {
+      "e7e6": "Playing 5...e6 before ...Bf5 locks your c8 bishop behind your pawns; bring it out with 5...Bf5 first!"
+    },
+    "rnbqkb1r/ppp1pppp/5n2/6N1/4p3/3P4/PPP2PPP/RNBQKB1R b KQkq -|e4d3": {
+      "c8f5": "Clinging to the pawn with 4...Bf5? runs into 5. Nc3 exd3 6. Qf3! attacking b7 and f5; return it cleanly with 4...exd3."
+    },
+    "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq -|c7c5": {
+      "e7e6": "Playing 2...e6? lets White consolidate a comfortable French Advance without the ...c5 break; strike immediately with 2...c5!"
+    }
+  },
+  "lineCheckpoints": {
+    "scandinavian-defense-2a5f0539": {
+      "question": "After 1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Bd2, why does Black play 5...c6?",
+      "options": [
+        {
+          "label": "To open a safe retreat on c7 for the queen and prevent Nb5/Nd5 jumps",
+          "correct": true,
+          "feedback": "Spot on! Once White unpins c3 with Bd2, 5...c6 prevents tactical jumps like Nb5 and lets the queen drop back to c7."
+        },
+        {
+          "label": "To prepare ...c5 immediately on the next move",
+          "correct": false,
+          "feedback": "In the Qa5 Scandinavian, ...c6 is a solidifying and prophylactic move protecting d5 and giving the queen c7."
+        }
+      ]
+    },
+    "scandinavian-defense-c0ff106b": {
+      "question": "Against the Tennison Gambit (1. e4 d5 2. Nf3 dxe4 3. Ng5 Nf6 4. d3), why does Black play 4...exd3 instead of defending the e4 pawn?",
+      "options": [
+        {
+          "label": "Returning the pawn allows smooth development without falling for tactical traps on f7/b7",
+          "correct": true,
+          "feedback": "Exactly! Clinging to e4 invites sharp attacks like Nc3 + Qf3/Qe2, whereas 4...exd3 gives Black effortless equality."
+        },
+        {
+          "label": "Because 4...Bf5 is illegal in this position",
+          "correct": false,
+          "feedback": "4...Bf5 is legal, but it gives White dangerous tactical play with 5. Nc3 exd3 6. Qf3."
+        }
+      ]
+    },
+    "scandinavian-defense-ac521047": {
+      "question": "When White pushes 2. e5 instead of taking on d5, why does Black immediately play 2...c5?",
+      "options": [
+        {
+          "label": "To undermine White's center right away while keeping the c8 bishop free for ...Bf5",
+          "correct": true,
+          "feedback": "Correct! Since Black hasn't played ...e6, Black gets a French Advance-style break with an active light-squared bishop."
+        },
+        {
+          "label": "To trap White's queen on d1",
+          "correct": false,
+          "feedback": "2...c5 directly challenges White's d4/e5 pawn chain before White can stabilize."
+        }
+      ]
+    }
+  }
+}

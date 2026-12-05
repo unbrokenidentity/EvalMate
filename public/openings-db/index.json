@@ -1,0 +1,282 @@
+[
+  {
+    "id": "queens-gambit",
+    "title": "Queen's Gambit",
+    "eco": "D06",
+    "side": "w",
+    "category": "1.d4",
+    "description": "Fight for central dominance on move 2 by offering the c4 flank pawn.",
+    "previewFen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "previewLastMove": {
+      "from": "c2",
+      "to": "c4"
+    },
+    "linesCount": 25
+  },
+  {
+    "id": "italian-game",
+    "title": "Italian Game",
+    "eco": "C50",
+    "side": "w",
+    "category": "1.e4",
+    "description": "Rapid development targeting f7 and fighting for the center with c3 and d4.",
+    "previewFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "previewLastMove": {
+      "from": "f1",
+      "to": "c4"
+    },
+    "linesCount": 25
+  },
+  {
+    "id": "ruy-lopez",
+    "title": "Ruy Lopez",
+    "eco": "C60",
+    "side": "w",
+    "category": "1.e4",
+    "description": "Classic Spanish pressure on the c6 knight defending e5.",
+    "previewFen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "previewLastMove": {
+      "from": "f1",
+      "to": "b5"
+    },
+    "linesCount": 25
+  },
+  {
+    "id": "london-system",
+    "title": "London System",
+    "eco": "D02",
+    "side": "w",
+    "category": "1.d4",
+    "description": "Solid pyramid setup with Bf4, e3, and c3 against almost any Black defense.",
+    "previewFen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+    "previewLastMove": {
+      "from": "c1",
+      "to": "f4"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "scotch-game",
+    "title": "Scotch Game",
+    "eco": "C44",
+    "side": "w",
+    "category": "1.e4",
+    "description": "Open the center early on move 3 to seize space and active piece play.",
+    "previewFen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "previewLastMove": {
+      "from": "d2",
+      "to": "d4"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "vienna-game",
+    "title": "Vienna Game",
+    "eco": "C25",
+    "side": "w",
+    "category": "1.e4",
+    "description": "Flexible 1.e4 repertoire preparing f4 or g3 setups while avoiding main-line theory.",
+    "previewFen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+    "previewLastMove": {
+      "from": "b1",
+      "to": "c3"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "catalan-opening",
+    "title": "Catalan Opening",
+    "eco": "E01",
+    "side": "w",
+    "category": "1.d4",
+    "description": "Combine the Queen's Gambit with a fianchettoed g2 bishop for long-term pressure.",
+    "previewFen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq - 0 3",
+    "previewLastMove": {
+      "from": "g2",
+      "to": "g3"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "english-opening",
+    "title": "English Opening",
+    "eco": "A10",
+    "side": "w",
+    "category": "flank",
+    "description": "Control d5 from the flank and play flexible reversed-Sicilian structures.",
+    "previewFen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+    "previewLastMove": {
+      "from": "c2",
+      "to": "c4"
+    },
+    "linesCount": 22
+  },
+  {
+    "id": "nimzo-larsen-attack",
+    "title": "Nimzo-Larsen Attack",
+    "eco": "A01",
+    "side": "w",
+    "category": "flank",
+    "description": "Fianchetto the dark-squared bishop on b2 to target the central e5 and d4 squares.",
+    "previewFen": "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq - 0 1",
+    "previewLastMove": {
+      "from": "b2",
+      "to": "b3"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "kings-gambit",
+    "title": "King's Gambit",
+    "eco": "C30",
+    "side": "w",
+    "category": "gambit",
+    "description": "Sharp tactical gambit sacrificing the f-pawn for rapid central and f-file play.",
+    "previewFen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+    "previewLastMove": {
+      "from": "f2",
+      "to": "f4"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "french-defense",
+    "title": "French Defense",
+    "eco": "C00",
+    "side": "b",
+    "category": "vs-e4",
+    "description": "Solidly counter 1.e4 with ...e6 and ...d5, then attack White's pawn chain with ...c5.",
+    "previewFen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "previewLastMove": {
+      "from": "e7",
+      "to": "e6"
+    },
+    "linesCount": 25
+  },
+  {
+    "id": "caro-kann-defense",
+    "title": "Caro-Kann Defense",
+    "eco": "B10",
+    "side": "b",
+    "category": "vs-e4",
+    "description": "Support ...d5 with ...c6 so your light-squared bishop stays active outside the pawn chain.",
+    "previewFen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "previewLastMove": {
+      "from": "c7",
+      "to": "c6"
+    },
+    "linesCount": 22
+  },
+  {
+    "id": "sicilian-defense",
+    "title": "Sicilian Defense",
+    "eco": "B20",
+    "side": "b",
+    "category": "vs-e4",
+    "description": "Fight asymmetrically against 1.e4 for counterattacking chances on the c-file.",
+    "previewFen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "previewLastMove": {
+      "from": "c7",
+      "to": "c5"
+    },
+    "linesCount": 30
+  },
+  {
+    "id": "pirc-defense",
+    "title": "Pirc Defense",
+    "eco": "B07",
+    "side": "b",
+    "category": "vs-e4",
+    "description": "Hypermodern defense inviting White forward before striking the center.",
+    "previewFen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    "previewLastMove": {
+      "from": "g8",
+      "to": "f6"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "scandinavian-defense",
+    "title": "Scandinavian Defense",
+    "eco": "B01",
+    "side": "b",
+    "category": "vs-e4",
+    "description": "Challenge White's e4 pawn immediately on move 1 to simplify into clean structures.",
+    "previewFen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "previewLastMove": {
+      "from": "d7",
+      "to": "d5"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "alekhine-defense",
+    "title": "Alekhine Defense",
+    "eco": "B02",
+    "side": "b",
+    "category": "vs-e4",
+    "description": "Provoke White's central pawns forward with 1...Nf6 and undermine them later.",
+    "previewFen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+    "previewLastMove": {
+      "from": "g8",
+      "to": "f6"
+    },
+    "linesCount": 16
+  },
+  {
+    "id": "queens-gambit-declined",
+    "title": "Queen's Gambit Declined",
+    "eco": "D30",
+    "side": "b",
+    "category": "vs-d4",
+    "description": "Maintain a firm foothold on d5 with ...e6 and aim for timely ...c5 breaks.",
+    "previewFen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "previewLastMove": {
+      "from": "e7",
+      "to": "e6"
+    },
+    "linesCount": 22
+  },
+  {
+    "id": "slav-defense",
+    "title": "Slav Defense",
+    "eco": "D10",
+    "side": "b",
+    "category": "vs-d4",
+    "description": "Hold d5 with ...c6 while keeping the c8 bishop's diagonal open.",
+    "previewFen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "previewLastMove": {
+      "from": "c7",
+      "to": "c6"
+    },
+    "linesCount": 20
+  },
+  {
+    "id": "kings-indian-defense",
+    "title": "King's Indian Defense",
+    "eco": "E60",
+    "side": "b",
+    "category": "vs-d4",
+    "description": "Fianchetto on g7 and launch sharp kingside attacks against 1.d4.",
+    "previewFen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "previewLastMove": {
+      "from": "g7",
+      "to": "g6"
+    },
+    "linesCount": 22
+  },
+  {
+    "id": "dutch-defense",
+    "title": "Dutch Defense",
+    "eco": "A80",
+    "side": "b",
+    "category": "vs-d4",
+    "description": "Grab control of e4 from move 1 with ...f5 and build a kingside initiative.",
+    "previewFen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+    "previewLastMove": {
+      "from": "f7",
+      "to": "f5"
+    },
+    "linesCount": 16
+  }
+]

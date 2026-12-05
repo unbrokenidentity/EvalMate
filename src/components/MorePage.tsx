@@ -15,6 +15,7 @@ import {
 interface MorePageProps {
   onOpenSettings: () => void;
   onOpenImport: () => void;
+  onOpenOpenings: () => void;
 }
 
 interface MoreItem {
@@ -29,7 +30,7 @@ interface MoreGroup {
   items: MoreItem[];
 }
 
-export function MorePage({ onOpenSettings, onOpenImport }: MorePageProps) {
+export function MorePage({ onOpenSettings, onOpenImport, onOpenOpenings }: MorePageProps) {
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -44,7 +45,7 @@ export function MorePage({ onOpenSettings, onOpenImport }: MorePageProps) {
       items: [
         { id: 'import-pgn', label: 'Import PGN', icon: Upload, action: onOpenImport },
         { id: 'analysis-board', label: 'Analysis board', icon: BarChart3 },
-        { id: 'opening-explorer', label: 'Opening explorer', icon: Compass },
+        { id: 'openings', label: 'Openings', icon: Compass, action: onOpenOpenings },
         { id: 'board-editor', label: 'Board editor', icon: Pencil },
         { id: 'clock', label: 'Clock', icon: Clock },
       ],

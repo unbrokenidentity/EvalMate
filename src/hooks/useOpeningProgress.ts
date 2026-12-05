@@ -1,0 +1,174 @@
+import { useCallback, useEffect, useState } from 'react';
+import type {
+  OpeningCourseMeta,
+  OpeningLine,
+  OpeningLineProgress,
+  OpeningProgressState,
+} from '../types/openings';
+
+const STORAGE_KEY = 'evalmate-openings';
+
+const SRS_INTERVALS_MS = [
+  1000 * 60 * 60 * 4,
+  1000 * 60 * 60 * 24,
+  1000 * 60 * 60 * 24 * 3,
+  1000 * 60 * 60 * 24 * 7,
+  1000 * 60 * 60 * 24 * 14,
+  1000 * 60 * 60 * 24 * 30,
+];
+
+const DEFAULT_STATE: OpeningProgressState = {
+  lines: {},
+  completedIntros: [],
+};
+
+function getInitialState(): OpeningProgressState {
+  if (typeof window === 'undefined') return DEFAULT_STATE;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_STATE;
+    const parsed = JSON.parse(raw) as Partial<OpeningProgressState>;
+    if (!parsed.lines || typeof parsed.lines !== 'object') return DEFAULT_STATE;
+    return {
+      lines: parsed.lines,
+      completedIntros: Array.isArray(parsed.completedIntros)
+        ? parsed.completedIntros.filter((id): id is string => typeof id === 'string')
+        : [],
+    };
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
+export function makeOpeningLineKey(courseId: string, lineId: string): string {
+  return `${courseId}:${lineId}`;
+}
+
+export function formatNextReview(nextReviewAt: number, now = Date.now()): string {
+  const diff = nextReviewAt - now;
+  if (diff <= 0) return 'Due now';
+  const hours = Math.round(diff / (1000 * 60 * 60));
+  if (hours < 1) return 'In <1h';
+  if (hours < 24) return `In ${hours}h`;
+  const days = Math.round(hours / 24);
+  return `In ${days}d`;
+}
+
+export function useOpeningProgress() {
+  const [state, setState] = useState<OpeningProgressState>(getInitialState);
+
+  useEffect(() => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [state]);
+
+  const getLineProgress = useCallback(
+    (courseId: string, lineId: string): OpeningLineProgress | null => {
+      return state.lines[makeOpeningLineKey(courseId, lineId)] ?? null;
+    },
+    [state.lines]
+  );
+
+  const recordLineReview = useCallback(
+    (courseId: string, lineId: string, cleanAttempt: boolean) => {
+      const key = makeOpeningLineKey(courseId, lineId);
+      const now = Date.now();
+
+      setState((prev) => {
+        const current = prev.lines[key];
+        const nextLevel = cleanAttempt
+          ? Math.min(SRS_INTERVALS_MS.length - 1, (current?.level ?? -1) + 1)
+          : 0;
+        const interval = SRS_INTERVALS_MS[nextLevel];
+
+        const nextEntry: OpeningLineProgress = {
+          status: nextLevel >= 3 ? 'mastered' : 'learning',
+          level: nextLevel,
+          nextReviewAt: now + interval,
+          mistakesCount: (current?.mistakesCount ?? 0) + (cleanAttempt ? 0 : 1),
+          lastPracticedAt: now,
+        };
+
+        return {
+          ...prev,
+          lines: {
+            ...prev.lines,
+            [key]: nextEntry,
+          },
+        };
+      });
+    },
+    []
+  );
+
+  const getCourseStats = useCallback(
+    (courseId: string, _totalLines: number, now = Date.now(), courseLines?: OpeningLine[]) => {
+      const prefix = `${courseId}:`;
+      let completedCount = 0;
+      let masteredCount = 0;
+      let dueCount = 0;
+
+      // Build a set of valid line IDs for this course
+      const validLineIds = new Set(courseLines?.map((l) => l.id) ?? []);
+
+      for (const [key, entry] of Object.entries(state.lines)) {
+        if (!key.startsWith(prefix)) continue;
+        const lineId = key.slice(prefix.length);
+        // Skip stale entries for lines that no longer exist in the course
+        if (courseLines && !validLineIds.has(lineId)) continue;
+        completedCount += 1;
+        if (entry.status === 'mastered') masteredCount += 1;
+        if (entry.nextReviewAt <= now) dueCount += 1;
+      }
+
+      return {
+        completedCount,
+        masteredCount,
+        dueCount,
+      };
+    },
+    [state.lines]
+  );
+
+  const getTotalDueCount = useCallback(
+    (courses: OpeningCourseMeta[], now = Date.now()) => {
+      const known = new Set(courses.map((c) => c.id));
+      let due = 0;
+      for (const [key, entry] of Object.entries(state.lines)) {
+        const courseId = key.split(':')[0];
+        if (known.has(courseId) && entry.nextReviewAt <= now) {
+          due += 1;
+        }
+      }
+      return due;
+    },
+    [state.lines]
+  );
+
+  const isIntroCompleted = useCallback(
+    (courseId: string): boolean => {
+      return Boolean(state.completedIntros?.includes(courseId));
+    },
+    [state.completedIntros]
+  );
+
+  const markIntroCompleted = useCallback((courseId: string) => {
+    setState((prev) => {
+      const existing = prev.completedIntros ?? [];
+      if (existing.includes(courseId)) return prev;
+      return {
+        ...prev,
+        completedIntros: [...existing, courseId],
+      };
+    });
+  }, []);
+
+  return {
+    progress: state,
+    getLineProgress,
+    recordLineReview,
+    getCourseStats,
+    getTotalDueCount,
+    isIntroCompleted,
+    markIntroCompleted,
+  };
+}

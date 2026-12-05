@@ -1,0 +1,1797 @@
+{
+  "id": "pirc-defense",
+  "title": "Pirc Defense",
+  "eco": "B07",
+  "side": "b",
+  "category": "vs-e4",
+  "description": "Hypermodern defense inviting White forward before striking the center.",
+  "previewFen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+  "previewLastMove": {
+    "from": "g8",
+    "to": "f6"
+  },
+  "linesCount": 16,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Lines",
+      "description": "Most common responses you will face in real games.",
+      "lines": [
+        {
+          "id": "pirc-defense-817fd7b5",
+          "title": "Pirc Defense: Austrian Attack, Unzicker Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White launches the sharp Austrian Attack, grabbing maximum space and aiming for e5."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Place the bishop on the long diagonal to target d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White reinforces d4 and prepares e5."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle early so your king is safe before counterattacking White's center."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/4P3/3P1P2/2N2N2/PPP3PP/R1BQKB1R b KQ - 0 6",
+              "actor": "opponent",
+              "note": "White tries to break through in the center with tempo (Unzicker Attack)."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/5np1/4p3/3P1P2/2N2N2/PPP3PP/R1BQKB1R w KQ - 0 7",
+              "actor": "player",
+              "altValidUcis": [
+                "f6d7"
+              ],
+              "note": "Open the center at once so White's d4 pawn loses support and f6 gets the d5 outpost."
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/5np1/4P3/3P4/2N2N2/PPP3PP/R1BQKB1R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White recaptures with the f-pawn to kick the f6 knight."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/6p1/3nP3/3P4/2N2N2/PPP3PP/R1BQKB1R w KQ - 1 8",
+              "actor": "player",
+              "note": "Jump straight to d5, centralizing your knight and attacking c3 with your g7 bishop."
+            }
+          ],
+          "idea": "Austrian Attack main test: when White pushes 6. e5, take ...dxe5 and leap to d5 after fxe5 to fight actively in the center.",
+          "checkpoint": {
+            "question": "In the Austrian Attack after 6. e5 dxe5 7. fxe5, why does Black jump 7...Nd5 instead of retreating to e8 or g8?",
+            "options": [
+              {
+                "label": "To occupy a strong central outpost and immediately attack c3 with the g7 bishop",
+                "correct": true,
+                "feedback": "Exactly! Centralizing on d5 puts pressure on c3 and keeps Black's pieces active instead of getting cramped."
+              },
+              {
+                "label": "To protect the f6 square for the g7 bishop",
+                "correct": false,
+                "feedback": "The bishop belongs on g7 aiming at d4/c3; the knight lands on d5 to challenge White's center actively."
+              }
+            ]
+          }
+        },
+        {
+          "id": "pirc-defense-62e626e4",
+          "title": "Line vs Bd3 / f4",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/3B4/PPP2PPP/RNBQK1NR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White shields e4 with the bishop, keeping c3 free for c4 or c3."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/3B4/PPP2PPP/RNBQK1NR w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e5"
+              ],
+              "note": "Fianchetto on g7 to build pressure on d4 while keeping ...e5 or ...c5 breaks ready."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PPP2/3B4/PPP3PP/RNBQK1NR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White combines Bd3 with f4 to support an aggressive central push."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/3B4/PPP3PP/RNBQK1NR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Activate the g7 bishop and clear the back rank."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/3B1N2/PPP3PP/RNBQK2R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White develops naturally."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/3B1N2/PPP3PP/RNBQK2R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle kingside to prepare a central pawn break."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/3B1N2/PPP3PP/RNBQ1RK1 b - - 4 6",
+              "actor": "opponent",
+              "note": "White castles too."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2p5/3PPP2/3B1N2/PPP3PP/RNBQ1RK1 w - - 0 7",
+              "actor": "player",
+              "note": "Strike White's d4 pawn immediately! Because White played Bd3 instead of Nc3, d4 is under real pressure."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2p5/3PPP2/2PB1N2/PP4PP/RNBQ1RK1 b - - 0 7",
+              "actor": "opponent",
+              "note": "White reinforces d4 with a pawn."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/8/3pPP2/2PB1N2/PP4PP/RNBQ1RK1 w - - 0 8",
+              "actor": "player",
+              "note": "Open the c-file and challenge White's center before White consolidates."
+            }
+          ],
+          "idea": "White deviates with 3. Bd3 before Nc3 and plays f4: fianchetto, castle, and immediately strike d4 with ...c5 and ...cxd4."
+        },
+        {
+          "id": "pirc-defense-3d063be6",
+          "title": "Pirc Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White prepares Qd2 and Bh6 to trade off your g7 bishop (150 Attack)."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 2 5",
+              "actor": "player",
+              "note": "Fianchetto smoothly and prepare to castle."
+            },
+            {
+              "uci": "f2f3",
+              "san": "f3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1BP2/PPP3PP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces e4 and guards g4 to prepare Qd2 and Bh6."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early; you can meet Qd2 + O-O-O with a quick ...e5 or ...c5 counterattack."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qd2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N1BP2/PPPQ2PP/R3KBNR b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White prepares O-O-O and Bh6."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/3PP3/2N1BP2/PPPQ2PP/R3KBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Challenge White's center immediately! This stops White from launching a free kingside pawn storm."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/3Pp3/4P3/2N1BP2/PPPQ2PP/R3KBNR b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White closes the center to attack on the kingside."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/4P3/2N1BP2/PPPQ2PP/R3KBNR w KQ - 0 8",
+              "actor": "player",
+              "note": "Undermine White's d5 wedge at once and open the c-file / queen's diagonal for queenside counterplay."
+            }
+          ],
+          "idea": "Against the 150 Attack (Be3 + f3 + Qd2), counterattack the center with ...e5; when White closes with d5, play ...c6 to open queenside counterplay.",
+          "checkpoint": {
+            "question": "When White sets up the 150 Attack (Be3, f3, Qd2) and pushes d5 after 6...e5, why is 7...c6 Black's key follow-up?",
+            "options": [
+              {
+                "label": "To undermine the d5 wedge and open the c-file/queenside for counterplay",
+                "correct": true,
+                "feedback": "Correct! Since White will castle queenside, opening lines on the queenside with ...c6 is Black's fastest counterplay."
+              },
+              {
+                "label": "To prepare ...Bg7-f8 retreat",
+                "correct": false,
+                "feedback": "The bishop stays active on g7/f8 only if needed; ...c6 directly attacks White's queenside shelter and d5 pawn."
+              }
+            ]
+          }
+        },
+        {
+          "id": "pirc-defense-123cae9b",
+          "title": "Pirc Defense: Austrian Attack, Weiss Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White launches the sharp Austrian Attack, grabbing maximum space and aiming for e5."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Place the bishop on the long diagonal to target d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White reinforces d4 and prepares e5."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle early so your king is safe before counterattacking White's center."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2NB1N2/PPP3PP/R1BQK2R b KQ - 4 6",
+              "actor": "opponent",
+              "note": "White develops actively, guarding e4 and eyeing the kingside (Weiss Variation)."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2p5/3PPP2/2NB1N2/PPP3PP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Attack d4 immediately! In the Weiss Variation, ...c5 is the best way to undermine White's center."
+            },
+            {
+              "uci": "d4c5",
+              "san": "dxc5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2P5/4PP2/2NB1N2/PPP3PP/R1BQK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White releases tension by taking on c5."
+            },
+            {
+              "uci": "d6c5",
+              "san": "dxc5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/5np1/2p5/4PP2/2NB1N2/PPP3PP/R1BQK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Recapture with the d-pawn! This opens the d-file for your queen and rooks and activates the c8 bishop."
+            }
+          ],
+          "idea": "Against 6. Bd3 in the Austrian Attack, strike with ...c5; when White takes dxc5, recapture with the d-pawn (...dxc5) to activate your dark-squared bishop and queen."
+        },
+        {
+          "id": "pirc-defense-276c2ac3",
+          "title": "Line vs Bd3 / c4",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/3B4/PPP2PPP/RNBQK1NR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White shields e4 with the bishop, keeping c3 free for c4 or c3."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/3B4/PPP2PPP/RNBQK1NR w KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e5"
+              ],
+              "note": "Fianchetto on g7 to build pressure on d4 while keeping ...e5 or ...c5 breaks ready."
+            },
+            {
+              "uci": "c2c4",
+              "san": "c4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/2PPP3/3B4/PP3PPP/RNBQK1NR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White grabs even more space with c4, steering toward King's Indian structures."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/3B4/PP3PPP/RNBQK1NR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Complete the fianchetto and prepare ...O-O."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2NB4/PP3PPP/R1BQK1NR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White reinforces the center."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2NB4/PP3PPP/R1BQK1NR w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle kingside."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2NB4/PP2NPPP/R1BQK2R b KQ - 4 6",
+              "actor": "opponent",
+              "note": "White avoids blocking f2-f4."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2NB4/PP2NPPP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Strike in the center with ...e5 to reach comfortable King's Indian-style play."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2NB4/PP2NPPP/R1BQK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White closes the center like a King's Indian Classical."
+            },
+            {
+              "uci": "b8d7",
+              "san": "Nbd7",
+              "fenAfter": "r1bq1rk1/pppn1pbp/3p1np1/3Pp3/2P1P3/2NB4/PP2NPPP/R1BQK2R w KQ - 1 8",
+              "actor": "player",
+              "altValidUcis": [
+                "a7a5"
+              ],
+              "note": "Prepare ...Nc5 and ...a5/...f5 while keeping your queenside flexible."
+            }
+          ],
+          "idea": "If White sets up a broad Bd3 + c4 + Nge2 center, block it cleanly with ...e5 and route the knight via ...Nbd7 after d5."
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Popular Sidelines",
+      "description": "Secondary systems and practical alternatives.",
+      "lines": [
+        {
+          "id": "pirc-defense-cd5a9251",
+          "title": "Pirc Defense: Austrian Attack, Weiss Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White launches the sharp Austrian Attack, grabbing maximum space and aiming for e5."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Place the bishop on the long diagonal to target d4 and prepare castling."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White reinforces d4 and prepares e5."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQ - 3 6",
+              "actor": "player",
+              "note": "Castle early so your king is safe before counterattacking White's center."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2NB1N2/PPP3PP/R1BQK2R b KQ - 4 6",
+              "actor": "opponent",
+              "note": "White develops actively, guarding e4 and eyeing the kingside (Weiss Variation)."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2p5/3PPP2/2NB1N2/PPP3PP/R1BQK2R w KQ - 0 7",
+              "actor": "player",
+              "note": "Attack d4 immediately! In the Weiss Variation, ...c5 is the best way to undermine White's center."
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1np1/2pP4/4PP2/2NB1N2/PPP3PP/R1BQK2R b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White pushes past to claim space."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1rk1/pp3pbp/3ppnp1/2pP4/4PP2/2NB1N2/PPP3PP/R1BQK2R w KQ - 0 8",
+              "actor": "player",
+              "note": "Challenge White's advanced d5 pawn immediately (Benoni-style break) before White stabilizes!"
+            }
+          ],
+          "idea": "When White pushes d5 instead of taking on c5 after 6...c5, lock the center and immediately challenge d5 with ...e6."
+        },
+        {
+          "id": "pirc-defense-9eb0a050",
+          "title": "Pirc Defense: Byrne Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White pins f6 or prepares Qd2 + e5 (Byrne Variation)."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 2 5",
+              "actor": "player",
+              "note": "Continue the fianchetto smoothly and unpin via ...h6 later if needed."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/4P1B1/3P4/2N5/PPP2PPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White pushes forward immediately to drive the knight away."
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbqk2r/pppnppbp/3p2p1/4P1B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 1 6",
+              "actor": "player",
+              "note": "Retreat the knight to d7 instead of taking on e5 prematurely, keeping the g7 diagonal open against e5!"
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqk2r/pppnppbp/3p2p1/4P1B1/3P1P2/2N5/PPP3PP/R2QKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White builds a huge pawn center."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pppnppbp/3p2p1/4P1B1/3P1P2/2N5/PPP3PP/R2QKBNR w KQ - 1 7",
+              "actor": "player",
+              "note": "Castle to safety before tearing into White's center with ...c5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1rk1/pppnppbp/3p2p1/4P1B1/3P1P2/2N2N2/PPP3PP/R2QKB1R b KQ - 2 7",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp1nppbp/3p2p1/2p1P1B1/3P1P2/2N2N2/PPP3PP/R2QKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Undermine White's center immediately! Now d4 and e5 both face heavy pressure."
+            }
+          ],
+          "idea": "Byrne Attack (4. Bg5): when White pushes 5. e5, retreat ...Nfd7 and counterstrike the center immediately with ...c5 after ...O-O."
+        },
+        {
+          "id": "pirc-defense-b25f6ed0",
+          "title": "Pirc Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White prepares Qd2 and Bh6 to trade off your g7 bishop (150 Attack)."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 2 5",
+              "actor": "player",
+              "note": "Fianchetto smoothly and prepare to castle."
+            },
+            {
+              "uci": "f2f3",
+              "san": "f3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1BP2/PPP3PP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White reinforces e4 and guards g4 to prepare Qd2 and Bh6."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQ - 1 6",
+              "actor": "player",
+              "note": "Castle early; you can meet Qd2 + O-O-O with a quick ...e5 or ...c5 counterattack."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qd2",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N1BP2/PPPQ2PP/R3KBNR b KQ - 2 6",
+              "actor": "opponent",
+              "note": "White prepares O-O-O and Bh6."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/3PP3/2N1BP2/PPPQ2PP/R3KBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Challenge White's center immediately! This stops White from launching a free kingside pawn storm."
+            },
+            {
+              "uci": "g1e2",
+              "san": "Nge2",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/4p3/3PP3/2N1BP2/PPPQN1PP/R3KB1R b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White develops flexibly without closing the center."
+            },
+            {
+              "uci": "e5d4",
+              "san": "exd4",
+              "fenAfter": "rnbq1rk1/ppp2pbp/3p1np1/8/3pP3/2N1BP2/PPPQN1PP/R3KB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Open lines in the center immediately before White castles queenside."
+            }
+          ],
+          "idea": "In the 150 Attack when White develops Nge2 instead of pushing d5, open the center right away with ...exd4."
+        },
+        {
+          "id": "pirc-defense-4a26e6b6",
+          "title": "Pirc Defense",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White prepares Qd2 and Bh6 to trade off your g7 bishop (150 Attack)."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 2 5",
+              "actor": "player",
+              "note": "Fianchetto smoothly and prepare to castle."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qd2",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White lines up Bh6 immediately without playing f3 first."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQ - 4 6",
+              "actor": "player",
+              "note": "Castle calmly; you can meet Bh6 directly with ...c5."
+            },
+            {
+              "uci": "e3h6",
+              "san": "Bh6",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1npB/8/3PP3/2N5/PPPQ1PPP/R3KBNR b KQ - 5 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp2ppbp/3p1npB/2p5/3PP3/2N5/PPPQ1PPP/R3KBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Counterattack d4 right away while White spent time on Bh6."
+            },
+            {
+              "uci": "h6g7",
+              "san": "Bxg7",
+              "fenAfter": "rnbq1rk1/pp2ppBp/3p1np1/2p5/3PP3/2N5/PPPQ1PPP/R3KBNR b KQ - 0 7",
+              "actor": "opponent",
+              "note": "White trades off your dark-squared bishop."
+            },
+            {
+              "uci": "g8g7",
+              "san": "Kxg7",
+              "fenAfter": "rnbq1r2/pp2ppkp/3p1np1/2p5/3PP3/2N5/PPPQ1PPP/R3KBNR w KQ - 0 8",
+              "actor": "player",
+              "note": "Recapture cleanly with the king; your king is safe and ...cxd4 / ...Nc6 gives great play."
+            }
+          ],
+          "idea": "If White rushes 6. Bh6 in the 150 Attack without f3, strike the center with ...c5 and trade off the dark-squared bishops with ...Kxg7."
+        },
+        {
+          "id": "pirc-defense-5cb6ae3e",
+          "title": "Pirc Defense: Austrian Attack",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "f2f4",
+              "san": "f4",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White launches the sharp Austrian Attack, grabbing maximum space and aiming for e5."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Place the bishop on the long diagonal to target d4 and prepare castling."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/4P3/3P1P2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White pushes e5 immediately before developing Nf3."
+            },
+            {
+              "uci": "d6e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqk2r/ppp1ppbp/5np1/4p3/3P1P2/2N5/PPP3PP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "f6d7"
+              ],
+              "note": "Challenge White's overextended center immediately before White develops."
+            },
+            {
+              "uci": "f4e5",
+              "san": "fxe5",
+              "fenAfter": "rnbqk2r/ppp1ppbp/5np1/4P3/3P4/2N5/PPP3PP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White recaptures with tempo against f6."
+            },
+            {
+              "uci": "f6d5",
+              "san": "Nd5",
+              "fenAfter": "rnbqk2r/ppp1ppbp/6p1/3nP3/3P4/2N5/PPP3PP/R1BQKBNR w KQkq - 1 7",
+              "actor": "player",
+              "note": "Centralize the knight actively on d5."
+            },
+            {
+              "uci": "c3d5",
+              "san": "Nxd5",
+              "fenAfter": "rnbqk2r/ppp1ppbp/6p1/3NP3/3P4/8/PPP3PP/R1BQKBNR b KQkq - 0 7",
+              "actor": "opponent",
+              "note": "White trades knights to simplify."
+            },
+            {
+              "uci": "d8d5",
+              "san": "Qxd5",
+              "fenAfter": "rnb1k2r/ppp1ppbp/6p1/3qP3/3P4/8/PPP3PP/R1BQKBNR w KQkq - 0 8",
+              "actor": "player",
+              "note": "Recapture with the queen, hitting d4 and c2 while keeping ...c5 ready."
+            }
+          ],
+          "idea": "When White pushes an immediate 5. e5 before Nf3, trade ...dxe5, jump to d5, and centralize the queen with ...Qxd5 after Nxd5."
+        },
+        {
+          "id": "pirc-defense-84b7a7c7",
+          "title": "Pirc Defense: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White chooses a Classical, flexible development."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Fianchetto the bishop and prepare ...O-O."
+            },
+            {
+              "uci": "c1e3",
+              "san": "Be3",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1BN2/PPP2PPP/R2QKB1R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White develops solidly."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N1BN2/PPP2PPP/R2QKB1R w KQ - 4 6",
+              "actor": "player",
+              "note": "Castle early before launching a central strike."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2NBBN2/PPP2PPP/R2QK2R b KQ - 5 6",
+              "actor": "opponent",
+              "note": "White develops the bishop to an active diagonal."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2NBBN2/PPP2PPP/R2QK2R w KQ - 6 7",
+              "actor": "player",
+              "note": "Prepare ...e5! Against Bd3, ...Nc6 puts immediate pressure on d4."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qd2",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2NBBN2/PPPQ1PPP/R3K2R b KQ - 7 7",
+              "actor": "opponent",
+              "note": "White defends the bishop and prepares Bh6."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2q1rk1/ppp1ppbp/2np1np1/8/3PP1b1/2NBBN2/PPPQ1PPP/R3K2R w KQ - 8 8",
+              "actor": "player",
+              "note": "Pin the f3 knight immediately! This disrupts White's center and discourages Bh6."
+            }
+          ],
+          "idea": "Against White's Classical setup (Nf3 + Be3 + Bd3), develop ...Nc6 and pin White's f3 knight actively with ...Bg4."
+        }
+      ]
+    },
+    {
+      "id": "rare-and-traps",
+      "title": "Uncommon & Traps",
+      "description": "Less frequent lines and tricky responses to be ready for.",
+      "lines": [
+        {
+          "id": "pirc-defense-1e6498cf",
+          "title": "Pirc Defense: Byrne Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White pins f6 or prepares Qd2 + e5 (Byrne Variation)."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 2 5",
+              "actor": "player",
+              "note": "Continue the fianchetto smoothly and unpin via ...h6 later if needed."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qd2",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/6B1/3PP3/2N5/PPPQ1PPP/R3KBNR b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White sets up Bh6 and O-O-O."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p1npp/6B1/3PP3/2N5/PPPQ1PPP/R3KBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Question the g5 bishop immediately before castling into an attack!"
+            },
+            {
+              "uci": "g5f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p1npp/8/3PPB2/2N5/PPPQ1PPP/R3KBNR b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White steps back, leaving the g5/g4 squares weaker."
+            },
+            {
+              "uci": "g6g5",
+              "san": "g5",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p1n1p/6p1/3PPB2/2N5/PPPQ1PPP/R3KBNR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Gain kingside space and kick the bishop away so you can hop to h5 or g4 next."
+            },
+            {
+              "uci": "f4e3",
+              "san": "Be3",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p1n1p/6p1/3PP3/2N1B3/PPPQ1PPP/R3KBNR b KQkq - 1 7",
+              "actor": "opponent",
+              "note": "White retreats the bishop."
+            },
+            {
+              "uci": "f6g4",
+              "san": "Ng4",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p3p/6p1/3PP1n1/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 2 8",
+              "actor": "player",
+              "note": "Jump into g4 right away to attack the e3 bishop and threaten ...Nxe3!"
+            }
+          ],
+          "idea": "When White plays 5. Qd2 Bg5 intending Bh6 without f3, kick the bishop with ...h6 and ...g5, then attack e3 with ...Ng4!"
+        },
+        {
+          "id": "pirc-defense-c4e46872",
+          "title": "Pirc Defense: Byrne Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White pins f6 or prepares Qd2 + e5 (Byrne Variation)."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 2 5",
+              "actor": "player",
+              "note": "Continue the fianchetto smoothly and unpin via ...h6 later if needed."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qd2",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/6B1/3PP3/2N5/PPPQ1PPP/R3KBNR b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White sets up Bh6 and O-O-O."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p1npp/6B1/3PP3/2N5/PPPQ1PPP/R3KBNR w KQkq - 0 6",
+              "actor": "player",
+              "note": "Question the g5 bishop immediately before castling into an attack!"
+            },
+            {
+              "uci": "g5e3",
+              "san": "Be3",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p1npp/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR b KQkq - 1 6",
+              "actor": "opponent",
+              "note": "White drops back to e3, allowing ...Ng4!"
+            },
+            {
+              "uci": "f6g4",
+              "san": "Ng4",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p2pp/8/3PP1n1/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 2 7",
+              "actor": "player",
+              "note": "Harass White's dark-squared bishop immediately before White plays f3."
+            },
+            {
+              "uci": "e3f4",
+              "san": "Bf4",
+              "fenAfter": "rnbqk2r/ppp1ppb1/3p2pp/8/3PPBn1/2N5/PPPQ1PPP/R3KBNR b KQkq - 3 7",
+              "actor": "opponent",
+              "note": "White avoids the trade, falling behind in central control."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqk2r/ppp2pb1/3p2pp/4p3/3PPBn1/2N5/PPPQ1PPP/R3KBNR w KQkq - 0 8",
+              "actor": "player",
+              "note": "Strike the center immediately! If White takes dxe5, ...Nxe5 leaves Black with great dark-square control."
+            }
+          ],
+          "idea": "If White retreats 6. Be3 after ...h6, jump in with ...Ng4 and strike the center immediately with ...e5 after Bf4."
+        },
+        {
+          "id": "pirc-defense-29289d3c",
+          "title": "Pirc Defense: Byrne Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White pins f6 or prepares Qd2 + e5 (Byrne Variation)."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/6B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 2 5",
+              "actor": "player",
+              "note": "Continue the fianchetto smoothly and unpin via ...h6 later if needed."
+            },
+            {
+              "uci": "e4e5",
+              "san": "e5",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/4P1B1/3P4/2N5/PPP2PPP/R2QKBNR b KQkq - 0 5",
+              "actor": "opponent",
+              "note": "White pushes forward immediately to drive the knight away."
+            },
+            {
+              "uci": "f6d7",
+              "san": "Nfd7",
+              "fenAfter": "rnbqk2r/pppnppbp/3p2p1/4P1B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 1 6",
+              "actor": "player",
+              "note": "Retreat the knight to d7 instead of taking on e5 prematurely, keeping the g7 diagonal open against e5!"
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "rnbqk2r/pppnppbp/3P2p1/6B1/3P4/2N5/PPP2PPP/R2QKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "White trades pawns instead of pushing f4."
+            },
+            {
+              "uci": "c7d6",
+              "san": "cxd6",
+              "fenAfter": "rnbqk2r/pp1nppbp/3p2p1/6B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 0 7",
+              "actor": "player",
+              "note": "Recapture toward the center! The c-file opens and d6 guards e5."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk2r/pp1nppbp/3p2p1/6B1/3P4/2N2N2/PPP2PPP/R2QKB1R b KQkq - 1 7",
+              "actor": "opponent",
+              "note": "White develops normally."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/pp1nppbp/3p2p1/6B1/3P4/2N2N2/PPP2PPP/R2QKB1R w KQ - 2 8",
+              "actor": "player",
+              "note": "Castle cleanly and prepare ...Qa5 or ...Nb6 + ...Be6."
+            }
+          ],
+          "idea": "If White releases tension with 6. exd6 in the Byrne line, recapture with the c-pawn (...cxd6) to open the c-file and reinforce e5."
+        },
+        {
+          "id": "pirc-defense-ce506914",
+          "title": "Pirc Defense: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White chooses a Classical, flexible development."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Fianchetto the bishop and prepare ...O-O."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White points the bishop aggressively at f7."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQK2R w KQ - 4 6",
+              "actor": "player",
+              "note": "Castle early to neutralize Bxf7+ tactics before challenging the center."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQ1RK1 b - - 5 6",
+              "actor": "opponent",
+              "note": "White castles kingside."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQ1RK1 w - - 6 7",
+              "actor": "player",
+              "note": "Develop actively and prepare ...Bg4 or ...e5."
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/2BPP3/2N2N2/PPP2PPP/R2Q1RK1 b - - 7 7",
+              "actor": "opponent",
+              "note": "White pins f6 and tries to control d5."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2q1rk1/ppp1ppbp/2np1np1/6B1/2BPP1b1/2N2N2/PPP2PPP/R2Q1RK1 w - - 8 8",
+              "actor": "player",
+              "note": "Counter-pin White's f3 knight right away, creating real pressure on d4!"
+            }
+          ],
+          "idea": "Against White's aggressive Classical Bc4 + O-O + Bg5, develop ...Nc6 and counter-pin f3 with ...Bg4."
+        },
+        {
+          "id": "pirc-defense-abcdff38",
+          "title": "Pirc Defense: Classical Variation",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens in the center."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Claim control of e5 and open the c8 bishop without committing the center yet."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a broad two-pawn center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "player",
+              "note": "Attack the e4 pawn right away so White's knight is lured to c3 (or White has to defend e4)."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+              "actor": "opponent",
+              "note": "White defends e4 naturally and prepares aggressive setups."
+            },
+            {
+              "uci": "g7g6",
+              "san": "g6",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Prepare to fianchetto the bishop on g7 to aim directly at White's d4 pawn."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 1 4",
+              "actor": "opponent",
+              "note": "White chooses a Classical, flexible development."
+            },
+            {
+              "uci": "f8g7",
+              "san": "Bg7",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+              "actor": "player",
+              "note": "Fianchetto the bishop and prepare ...O-O."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbqk2r/ppp1ppbp/3p1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+              "actor": "opponent",
+              "note": "White points the bishop aggressively at f7."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQK2R w KQ - 4 6",
+              "actor": "player",
+              "note": "Castle early to neutralize Bxf7+ tactics before challenging the center."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1rk1/ppp1ppbp/3p1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQ1RK1 b - - 5 6",
+              "actor": "opponent",
+              "note": "White castles kingside."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/8/2BPP3/2N2N2/PPP2PPP/R1BQ1RK1 w - - 6 7",
+              "actor": "player",
+              "note": "Develop actively and prepare ...Bg4 or ...e5."
+            },
+            {
+              "uci": "h2h3",
+              "san": "h3",
+              "fenAfter": "r1bq1rk1/ppp1ppbp/2np1np1/8/2BPP3/2N2N1P/PPP2PP1/R1BQ1RK1 b - - 0 7",
+              "actor": "opponent",
+              "note": "White prevents ...Bg4."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "r1bq1rk1/ppp2pbp/2np1np1/4p3/2BPP3/2N2N1P/PPP2PP1/R1BQ1RK1 w - - 0 8",
+              "actor": "player",
+              "note": "Since White spent a move on h3, strike the center immediately with ...e5 (or ...Nxe4 trick first)."
+            }
+          ],
+          "idea": "When White plays prophylactic 7. h3 against ...Bg4 in the Classical Bc4 line, strike in the center immediately with 7...e5.",
+          "checkpoint": {
+            "question": "After 5. Bc4 O-O 6. O-O Nc6 7. h3, why can Black immediately strike with 7...e5?",
+            "options": [
+              {
+                "label": "Because h3 spent a tempo and Black is already castled with Nc6 supporting e5",
+                "correct": true,
+                "feedback": "Spot on! White's king is safe, Black's king is safe, and ...e5 contests the center cleanly (or follows ...Nxe4 tricks)."
+              },
+              {
+                "label": "Because it traps White's bishop on c4 immediately",
+                "correct": false,
+                "feedback": "The c4 bishop isn't trapped - ...e5 challenges White's d4-e4 center for equal space and piece activity."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    "Black's plan: allow White a big pawn center (e4 + d4), fianchetto on g7 to aim at d4, castle early, and counterattack the center with ...c5 or ...e5.",
+    "White's plan: either crush Black's king with the Austrian Attack (f4 + Nf3 + e5) or 150 Attack (Be3 + Qd2 + Bh6), or keep a solid Classical edge (Nf3 + Be2/Bc4).",
+    "Handling deviations: if White plays f4 (Austrian), counterstrike with ...c5 or ...dxe5 + ...Nd5; if White plays Bd3/Be3 quietly, prepare ...e5 or ...c5 depending on whether White plays f3 or c4."
+  ]
+}

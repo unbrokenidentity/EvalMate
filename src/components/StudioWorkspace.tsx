@@ -1669,7 +1669,7 @@ export function StudioWorkspace({
                 <div className="flex items-center gap-2">
                   <WifiOff className="h-4 w-4 shrink-0 text-[var(--amber)]" />
                   <span>
-                    No internet connection — showing only downloaded and cached courses.
+                    No internet connection - showing only downloaded and cached courses.
                   </span>
                 </div>
                 <button

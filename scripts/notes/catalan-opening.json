@@ -1,0 +1,200 @@
+{
+  "courseId": "catalan-opening",
+  "ideas": [
+    "White's plan: pair Queen's Gambit central control (d4 + c4) with a kingside fianchetto (g3 + Bg2) to exert relentless long-term pressure along the h1-a8 diagonal.",
+    "Black's plan: either hold the center solidly (Closed Catalan ...d5 + ...c6 + ...Be7), take on c4 and challenge queenside play (Open Catalan ...dxc4), or counterattack early with ...c5 or ...Bb4+.",
+    "Handling deviations: against 3...c5 (Benoni-Catalan), push 4. d5 immediately and play cxd5 + Nc3 + Bg2; against 3...Bb4+ (Bogo-Catalan), block cleanly with 4. Bd2 instead of Nc3 to keep your c-pawns intact."
+  ],
+  "lineIdeas": {
+    "catalan-opening-a07cabc5": "Against 3...c5, push 4. d5! Trade cxd5, develop Nc3, and unleash Bg2 along the open h1-a8 diagonal against Black's Benoni structure.",
+    "catalan-opening-0128f193": "Closed Catalan vs ...c6 + ...Be7: complete Nf3, O-O, and Nc3, then drop Nd2 to unleash your g2 bishop and prepare e4.",
+    "catalan-opening-9f68dbf6": "When Black develops ...Be7 instead of ...g6 in the 3...c5 Benoni-Catalan, still pair Nc3 with Bg2 and Nf3 for a lasting space and diagonal edge.",
+    "catalan-opening-91dcfac5": "Open Catalan Main Line (6...dxc4): target c4 and e4 with 7. Qc2 and immediately break Black's queenside with 8. a4 when Black plays ...a6!",
+    "catalan-opening-cf85f798": "When Black posts the bishop aggressively on d6 in the Closed Catalan, play O-O, Nc3, and Nd2 to open the g2 diagonal and hit d6/e4.",
+    "catalan-opening-8702e0ec": "Bogo-Catalan (3...Bb4+ 4. Bd2 Bxd2+): recapture cleanly with 5. Nxd2, place the bishop on g2, and prepare e4 or Ne5.",
+    "catalan-opening-a8f85b88": "When Black plays 4...Qe7 against Bd2, complete Bg2 and Nf3; after ...Bxd2+, recapture 7. Qxd2 so your queen supports Nc3 and rook lifts.",
+    "catalan-opening-8a3b573e": "Punish Black's sharp 4...b5?! Benko-style gambit after 3...c5 4. d5 by taking 5. dxe6, putting Bg2 on the diagonal, trading cxd5, and developing Nc3.",
+    "catalan-opening-98d71141": "If Black retreats 4...Be7 after 3...Bb4+ 4. Bd2, complete your Catalan fianchetto smoothly with Bg2, Nf3, O-O, and Qc2.",
+    "catalan-opening-e84e5dbd": "Against 4...Qe7 5. Bg2 Nc6 6. Nf3 Bxd2+, recapture 7. Nbxd2 so your queen keeps guarding d4 and you castle calmly.",
+    "catalan-opening-b997c5dc": "When Black clings to c4 with 7...b5 in the Open Catalan, immediately strike the queenside chain with 8. a4 to exploit the unprotected a8 rook!",
+    "catalan-opening-de57d98d": "If Black takes 7...dxc4 in the Closed Catalan after Nc3, jump straight to 8. Ne5! to open the g2 bishop onto c6 and regain the pawn with tempo.",
+    "catalan-opening-f04a6792": "Against 4...Bb4+ after 4. Bg2, block with 5. Bd2, recapture Nxd2, and smoothly complete Ngf3 and O-O.",
+    "catalan-opening-a12cb582": "Tarrasch Catalan vs ...dxc4: jump 7. Ne5! right away, and after ...Nxe5 recapture dxe5 to win huge space and open the d-file.",
+    "catalan-opening-b408b85b": "Tarrasch Catalan vs ...cxd4: recapture centrally with Nxd4 and Qxd4, dominating the open board with your g2 bishop."
+  },
+  "stepNotes": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|d2d4": "Claim central space along the d-file and prepare c4.",
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -|g8f6": "Black develops flexibly and controls e4.",
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -|c2c4": "Fight for control of d5 from the flank.",
+    "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -|e7e6": "Black prepares ...d5 or ...Bb4.",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -|g2g3": "Launch the Catalan Opening! You prepare Bg2 to exert long-term pressure across the whole board.",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq -|c7c5": "Black counters immediately with a Benoni-style strike.",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq -|d7d5": "Black claims an equal share of the center (Main Catalan).",
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq -|f8b4": "Black checks on b4 before committing ...d5 (Bogo-Catalan).",
+    "rnbqkb1r/pp1p1ppp/4pn2/2p5/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq -|d4d5": "Gain central space at once and force Black into a cramped Benoni structure where your g2 bishop shines.",
+    "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/6P1/PP2PP1P/RNBQKBNR b KQkq -|e6d5": "Black captures to open the e-file.",
+    "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/6P1/PP2PP1P/RNBQKBNR b KQkq -|b7b5": "Black gambits a pawn on the queenside to distract your center.",
+    "rnbqkb1r/pp1p1ppp/5n2/2pp4/2P5/6P1/PP2PP1P/RNBQKBNR w KQkq -|c4d5": "Recapture cleanly with the c-pawn to keep a central space advantage.",
+    "rnbqkb1r/pp1p1ppp/5n2/2pP4/8/6P1/PP2PP1P/RNBQKBNR b KQkq -|d7d6": "Black stops d6 and prepares ...g6.",
+    "rnbqkb1r/pp3ppp/3p1n2/2pP4/8/6P1/PP2PP1P/RNBQKBNR w KQkq -|b1c3": "Develop toward the center and control e4.",
+    "rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR b KQkq -|g7g6": "Black fianchettoes to fight for the dark squares.",
+    "rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR b KQkq -|f8e7": "Black develops quietly toward castling.",
+    "rnbqkb1r/pp3p1p/3p1np1/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR w KQkq -|f1g2": "Place the bishop on the long diagonal to oppose Black's setup.",
+    "rnbqkb1r/pp3p1p/3p1np1/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR b KQkq -|f8g7": "Black completes the fianchetto.",
+    "rnbqk2r/pp3pbp/3p1np1/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR w KQkq -|g1f3": "Develop smoothly and prepare O-O and e4.",
+    "rnbqk2r/pp2bppp/3p1n2/2pP4/8/2N3P1/PP2PP1P/R1BQKBNR w KQkq -|f1g2": "Complete your Catalan fianchetto.",
+    "rnbqk2r/pp2bppp/3p1n2/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR b KQkq -|e8g8": "Black castles kingside.",
+    "rnbq1rk1/pp2bppp/3p1n2/2pP4/8/2N3P1/PP2PPBP/R1BQK1NR w KQ -|g1f3": "Develop naturally and prepare O-O and e4 with a comfortable space edge.",
+    "rnbqkb1r/p2p1ppp/4pn2/1ppP4/2P5/6P1/PP2PP1P/RNBQKBNR w KQkq -|d5e6": "Take on e6 right away to break up Black's pawns and expose the long h1-a8 diagonal!",
+    "rnbqkb1r/p2p1ppp/4Pn2/1pp5/2P5/6P1/PP2PP1P/RNBQKBNR b KQkq -|f7e6": "Black recaptures toward the center to build a pawn mass.",
+    "rnbqkb1r/p2p2pp/4pn2/1pp5/2P5/6P1/PP2PP1P/RNBQKBNR w KQkq -|f1g2": "Activate your g2 bishop immediately down the weakened diagonal!",
+    "rnbqkb1r/p2p2pp/4pn2/1pp5/2P5/6P1/PP2PPBP/RNBQK1NR b KQkq -|d7d5": "Black occupies the center.",
+    "rnbqkb1r/p5pp/4pn2/1ppp4/2P5/6P1/PP2PPBP/RNBQK1NR w KQkq -|c4d5": "Open lines against Black's loose queenside and isolated e6/d5 structure.",
+    "rnbqkb1r/p5pp/4pn2/1ppP4/8/6P1/PP2PPBP/RNBQK1NR b KQkq -|e6d5": "Black recaptures centrally.",
+    "rnbqkb1r/p5pp/5n2/1ppp4/8/6P1/PP2PPBP/RNBQK1NR w KQkq -|b1c3": "Attack d5 immediately with tempo; Black's queenside pawns are overextended.",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq -|f1g2": "Complete the fianchetto onto g2, aiming directly at d5 and b7.",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq -|c7c6": "Black anchors d5 solidly (Closed Catalan).",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq -|f8e7": "Black develops calmly before deciding on ...dxc4.",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq -|f8b4": "Black checks to trade off a pair of pieces or disrupt your queenside.",
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq -|c7c5": "Black immediately challenges your center (Tarrasch Catalan).",
+    "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq -|g1f3": "Develop smoothly and prepare O-O.",
+    "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq -|f8e7": "Black prepares kingside castling.",
+    "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq -|f8d6": "Black posts the bishop actively toward e5.",
+    "rnbqk2r/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq -|e1g1": "Castle kingside safely before developing the queenside.",
+    "rnbqk2r/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq -|e8g8": "Black castles too.",
+    "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - -|b1c3": "Increase pressure on d5 while preparing Nd2 and e4 (or Ne5 if Black takes ...dxc4).",
+    "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - -|b8d7": "Black holds d5 solidly and prepares ...b6 or ...dxc4.",
+    "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - -|d5c4": "Black finally captures c4, opening the long diagonal.",
+    "r1bq1rk1/pp1nbppp/2p1pn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - -|f3d2": "Unblock your g2 bishop and prepare e4!",
+    "rnbq1rk1/pp2bppp/2p1pn2/8/2pP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - -|f3e5": "Unleash the g2 bishop onto c6 and prepare to win c4 back with tempo!",
+    "rnbqk2r/pp3ppp/2pbpn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq -|e1g1": "Castle kingside cleanly.",
+    "rnbqk2r/pp3ppp/2pbpn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq -|e8g8": "Black castles kingside.",
+    "rnbq1rk1/pp3ppp/2pbpn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - -|b1c3": "Develop toward d5 and prepare Nd2 + e4.",
+    "rnbq1rk1/pp3ppp/2pbpn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - -|b8d7": "Black defends e5 and keeps ...dxc4 ready.",
+    "r1bq1rk1/pp1n1ppp/2pbpn2/3p4/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 w - -|f3d2": "Open the g2 diagonal and prepare the central e4 break!",
+    "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq -|g1f3": "Develop and guard d4 while preparing O-O.",
+    "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq -|e8g8": "Black castles before taking on c4.",
+    "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ -|e1g1": "Castle kingside.",
+    "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - -|d5c4": "Black accepts the c4 pawn (Open Catalan).",
+    "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w - -|d1c2": "Eye both c4 and e4 while keeping the g2 diagonal wide open.",
+    "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 b - -|a7a6": "Black prepares ...b5 to hold c4 or gain space.",
+    "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 b - -|b7b5": "Black clings to c4 aggressively.",
+    "rnbq1rk1/1pp1bppp/p3pn2/8/2pP4/5NP1/PPQ1PPBP/RNB2RK1 w - -|a2a4": "Stop ...b5 right away! Now Black struggles to defend c4 without weakening the diagonal.",
+    "rnbq1rk1/p1p1bppp/4pn2/1p6/2pP4/5NP1/PPQ1PPBP/RNB2RK1 w - -|a2a4": "Immediately undermine b5 and exploit the pinned a8 rook along the h1-a8 diagonal!",
+    "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/6P1/PP2PPBP/RNBQK1NR w KQkq -|c1d2": "Block the check cleanly without letting Black double your c-pawns.",
+    "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/6P1/PP1BPPBP/RN1QK1NR b KQkq -|b4d2": "Black trades off the dark-squared bishops.",
+    "rnbqk2r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP1bPPBP/RN1QK1NR w KQkq -|b1d2": "Recapture with the knight so your queen stays free and c3 remains solid!",
+    "rnbqk2r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP1NPPBP/R2QK1NR b KQkq -|e8g8": "Black castles kingside.",
+    "rnbq1rk1/ppp2ppp/4pn2/3p4/2PP4/6P1/PP1NPPBP/R2QK1NR w KQ -|g1f3": "Develop cleanly and keep central tension.",
+    "rnbq1rk1/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP1NPPBP/R2QK2R b KQ -|b7b6": "Black prepares ...Bb7 to oppose your g2 bishop.",
+    "rnbq1rk1/p1p2ppp/1p2pn2/3p4/2PP4/5NP1/PP1NPPBP/R2QK2R w KQ -|e1g1": "Castle kingside and prepare cxd5 + e4 or Rc1.",
+    "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq -|g1f3": "Develop and keep cxd5 or O-O flexible.",
+    "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq -|b8c6": "Black increases pressure on d4.",
+    "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq -|e1g1": "Castle early while inviting Black to release central tension.",
+    "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq -|c5d4": "Black clarifies the center.",
+    "r1bqkb1r/pp3ppp/2n1pn2/2pp4/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq -|d5c4": "Black grabs the c4 pawn.",
+    "r1bqkb1r/pp3ppp/2n1pn2/3p4/2Pp4/5NP1/PP2PPBP/RNBQ1RK1 w kq -|f3d4": "Recapture centrally with the knight, opening the long diagonal for Bg2!",
+    "r1bqkb1r/pp3ppp/2n1pn2/3p4/2PN4/6P1/PP2PPBP/RNBQ1RK1 b kq -|f8c5": "Black develops actively to attack d4.",
+    "r1bqkb1r/pp3ppp/2n1pn2/3p4/2PN4/6P1/PP2PPBP/RNBQ1RK1 b kq -|c6d4": "Black trades knights to simplify.",
+    "r1bqk2r/pp3ppp/2n1pn2/2bp4/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq -|d4b3": "Sidestep with tempo against the c5 bishop while keeping Bg2 unobstructed!",
+    "r1bqkb1r/pp3ppp/4pn2/3p4/2Pn4/6P1/PP2PPBP/RNBQ1RK1 w kq -|d1d4": "Centralize the queen cleanly, dominating the d-file and hitting a7!",
+    "r1bqkb1r/pp3ppp/2n1pn2/2p5/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w kq -|f3e5": "Jump straight to e5! Your g2 bishop pins c6 and creates immediate pressure.",
+    "r1bqkb1r/pp3ppp/2n1pn2/2p1N3/2pP4/6P1/PP2PPBP/RNBQ1RK1 b kq -|c6e5": "Black trades off your active knight.",
+    "r1bqkb1r/pp3ppp/4pn2/2p1n3/2pP4/6P1/PP2PPBP/RNBQ1RK1 w kq -|d4e5": "Recapture with tempo against f6 and seize open d-file endgame chances!",
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP2PP1P/RNBQKBNR w KQkq -|c1d2": "Block cleanly with the bishop to keep your queenside pawns intact.",
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq -|b4d2": "Black exchanges dark-squared bishops.",
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq -|d8e7": "Black defends b4 with the queen (Nimzowitsch-style).",
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR b KQkq -|b4e7": "Black drops back to e7 (Retreat Variation).",
+    "rnbqk2r/pppp1ppp/4pn2/8/2PP4/6P1/PP1bPP1P/RN1QKBNR w KQkq -|b1d2": "Recapture with the knight so it can leap to e4 or c4 and support e4 later.",
+    "rnbqk2r/pppp1ppp/4pn2/8/2PP4/6P1/PP1NPP1P/R2QKBNR b KQkq -|e8g8": "Black castles kingside.",
+    "rnbq1rk1/pppp1ppp/4pn2/8/2PP4/6P1/PP1NPP1P/R2QKBNR w KQ -|f1g2": "Place the bishop on g2 to dominate the long diagonal.",
+    "rnbq1rk1/pppp1ppp/4pn2/8/2PP4/6P1/PP1NPPBP/R2QK1NR b KQ -|c7c6": "Black prepares ...d5.",
+    "rnbq1rk1/pp1p1ppp/2p1pn2/8/2PP4/6P1/PP1NPPBP/R2QK1NR w KQ -|g1f3": "Develop smoothly and prepare O-O.",
+    "rnbq1rk1/pp1p1ppp/2p1pn2/8/2PP4/5NP1/PP1NPPBP/R2QK2R b KQ -|d7d5": "Black claims central space.",
+    "rnbq1rk1/pp3ppp/2p1pn2/3p4/2PP4/5NP1/PP1NPPBP/R2QK2R w KQ -|e1g1": "Castle kingside with easy play for e4 or Qc2.",
+    "rnb1k2r/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPP1P/RN1QKBNR w KQkq -|f1g2": "Ignore the b4 tension and complete your Catalan fianchetto!",
+    "rnb1k2r/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR b KQkq -|e8g8": "Black castles kingside.",
+    "rnb1k2r/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR b KQkq -|b8c6": "Black develops and pressures d4.",
+    "rnb2rk1/ppppqppp/4pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR w KQ -|g1f3": "Develop naturally and prepare O-O.",
+    "rnb2rk1/ppppqppp/4pn2/8/1bPP4/5NP1/PP1BPPBP/RN1QK2R b KQ -|b4d2": "Black trades off the dark-squared bishops.",
+    "rnb2rk1/ppppqppp/4pn2/8/2PP4/5NP1/PP1bPPBP/RN1QK2R w KQ -|d1d2": "Recapture with the queen so Nc3 stays free and rooks connect quickly!",
+    "rnb2rk1/ppppqppp/4pn2/8/2PP4/5NP1/PP1QPPBP/RN2K2R b KQ -|d7d6": "Black aims for ...e5.",
+    "rnb2rk1/ppp1qppp/3ppn2/8/2PP4/5NP1/PP1QPPBP/RN2K2R w KQ -|b1c3": "Control e4 and d5 firmly before castling.",
+    "r1b1k2r/ppppqppp/2n1pn2/8/1bPP4/6P1/PP1BPPBP/RN1QK1NR w KQkq -|g1f3": "Develop and guard e5/d4.",
+    "r1b1k2r/ppppqppp/2n1pn2/8/1bPP4/5NP1/PP1BPPBP/RN1QK2R b KQkq -|b4d2": "Black exchanges bishops.",
+    "r1b1k2r/ppppqppp/2n1pn2/8/2PP4/5NP1/PP1bPPBP/RN1QK2R w KQkq -|b1d2": "Recapture with the knight to keep d4 well-defended and c4/e4 flexible.",
+    "r1b1k2r/ppppqppp/2n1pn2/8/2PP4/5NP1/PP1NPPBP/R2QK2R b KQkq -|d7d6": "Black prepares ...e5.",
+    "r1b1k2r/ppp1qppp/2nppn2/8/2PP4/5NP1/PP1NPPBP/R2QK2R w KQkq -|e1g1": "Castle kingside cleanly and prepare e4 or Qc2.",
+    "rnbqk2r/ppppbppp/4pn2/8/2PP4/6P1/PP1BPP1P/RN1QKBNR w KQkq -|f1g2": "Complete the fianchetto along the long diagonal.",
+    "rnbqk2r/ppppbppp/4pn2/8/2PP4/6P1/PP1BPPBP/RN1QK1NR b KQkq -|d7d5": "Black claims d5.",
+    "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/6P1/PP1BPPBP/RN1QK1NR w KQkq -|g1f3": "Develop smoothly and prepare O-O.",
+    "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1QK2R b KQkq -|e8g8": "Black castles kingside.",
+    "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1QK2R w KQ -|e1g1": "Castle kingside.",
+    "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1Q1RK1 b - -|c7c6": "Black reinforces d5.",
+    "rnbq1rk1/pp2bppp/2p1pn2/3p4/2PP4/5NP1/PP1BPPBP/RN1Q1RK1 w - -|d1c2": "Centralize the queen to support e4 and connect rooks cleanly."
+  },
+  "mistakeNotes": {
+    "rnbqkb1r/pp1p1ppp/4pn2/2p5/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq -|d4d5": {
+      "d4c5": "4. dxc5? gives up central control for nothing and lets Black develop effortlessly with 4...Bxc5; push past with 4. d5!"
+    },
+    "rnbq1rk1/ppp1bppp/4pn2/8/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w - -|d1c2": {
+      "d1a4": "7. Qa4+?! lets Black block comfortably with ...Bd7 or ...Nc6 and chase your queen later; play 7. Qc2 (or 7. Ne5)!"
+    },
+    "rnbq1rk1/p1p1bppp/4pn2/1p6/2pP4/5NP1/PPQ1PPBP/RNB2RK1 w - -|a2a4": {
+      "b2b3": "8. b3? is too slow and lets Black keep the queenside locked if ...Bb7 follows; undermine b5 immediately with 8. a4!"
+    },
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/6P1/PP2PP1P/RNBQKBNR w KQkq -|c1d2": {
+      "b1c3": "4. Nc3 allows Black to double your c-pawns with ...Bxc3+ and steer away from pure Catalan structure; block with 4. Bd2!"
+    },
+    "r1bqkb1r/pp3ppp/2n1pn2/2p5/2pP4/5NP1/PP2PPBP/RNBQ1RK1 w kq -|f3e5": {
+      "b1c3": "7. Nc3 gives Black time to consolidate with ...cxd4 or ...Qb6; leap into 7. Ne5! at once to exploit the pin on c6!"
+    }
+  },
+  "lineCheckpoints": {
+    "catalan-opening-a07cabc5": {
+      "question": "When Black counters the Catalan with 3...c5, why does White push 4. d5 instead of defending d4?",
+      "options": [
+        {
+          "label": "To seize central space and steer into a Benoni structure where the g2 bishop dominates",
+          "correct": true,
+          "feedback": "Spot on! With g3 and Bg2 already prepared, White gets an ideal version of the Fianchetto Benoni."
+        },
+        {
+          "label": "Because 4. Nf3 allows Black to win the c4 pawn permanently",
+          "correct": false,
+          "feedback": "4. Nf3 is also playable, but 4. d5 grabs immediate central space and creates long-term pressure along the diagonal."
+        }
+      ]
+    },
+    "catalan-opening-91dcfac5": {
+      "question": "In the Open Catalan (6...dxc4 7. Qc2 a6), why does White immediately play 8. a4?",
+      "options": [
+        {
+          "label": "To prevent ...b5 and exploit the weakened a8-h1 diagonal if Black ever pushes ...b5",
+          "correct": true,
+          "feedback": "Exactly! Stopping ...b5 leaves Black unable to hold c4 comfortably while Bg2 targets the queenside."
+        },
+        {
+          "label": "To prepare Ra3-g3 rook lift on the kingside",
+          "correct": false,
+          "feedback": "8. a4 is purely a queenside clamp to stop ...b5 and recover the c4 pawn smoothly."
+        }
+      ]
+    },
+    "catalan-opening-8702e0ec": {
+      "question": "Against 3...Bb4+ in the Catalan, why does White block with 4. Bd2 instead of 4. Nc3?",
+      "options": [
+        {
+          "label": "To avoid doubled c-pawns and keep the queenside structure completely clean",
+          "correct": true,
+          "feedback": "Correct! Blocking with Bd2 forces Black to either trade dark-squared bishops or lose a tempo retreating."
+        },
+        {
+          "label": "Because 4. Nc3 hangs the d4 pawn immediately",
+          "correct": false,
+          "feedback": "d4 is safe after Nc3, but Bd2 avoids structural damage on the c-file."
+        }
+      ]
+    }
+  }
+}
