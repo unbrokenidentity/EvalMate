@@ -2890,10 +2890,10 @@
               "san": "Bxe6",
               "fenAfter": "r2qkbnr/ppp2pp1/3pB2p/8/3QP3/2N5/PPP2PPP/R1B1K2R b KQkq - 0 8",
               "actor": "player",
-              "note": "Capture on e6 to leave Black with a weak isolated e6 pawn, weaken the dark squares, and open the f-file after ...fxe6."
+              "note": "Capture on e6 to leave Black with a weak backward e6 pawn on the open e-file and weaken the dark squares; note that ...fxe6 opens the f-file for Black's rook."
             }
           ],
-          "idea": "When Black tries to challenge your c4 bishop with ...Be6 after Qxd4, capture on e6 to fracture Black's pawns."
+          "idea": "When Black tries to challenge your c4 bishop with ...Be6 after Qxd4, capture on e6 to leave Black with a weak backward e6 pawn and target the dark squares."
         },
         {
           "id": "italian-game-5d5c1148",

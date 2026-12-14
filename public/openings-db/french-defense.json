@@ -2636,7 +2636,7 @@
               "note": "Win the e5 pawn cleanly! If 7. Nxe5, 7...Bxb5 keeps your extra pawn because the b5 bishop was left undefended."
             }
           ],
-          "idea": "After 5. Bb5 Bd7 6. Nf3, win a central pawn cleanly with 6...Nxe5 because the b5 bishop is unprotected or d4 hangs."
+          "idea": "After 5. Bb5 Bd7 6. Nf3, win a central pawn cleanly with 6...Nxe5 because the b5 bishop is unprotected."
         },
         {
           "id": "french-defense-564b59fc",
