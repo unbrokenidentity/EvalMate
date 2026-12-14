@@ -10,6 +10,7 @@ interface OpeningPreviewCardProps {
   pieceSetId: PieceSetId;
   completedCount: number;
   dueCount: number;
+  showSideBadge?: boolean;
   onClick: () => void;
 }
 
@@ -21,6 +22,7 @@ export const OpeningPreviewCard = memo(function OpeningPreviewCard({
   pieceSetId,
   completedCount,
   dueCount,
+  showSideBadge = false,
   onClick,
 }: OpeningPreviewCardProps) {
   const { t } = useI18n();
@@ -78,7 +80,14 @@ export const OpeningPreviewCard = memo(function OpeningPreviewCard({
       </div>
 
       <div className="lm-opening-card-foot">
-        <span className="lm-rating">{course.eco}</span>
+        <div className="flex items-center gap-1.5">
+          <span className="lm-rating">{course.eco}</span>
+          {showSideBadge && (
+            <span className="lm-learn-focus-pill">
+              {course.side === 'w' ? t('White') : t('Black')}
+            </span>
+          )}
+        </div>
         <span className="lm-opening-card-prog">
           {dueCount > 0
             ? t('{count} due', { count: dueCount })

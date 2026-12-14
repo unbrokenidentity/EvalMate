@@ -754,6 +754,7 @@ export const esMessages: Record<string, string> = {
   'Review now ({count})': 'Repasar ahora ({count})',
   'Openings for White': 'Aperturas con blancas',
   'Openings for Black': 'Aperturas con negras',
+  'Defense vs Gambits': 'Defensa contra gambitos',
   'Show carousel': 'Mostrar carrusel',
   'All ({count})': 'Todas ({count})',
   'Loading openings…': 'Cargando aperturas…',

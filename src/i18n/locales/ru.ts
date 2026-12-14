@@ -753,6 +753,7 @@ export const ruMessages: Record<string, string> = {
   'Review now ({count})': 'Повторить сейчас ({count})',
   'Openings for White': 'Дебюты за белых',
   'Openings for Black': 'Дебюты за чёрных',
+  'Defense vs Gambits': 'Защита от гамбитов',
   'Show carousel': 'Карусель',
   'All ({count})': 'Все ({count})',
   'Loading openings…': 'Загрузка дебютов…',

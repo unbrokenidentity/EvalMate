@@ -476,7 +476,7 @@ export function OpeningsWorkspace({
   const [coursesIndex, setCoursesIndex] = useState<OpeningCourseMeta[]>([]);
   const [isLoadingIndex, setIsLoadingIndex] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedSide, setExpandedSide] = useState<'w' | 'b' | null>(null);
+  const [expandedSide, setExpandedSide] = useState<'w' | 'b' | 'gambit' | null>(null);
 
   const [activeCourse, setActiveCourse] = useState<OpeningCourse | null>(null);
   const [isLoadingCourse, setIsLoadingCourse] = useState(false);
@@ -883,12 +883,17 @@ export function OpeningsWorkspace({
   }, [coursesIndex, searchQuery]);
 
   const whiteCourses = useMemo(
-    () => filteredCourses.filter((c) => c.side === 'w'),
+    () => filteredCourses.filter((c) => c.side === 'w' && c.category !== 'gambit'),
     [filteredCourses]
   );
 
   const blackCourses = useMemo(
-    () => filteredCourses.filter((c) => c.side === 'b'),
+    () => filteredCourses.filter((c) => c.side === 'b' && c.category !== 'gambit'),
+    [filteredCourses]
+  );
+
+  const gambitCourses = useMemo(
+    () => filteredCourses.filter((c) => c.category === 'gambit'),
     [filteredCourses]
   );
 
@@ -1299,7 +1304,7 @@ export function OpeningsWorkspace({
 
   const renderSection = (
     title: string,
-    side: 'w' | 'b',
+    side: 'w' | 'b' | 'gambit',
     items: OpeningCourseMeta[]
   ) => {
     const isGrid = expandedSide === side;
@@ -1335,6 +1340,7 @@ export function OpeningsWorkspace({
                   pieceSetId={settings.pieceSetId}
                   completedCount={stats.completedCount}
                   dueCount={stats.dueCount}
+                  showSideBadge={side === 'gambit'}
                   onClick={() => onOpeningsRouteChange?.(course.id)}
                 />
               );
@@ -1403,6 +1409,8 @@ export function OpeningsWorkspace({
 
       {renderSection(t('Openings for White'), 'w', whiteCourses)}
       {renderSection(t('Openings for Black'), 'b', blackCourses)}
+      {gambitCourses.length > 0 &&
+        renderSection(t('Defense vs Gambits'), 'gambit', gambitCourses)}
     </div>
 
     <Modal
