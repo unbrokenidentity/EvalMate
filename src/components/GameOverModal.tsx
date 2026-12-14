@@ -1,4 +1,5 @@
 ﻿import { BarChart3, Flag, Handshake, LayoutGrid, RotateCcw, Trophy, X } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import type { BotPreset } from '../types/chess';
 import { Modal } from './Modal';
 
@@ -23,21 +24,32 @@ export function GameOverModal({
   onPickAnotherBot,
   onClose,
 }: GameOverModalProps) {
+  const { t } = useI18n();
   const Icon = outcome === 'win' ? Trophy : outcome === 'loss' ? Flag : Handshake;
-  const title = outcome === 'win' ? 'You won!' : outcome === 'loss' ? 'You lost' : 'Draw';
+  const title = outcome === 'win' ? t('You won!') : outcome === 'loss' ? t('You lost') : t('Draw');
+  const translatedReason = t(reason);
   const subtitle =
     outcome === 'win'
-      ? `${reason} vs ${bot.name} · ${bot.eloLabel} · ${bot.styleLabel}`
-      : `${reason} · vs ${bot.name} (${bot.eloLabel})`;
+      ? t('{reason} vs {name} · {elo} · {style}', {
+          reason: translatedReason,
+          name: bot.name,
+          elo: bot.eloLabel,
+          style: t(bot.styleLabel),
+        })
+      : t('{reason} · vs {name} ({elo})', {
+          reason: translatedReason,
+          name: bot.name,
+          elo: bot.eloLabel,
+        });
 
   return (
-    <Modal open={open} onClose={onClose} label="Game over" variant="compact">
+    <Modal open={open} onClose={onClose} label={t('Game over')} variant="compact">
       <button
         type="button"
         onClick={onClose}
         className="lm-dialog-close"
-        aria-label="Close"
-        title="Close"
+        aria-label={t('Close')}
+        title={t('Close')}
       >
         <X className="h-4 w-4" />
       </button>
@@ -52,17 +64,17 @@ export function GameOverModal({
         <div className="lm-win-actions">
           <button type="button" onClick={onReviewGame} className="lm-btn lm-btn-primary">
             <BarChart3 className="h-4 w-4" />
-            <span>Review game</span>
+            <span>{t('Review game')}</span>
           </button>
 
           <div className="lm-win-row">
             <button type="button" onClick={onPlayAgain} className="lm-btn lm-btn-secondary">
               <RotateCcw className="h-4 w-4" />
-              <span>Play again</span>
+              <span>{t('Play again')}</span>
             </button>
             <button type="button" onClick={onPickAnotherBot} className="lm-btn lm-btn-secondary">
               <LayoutGrid className="h-4 w-4" />
-              <span>All bots</span>
+              <span>{t('All bots')}</span>
             </button>
           </div>
         </div>

@@ -7,7 +7,9 @@ import {
   Download,
   MoreVertical,
 } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import type { MoveClassification, PositionSnapshot, VariationState } from '../types/chess';
+import { formatSan } from '../utils/notation';
 import { MoveBadge } from './MoveBadge';
 
 interface MoveHistoryProps {
@@ -15,6 +17,7 @@ interface MoveHistoryProps {
   mainViewIndex: number;
   variation: VariationState | null;
   showBadges: boolean;
+  figurineNotation?: boolean;
   canStepBack: boolean;
   canStepForward: boolean;
   onSelectPly: (index: number) => void;
@@ -37,6 +40,7 @@ export function MoveHistory({
   mainViewIndex,
   variation,
   showBadges,
+  figurineNotation = false,
   canStepBack,
   canStepForward,
   onSelectPly,
@@ -46,6 +50,7 @@ export function MoveHistory({
   onResumeMainline,
   onExportPgn,
 }: MoveHistoryProps) {
+  const { t } = useI18n();
   const activeMoveRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -146,7 +151,7 @@ export function MoveHistory({
               aria-current={active ? 'step' : undefined}
               className={`lm-var-move ${active ? 'active' : ''}`}
             >
-              <span>{snap.san}</span>
+              <span>{snap.san ? formatSan(snap.san, figurineNotation) : ''}</span>
               {showBadges && snap.classification && <MoveBadge classification={snap.classification} />}
             </button>
           </span>
@@ -156,18 +161,18 @@ export function MoveHistory({
   ) : null;
 
   return (
-    <section className="lm-panel lm-move-panel" aria-label="Move history">
+    <section className="lm-panel lm-move-panel" aria-label={t('Move history')}>
       <div className="lm-panel-header">
-        <span>Moves</span>
+        <span>{t('Moves')}</span>
 
         <div className="lm-panel-header-actions">
           {variation ? (
             <button type="button" onClick={onResumeMainline} className="lm-link-btn">
-              Resume mainline
+              {t('Resume mainline')}
             </button>
           ) : isViewingHistory ? (
             <button type="button" onClick={() => onSelectPly(totalMoves)} className="lm-link-btn">
-              Back to live
+              {t('Back to live')}
             </button>
           ) : null}
 
@@ -176,7 +181,7 @@ export function MoveHistory({
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               className="lm-icon-btn"
-              aria-label="Moves menu"
+              aria-label={t('Moves menu')}
               aria-haspopup="menu"
               aria-expanded={menuOpen}
             >
@@ -196,7 +201,7 @@ export function MoveHistory({
                   className="lm-menu-item"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Export PGN</span>
+                  <span>{t('Export PGN')}</span>
                 </button>
               </div>
             )}
@@ -206,7 +211,7 @@ export function MoveHistory({
 
       <div ref={listRef} className="lm-move-list">
         {pairs.length === 0 ? (
-          <div className="lm-empty">No moves yet</div>
+          <div className="lm-empty">{t('No moves yet')}</div>
         ) : (
           <>
             {pairs.map((pair) => {
@@ -229,7 +234,9 @@ export function MoveHistory({
                       aria-current={whiteActive ? 'step' : undefined}
                       className={`lm-move ${whiteActive ? 'active' : ''}`}
                     >
-                      <span className="lm-move-san">{pair.white.san}</span>
+                      <span className="lm-move-san">
+                        {formatSan(pair.white.san, figurineNotation)}
+                      </span>
                       {showBadges && pair.white.classification && (
                         <MoveBadge classification={pair.white.classification} />
                       )}
@@ -244,7 +251,9 @@ export function MoveHistory({
                         aria-current={blackActive ? 'step' : undefined}
                         className={`lm-move ${blackActive ? 'active' : ''}`}
                       >
-                        <span className="lm-move-san">{pair.black.san}</span>
+                        <span className="lm-move-san">
+                          {formatSan(pair.black.san, figurineNotation)}
+                        </span>
                         {showBadges && pair.black.classification && (
                           <MoveBadge classification={pair.black.classification} />
                         )}
@@ -270,7 +279,7 @@ export function MoveHistory({
             type="button"
             onClick={() => onSelectPly(0)}
             disabled={!variation && mainViewIndex === 0}
-            title="Start position"
+            title={t('Start position')}
             className="lm-icon-btn"
           >
             <ChevronsLeft className="h-4 w-4" />
@@ -280,7 +289,7 @@ export function MoveHistory({
             type="button"
             onClick={onStepBack}
             disabled={!canStepBack}
-            title="Previous move (← or A)"
+            title={t('Previous move (← or A)')}
             className="lm-icon-btn"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -290,7 +299,7 @@ export function MoveHistory({
             type="button"
             onClick={onStepForward}
             disabled={!canStepForward}
-            title="Next move (→ or D)"
+            title={t('Next move (→ or D)')}
             className="lm-icon-btn"
           >
             <ChevronRight className="h-4 w-4" />
@@ -300,7 +309,7 @@ export function MoveHistory({
             type="button"
             onClick={() => onSelectPly(totalMoves)}
             disabled={!variation && mainViewIndex >= totalMoves}
-            title="Latest move"
+            title={t('Latest move')}
             className="lm-icon-btn"
           >
             <ChevronsRight className="h-4 w-4" />

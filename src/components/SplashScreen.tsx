@@ -1,9 +1,12 @@
-﻿interface SplashScreenProps {
+﻿import { useI18n } from '../i18n/locales';
+
+interface SplashScreenProps {
   progress: number;
   closing: boolean;
 }
 
 export function SplashScreen({ progress, closing }: SplashScreenProps) {
+  const { t } = useI18n();
   const rounded = Math.min(100, Math.max(0, Math.round(progress)));
 
   return (
@@ -25,7 +28,7 @@ export function SplashScreen({ progress, closing }: SplashScreenProps) {
         </div>
 
         <div className="lm-splash-meta">
-          <span>Loading...</span>
+          <span>{t('Loading...')}</span>
           <span className="lm-splash-pct">{rounded}%</span>
         </div>
       </div>

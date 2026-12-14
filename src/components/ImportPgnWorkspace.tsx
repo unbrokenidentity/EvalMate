@@ -28,6 +28,7 @@ import { GameReviewModal } from './GameReviewModal';
 import { MobileMoveStrip } from './MobileMoveStrip';
 import { MoveHistory } from './MoveHistory';
 import { PlayerBanner } from './PlayerBanner';
+import { useI18n } from '../i18n/locales';
 
 type Engine = ReturnType<typeof useStockfish>;
 
@@ -44,6 +45,7 @@ export function ImportPgnWorkspace({
   isEngineReady,
   onGameLoadedChange,
 }: ImportPgnWorkspaceProps) {
+  const { t } = useI18n();
   const {
     evalInfo,
     evaluatePosition,
@@ -169,18 +171,18 @@ export function ImportPgnWorkspace({
   const handlePasteFromClipboard = async () => {
     setImportError(null);
     if (!navigator.clipboard?.readText) {
-      setImportError('Clipboard reading is not supported in this browser. Paste PGN manually.');
+      setImportError(t('Clipboard reading is not supported in this browser. Paste PGN manually.'));
       return;
     }
     try {
       const text = await navigator.clipboard.readText();
       if (!text.trim()) {
-        setImportError('Clipboard is empty.');
+        setImportError(t('Clipboard is empty.'));
         return;
       }
       setPgnText(text);
     } catch {
-      setImportError('Could not access clipboard. Allow clipboard permissions or paste manually.');
+      setImportError(t('Could not access clipboard. Allow clipboard permissions or paste manually.'));
     }
   };
 
@@ -188,7 +190,7 @@ export function ImportPgnWorkspace({
     if (!isEngineReady) return;
     const result = parsePgn(pgnText);
     if (!result.ok) {
-      setImportError(result.error ?? 'Unable to import PGN.');
+      setImportError(result.error ?? t('Unable to import PGN.'));
       return;
     }
 
@@ -404,16 +406,15 @@ export function ImportPgnWorkspace({
       <div className="lm-import">
         <section className="lm-panel">
           <div className="lm-panel-header">
-            <span>Import PGN</span>
-            <span className="lm-muted normal-case tracking-normal">Stockfish 19 review</span>
+            <span>{t('Import PGN')}</span>
+            <span className="lm-muted normal-case tracking-normal">{t('Stockfish 19 review')}</span>
           </div>
 
           <div className="lm-panel-body lm-import-body">
             <div>
-              <h1 className="lm-lobby-title">Analyze a game</h1>
+              <h1 className="lm-lobby-title">{t('Analyze a game')}</h1>
               <p className="lm-lobby-sub">
-                Paste a PGN below to run a full move-by-move engine review and step through every
-                position.
+                {t('Paste a PGN below to run a full move-by-move engine review and step through every position.')}
               </p>
             </div>
 
@@ -424,9 +425,9 @@ export function ImportPgnWorkspace({
                 setPgnText(e.target.value);
                 if (importError) setImportError(null);
               }}
-              placeholder="Paste PGN text here (e.g. 1. e4 e5 2. Nf3 Nc6 ...)"
+              placeholder={t('Paste PGN text here (e.g. 1. e4 e5 2. Nf3 Nc6 ...)')}
               spellCheck={false}
-              aria-label="PGN text"
+              aria-label={t('PGN text')}
             />
 
             {importError && (
@@ -442,7 +443,7 @@ export function ImportPgnWorkspace({
                 onClick={() => void handlePasteFromClipboard()}
               >
                 <ClipboardPaste className="h-4 w-4" />
-                <span>Paste from clipboard</span>
+                <span>{t('Paste from clipboard')}</span>
               </button>
 
               <button
@@ -452,7 +453,7 @@ export function ImportPgnWorkspace({
                 disabled={!pgnText.trim() || !isEngineReady}
               >
                 <Play className="h-4 w-4 fill-current" />
-                <span>{isEngineReady ? 'Analyze' : 'Loading engine…'}</span>
+                <span>{isEngineReady ? t('Analyze') : t('Loading engine…')}</span>
               </button>
             </div>
           </div>
@@ -488,7 +489,8 @@ export function ImportPgnWorkspace({
             mainViewIndex={viewIndex}
             variation={variation}
             showBadges
-            statusLabel={isReviewAnalyzing ? `Analyzing (${reviewProgress}%)…` : 'Review ready'}
+            figurineNotation={settings.figurineNotation}
+            statusLabel={isReviewAnalyzing ? t('Analyzing ({progress}%)…', { progress: reviewProgress }) : t('Review ready')}
             onSelectPly={selectPly}
             onSelectVariationPly={selectVariationPly}
             onResumeMainline={handleResumeMainline}
@@ -555,19 +557,19 @@ export function ImportPgnWorkspace({
                 type="button"
                 className="lm-btn lm-btn-primary lm-btn-sm"
                 onClick={handleOpenReview}
-                title="Open game review"
-                aria-label="Open game review"
+                title={t('Open game review')}
+                aria-label={t('Open game review')}
               >
                 <BarChart3 className="h-4 w-4" />
-                <span>Review</span>
+                <span>{t('Review')}</span>
               </button>
 
               <button
                 type="button"
                 className="lm-btn lm-btn-sm"
                 onClick={() => setBoardOrientation((o) => (o === 'white' ? 'black' : 'white'))}
-                title="Flip board"
-                aria-label="Flip board"
+                title={t('Flip board')}
+                aria-label={t('Flip board')}
               >
                 <ArrowUpDown className="h-4 w-4" />
               </button>
@@ -577,8 +579,8 @@ export function ImportPgnWorkspace({
                 className="lm-btn lm-btn-sm"
                 onClick={stepBackward}
                 disabled={variation ? false : viewIndex <= 0}
-                title="Previous move"
-                aria-label="Previous move"
+                title={t('Previous move')}
+                aria-label={t('Previous move')}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -592,8 +594,8 @@ export function ImportPgnWorkspace({
                     ? variation.viewIndex >= variation.snapshots.length - 1
                     : viewIndex >= snapshots.length - 1
                 }
-                title="Next move"
-                aria-label="Next move"
+                title={t('Next move')}
+                aria-label={t('Next move')}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -602,15 +604,15 @@ export function ImportPgnWorkspace({
                 type="button"
                 className="lm-btn lm-btn-sm"
                 onClick={handleResetToInput}
-                title="Import another PGN"
-                aria-label="Import another PGN"
+                title={t('Import another PGN')}
+                aria-label={t('Import another PGN')}
               >
                 <Upload className="h-4 w-4" />
               </button>
             </div>
 
             {displayedEvaluation && (
-              <EvaluationNote evaluation={displayedEvaluation} className="lm-eval-note--toolbar" />
+              <EvaluationNote evaluation={displayedEvaluation} className="lm-eval-note--toolbar" figurineNotation={settings.figurineNotation} />
             )}
           </div>
         </div>
@@ -619,7 +621,7 @@ export function ImportPgnWorkspace({
           {isReviewAnalyzing && !isReviewOpen && (
             <section className="lm-panel lm-import-progress-card">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span>Analyzing game…</span>
+                <span>{t('Analyzing game…')}</span>
                 <span className="lm-mono">{reviewProgress}%</span>
               </div>
               <div className="lm-progress">
@@ -633,7 +635,7 @@ export function ImportPgnWorkspace({
               key={`${displayedPly}-${displayedEvaluation.classification}`}
               className="lm-panel lm-eval-card lm-fade-up"
             >
-              <EvaluationNote evaluation={displayedEvaluation} />
+              <EvaluationNote evaluation={displayedEvaluation} figurineNotation={settings.figurineNotation} />
             </section>
           )}
 
@@ -642,6 +644,7 @@ export function ImportPgnWorkspace({
             mainViewIndex={viewIndex}
             variation={variation}
             showBadges
+            figurineNotation={settings.figurineNotation}
             canStepBack={variation ? true : viewIndex > 0}
             canStepForward={
               variation
@@ -669,7 +672,7 @@ export function ImportPgnWorkspace({
         whiteElo={parsed.whiteElo}
         blackName={parsed.blackName}
         blackElo={parsed.blackElo}
-        secondaryActionLabel="Import another"
+        secondaryActionLabel={t('Import another PGN')}
         onClose={() => setIsReviewOpen(false)}
         onPlayAgain={handleResetToInput}
       />

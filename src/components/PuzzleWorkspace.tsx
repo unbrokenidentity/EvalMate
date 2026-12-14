@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import type { GameSettings } from '../hooks/useGameSettings';
 import { usePuzzleProgress } from '../hooks/usePuzzleProgress';
+import { useI18n } from '../i18n/locales';
 import {
   BOARD_THEMES,
   type ChessPuzzle,
@@ -68,6 +69,7 @@ export function PuzzleWorkspace({
   evalInfo,
   evaluatePosition,
 }: PuzzleWorkspaceProps) {
+  const { t } = useI18n();
   const { progress, setDifficulty, setTheme, recordOutcome } = usePuzzleProgress();
 
   const [puzzle, setPuzzle] = useState<ChessPuzzle | null>(null);
@@ -554,7 +556,7 @@ export function PuzzleWorkspace({
     (!analysisActive && status === 'playing' && lastFeedback === 'wrong') ||
     (!analysisActive && (status !== 'playing' || !isAtLatest));
 
-  const sideToMoveLabel = playerColor === 'w' ? 'White' : 'Black';
+  const isWhiteToMove = playerColor === 'w';
 
   return (
     <>
@@ -568,24 +570,26 @@ export function PuzzleWorkspace({
               <div className="lm-player-info">
                 <div className="lm-player-name-row">
                   <span className="lm-player-name">
-                    {puzzle ? `Puzzle #${puzzle.id}` : 'Tactical puzzle'}
+                    {puzzle ? t('Puzzle #{id}', { id: puzzle.id }) : t('Tactical puzzle')}
                   </span>
                   {puzzle && <span className="lm-rating">{puzzle.rating}</span>}
                 </div>
                 <div className="lm-player-sub">
                   {status === 'loading'
-                    ? 'Loading puzzle…'
+                    ? t('Loading puzzle…')
                     : status === 'setup'
-                      ? 'Watch the opponent’s move…'
+                      ? t("Watch the opponent's move…")
                       : status === 'solved'
-                        ? 'Solved!'
+                        ? t('Solved!')
                         : isPlayingSolution
-                          ? 'Playing solution…'
+                          ? t('Playing solution…')
                           : status === 'solution'
-                            ? 'Solution shown'
+                            ? t('Solution shown')
                             : status === 'error'
-                              ? 'Unavailable'
-                              : `Find the best move for ${sideToMoveLabel}`}
+                              ? t('Unavailable')
+                              : isWhiteToMove
+                                ? t('Find the best move for White')
+                                : t('Find the best move for Black')}
                 </div>
               </div>
             </div>
@@ -594,7 +598,7 @@ export function PuzzleWorkspace({
               {status === 'playing' && (
                 <span className="lm-player-status lm-player-status--turn lm-desktop-only">
                   <span className="lm-dot" />
-                  {sideToMoveLabel} to move
+                  {isWhiteToMove ? t('White to move') : t('Black to move')}
                 </span>
               )}
 
@@ -608,8 +612,8 @@ export function PuzzleWorkspace({
                   type="button"
                   onClick={() => setIsFiltersOpen(true)}
                   className="lm-icon-btn"
-                  aria-label="Puzzle filters"
-                  title="Puzzle filters"
+                  aria-label={t('Puzzle filters')}
+                  title={t('Puzzle filters')}
                 >
                   <Settings className="h-4 w-4" />
                 </button>
@@ -632,13 +636,13 @@ export function PuzzleWorkspace({
               {status === 'error' && (
                 <>
                   <X className="h-3.5 w-3.5 shrink-0" />
-                  <span>{errorMessage}</span>
+                  <span>{errorMessage ? t(errorMessage) : null}</span>
                 </>
               )}
               {status === 'playing' && lastFeedback === 'wrong' && (
                 <>
                   <X className="h-3.5 w-3.5 shrink-0" />
-                  <span>Not the best move. Try again.</span>
+                  <span>{t('Not the best move. Try again.')}</span>
                 </>
               )}
               {status === 'playing' && lastFeedback !== 'wrong' && (
@@ -649,12 +653,20 @@ export function PuzzleWorkspace({
                   />
                   <span>
                     {hadMistake
-                      ? `Keep trying (${sideToMoveLabel})`
+                      ? isWhiteToMove
+                        ? t('Keep trying (White)')
+                        : t('Keep trying (Black)')
                       : usedHint
-                        ? `Hint used · ${sideToMoveLabel} to move`
+                        ? isWhiteToMove
+                          ? t('Hint used · White to move')
+                          : t('Hint used · Black to move')
                         : !isAdaptive
-                          ? `Unrated · ${sideToMoveLabel} to move`
-                          : `${sideToMoveLabel} to move`}
+                          ? isWhiteToMove
+                            ? t('Unrated · White to move')
+                            : t('Unrated · Black to move')
+                          : isWhiteToMove
+                            ? t('White to move')
+                            : t('Black to move')}
                   </span>
                 </>
               )}
@@ -662,7 +674,7 @@ export function PuzzleWorkspace({
                 <>
                   <Check className="h-3.5 w-3.5 shrink-0" />
                   <span>
-                    {hadMistake ? 'Completed!' : 'Solved!'}
+                    {hadMistake ? t('Completed!') : t('Solved!')}
                     {ratingDelta !== null && (
                       <strong className="ml-1">
                         {ratingDelta > 0 ? `+${ratingDelta}` : ratingDelta}
@@ -675,13 +687,13 @@ export function PuzzleWorkspace({
                 <>
                   <Eye className="h-3.5 w-3.5 shrink-0" />
                   <span>
-                    {isPlayingSolution ? 'Showing solution…' : 'Solution revealed'}
+                    {isPlayingSolution ? t('Showing solution…') : t('Solution revealed')}
                     {ratingDelta !== null && <strong className="ml-1">{ratingDelta}</strong>}
                   </span>
                 </>
               )}
               {(status === 'loading' || status === 'setup') && (
-                <span>{status === 'loading' ? 'Loading puzzle…' : 'Watch setup move…'}</span>
+                <span>{status === 'loading' ? t('Loading puzzle…') : t('Watch setup move…')}</span>
               )}
             </div>
 
@@ -691,8 +703,8 @@ export function PuzzleWorkspace({
                   type="button"
                   onClick={() => setShowEngineAnalysis((prev) => !prev)}
                   className={`lm-icon-btn ${analysisActive ? 'lm-icon-btn--active' : ''}`}
-                  title={analysisActive ? 'Engine analysis: On' : 'Analyze with Stockfish'}
-                  aria-label="Toggle Stockfish analysis"
+                  title={analysisActive ? t('Engine analysis: On') : t('Analyze with Stockfish')}
+                  aria-label={t('Toggle Stockfish analysis')}
                 >
                   <Cpu className="h-3.5 w-3.5" />
                 </button>
@@ -702,8 +714,8 @@ export function PuzzleWorkspace({
                 onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
                 disabled={viewIndex <= 0 || isPlayingSolution}
                 className="lm-icon-btn"
-                title="Previous move"
-                aria-label="Previous move"
+                title={t('Previous move')}
+                aria-label={t('Previous move')}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -712,8 +724,8 @@ export function PuzzleWorkspace({
                 onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
                 disabled={viewIndex >= snapshots.length - 1 || isPlayingSolution}
                 className="lm-icon-btn"
-                title="Next move"
-                aria-label="Next move"
+                title={t('Next move')}
+                aria-label={t('Next move')}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -754,10 +766,10 @@ export function PuzzleWorkspace({
                 onClick={handleHint}
                 disabled={status !== 'playing' || !isAtLatest}
                 className="lm-btn lm-btn-sm"
-                title="Hint: highlight piece, then show arrow"
+                title={t('Hint: highlight piece, then show arrow')}
               >
                 <Lightbulb className="h-3.5 w-3.5" />
-                <span>{hintState?.stage === 1 ? 'Arrow' : 'Hint'}</span>
+                <span>{hintState?.stage === 1 ? t('Arrow') : t('Hint')}</span>
               </button>
 
               {isFinished ? (
@@ -766,10 +778,10 @@ export function PuzzleWorkspace({
                   onClick={handleRetry}
                   disabled={isPlayingSolution}
                   className="lm-btn lm-btn-sm"
-                  title="Try this puzzle again"
+                  title={t('Try this puzzle again')}
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span>Retry</span>
+                  <span>{t('Retry')}</span>
                 </button>
               ) : (
                 <button
@@ -777,10 +789,10 @@ export function PuzzleWorkspace({
                   onClick={handleShowSolution}
                   disabled={status !== 'playing'}
                   className="lm-btn lm-btn-sm"
-                  title="Reveal solution move by move"
+                  title={t('Reveal solution move by move')}
                 >
                   <Eye className="h-3.5 w-3.5" />
-                  <span>Solution</span>
+                  <span>{t('Solution')}</span>
                 </button>
               )}
 
@@ -788,10 +800,10 @@ export function PuzzleWorkspace({
                 type="button"
                 onClick={() => setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))}
                 className="lm-btn lm-btn-sm"
-                title="Flip the board"
+                title={t('Flip the board')}
               >
                 <ArrowUpDown className="h-3.5 w-3.5" />
-                <span>Flip</span>
+                <span>{t('Flip')}</span>
               </button>
 
               <button
@@ -799,10 +811,10 @@ export function PuzzleWorkspace({
                 onClick={() => void loadPuzzle()}
                 disabled={status === 'loading'}
                 className="lm-btn lm-btn-primary lm-btn-sm"
-                title="Load next puzzle"
+                title={t('Load next puzzle')}
               >
                 <SkipForward className="h-3.5 w-3.5" />
-                <span>Next</span>
+                <span>{t('Next')}</span>
               </button>
             </div>
           </div>
@@ -811,17 +823,17 @@ export function PuzzleWorkspace({
         <aside className="lm-game-side">
           <section className="lm-panel">
             <div className="lm-panel-header">
-              <span>Puzzle status</span>
+              <span>{t('Puzzle status')}</span>
               <div className="lm-panel-header-actions">
                 <span className="lm-rating normal-case tracking-normal">
-                  {isAdaptive ? `Rating: ${progress.rating}` : `${progress.rating} · Unrated`}
+                  {isAdaptive ? t('Rating: {rating}', { rating: progress.rating }) : t('{rating} · Unrated', { rating: progress.rating })}
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsFiltersOpen(true)}
                   className="lm-icon-btn"
-                  aria-label="Puzzle filters"
-                  title="Puzzle filters"
+                  aria-label={t('Puzzle filters')}
+                  title={t('Puzzle filters')}
                 >
                   <Settings className="h-4 w-4" />
                 </button>
@@ -832,14 +844,14 @@ export function PuzzleWorkspace({
               {status === 'error' && (
                 <div className="lm-puzzle-banner lm-puzzle-banner--error">
                   <X className="h-4 w-4 shrink-0" />
-                  <span>{errorMessage}</span>
+                  <span>{errorMessage ? t(errorMessage) : null}</span>
                 </div>
               )}
 
               {status === 'playing' && lastFeedback === 'wrong' && (
                 <div className="lm-puzzle-banner lm-puzzle-banner--error">
                   <X className="h-4 w-4 shrink-0" />
-                  <span>Not the best move. Try again or view the solution.</span>
+                  <span>{t('Not the best move. Try again or view the solution.')}</span>
                 </div>
               )}
 
@@ -851,12 +863,21 @@ export function PuzzleWorkspace({
                   />
                   <span>
                     {hadMistake
-                      ? `Keep trying - find the best move for ${sideToMoveLabel}.`
+                      ? isWhiteToMove
+                        ? t('Keep trying - find the best move for White.')
+                        : t('Keep trying - find the best move for Black.')
                       : usedHint
-                        ? `Hint used (unrated) - find the best move for ${sideToMoveLabel}.`
+                        ? isWhiteToMove
+                          ? t('Hint used (unrated) - find the best move for White.')
+                          : t('Hint used (unrated) - find the best move for Black.')
                         : !isAdaptive
-                          ? `Unrated mode - find the best move for ${sideToMoveLabel}.`
-                          : `Your turn - find the best move for ${sideToMoveLabel}.`}
+                          ? isWhiteToMove
+                            ? t('Unrated mode - find the best move for White.')
+                            : t('Unrated mode - find the best move for Black.')
+                          : isWhiteToMove
+                            ? t('Your turn - find the best move for White.')
+                            : t('Your turn - find the best move for Black.')
+                    }
                   </span>
                 </div>
               )}
@@ -865,14 +886,14 @@ export function PuzzleWorkspace({
                 <div className="lm-puzzle-banner lm-puzzle-banner--success">
                   <Check className="h-4 w-4 shrink-0" />
                   <span>
-                    {hadMistake ? 'Puzzle completed!' : 'Puzzle solved!'}
+                    {hadMistake ? t('Puzzle completed!') : t('Puzzle solved!')}
                     {ratingDelta !== null ? (
                       <strong className="ml-1.5">
                         {ratingDelta > 0 ? `+${ratingDelta}` : ratingDelta}
                       </strong>
                     ) : !hadMistake ? (
                       <span className="ml-1.5 opacity-80">
-                        · {usedHint ? 'Hint used (no ELO)' : 'Unrated'}
+                        · {usedHint ? t('Hint used (no ELO)') : t('Unrated')}
                       </span>
                     ) : null}
                   </span>
@@ -883,7 +904,7 @@ export function PuzzleWorkspace({
                 <div className="lm-puzzle-banner lm-puzzle-banner--error">
                   <Eye className="h-4 w-4 shrink-0" />
                   <span>
-                    {isPlayingSolution ? 'Showing solution…' : 'Solution revealed'}
+                    {isPlayingSolution ? t('Showing solution…') : t('Solution revealed')}
                     {ratingDelta !== null && <strong className="ml-1.5">{ratingDelta}</strong>}
                   </span>
                 </div>
@@ -891,22 +912,22 @@ export function PuzzleWorkspace({
 
               <div className="lm-puzzle-stats">
                 <div className="lm-puzzle-stat">
-                  <span className="lm-puzzle-stat-label">Solved</span>
+                  <span className="lm-puzzle-stat-label">{t('Solved')}</span>
                   <span className="lm-puzzle-stat-val text-[var(--green)]">{progress.solved}</span>
                 </div>
                 <div className="lm-puzzle-stat">
-                  <span className="lm-puzzle-stat-label">Wrong</span>
+                  <span className="lm-puzzle-stat-label">{t('Wrong')}</span>
                   <span className="lm-puzzle-stat-val text-[var(--red)]">{progress.failed}</span>
                 </div>
                 <div className="lm-puzzle-stat">
-                  <span className="lm-puzzle-stat-label">Streak</span>
+                  <span className="lm-puzzle-stat-label">{t('Streak')}</span>
                   <span className="lm-puzzle-stat-val">
                     <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
                     {progress.streak}
                   </span>
                 </div>
                 <div className="lm-puzzle-stat">
-                  <span className="lm-puzzle-stat-label">Best</span>
+                  <span className="lm-puzzle-stat-label">{t('Record')}</span>
                   <span className="lm-puzzle-stat-val">
                     <Trophy className="h-3.5 w-3.5 text-[var(--green)]" />
                     {progress.bestStreak}
@@ -924,7 +945,7 @@ export function PuzzleWorkspace({
                     }`}
                   >
                     <Cpu className="h-3.5 w-3.5" />
-                    <span>{analysisActive ? 'Engine analysis: On' : 'Analyze with Stockfish'}</span>
+                    <span>{analysisActive ? t('Engine analysis: On') : t('Analyze with Stockfish')}</span>
                   </button>
                   <button
                     type="button"
@@ -932,16 +953,16 @@ export function PuzzleWorkspace({
                     className="lm-btn lm-btn-primary lm-btn-block"
                   >
                     <RefreshCw className="h-4 w-4" />
-                    <span>Next puzzle</span>
+                    <span>{t('Next puzzle')}</span>
                   </button>
                 </div>
               )}
 
               {isFinished && !isPlayingSolution && puzzle && puzzle.themes.length > 0 && (
                 <div className="lm-puzzle-tags">
-                  {puzzle.themes.slice(0, 5).map((t) => (
-                    <span key={t} className="lm-puzzle-tag">
-                      {formatThemeLabel(t)}
+                  {puzzle.themes.slice(0, 5).map((themeTag) => (
+                    <span key={themeTag} className="lm-puzzle-tag">
+                      {formatThemeLabel(themeTag)}
                     </span>
                   ))}
                 </div>
@@ -951,14 +972,14 @@ export function PuzzleWorkspace({
 
           <section className="lm-panel">
             <div className="lm-panel-header">
-              <span>Moves</span>
+              <span>{t('Moves')}</span>
               <div className="lm-move-nav">
                 <button
                   type="button"
                   onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
                   disabled={viewIndex <= 0 || isPlayingSolution}
                   className="lm-icon-btn"
-                  title="Previous move"
+                  title={t('Previous move')}
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -967,7 +988,7 @@ export function PuzzleWorkspace({
                   onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
                   disabled={viewIndex >= snapshots.length - 1 || isPlayingSolution}
                   className="lm-icon-btn"
-                  title="Next move"
+                  title={t('Next move')}
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -976,7 +997,7 @@ export function PuzzleWorkspace({
 
             <div className="lm-puzzle-line">
               {snapshots.length <= 1 ? (
-                <span className="lm-muted">Waiting for setup move…</span>
+                <span className="lm-muted">{t('Waiting for setup move…')}</span>
               ) : (
                 snapshots.slice(1).map((snap, idx) => {
                   const ply = idx + 1;
@@ -999,14 +1020,14 @@ export function PuzzleWorkspace({
         </aside>
       </div>
 
-      <Modal open={isFiltersOpen} onClose={() => setIsFiltersOpen(false)} label="Puzzle filters">
+      <Modal open={isFiltersOpen} onClose={() => setIsFiltersOpen(false)} label={t('Puzzle filters')}>
         <div className="lm-dialog-header">
-          <h2 className="lm-dialog-title">Puzzle filters</h2>
+          <h2 className="lm-dialog-title">{t('Puzzle filters')}</h2>
           <button
             type="button"
             onClick={() => setIsFiltersOpen(false)}
             className="lm-icon-btn"
-            aria-label="Close"
+            aria-label={t('Close')}
           >
             <X className="h-4 w-4" />
           </button>
@@ -1014,7 +1035,7 @@ export function PuzzleWorkspace({
 
         <div className="lm-dialog-body lm-puzzle-filters">
           <div>
-            <span className="lm-field-label">Difficulty</span>
+            <span className="lm-field-label">{t('Difficulty')}</span>
             <div className="lm-puzzle-diff-grid">
               {PUZZLE_DIFFICULTIES.map((diff) => {
                 const active = progress.difficulty === diff.id;
@@ -1026,8 +1047,8 @@ export function PuzzleWorkspace({
                     className={`lm-puzzle-diff-btn ${active ? 'active' : ''}`}
                     aria-pressed={active}
                   >
-                    <span>{diff.label}</span>
-                    <small>{diff.range}</small>
+                    <span>{t(diff.label)}</span>
+                    <small>{t(diff.range)}</small>
                   </button>
                 );
               })}
@@ -1037,14 +1058,27 @@ export function PuzzleWorkspace({
           <div className="lm-puzzle-note">
             <Info className="h-4 w-4 shrink-0" />
             <span>
-              Rated ELO mode is only active in <strong>Adaptive</strong> difficulty. Choosing any
-              fixed difficulty plays unrated puzzles without changing your rating.
+              {t(
+                'Rated ELO mode is only active in {mode} difficulty. Choosing any fixed difficulty plays unrated puzzles without changing your rating.',
+                { mode: '__MODE__' }
+              )
+                .split('__MODE__')
+                .map((part, idx, arr) =>
+                  idx < arr.length - 1 ? (
+                    <span key={idx}>
+                      {part}
+                      <strong>{t('Adaptive')}</strong>
+                    </span>
+                  ) : (
+                    part
+                  )
+                )}
             </span>
           </div>
 
           <div>
             <label className="lm-field-label" htmlFor="puzzle-theme-select">
-              Theme
+              {t('Theme')}
             </label>
             <select
               id="puzzle-theme-select"
@@ -1052,9 +1086,9 @@ export function PuzzleWorkspace({
               onChange={(e) => handleThemeChange(e.target.value)}
               className="lm-select"
             >
-              {PUZZLE_THEMES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.label}
+              {PUZZLE_THEMES.map((themeItem) => (
+                <option key={themeItem.id} value={themeItem.id}>
+                  {t(themeItem.label)}
                 </option>
               ))}
             </select>
@@ -1067,7 +1101,7 @@ export function PuzzleWorkspace({
             onClick={() => setIsFiltersOpen(false)}
             className="lm-btn lm-btn-primary"
           >
-            Done
+            {t('Done')}
           </button>
         </div>
       </Modal>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import { BOT_PRESETS, type BotLevelId, type ColorChoice } from '../types/chess';
 import { BotIcon } from './BotIcon';
 
@@ -24,6 +25,7 @@ export function BotLobby({
   onPlayBot,
   isEngineReady,
 }: BotLobbyProps) {
+  const { t } = useI18n();
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
 
   const filterTabs: Array<{ value: TierFilter; label: string; count: number }> = [
@@ -40,21 +42,24 @@ export function BotLobby({
     <div className="lm-lobby">
       <section className="lm-panel">
         <div className="lm-panel-header">
-          <span>Play with the computer</span>
-          <span className="normal-case tracking-normal">{BOT_PRESETS.length} opponents</span>
+          <span>{t('Play with the computer')}</span>
+          <span className="normal-case tracking-normal">
+            {t('{count} opponents', { count: BOT_PRESETS.length })}
+          </span>
         </div>
 
         <div className="lm-lobby-top">
           <div>
-            <h1 className="lm-lobby-title">Choose an opponent</h1>
+            <h1 className="lm-lobby-title">{t('Choose an opponent')}</h1>
             <p className="lm-lobby-sub">
-              Pick a side, then challenge a bot. Games run locally in your browser with
-              Stockfish 19 - no account needed.
+              {t(
+                'Pick a side, then challenge a bot. Games run locally in your browser with Stockfish 19 - no account needed.'
+              )}
             </p>
           </div>
 
           <div className="lm-lobby-side">
-            <span className="lm-field-label">Play as</span>
+            <span className="lm-field-label">{t('Play as')}</span>
             <div className="lm-seg">
               {COLOR_OPTIONS.map((option) => {
                 const selected = colorChoice === option.value;
@@ -67,7 +72,7 @@ export function BotLobby({
                     aria-pressed={selected}
                   >
                     <span aria-hidden="true">{option.icon}</span>
-                    <span>{option.label}</span>
+                    <span>{t(option.label)}</span>
                   </button>
                 );
               })}
@@ -89,7 +94,7 @@ export function BotLobby({
                   className={`lm-tab ${active ? 'active' : ''}`}
                   aria-pressed={active}
                 >
-                  <span>{tab.label}</span>
+                  <span>{t(tab.label)}</span>
                   <span className="lm-count">{tab.count}</span>
                 </button>
               );
@@ -107,20 +112,20 @@ export function BotLobby({
                   <span>{bot.name}</span>
                   <span className="lm-rating">{bot.eloLabel}</span>
                 </div>
-                <div className="lm-bot-desc">{bot.description}</div>
+                <div className="lm-bot-desc">{t(bot.description)}</div>
               </div>
 
               <div className="lm-bot-meta">
-                <span className="lm-bot-style">{bot.styleLabel}</span>
+                <span className="lm-bot-style">{t(bot.styleLabel)}</span>
                 <button
                   type="button"
                   disabled={!isEngineReady}
                   onClick={() => onPlayBot(bot.id)}
                   className="lm-btn lm-btn-primary lm-btn-sm"
-                  title={`Play ${bot.name} (${bot.eloLabel})`}
+                  title={t('Play {name} ({elo})', { name: bot.name, elo: bot.eloLabel })}
                 >
                   <Play className="h-3 w-3 fill-current" />
-                  <span>Play</span>
+                  <span>{t('Play')}</span>
                 </button>
               </div>
             </li>

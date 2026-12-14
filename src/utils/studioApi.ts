@@ -1,5 +1,6 @@
 import type { CuratedStudyMeta, StudioCategoryId, StudioDefaultMode } from '../types/studio';
 import { clearCatalogCache, saveCachedCatalog } from './studioCache';
+import { tr } from '../i18n/locales';
 
 const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, '') ||
   'http://localhost:4000';
@@ -61,7 +62,7 @@ export async function fetchStudiesCatalog(params: {
   const req = (async () => {
     const res = await fetch(url);
     if (!res.ok) {
-      throw new Error(`Catalog error (${res.status})`);
+      throw new Error(tr('Catalog error ({status})', { status: res.status }));
     }
     const data = (await res.json()) as CatalogResponse;
     saveCachedCatalog(
@@ -104,7 +105,7 @@ export async function fetchStudyFromServer(
   const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(studyId)}${suffix}`);
   if (res.status === 404) return null;
   if (!res.ok) {
-    throw new Error(`Server error (${res.status})`);
+    throw new Error(tr('Server error ({status})', { status: res.status }));
   }
   return (await res.json()) as ServerStudyResponse;
 }
@@ -131,7 +132,7 @@ export async function adminBatchImportStudies(
 
   const data = (await res.json()) as BatchImportResponse & { error?: string };
   if (!res.ok) {
-    throw new Error(data.error || `Import failed (${res.status})`);
+    throw new Error(data.error || tr('Import failed ({status})', { status: res.status }));
   }
   if (data.importedCount > 0) {
     clearCatalogCache();

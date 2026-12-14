@@ -5,6 +5,7 @@ import type {
   OpeningLineProgress,
   OpeningProgressState,
 } from '../types/openings';
+import { tr } from '../i18n/locales';
 
 const STORAGE_KEY = 'evalmate-openings';
 
@@ -46,12 +47,12 @@ export function makeOpeningLineKey(courseId: string, lineId: string): string {
 
 export function formatNextReview(nextReviewAt: number, now = Date.now()): string {
   const diff = nextReviewAt - now;
-  if (diff <= 0) return 'Due now';
+  if (diff <= 0) return tr('Due now');
   const hours = Math.round(diff / (1000 * 60 * 60));
-  if (hours < 1) return 'In <1h';
-  if (hours < 24) return `In ${hours}h`;
+  if (hours < 1) return tr('In <1h');
+  if (hours < 24) return tr('In {hours}h', { hours });
   const days = Math.round(hours / 24);
-  return `In ${days}d`;
+  return tr('In {days}d', { days });
 }
 
 export function useOpeningProgress() {
@@ -162,6 +163,27 @@ export function useOpeningProgress() {
     });
   }, []);
 
+  const pruneCourseLines = useCallback((courseId: string, validLineIds: Set<string>) => {
+    const prefix = `${courseId}:`;
+    setState((prev) => {
+      let changed = false;
+      const nextLines: Record<string, OpeningLineProgress> = {};
+
+      for (const [key, entry] of Object.entries(prev.lines)) {
+        if (key.startsWith(prefix)) {
+          const lineId = key.slice(prefix.length);
+          if (!validLineIds.has(lineId)) {
+            changed = true;
+            continue;
+          }
+        }
+        nextLines[key] = entry;
+      }
+
+      return changed ? { ...prev, lines: nextLines } : prev;
+    });
+  }, []);
+
   return {
     progress: state,
     getLineProgress,
@@ -170,5 +192,6 @@ export function useOpeningProgress() {
     getTotalDueCount,
     isIntroCompleted,
     markIntroCompleted,
+    pruneCourseLines,
   };
 }

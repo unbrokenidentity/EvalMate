@@ -12,6 +12,7 @@ export interface GameSettings {
   highlightLastMove: boolean;
   autoQueen: boolean;
   soundEnabled: boolean;
+  figurineNotation: boolean;
 }
 
 const STORAGE_KEY = 'evalmate-settings';
@@ -27,6 +28,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   highlightLastMove: true,
   autoQueen: false,
   soundEnabled: true,
+  figurineNotation: false,
 };
 
 function getInitialSettings(): GameSettings {
@@ -68,6 +70,10 @@ function getInitialSettings(): GameSettings {
         typeof parsed.soundEnabled === 'boolean'
           ? parsed.soundEnabled
           : DEFAULT_SETTINGS.soundEnabled,
+      figurineNotation:
+        typeof parsed.figurineNotation === 'boolean'
+          ? parsed.figurineNotation
+          : DEFAULT_SETTINGS.figurineNotation,
     };
   } catch {
     return DEFAULT_SETTINGS;

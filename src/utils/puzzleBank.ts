@@ -1,4 +1,5 @@
 import type { ChessPuzzle, PuzzleBucketId, PuzzleDifficultyId } from '../types/chess';
+import { tr } from '../i18n/locales';
 
 export const PUZZLE_DIFFICULTIES: Array<{ id: PuzzleDifficultyId; label: string; range: string }> = [
   { id: 'adaptive', label: 'Adaptive', range: 'Your rating' },
@@ -82,8 +83,9 @@ export function resolveBucket(difficulty: PuzzleDifficultyId, userRating: number
 }
 
 export function formatThemeLabel(theme: string): string {
-  if (THEME_LABELS[theme]) return THEME_LABELS[theme];
-  return theme.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase());
+  if (THEME_LABELS[theme]) return tr(THEME_LABELS[theme]);
+  const fallback = theme.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase());
+  return tr(fallback);
 }
 
 export async function loadPuzzleBucket(bucket: PuzzleBucketId): Promise<ChessPuzzle[]> {

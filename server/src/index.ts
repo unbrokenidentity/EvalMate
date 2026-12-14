@@ -50,6 +50,37 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+app.post('/api/translate', async (req, res) => {
+  const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
+  const target = req.body?.target === 'ru' || req.body?.target === 'es' ? req.body.target : 'ru';
+
+  if (!text) {
+    return res.status(400).json({ error: 'Text is required' });
+  }
+
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(
+      target
+    )}&dt=t&q=${encodeURIComponent(text)}`;
+    const upstream = await fetch(url);
+    if (!upstream.ok) {
+      return res.status(502).json({ error: `Upstream error (${upstream.status})` });
+    }
+    const data = await upstream.json();
+    const translatedText = Array.isArray(data?.[0])
+      ? data[0].map((chunk) => (Array.isArray(chunk) && typeof chunk[0] === 'string' ? chunk[0] : '')).join('')
+      : '';
+
+    if (!translatedText.trim()) {
+      return res.status(502).json({ error: 'Empty translation response' });
+    }
+
+    return res.json({ translatedText });
+  } catch {
+    return res.status(502).json({ error: 'Translation request failed' });
+  }
+});
+
 app.get('/', (_req, res) => {
   res.json({ ok: true, service: 'evalmate-api' });
 });

@@ -1,4 +1,5 @@
 import { Chess, type Move } from 'chess.js';
+import { tr } from '../i18n/locales';
 
 export interface OffBookPrinciple {
   id: string;
@@ -63,7 +64,7 @@ export function getPrincipleTip(
   const moveNum = before.moveNumber();
 
   if (mv.piece === 'q' && moveNum <= 8 && undeveloped >= 2 && !mv.captured) {
-    return 'Principle: Develop your knights and bishops before bringing the queen out early.';
+    return tr('Principle: Develop your knights and bishops before bringing the queen out early.');
   }
 
   if (
@@ -72,19 +73,19 @@ export function getPrincipleTip(
     moveNum <= 10 &&
     undeveloped >= 2
   ) {
-    return 'Principle: Avoid spending tempi on edge pawns while minor pieces remain undeveloped.';
+    return tr('Principle: Avoid spending tempi on edge pawns while minor pieces remain undeveloped.');
   }
 
   if (bestMoveSan && bestMoveSan.includes('x')) {
-    return 'Principle: Check for undefended pawns or tactical targets left behind by the opponent.';
+    return tr('Principle: Check for undefended pawns or tactical targets left behind by the opponent.');
   }
 
   if (bestMoveSan === 'O-O' || bestMoveSan === 'O-O-O') {
-    return 'Principle: Prioritize castling to keep your king safe and connect your rooks.';
+    return tr('Principle: Prioritize castling to keep your king safe and connect your rooks.');
   }
 
   if (bestMoveSan && /^[NB]/.test(bestMoveSan)) {
-    return 'Principle: Develop minor pieces actively toward the center to punish off-book play.';
+    return tr('Principle: Develop minor pieces actively toward the center to punish off-book play.');
   }
 
   return null;

@@ -11,6 +11,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 
 interface MorePageProps {
   onOpenSettings: () => void;
@@ -31,6 +32,7 @@ interface MoreGroup {
 }
 
 export function MorePage({ onOpenSettings, onOpenImport, onOpenOpenings }: MorePageProps) {
+  const { t } = useI18n();
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -77,7 +79,7 @@ export function MorePage({ onOpenSettings, onOpenImport, onOpenOpenings }: MoreP
 
       {groups.map((group) => (
         <section key={group.title} className="lm-more-group">
-          <h2 className="lm-more-title">{group.title}</h2>
+          <h2 className="lm-more-title">{t(group.title)}</h2>
           <div className="lm-panel lm-more-card">
             {group.items.map((item) => {
               const Icon = item.icon;
@@ -89,14 +91,14 @@ export function MorePage({ onOpenSettings, onOpenImport, onOpenOpenings }: MoreP
                     if (item.action) {
                       item.action();
                     } else {
-                      setNotice(`${item.label} - coming soon`);
+                      setNotice(t('{label} - coming soon', { label: t(item.label) }));
                     }
                   }}
                   className="lm-more-row"
                 >
                   <Icon className="h-5 w-5 shrink-0 text-[var(--text-muted)]" />
-                  <span className="lm-more-row-label">{item.label}</span>
-                  {!item.action && <span className="lm-more-soon">Soon</span>}
+                  <span className="lm-more-row-label">{t(item.label)}</span>
+                  {!item.action && <span className="lm-more-soon">{t('Soon')}</span>}
                 </button>
               );
             })}

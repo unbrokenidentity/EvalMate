@@ -33,6 +33,7 @@ import { collectCourseFenSet, getEssentialLines } from '../utils/openingTree';
 import { OpeningPreviewCard } from './OpeningPreviewCard';
 import { OpeningTrainer, type CourseIntroConfig, type TrainerQueueItem } from './OpeningTrainer';
 import { OpeningTreeTrainer } from './OpeningTreeTrainer';
+import { tr, useI18n } from '../i18n/locales';
 
 const FILES = 'abcdefgh';
 
@@ -216,7 +217,9 @@ function buildCoreMoveSlides(course: OpeningCourse, rootMoves: string[]): Openin
       const label = `${moveNum}${turn === 'w' ? '.' : '...'} ${mv.san}`;
       const isPlayer = turn === course.side;
       slides.push({
-        text: matched?.note ? `Core move ${label}: ${matched.note}` : `Core move ${label}.`,
+        text: matched?.note
+          ? tr('Core move {label}: {note}', { label, note: matched.note })
+          : tr('Core move {label}.', { label }),
         fen: fenAfter,
         lastMove: { from: mv.from, to: mv.to },
         shapes: [{ orig: mv.from, dest: mv.to, brush: isPlayer ? 'green' : 'blue' }],
@@ -229,37 +232,17 @@ function buildCoreMoveSlides(course: OpeningCourse, rootMoves: string[]): Openin
   return slides;
 }
 
-function collectLineShowcase(
-  line: OpeningLine | undefined,
-  side: OpeningSide,
-  rootCount: number
-): {
+function buildRootEndState(rootMoves: string[]): {
   fen: string;
   lastMove?: { from: string; to: string };
-  playerShapes: BoardShape[];
-  opponentShapes: BoardShape[];
-} | null {
-  if (!line) return null;
-  const ucis = [...(line.setupMoves ?? []), ...line.steps.map((s) => s.uci)];
-  if (ucis.length === 0) return null;
-
+} {
   const chess = new Chess();
   let lastMove: { from: string; to: string } | undefined;
-  const playerShapes: BoardShape[] = [];
-  const opponentShapes: BoardShape[] = [];
 
-  for (let i = 0; i < ucis.length; i++) {
-    const turn = chess.turn();
+  for (const uci of rootMoves) {
     try {
-      const mv = chess.move(parseUciMove(ucis[i]));
+      const mv = chess.move(parseUciMove(uci));
       lastMove = { from: mv.from, to: mv.to };
-      if (i >= rootCount) {
-        if (turn === side) {
-          playerShapes.push({ orig: mv.from, dest: mv.to, brush: 'green' });
-        } else {
-          opponentShapes.push({ orig: mv.from, dest: mv.to, brush: 'red' });
-        }
-      }
     } catch {
       break;
     }
@@ -268,9 +251,32 @@ function collectLineShowcase(
   return {
     fen: chess.fen(),
     lastMove,
-    playerShapes: playerShapes.slice(-3),
-    opponentShapes: opponentShapes.slice(-3),
   };
+}
+
+function collectNextMoveShape(
+  fen: string,
+  line: OpeningLine | undefined,
+  rootCount: number,
+  sideFilter: 'player' | 'opponent',
+  courseSide: OpeningSide,
+  brush: BoardShape['brush']
+): BoardShape[] {
+  if (!line) return [];
+  const ucis = [...(line.setupMoves ?? []), ...line.steps.map((s) => s.uci)];
+  const nextUci = ucis[rootCount];
+  if (!nextUci) return [];
+
+  const chess = new Chess(fen);
+  const expectedTurn = sideFilter === 'player' ? courseSide : courseSide === 'w' ? 'b' : 'w';
+  if (chess.turn() !== expectedTurn) return [];
+
+  try {
+    const mv = chess.move(parseUciMove(nextUci));
+    return [{ orig: mv.from, dest: mv.to, brush }];
+  } catch {
+    return [];
+  }
 }
 
 function collectDeviationShowcase(
@@ -291,33 +297,44 @@ function collectDeviationShowcase(
   const altUcis = [...(altLine.setupMoves ?? []), ...altLine.steps.map((s) => s.uci)];
   if (altUcis.length === 0) return null;
 
-  let divergeIdx = Math.min(rootCount, altUcis.length - 1);
+  const oppParity = course.side === 'w' ? 1 : 0;
+  let divergeIdx = -1;
+
   for (let i = rootCount; i < altUcis.length; i++) {
     if (altUcis[i] !== mainUcis[i]) {
-      divergeIdx = i;
-      break;
+      if (divergeIdx === -1) divergeIdx = i;
+      if (i % 2 === oppParity) {
+        divergeIdx = i;
+        break;
+      }
     }
+  }
+
+  if (divergeIdx < 0) {
+    divergeIdx = Math.min(rootCount, altUcis.length - 1);
   }
 
   const chess = new Chess();
   let lastMove: { from: string; to: string } | undefined;
-  const shapes: BoardShape[] = [];
-  const endIdx = Math.min(altUcis.length - 1, divergeIdx + 2);
 
-  for (let i = 0; i <= endIdx; i++) {
-    const turn = chess.turn();
+  for (let i = 0; i <= divergeIdx; i++) {
     try {
       const mv = chess.move(parseUciMove(altUcis[i]));
       lastMove = { from: mv.from, to: mv.to };
-      if (i >= divergeIdx) {
-        shapes.push({
-          orig: mv.from,
-          dest: mv.to,
-          brush: turn === course.side ? 'green' : 'red',
-        });
-      }
     } catch {
-      break;
+      return null;
+    }
+  }
+
+  const shapes: BoardShape[] = [];
+  const replyUci = altUcis[divergeIdx + 1];
+  if (replyUci && chess.turn() === course.side) {
+    try {
+      const replyMv = chess.move(parseUciMove(replyUci));
+      shapes.push({ orig: replyMv.from, dest: replyMv.to, brush: 'green' });
+      chess.undo();
+    } catch {
+      // ignore invalid reply
     }
   }
 
@@ -347,30 +364,43 @@ function buildCourseIntroConfig(course: OpeningCourse): CourseIntroConfig | null
 
   const startFen = new Chess().fen();
   const moveSlides = buildCoreMoveSlides(course, rootMoves);
+  const rootEndState = buildRootEndState(rootMoves);
   const ideaTexts = course.ideas && course.ideas.length > 0 ? course.ideas : [course.description];
 
-  const mainShowcase = collectLineShowcase(
-    course.sections[0]?.lines[0],
+  const mainLine = course.sections[0]?.lines[0];
+  const playerNextShapes = collectNextMoveShape(
+    rootEndState.fen,
+    mainLine,
+    rootMoves.length,
+    'player',
     course.side,
-    rootMoves.length
+    'green'
+  );
+  const opponentNextShapes = collectNextMoveShape(
+    rootEndState.fen,
+    mainLine,
+    rootMoves.length,
+    'opponent',
+    course.side,
+    'red'
   );
   const deviationShowcase = collectDeviationShowcase(course, rootMoves.length);
 
   const ideaSlides: OpeningIntroSlide[] = ideaTexts.map((text, idx) => {
-    if (idx === 0 && mainShowcase) {
+    if (idx === 0) {
       return {
         text,
-        fen: mainShowcase.fen,
-        lastMove: mainShowcase.lastMove,
-        shapes: mainShowcase.playerShapes,
+        fen: rootEndState.fen,
+        lastMove: rootEndState.lastMove,
+        shapes: playerNextShapes,
       };
     }
-    if (idx === 1 && mainShowcase) {
+    if (idx === 1) {
       return {
         text,
-        fen: mainShowcase.fen,
-        lastMove: mainShowcase.lastMove,
-        shapes: mainShowcase.opponentShapes,
+        fen: rootEndState.fen,
+        lastMove: rootEndState.lastMove,
+        shapes: opponentNextShapes,
       };
     }
     if (idx === 2 && deviationShowcase) {
@@ -383,24 +413,30 @@ function buildCourseIntroConfig(course: OpeningCourse): CourseIntroConfig | null
     }
     return {
       text,
-      fen: mainShowcase?.fen ?? course.previewFen,
-      lastMove: mainShowcase?.lastMove ?? course.previewLastMove,
-      shapes: mainShowcase?.playerShapes ?? [],
+      fen: rootEndState.fen,
+      lastMove: rootEndState.lastMove,
+      shapes: [],
     };
   });
 
   const slides: OpeningIntroSlide[] = [
     {
-      text: `Welcome! Today you'll learn the ${course.title} (${course.eco}). Let's walk through its signature moves, piece placement, and main plans.`,
+      text: tr(
+        "Welcome! Today you'll learn the {title} ({eco}). Let's walk through its signature moves, piece placement, and main plans.",
+        { title: course.title, eco: course.eco }
+      ),
       fen: startFen,
     },
     ...moveSlides,
     ...ideaSlides,
     {
-      text: `You now know the core setup and plans of the ${course.title}. Let's practice the lines step by step!`,
+      text: tr(
+        "You now know the core setup and plans of the {title}. Let's practice the lines step by step!",
+        { title: course.title }
+      ),
       fen: course.previewFen,
       lastMove: course.previewLastMove,
-      shapes: mainShowcase?.playerShapes.slice(0, 2) ?? [],
+      shapes: [],
     },
   ];
 
@@ -425,13 +461,16 @@ export function OpeningsWorkspace({
   onTrainerActiveChange,
   onPlayVsBot,
 }: OpeningsWorkspaceProps) {
+  const { t, lang } = useI18n();
   const {
+    progress,
     getLineProgress,
     getCourseStats,
     getTotalDueCount,
     recordLineReview,
     isIntroCompleted,
     markIntroCompleted,
+    pruneCourseLines,
   } = useOpeningProgress();
 
   const [coursesIndex, setCoursesIndex] = useState<OpeningCourseMeta[]>([]);
@@ -451,12 +490,50 @@ export function OpeningsWorkspace({
   const [skipRepeatedMoves, setSkipRepeatedMoves] = useState(true);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
+  const prunedCoursesRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (isLoadingIndex || coursesIndex.length === 0) return;
+
+    const indexIds = new Set(coursesIndex.map((c) => c.id));
+    const practicedCourseIds = new Set<string>();
+
+    for (const key of Object.keys(progress.lines)) {
+      const courseId = key.split(':')[0];
+      if (indexIds.has(courseId) && !prunedCoursesRef.current.has(courseId)) {
+        practicedCourseIds.add(courseId);
+      }
+    }
+
+    if (practicedCourseIds.size === 0) return;
+
+    for (const courseId of practicedCourseIds) {
+      prunedCoursesRef.current.add(courseId);
+      void loadOpeningCourse(courseId, lang).then((course) => {
+        if (!course) return;
+        const validIds = new Set(
+          course.sections.flatMap((s) => s.lines.map((l) => l.id))
+        );
+        pruneCourseLines(course.id, validIds);
+      });
+    }
+  }, [coursesIndex, isLoadingIndex, lang, progress.lines, pruneCourseLines]);
+
+  useEffect(() => {
+    if (!activeCourse) return;
+    prunedCoursesRef.current.add(activeCourse.id);
+    const validIds = new Set(
+      activeCourse.sections.flatMap((s) => s.lines.map((l) => l.id))
+    );
+    pruneCourseLines(activeCourse.id, validIds);
+  }, [activeCourse, pruneCourseLines]);
+
   const buildCourseTrainingSession = useCallback(
     (course: OpeningCourse, target: string): ActiveTrainerSession | null => {
       if (target === 'intro') {
         return {
           kind: 'lines',
-          title: `Overview: ${course.title}`,
+          title: t('Overview: {title}', { title: t(course.title) }),
           items: [],
           courseIntro: buildCourseIntroConfig(course),
         };
@@ -465,7 +542,7 @@ export function OpeningsWorkspace({
       if (target === 'offbook') {
         return {
           kind: 'offbook',
-          title: `Off-Book: ${course.title}`,
+          title: t('Off-Book: {title}', { title: t(course.title) }),
           course,
         };
       }
@@ -477,7 +554,7 @@ export function OpeningsWorkspace({
         if (learned.length === 0) return null;
         return {
           kind: 'tree',
-          title: `Spar Learned: ${course.title}`,
+          title: t('Spar Learned: {title}', { title: t(course.title) }),
           course,
           lines: learned,
         };
@@ -488,7 +565,7 @@ export function OpeningsWorkspace({
         if (all.length === 0) return null;
         return {
           kind: 'tree',
-          title: `Spar Tree: ${course.title}`,
+          title: t('Spar Tree: {title}', { title: t(course.title) }),
           course,
           lines: all,
         };
@@ -496,7 +573,7 @@ export function OpeningsWorkspace({
 
       const items: TrainerQueueItem[] = [];
       const now = Date.now();
-      let title = course.title;
+      let title = t(course.title);
       let seedFromProgress = false;
       const knownCourseFens = collectCourseFenSet(course);
 
@@ -506,7 +583,7 @@ export function OpeningsWorkspace({
           : null;
 
       if (target === 'essentials') {
-        title = `Essentials: ${course.title}`;
+        title = t('Essentials: {title}', { title: t(course.title) });
         seedFromProgress = true;
         for (const line of getEssentialLines(course)) {
           if (!getLineProgress(course.id, line.id)) {
@@ -520,7 +597,7 @@ export function OpeningsWorkspace({
           }
         }
       } else if (target === 'learn') {
-        title = `Learn: ${course.title}`;
+        title = t('Learn: {title}', { title: t(course.title) });
         seedFromProgress = true;
         for (const section of course.sections) {
           for (const line of section.lines) {
@@ -536,7 +613,7 @@ export function OpeningsWorkspace({
           }
         }
       } else if (target === 'due') {
-        title = `Review Due: ${course.title}`;
+        title = t('Review Due: {title}', { title: t(course.title) });
         for (const section of course.sections) {
           for (const line of section.lines) {
             const prog = getLineProgress(course.id, line.id);
@@ -552,7 +629,7 @@ export function OpeningsWorkspace({
           }
         }
       } else if (target === 'mistakes') {
-        title = `Mistakes: ${course.title}`;
+        title = t('Mistakes: {title}', { title: t(course.title) });
         for (const section of course.sections) {
           for (const line of section.lines) {
             const prog = getLineProgress(course.id, line.id);
@@ -568,7 +645,7 @@ export function OpeningsWorkspace({
           }
         }
       } else if (target === 'all') {
-        title = `Drill All: ${course.title}`;
+        title = t('Drill All: {title}', { title: t(course.title) });
         for (const section of course.sections) {
           for (const line of section.lines) {
             items.push({
@@ -584,7 +661,7 @@ export function OpeningsWorkspace({
         const sectionId = target.slice('section:'.length);
         const section = course.sections.find((s) => s.id === sectionId);
         if (!section) return null;
-        title = `Train: ${section.title}`;
+        title = t('Train: {title}', { title: t(section.title) });
         seedFromProgress = true;
         for (const line of section.lines) {
           const prog = getLineProgress(course.id, line.id);
@@ -600,7 +677,7 @@ export function OpeningsWorkspace({
         const lineId = target.slice('line:'.length);
         const line = course.sections.flatMap((s) => s.lines).find((l) => l.id === lineId);
         if (!line) return null;
-        title = 'Train Line';
+        title = t('Train Line');
         const prog = getLineProgress(course.id, lineId);
         items.push({
           courseId: course.id,
@@ -609,8 +686,13 @@ export function OpeningsWorkspace({
           line,
           startMode: prog ? 'drill' : 'guided',
         });
+        if (items.length === 0) return null;
         return { kind: 'lines', title, items, courseIntro: null, knownCourseFens };
       } else {
+        return null;
+      }
+
+      if (items.length === 0) {
         return null;
       }
 
@@ -662,10 +744,14 @@ export function OpeningsWorkspace({
       const coursesWithDue = coursesIndex.filter(
         (c) => getCourseStats(c.id, c.linesCount).dueCount > 0
       );
-      const loaded = await Promise.all(coursesWithDue.map((c) => loadOpeningCourse(c.id)));
+      const loaded = await Promise.all(coursesWithDue.map((c) => loadOpeningCourse(c.id, lang)));
       const items: TrainerQueueItem[] = [];
       for (const course of loaded) {
         if (!course) continue;
+        const validIds = new Set(
+          course.sections.flatMap((s) => s.lines.map((l) => l.id))
+        );
+        pruneCourseLines(course.id, validIds);
         for (const section of course.sections) {
           for (const line of section.lines) {
             const prog = getLineProgress(course.id, line.id);
@@ -681,10 +767,16 @@ export function OpeningsWorkspace({
           }
         }
       }
+      if (items.length === 0) {
+        if (routeCourseId === 'review') {
+          onOpeningsRouteChange?.(null);
+        }
+        return;
+      }
       activeSessionKeyRef.current = 'review::due';
       setTrainerSession({
         kind: 'lines',
-        title: 'Daily Review',
+        title: t('Daily Review'),
         items: applySharedPrefixSkip(items),
         courseIntro: null,
       });
@@ -692,11 +784,21 @@ export function OpeningsWorkspace({
     } finally {
       setIsStartingReview(false);
     }
-  }, [coursesIndex, getCourseStats, getLineProgress, isStartingReview, onOpeningsRouteChange]);
+  }, [
+    coursesIndex,
+    getCourseStats,
+    getLineProgress,
+    isStartingReview,
+    onOpeningsRouteChange,
+    lang,
+    pruneCourseLines,
+    routeCourseId,
+    t,
+  ]);
 
   useEffect(() => {
     let active = true;
-    void loadOpeningsIndex().then((list) => {
+    void loadOpeningsIndex(lang).then((list) => {
       if (!active) return;
       setCoursesIndex(list);
       setIsLoadingIndex(false);
@@ -704,7 +806,7 @@ export function OpeningsWorkspace({
     return () => {
       active = false;
     };
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     if (!routeCourseId || routeCourseId === 'review') {
@@ -715,7 +817,7 @@ export function OpeningsWorkspace({
 
     let active = true;
     setIsLoadingCourse(true);
-    void loadOpeningCourse(routeCourseId).then((course) => {
+    void loadOpeningCourse(routeCourseId, lang).then((course) => {
       if (!active) return;
       setActiveCourse(course);
       setIsLoadingCourse(false);
@@ -723,7 +825,7 @@ export function OpeningsWorkspace({
     return () => {
       active = false;
     };
-  }, [routeCourseId]);
+  }, [routeCourseId, lang]);
 
   useEffect(() => {
     onTrainerActiveChange?.(trainerSession !== null);
@@ -754,6 +856,8 @@ export function OpeningsWorkspace({
       if (session) {
         activeSessionKeyRef.current = sessionKey;
         setTrainerSession(session);
+      } else {
+        onOpeningsRouteChange?.(activeCourse.id, null);
       }
     }
   }, [
@@ -853,7 +957,7 @@ export function OpeningsWorkspace({
         <div className="lm-learn">
           <section className="lm-panel">
             <div className="lm-empty">
-              {isLoadingCourse ? 'Loading opening course…' : 'Opening not found.'}
+              {isLoadingCourse ? t('Loading opening course…') : t('Opening not found.')}
             </div>
           </section>
         </div>
@@ -920,12 +1024,12 @@ export function OpeningsWorkspace({
               className="lm-btn lm-btn-sm"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>All openings</span>
+              <span>{t('All openings')}</span>
             </button>
             <div className="lm-panel-header-actions">
               <span className="lm-rating">{activeCourse.eco}</span>
               <span className="lm-rating normal-case tracking-normal">
-                {stats.completedCount} / {activeCourse.linesCount} lines
+                {t('{done} / {total} lines', { done: stats.completedCount, total: activeCourse.linesCount })}
               </span>
             </div>
           </div>
@@ -971,15 +1075,15 @@ export function OpeningsWorkspace({
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="lm-lobby-title">{activeCourse.title}</h1>
+                <h1 className="lm-lobby-title">{t(activeCourse.title)}</h1>
                 <span className="lm-learn-focus-pill">
-                  {activeCourse.side === 'w' ? 'White' : 'Black'}
+                  {activeCourse.side === 'w' ? t('White') : t('Black')}
                 </span>
                 {essentialsComplete && (
-                  <span className="lm-learn-done-pill">Essentials ready</span>
+                  <span className="lm-learn-done-pill">{t('Essentials ready')}</span>
                 )}
               </div>
-              <p className="lm-lobby-sub">{activeCourse.description}</p>
+              <p className="lm-lobby-sub">{t(activeCourse.description)}</p>
               <div className="lm-learn-summary-bar">
                 <div className="lm-progress">
                   <div className="lm-progress-bar" style={{ width: `${progressPct}%` }} />
@@ -988,7 +1092,7 @@ export function OpeningsWorkspace({
               {activeCourse.ideas && activeCourse.ideas.length > 0 && (
                 <ul className="mt-3 list-disc space-y-1 pl-4 text-xs text-[var(--text-muted)]">
                   {activeCourse.ideas.map((idea) => (
-                    <li key={idea}>{idea}</li>
+                    <li key={idea}>{t(idea)}</li>
                   ))}
                 </ul>
               )}
@@ -1000,7 +1104,7 @@ export function OpeningsWorkspace({
                     className="lm-btn lm-btn-primary lm-btn-sm"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
-                    <span>Quick Start: Essentials ({unlearnedEssentialCount})</span>
+                    <span>{t('Quick Start: Essentials ({count})', { count: unlearnedEssentialCount })}</span>
                   </button>
                 )}
                 {newLines.length > 0 && (newLines.length > unlearnedEssentialCount || unlearnedEssentialCount === 0) && (
@@ -1012,8 +1116,8 @@ export function OpeningsWorkspace({
                     <Play className="h-3.5 w-3.5 fill-current" />
                     <span>
                       {unlearnedEssentialCount === 0
-                        ? `Learn remaining (${newLines.length})`
-                        : `Learn all (${newLines.length})`}
+                        ? t('Learn remaining ({count})', { count: newLines.length })
+                        : t('Learn all ({count})', { count: newLines.length })}
                     </span>
                   </button>
                 )}
@@ -1024,7 +1128,7 @@ export function OpeningsWorkspace({
                     className={`lm-btn lm-btn-sm ${newLines.length === 0 ? 'lm-btn-primary' : ''}`}
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Review due ({dueLines.length})</span>
+                    <span>{t('Review due ({count})', { count: dueLines.length })}</span>
                   </button>
                 )}
                 {mistakeLines.length > 0 && (
@@ -1034,7 +1138,7 @@ export function OpeningsWorkspace({
                     className="lm-btn lm-btn-sm"
                   >
                     <AlertCircle className="h-3.5 w-3.5" />
-                    <span>Mistakes ({mistakeLines.length})</span>
+                    <span>{t('Mistakes ({count})', { count: mistakeLines.length })}</span>
                   </button>
                 )}
                 {learnedLinesCount >= 2 && (
@@ -1048,7 +1152,7 @@ export function OpeningsWorkspace({
                     }`}
                   >
                     <GitBranch className="h-3.5 w-3.5" />
-                    <span>Spar learned ({learnedLinesCount})</span>
+                    <span>{t('Spar learned ({count})', { count: learnedLinesCount })}</span>
                   </button>
                 )}
                 <button
@@ -1057,7 +1161,7 @@ export function OpeningsWorkspace({
                   className="lm-btn lm-btn-sm"
                 >
                   <GitBranch className="h-3.5 w-3.5" />
-                  <span>Spar full tree</span>
+                  <span>{t('Spar full tree')}</span>
                 </button>
                 <button
                   type="button"
@@ -1065,7 +1169,7 @@ export function OpeningsWorkspace({
                   className="lm-btn lm-btn-sm"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
-                  <span>Overview</span>
+                  <span>{t('Overview')}</span>
                 </button>
                 <button
                   type="button"
@@ -1073,7 +1177,7 @@ export function OpeningsWorkspace({
                   className="lm-btn lm-btn-sm"
                 >
                   <ShieldAlert className="h-3.5 w-3.5" />
-                  <span>Off-book sparring</span>
+                  <span>{t('Off-book sparring')}</span>
                 </button>
                 <button
                   type="button"
@@ -1081,7 +1185,7 @@ export function OpeningsWorkspace({
                   className="lm-btn lm-btn-sm"
                 >
                   <Compass className="h-3.5 w-3.5" />
-                  <span>Off-book guide</span>
+                  <span>{t('Off-book guide')}</span>
                 </button>
               </div>
               <div className="mt-3">
@@ -1092,8 +1196,8 @@ export function OpeningsWorkspace({
                   aria-pressed={skipRepeatedMoves}
                 >
                   {skipRepeatedMoves
-                    ? 'Mode: Skip repeated opening moves (click to play from move 1)'
-                    : 'Mode: Play every line from move 1 (click to skip repeats)'}
+                    ? t('Mode: Skip repeated opening moves (click to play from move 1)')
+                    : t('Mode: Play every line from move 1 (click to skip repeats)')}
                 </button>
               </div>
             </div>
@@ -1103,10 +1207,10 @@ export function OpeningsWorkspace({
         {activeCourse.sections.map((section) => (
           <section key={section.id} className="lm-panel">
             <div className="lm-panel-header">
-              <span>{section.title}</span>
+              <span>{t(section.title)}</span>
               <div className="flex items-center gap-2">
                 <span className="lm-muted normal-case tracking-normal">
-                  {section.lines.length} lines
+                  {t('{count} lines', { count: section.lines.length })}
                 </span>
                 <button
                   type="button"
@@ -1114,7 +1218,7 @@ export function OpeningsWorkspace({
                   className="lm-btn lm-btn-sm lm-btn-primary"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
-                  <span>Train section</span>
+                  <span>{t('Train section')}</span>
                 </button>
               </div>
             </div>
@@ -1150,31 +1254,31 @@ export function OpeningsWorkspace({
 
                       <div className="lm-bot-info flex-1 min-w-0">
                         <div className="lm-bot-name">
-                          <span>{line.title}</span>
+                          <span>{t(line.title)}</span>
                           {isCore && (
                             <span className="lm-learn-focus-pill lm-learn-focus-pill--theory">
-                              Core
+                              {t('Core')}
                             </span>
                           )}
                           {line.frequencyPct !== undefined && (
-                            <span className="lm-rating">{line.frequencyPct}% games</span>
+                            <span className="lm-rating">{t('{pct}% games', { pct: line.frequencyPct })}</span>
                           )}
                           {prog?.status === 'mastered' && (
-                            <span className="lm-learn-done-pill">Mastered</span>
+                            <span className="lm-learn-done-pill">{t('Mastered')}</span>
                           )}
                           {isDue && prog?.status !== 'mastered' && (
-                            <span className="lm-learn-focus-pill">Due</span>
+                            <span className="lm-learn-focus-pill">{t('Due')}</span>
                           )}
                         </div>
                         <div className="lm-bot-desc">
-                          {playerMovesCount} player moves ·{' '}
+                          {t('{count} player moves', { count: playerMovesCount })} ·{' '}
                           {line.steps.map((s) => s.san).join(' ')}
                         </div>
                       </div>
 
                       <div className="lm-bot-meta flex items-center gap-2">
                         <span className="lm-bot-style">
-                          {prog ? prog.status : 'New'}
+                          {prog ? t(prog.status) : t('New')}
                         </span>
                         {prog && (
                           <span className="lm-opening-card-prog">
@@ -1210,15 +1314,15 @@ export function OpeningsWorkspace({
               onClick={() => setExpandedSide(isGrid ? null : side)}
               className="lm-link-btn"
             >
-              {isGrid ? 'Show carousel' : `All (${items.length})`}
+              {isGrid ? t('Show carousel') : t('All ({count})', { count: items.length })}
             </button>
           )}
         </div>
 
         {isLoadingIndex ? (
-          <div className="lm-panel lm-empty">Loading openings…</div>
+          <div className="lm-panel lm-empty">{t('Loading openings…')}</div>
         ) : items.length === 0 ? (
-          <div className="lm-panel lm-empty">No openings match your search.</div>
+          <div className="lm-panel lm-empty">{t('No openings match your search.')}</div>
         ) : (
           <div className={isGrid ? 'lm-openings-grid' : 'lm-openings-rail'}>
             {items.map((course) => {
@@ -1246,10 +1350,10 @@ export function OpeningsWorkspace({
       <div className="lm-learn lm-openings">
         <section className="lm-panel">
           <div className="lm-panel-header">
-            <span>Openings</span>
+            <span>{t('Openings')}</span>
             <div className="lm-panel-header-actions">
               <span className="lm-rating normal-case tracking-normal">
-                {coursesIndex.length} courses
+                {t('{count} courses', { count: coursesIndex.length })}
               </span>
               <button
                 type="button"
@@ -1257,17 +1361,16 @@ export function OpeningsWorkspace({
                 className="lm-btn lm-btn-sm"
               >
                 <Compass className="h-3.5 w-3.5" />
-                <span>Principles</span>
+                <span>{t('Principles')}</span>
               </button>
             </div>
           </div>
 
         <div className="lm-lobby-top">
           <div className="min-w-0 flex-1">
-            <h1 className="lm-lobby-title">Opening Repertoire</h1>
+            <h1 className="lm-lobby-title">{t('Opening Repertoire')}</h1>
             <p className="lm-lobby-sub">
-              Start with Essentials to learn the core 4–5 lines, then drill the full tree from
-              memory until they stick.
+              {t('Start with Essentials to learn the core 4–5 lines, then drill the full tree from memory until they stick.')}
             </p>
           </div>
 
@@ -1277,9 +1380,9 @@ export function OpeningsWorkspace({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search opening or ECO…"
+              placeholder={t('Search opening or ECO…')}
               className="lm-studio-search-input"
-              aria-label="Search openings"
+              aria-label={t('Search openings')}
             />
           </div>
         </div>
@@ -1292,29 +1395,29 @@ export function OpeningsWorkspace({
               className="lm-btn lm-btn-primary lm-btn-sm w-full"
             >
               <RotateCcw className="h-3.5 w-3.5 mr-1" />
-              <span>Review now ({totalDue})</span>
+              <span>{t('Review now ({count})', { count: totalDue })}</span>
             </button>
           </div>
         )}
       </section>
 
-      {renderSection('Openings for White', 'w', whiteCourses)}
-      {renderSection('Openings for Black', 'b', blackCourses)}
+      {renderSection(t('Openings for White'), 'w', whiteCourses)}
+      {renderSection(t('Openings for Black'), 'b', blackCourses)}
     </div>
 
     <Modal
       open={isGuideOpen}
       onClose={() => setIsGuideOpen(false)}
-      label="Off-book survival guide"
+      label={t('Off-book survival guide')}
       variant="wide"
     >
       <div className="lm-dialog-header">
-        <h2 className="lm-dialog-title">What if your opponent leaves theory?</h2>
+        <h2 className="lm-dialog-title">{t('What if your opponent leaves theory?')}</h2>
         <button
           type="button"
           onClick={() => setIsGuideOpen(false)}
           className="lm-icon-btn"
-          aria-label="Close"
+          aria-label={t('Close')}
         >
           <X className="h-4 w-4" />
         </button>
@@ -1323,8 +1426,8 @@ export function OpeningsWorkspace({
       <div className="lm-dialog-body lm-openings-principles-list">
         {OFF_BOOK_PRINCIPLES.map((item) => (
           <div key={item.id} className="lm-openings-principle-item">
-            <div className="lm-openings-principle-title">{item.title}</div>
-            <div className="lm-openings-principle-desc">{item.description}</div>
+            <div className="lm-openings-principle-title">{t(item.title)}</div>
+            <div className="lm-openings-principle-desc">{t(item.description)}</div>
           </div>
         ))}
       </div>
@@ -1335,7 +1438,7 @@ export function OpeningsWorkspace({
           onClick={() => setIsGuideOpen(false)}
           className="lm-btn lm-btn-primary"
         >
-          Got it
+          {t('Got it')}
         </button>
       </div>
     </Modal>

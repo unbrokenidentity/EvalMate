@@ -20,6 +20,7 @@ import type { BoardShape, BoardTheme, HintState, MoveClassification } from '../t
 import { MoveBadge } from './MoveBadge';
 import { applyPremovesToFen, toPremoveDests, type PendingPremove } from '../utils/premove';
 import { playSound } from '../utils/sound';
+import { useI18n } from '../i18n/locales';
 
 interface ChessBoardPanelProps {
   fen: string;
@@ -125,6 +126,10 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   const [pendingPromotion, setPendingPromotion] = useState<PendingPromotion | null>(null);
   const moveAttemptedRef = useRef(false);
 
+  const clearBoardBounds = useCallback(() => {
+    cgRef.current?.state.dom.bounds.clear();
+  }, []);
+
   const chess = useMemo(() => new Chess(fen), [fen]);
   const turn = chess.turn();
   const turnColor = turn === 'w' ? 'white' : 'black';
@@ -145,6 +150,8 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
 
   const activePromotion =
     pendingPromotion && pendingPromotion.fen === displayFen ? pendingPromotion : null;
+
+  const { t } = useI18n();
 
   const latestRef = useRef({
     fen,
@@ -309,6 +316,8 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
           : new Map(),
       },
     });
+
+    cg.state.dom.bounds.clear();
   }, [
     fen,
     chess,
@@ -328,6 +337,20 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     analysisMode,
     playerColor,
   ]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    const viewEl = el?.closest('.lm-view');
+    const onAnimEnd = () => clearBoardBounds();
+
+    viewEl?.addEventListener('animationend', onAnimEnd);
+    const timer = window.setTimeout(clearBoardBounds, 280);
+
+    return () => {
+      viewEl?.removeEventListener('animationend', onAnimEnd);
+      window.clearTimeout(timer);
+    };
+  }, [clearBoardBounds]);
 
   useEffect(() => {
     const cg = cgRef.current;
@@ -380,7 +403,13 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   } as CSSProperties;
 
   return (
-    <div className="lm-board-frame" style={frameStyle}>
+    <div
+      className="lm-board-frame"
+      style={frameStyle}
+      onPointerDownCapture={clearBoardBounds}
+      onTouchStartCapture={clearBoardBounds}
+      onMouseDownCapture={clearBoardBounds}
+    >
       <div ref={containerRef} className="lm-cg" />
 
       {lastMove && lastMoveClassification && (
@@ -398,14 +427,14 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       {activePromotion && (
         <div className="lm-promo-overlay">
           <div className="lm-promo">
-            <span className="lm-promo-title">Promote to</span>
+            <span className="lm-promo-title">{t('Promote to')}</span>
             <div className="lm-promo-pieces">
               {PROMOTION_PIECES.map((item) => (
                 <button
                   key={item.type}
                   type="button"
                   onClick={() => choosePromotion(item.type)}
-                  title={item.label}
+                  title={t(item.label)}
                   className="lm-promo-piece"
                 >
                   <span className="cg-wrap lm-promo-cg">
@@ -417,7 +446,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
               ))}
             </div>
             <button type="button" onClick={cancelPromotion} className="lm-link-btn">
-              Cancel
+              {t('Cancel')}
             </button>
           </div>
         </div>

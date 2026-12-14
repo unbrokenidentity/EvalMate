@@ -1,6 +1,8 @@
 ﻿import { useEffect, useRef } from 'react';
 import { Download } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import type { PositionSnapshot, VariationState } from '../types/chess';
+import { formatSan } from '../utils/notation';
 import { MoveBadge } from './MoveBadge';
 
 interface MobileMoveStripProps {
@@ -8,6 +10,7 @@ interface MobileMoveStripProps {
   mainViewIndex: number;
   variation: VariationState | null;
   showBadges: boolean;
+  figurineNotation?: boolean;
   statusLabel: string;
   onSelectPly: (index: number) => void;
   onSelectVariationPly: (index: number) => void;
@@ -20,12 +23,14 @@ export function MobileMoveStrip({
   mainViewIndex,
   variation,
   showBadges,
+  figurineNotation = false,
   statusLabel,
   onSelectPly,
   onSelectVariationPly,
   onResumeMainline,
   onExportPgn,
 }: MobileMoveStripProps) {
+  const { t } = useI18n();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef<HTMLButtonElement | null>(null);
 
@@ -44,7 +49,7 @@ export function MobileMoveStrip({
   }, [mainViewIndex, varIndex, snapshots.length]);
 
   return (
-    <div className="lm-panel lm-mobile-moves" aria-label="Move strip">
+    <div className="lm-panel lm-mobile-moves" aria-label={t('Move strip')}>
       <div ref={scrollRef} className="lm-mobile-moves-scroll">
         {variation ? (
           variation.snapshots.slice(1).map((snap, idx) => {
@@ -67,7 +72,7 @@ export function MobileMoveStrip({
                   onClick={() => onSelectVariationPly(k)}
                   className={`lm-var-move ${active ? 'active' : ''}`}
                 >
-                  <span>{snap.san}</span>
+                  <span>{snap.san ? formatSan(snap.san, figurineNotation) : ''}</span>
                   {showBadges && snap.classification && (
                     <MoveBadge classification={snap.classification} />
                   )}
@@ -92,7 +97,7 @@ export function MobileMoveStrip({
                   onClick={() => onSelectPly(ply)}
                   className={`lm-var-move ${active ? 'active' : ''}`}
                 >
-                  <span>{snap.san}</span>
+                  <span>{snap.san ? formatSan(snap.san, figurineNotation) : ''}</span>
                   {showBadges && snap.classification && (
                     <MoveBadge classification={snap.classification} />
                   )}
@@ -105,7 +110,7 @@ export function MobileMoveStrip({
 
       {variation ? (
         <button type="button" onClick={onResumeMainline} className="lm-mobile-live-btn">
-          Mainline
+          {t('Mainline')}
         </button>
       ) : isViewingHistory ? (
         <button
@@ -113,7 +118,7 @@ export function MobileMoveStrip({
           onClick={() => onSelectPly(totalMoves)}
           className="lm-mobile-live-btn"
         >
-          Live
+          {t('Live')}
         </button>
       ) : null}
 
@@ -122,8 +127,8 @@ export function MobileMoveStrip({
           type="button"
           onClick={onExportPgn}
           className="lm-mobile-export-btn"
-          title="Export PGN"
-          aria-label="Export PGN"
+          title={t('Export PGN')}
+          aria-label={t('Export PGN')}
         >
           <Download className="h-3.5 w-3.5" />
         </button>

@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import { ruMessages } from './locales/ru';
-import { esMessages } from './locales/es';
+import { ruMessages } from './ru';
+import { esMessages } from './es';
 
 export type AppLanguage = 'en' | 'ru' | 'es';
 
@@ -36,6 +36,10 @@ function detectInitialLanguage(): AppLanguage {
 }
 
 let currentLang: AppLanguage = detectInitialLanguage();
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = currentLang;
+}
+
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void): () => void {
@@ -90,7 +94,6 @@ export function tr(text: string, vars?: Record<string, string | number>): string
   return translate(currentLang, text, vars);
 }
 
-/** Use inside React components */
 export function useI18n() {
   const lang = useSyncExternalStore(subscribe, getSnapshot, () => 'en' as AppLanguage);
 

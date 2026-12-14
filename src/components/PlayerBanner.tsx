@@ -1,5 +1,6 @@
 ﻿import { createElement } from 'react';
 import { User } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import type { BotPreset } from '../types/chess';
 import { BotIcon } from './BotIcon';
 
@@ -94,14 +95,14 @@ export function PlayerBanner({
   playerName,
   playerElo,
 }: PlayerBannerProps) {
-  const name = playerName ?? (isBot ? (bot?.name ?? 'Bot') : 'You');
+  const { t } = useI18n();
+  const name = playerName ?? (isBot ? (bot?.name ?? t('Bot')) : t('You'));
+  const sideLabel = side === 'w' ? t('White') : t('Black');
   const subtitle = isBot
-    ? `${bot?.styleLabel ?? 'Engine'} · ${bot?.title ?? 'BOT'}`
+    ? `${t(bot?.styleLabel ?? 'Engine')} · ${t(bot?.title ?? 'BOT')}`
     : playerElo
-      ? `${side === 'w' ? 'White' : 'Black'} · ${playerElo}`
-      : side === 'w'
-        ? 'White'
-        : 'Black';
+      ? `${sideLabel} · ${playerElo}`
+      : sideLabel;
   const capturedColor: 'w' | 'b' = side === 'w' ? 'b' : 'w';
   const { groups, advantage } = getMaterialImbalance(fen, side);
   const active = isTurn && !isGameOver;
@@ -136,7 +137,7 @@ export function PlayerBanner({
 
       <div className="lm-player-right">
         {(groups.length > 0 || advantage > 0) && (
-          <span className="lm-captured" aria-label="Material advantage">
+          <span className="lm-captured" aria-label={t('Material advantage')}>
             {groups.map((group) => (
               <span key={group.name} className="lm-captured-group">
                 {Array.from({ length: group.count }, (_, i) => (
@@ -151,12 +152,12 @@ export function PlayerBanner({
         {isThinking ? (
           <span className="lm-player-status">
             <span className="lm-dot lm-dot--muted" />
-            thinking…
+            {t('thinking…')}
           </span>
         ) : active ? (
           <span className="lm-player-status">
             <span className="lm-dot" />
-            to move
+            {t('to move')}
           </span>
         ) : null}
       </div>

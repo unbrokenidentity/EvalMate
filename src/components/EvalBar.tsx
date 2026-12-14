@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useI18n } from '../i18n/locales';
 import type { EvalInfo } from '../types/chess';
 
 interface EvalBarProps {
@@ -7,6 +8,7 @@ interface EvalBarProps {
 }
 
 export function EvalBar({ evalInfo, orientation }: EvalBarProps) {
+  const { t } = useI18n();
   let whitePercent = 50;
   let label = '0.0';
 
@@ -28,11 +30,11 @@ export function EvalBar({ evalInfo, orientation }: EvalBarProps) {
 
   return (
     <div className="lm-eval" data-orientation={orientation} aria-hidden="true">
-      <div className="lm-eval-label" title="Stockfish evaluation">
+      <div className="lm-eval-label" title={t('Stockfish evaluation')}>
         {label}
       </div>
 
-      <div className="lm-eval-track" title={`Position evaluation: ${label}`}>
+      <div className="lm-eval-track" title={t('Position evaluation: {eval}', { eval: label })}>
         <div className="lm-eval-white" style={fillStyle} />
         <div className="lm-eval-mid" />
       </div>

@@ -8,5 +8,8 @@ dist
 android
 
 scripts/.cache/
+/scripts/
 
 README.md
+
+.vercel

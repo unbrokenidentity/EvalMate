@@ -8,6 +8,7 @@
   Loader2,
   RotateCcw,
 } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import { EvaluationNote, type EvaluatedMoveSummary } from './EvaluationNote';
 
 export type { EvaluatedMoveSummary } from './EvaluationNote';
@@ -29,6 +30,7 @@ interface GameControlsProps {
   hintStage: 0 | 1 | 2;
   isHintLoading: boolean;
   evaluation: EvaluatedMoveSummary | null;
+  figurineNotation?: boolean;
 }
 
 export function GameControls({
@@ -48,14 +50,16 @@ export function GameControls({
   hintStage,
   isHintLoading,
   evaluation,
+  figurineNotation = false,
 }: GameControlsProps) {
+  const { t } = useI18n();
   const hintTitle = isHintLoading
-    ? 'Calculating hint…'
+    ? t('Calculating hint…')
     : hintStage === 1
-      ? 'Show move arrow'
+      ? t('Show move arrow')
       : hintStage === 2
-        ? 'Hint shown'
-        : 'Hint (1st tap: piece, 2nd tap: arrow)';
+        ? t('Hint shown')
+        : t('Hint (1st tap: piece, 2nd tap: arrow)');
 
   return (
     <div className="lm-panel lm-toolbar">
@@ -64,8 +68,8 @@ export function GameControls({
           <button
             type="button"
             onClick={onReviewGame}
-            title="Review game"
-            aria-label="Review game"
+            title={t('Review game')}
+            aria-label={t('Review game')}
             className="lm-btn lm-btn-primary lm-btn-sm"
           >
             <BarChart3 className="h-4 w-4" />
@@ -75,8 +79,8 @@ export function GameControls({
             type="button"
             onClick={onResign}
             disabled={!canResign}
-            title="Resign game"
-            aria-label="Resign game"
+            title={t('Resign game')}
+            aria-label={t('Resign game')}
             className="lm-btn lm-btn-sm lm-btn-resign"
           >
             <Flag className="h-4 w-4" />
@@ -102,8 +106,8 @@ export function GameControls({
           type="button"
           onClick={onUndo}
           disabled={!canUndo}
-          title="Take back move"
-          aria-label="Take back move"
+          title={t('Take back move')}
+          aria-label={t('Take back move')}
           className="lm-btn lm-btn-sm"
         >
           <RotateCcw className="h-4 w-4" />
@@ -112,8 +116,8 @@ export function GameControls({
         <button
           type="button"
           onClick={onFlipBoard}
-          title="Flip board"
-          aria-label="Flip board"
+          title={t('Flip board')}
+          aria-label={t('Flip board')}
           className="lm-btn lm-btn-sm"
         >
           <ArrowUpDown className="h-4 w-4" />
@@ -123,8 +127,8 @@ export function GameControls({
           type="button"
           onClick={onStepBack}
           disabled={!canStepBack}
-          title="Previous move"
-          aria-label="Previous move"
+          title={t('Previous move')}
+          aria-label={t('Previous move')}
           className="lm-btn lm-btn-sm"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -134,15 +138,21 @@ export function GameControls({
           type="button"
           onClick={onStepForward}
           disabled={!canStepForward}
-          title="Next move"
-          aria-label="Next move"
+          title={t('Next move')}
+          aria-label={t('Next move')}
           className="lm-btn lm-btn-sm"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      {evaluation && <EvaluationNote evaluation={evaluation} className="lm-eval-note--toolbar" />}
+      {evaluation && (
+        <EvaluationNote
+          evaluation={evaluation}
+          figurineNotation={figurineNotation}
+          className="lm-eval-note--toolbar"
+        />
+      )}
     </div>
   );
 }

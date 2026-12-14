@@ -1,5 +1,6 @@
 ﻿import { Chess } from 'chess.js';
 import type { EvalInfo, PositionSnapshot } from '../types/chess';
+import { tr } from '../i18n/locales';
 
 export interface PgnOptions {
   includeTime: boolean;
@@ -169,7 +170,7 @@ export function parsePgn(input: string): ParsedPgn {
   if (!trimmed) {
     return {
       ok: false,
-      error: 'Paste a PGN to import.',
+      error: tr('Paste a PGN to import.'),
       headers: {},
       movesSan: [],
       snapshots: [],
@@ -198,7 +199,7 @@ export function parsePgn(input: string): ParsedPgn {
   } catch {
     return {
       ok: false,
-      error: 'Could not parse PGN. Check the notation and try again.',
+      error: tr('Could not parse PGN. Check the notation and try again.'),
       headers,
       movesSan: [],
       snapshots: [],
@@ -217,7 +218,7 @@ export function parsePgn(input: string): ParsedPgn {
   if (verboseMoves.length === 0) {
     return {
       ok: false,
-      error: 'No moves found in PGN.',
+      error: tr('No moves found in PGN.'),
       headers,
       movesSan: [],
       snapshots: [],
@@ -245,7 +246,7 @@ export function parsePgn(input: string): ParsedPgn {
     } catch {
       return {
         ok: false,
-        error: 'PGN contains an illegal move sequence.',
+        error: tr('PGN contains an illegal move sequence.'),
         headers,
         movesSan,
         snapshots,

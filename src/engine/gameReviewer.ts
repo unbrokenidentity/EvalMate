@@ -1,4 +1,5 @@
 import { Chess } from 'chess.js';
+import { tr } from '../i18n/locales';
 import type {
   ClassificationCounts,
   GameReviewReport,
@@ -71,29 +72,35 @@ function resolveResultSummary(
   }
 
   if (resignedSide) {
-    const winner = resignedSide === 'w' ? 'Black' : 'White';
-    return { resultTitle: `${winner} Won`, resultSubtitle: 'By resignation' };
+    const winner = resignedSide === 'w' ? tr('Black') : tr('White');
+    return {
+      resultTitle: tr('{winner} Won', { winner }),
+      resultSubtitle: tr('By resignation'),
+    };
   }
   if (chess.isCheckmate()) {
-    const winner = chess.turn() === 'w' ? 'Black' : 'White';
-    return { resultTitle: `${winner} Won`, resultSubtitle: 'By checkmate' };
+    const winner = chess.turn() === 'w' ? tr('Black') : tr('White');
+    return {
+      resultTitle: tr('{winner} Won', { winner }),
+      resultSubtitle: tr('By checkmate'),
+    };
   }
   if (chess.isStalemate()) {
-    return { resultTitle: 'Draw', resultSubtitle: 'By stalemate' };
+    return { resultTitle: tr('Draw'), resultSubtitle: tr('By stalemate') };
   }
   if (chess.isThreefoldRepetition()) {
-    return { resultTitle: 'Draw', resultSubtitle: 'By threefold repetition' };
+    return { resultTitle: tr('Draw'), resultSubtitle: tr('By threefold repetition') };
   }
   if (chess.isInsufficientMaterial()) {
-    return { resultTitle: 'Draw', resultSubtitle: 'By insufficient material' };
+    return { resultTitle: tr('Draw'), resultSubtitle: tr('By insufficient material') };
   }
   if (chess.isDraw()) {
-    return { resultTitle: 'Draw', resultSubtitle: 'By 50-move rule' };
+    return { resultTitle: tr('Draw'), resultSubtitle: tr('By 50-move rule') };
   }
 
   return {
-    resultTitle: 'Game Complete',
-    resultSubtitle: `${totalPlies} half-moves analyzed`,
+    resultTitle: tr('Game Complete'),
+    resultSubtitle: tr('{count} half-moves analyzed', { count: totalPlies }),
   };
 }
 
@@ -127,7 +134,6 @@ export async function buildGameReviewReport({
     const pct = Math.round(((i + 1) / totalPositions) * 100);
     onProgress(pct, Math.min(i, totalPlies), totalPlies);
 
-    // yield briefly on cache hits so progress bar updates smoothly
     if (wasCached) {
       await new Promise((resolve) => setTimeout(resolve, 12));
     }

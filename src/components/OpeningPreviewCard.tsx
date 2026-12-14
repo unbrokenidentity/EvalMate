@@ -2,6 +2,7 @@ import { memo, useMemo } from 'react';
 import { Chess } from 'chess.js';
 import type { BoardTheme, PieceSetId } from '../types/chess';
 import type { OpeningCourseMeta } from '../types/openings';
+import { useI18n } from '../i18n/locales';
 
 interface OpeningPreviewCardProps {
   course: OpeningCourseMeta;
@@ -22,6 +23,7 @@ export const OpeningPreviewCard = memo(function OpeningPreviewCard({
   dueCount,
   onClick,
 }: OpeningPreviewCardProps) {
+  const { t } = useI18n();
   const board = useMemo(() => {
     try {
       return new Chess(course.previewFen).board();
@@ -37,7 +39,7 @@ export const OpeningPreviewCard = memo(function OpeningPreviewCard({
     <button type="button" onClick={onClick} className="lm-panel lm-opening-card">
 
       <div className="lm-opening-card-head">
-        <div className="lm-opening-card-title">{course.title}</div>
+        <div className="lm-opening-card-title">{t(course.title)}</div>
       </div>
 
       <div className="lm-opening-mini-board" aria-hidden="true">
@@ -79,8 +81,8 @@ export const OpeningPreviewCard = memo(function OpeningPreviewCard({
         <span className="lm-rating">{course.eco}</span>
         <span className="lm-opening-card-prog">
           {dueCount > 0
-            ? `${dueCount} due`
-            : `${completedCount}/${course.linesCount} lines`}
+            ? t('{count} due', { count: dueCount })
+            : t('{done}/{total} lines', { done: completedCount, total: course.linesCount })}
         </span>
       </div>
     </button>

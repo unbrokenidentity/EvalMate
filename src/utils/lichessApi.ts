@@ -1,3 +1,5 @@
+import { tr } from '../i18n/locales';
+
 export interface LichessStudySummary {
   id: string;
   name: string;
@@ -64,18 +66,18 @@ export async function fetchLichessStudyPgn(
     const res = await fetch(url, { signal });
 
     if (res.status === 404) {
-      throw new Error('Study not found or it is private on Lichess.');
+      throw new Error(tr('Study not found or it is private on Lichess.'));
     }
     if (res.status === 429) {
-      throw new Error('Lichess rate limit reached. Wait a few seconds and try again.');
+      throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
     }
     if (!res.ok) {
-      throw new Error(`Lichess API error (${res.status}).`);
+      throw new Error(tr('Lichess API error ({status}).', { status: res.status }));
     }
 
     const text = await res.text();
     if (!text.trim() || text.trimStart().startsWith('<')) {
-      throw new Error('Received empty or invalid PGN from Lichess.');
+      throw new Error(tr('Received empty or invalid PGN from Lichess.'));
     }
     return text;
   });
@@ -96,13 +98,18 @@ export async function fetchLichessStudiesByUser(
     });
 
     if (res.status === 404) {
-      throw new Error(`User "${cleanUser}" not found on Lichess.`);
+      throw new Error(tr('User "{user}" not found on Lichess.', { user: cleanUser }));
     }
     if (res.status === 429) {
-      throw new Error('Lichess rate limit reached. Wait a few seconds and try again.');
+      throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
     }
     if (!res.ok) {
-      throw new Error(`Could not load studies for "${cleanUser}" (${res.status}).`);
+      throw new Error(
+        tr('Could not load studies for "{user}" ({status}).', {
+          user: cleanUser,
+          status: res.status,
+        })
+      );
     }
 
     const text = await res.text();

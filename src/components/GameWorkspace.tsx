@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useI18n } from '../i18n/locales';
 import type { GameSettings } from '../hooks/useGameSettings';
 import type { useBotGame } from '../hooks/useBotGame';
 import { BOARD_THEMES } from '../types/chess';
@@ -27,6 +28,7 @@ export function GameWorkspace({
   isEngineReady,
   onPickAnotherBot,
 }: GameWorkspaceProps) {
+  const { t } = useI18n();
   const [isResignConfirmOpen, setIsResignConfirmOpen] = useState(false);
   const [isReviewOpen, setIsReviewOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
@@ -123,7 +125,7 @@ export function GameWorkspace({
     if (
       !liveGameOver &&
       historyState.snapshots.length > 1 &&
-      !window.confirm('Start a new game? Current game progress will be lost.')
+      !window.confirm(t('Start a new game? Current game progress will be lost.'))
     ) {
       return;
     }
@@ -131,7 +133,7 @@ export function GameWorkspace({
     setIsExportOpen(false);
     setIsResignConfirmOpen(false);
     startNewGame();
-  }, [historyState.snapshots.length, liveGameOver, startNewGame]);
+  }, [historyState.snapshots.length, liveGameOver, startNewGame, t]);
 
   const handlePickAnother = useCallback(() => {
     dismissGameOver();
@@ -152,7 +154,7 @@ export function GameWorkspace({
     [currentSnapshot.from, currentSnapshot.to]
   );
 
-  const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
+  const boardTheme = BOARD_THEMES.find((b) => b.id === settings.boardThemeId) ?? BOARD_THEMES[0];
   const liveTurn = liveChess.turn();
   const canHint =
     isEngineReady &&
@@ -224,7 +226,12 @@ export function GameWorkspace({
             mainViewIndex={historyState.viewIndex}
             variation={variation}
             showBadges={showBoardMoveBadges}
-            statusLabel={isBotThinking ? `${currentBot.name} is thinking…` : 'Make your move'}
+            figurineNotation={settings.figurineNotation}
+            statusLabel={
+              isBotThinking
+                ? t('{name} is thinking…', { name: currentBot.name })
+                : t('Make your move')
+            }
             onSelectPly={selectPly}
             onSelectVariationPly={selectVariationPly}
             onResumeMainline={handleResumeMainline}
@@ -309,6 +316,7 @@ export function GameWorkspace({
             hintStage={hintStage}
             isHintLoading={isHintLoading}
             evaluation={noteEvaluation}
+            figurineNotation={settings.figurineNotation}
           />
         </div>
 
@@ -318,7 +326,10 @@ export function GameWorkspace({
               key={`${displayedPly}-${noteEvaluation.classification}`}
               className="lm-panel lm-eval-card lm-fade-up"
             >
-              <EvaluationNote evaluation={noteEvaluation} />
+              <EvaluationNote
+                evaluation={noteEvaluation}
+                figurineNotation={settings.figurineNotation}
+              />
             </section>
           )}
 
@@ -327,6 +338,7 @@ export function GameWorkspace({
             mainViewIndex={historyState.viewIndex}
             variation={variation}
             showBadges={showBoardMoveBadges}
+            figurineNotation={settings.figurineNotation}
             canStepBack={variation ? true : historyState.viewIndex > 0}
             canStepForward={
               variation

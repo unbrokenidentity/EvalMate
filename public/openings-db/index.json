@@ -11,7 +11,7 @@
       "from": "c2",
       "to": "c4"
     },
-    "linesCount": 25
+    "linesCount": 26
   },
   {
     "id": "italian-game",
@@ -25,7 +25,7 @@
       "from": "f1",
       "to": "c4"
     },
-    "linesCount": 25
+    "linesCount": 27
   },
   {
     "id": "ruy-lopez",
@@ -39,7 +39,7 @@
       "from": "f1",
       "to": "b5"
     },
-    "linesCount": 25
+    "linesCount": 26
   },
   {
     "id": "london-system",
@@ -81,7 +81,7 @@
       "from": "b1",
       "to": "c3"
     },
-    "linesCount": 16
+    "linesCount": 17
   },
   {
     "id": "catalan-opening",
@@ -137,7 +137,7 @@
       "from": "f2",
       "to": "f4"
     },
-    "linesCount": 16
+    "linesCount": 18
   },
   {
     "id": "french-defense",
@@ -151,7 +151,7 @@
       "from": "e7",
       "to": "e6"
     },
-    "linesCount": 25
+    "linesCount": 27
   },
   {
     "id": "caro-kann-defense",
@@ -165,7 +165,7 @@
       "from": "c7",
       "to": "c6"
     },
-    "linesCount": 22
+    "linesCount": 23
   },
   {
     "id": "sicilian-defense",
@@ -179,7 +179,7 @@
       "from": "c7",
       "to": "c5"
     },
-    "linesCount": 30
+    "linesCount": 32
   },
   {
     "id": "pirc-defense",
@@ -193,7 +193,7 @@
       "from": "g8",
       "to": "f6"
     },
-    "linesCount": 16
+    "linesCount": 17
   },
   {
     "id": "scandinavian-defense",
@@ -207,7 +207,7 @@
       "from": "d7",
       "to": "d5"
     },
-    "linesCount": 16
+    "linesCount": 17
   },
   {
     "id": "alekhine-defense",
@@ -249,7 +249,7 @@
       "from": "c7",
       "to": "c6"
     },
-    "linesCount": 20
+    "linesCount": 21
   },
   {
     "id": "kings-indian-defense",
@@ -277,6 +277,6 @@
       "from": "f7",
       "to": "f5"
     },
-    "linesCount": 16
+    "linesCount": 17
   }
 ]

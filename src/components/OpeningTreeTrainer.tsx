@@ -12,6 +12,7 @@ import {
   Flame,
   GitBranch,
   Lightbulb,
+  Loader2,
   RotateCcw,
   Swords,
   Undo2,
@@ -38,6 +39,7 @@ import {
 import { playChessMoveSound, playSound } from '../utils/sound';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
+import { useI18n } from '../i18n/locales';
 
 type Engine = ReturnType<typeof useStockfish>;
 
@@ -46,6 +48,7 @@ interface TreeSnapshot {
   san: string | null;
   from: string | null;
   to: string | null;
+  promotion?: 'q' | 'r' | 'b' | 'n';
   note?: string;
   shapes?: BoardShape[];
   lineTitle?: string;
@@ -110,6 +113,7 @@ function buildRootStartSnapshots(tree: OpeningTree, rootMoves?: string[]): TreeS
         san: mv.san,
         from: mv.from,
         to: mv.to,
+        promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
         note: edge.note,
         shapes: edge.shapes,
         lineTitle: edge.lineTitles[0],
@@ -132,6 +136,7 @@ export function OpeningTreeTrainer({
   onExit,
   onPlayVsBot,
 }: OpeningTreeTrainerProps) {
+  const { t } = useI18n();
   const { evalInfo, evaluatePosition, evaluateFenOnce } = engine;
 
   const tree = useMemo(() => buildOpeningTree(course, lines), [course, lines]);
@@ -148,7 +153,6 @@ export function OpeningTreeTrainer({
     course.side === 'b' ? 'black' : 'white'
   );
   const [roundStatus, setRoundStatus] = useState<'playing' | 'completed'>('playing');
-  const [roundsCompleted, setRoundsCompleted] = useState(0);
   const [streak, setStreak] = useState(0);
   const [matchedLineTitle, setMatchedLineTitle] = useState<string | null>(null);
   const [altMessage, setAltMessage] = useState<string | null>(null);
@@ -157,6 +161,7 @@ export function OpeningTreeTrainer({
   const [hintState, setHintState] = useState<HintState | null>(null);
   const [isAutoReplying, setIsAutoReplying] = useState(false);
   const [showEval, setShowEval] = useState(false);
+  const [isRollingBack, setIsRollingBack] = useState(false);
 
   const sessionRef = useRef(0);
   const wrongCheckIdRef = useRef(0);
@@ -164,6 +169,19 @@ export function OpeningTreeTrainer({
   const visitedEdgesRef = useRef<Set<string>>(new Set());
   const lastPickedEdgeRef = useRef<string | null>(null);
   const soundEnabledRef = useRef(settings.soundEnabled);
+
+  const mobileMovesScrollRef = useRef<HTMLDivElement | null>(null);
+  const activeMobileMoveRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const container = mobileMovesScrollRef.current;
+    const active = activeMobileMoveRef.current;
+    if (!container || !active) return;
+
+    const targetLeft =
+      active.offsetLeft - container.clientWidth / 2 + active.offsetWidth / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [viewIndex, snapshots.length]);
 
   useEffect(() => {
     soundEnabledRef.current = settings.soundEnabled;
@@ -193,8 +211,7 @@ export function OpeningTreeTrainer({
       if (!node || node.edges.length === 0) {
         setRoundStatus('completed');
         setMatchedLineTitle(currentTitle ?? lastSnap.lineTitle ?? null);
-        setRoundsCompleted((prev) => prev + 1);
-        setStreak((prev) => prev + 1);
+        setStreak((prev: number) => prev + 1);
         playSound('solved', soundEnabledRef.current);
         return;
       }
@@ -211,8 +228,7 @@ export function OpeningTreeTrainer({
       if (!edge) {
         setRoundStatus('completed');
         setMatchedLineTitle(currentTitle ?? lastSnap.lineTitle ?? null);
-        setRoundsCompleted((prev) => prev + 1);
-        setStreak((prev) => prev + 1);
+        setStreak((prev: number) => prev + 1);
         playSound('solved', soundEnabledRef.current);
         return;
       }
@@ -233,6 +249,7 @@ export function OpeningTreeTrainer({
             san: mv.san,
             from: mv.from,
             to: mv.to,
+            promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
             note: edge.note,
             shapes: edge.shapes,
             lineTitle: edge.lineTitles[0],
@@ -247,8 +264,7 @@ export function OpeningTreeTrainer({
           if (!nextNode || nextNode.edges.length === 0) {
             setRoundStatus('completed');
             setMatchedLineTitle(edge.lineTitles[0] ?? currentTitle ?? null);
-            setRoundsCompleted((prev) => prev + 1);
-            setStreak((prev) => prev + 1);
+            setStreak((prev: number) => prev + 1);
             scheduleTimer(() => {
               if (sessionRef.current === sessionId) {
                 playSound('solved', soundEnabledRef.current);
@@ -286,6 +302,7 @@ export function OpeningTreeTrainer({
       setLastFeedback('none');
       setHintState(null);
       setIsAutoReplying(false);
+      setIsRollingBack(false);
 
       const startTitle = initialSnaps[startView]?.lineTitle ?? null;
       triggerOpponentIfNeeded(initialSnaps, sessionId, startTitle);
@@ -296,7 +313,6 @@ export function OpeningTreeTrainer({
   useEffect(() => {
     visitedEdgesRef.current = new Set();
     lastPickedEdgeRef.current = null;
-    setRoundsCompleted(0);
     setStreak(0);
     startRound(fromMoveOne);
   }, [fromMoveOne, startRound]);
@@ -375,7 +391,13 @@ export function OpeningTreeTrainer({
       playChessMoveSound(chess, mv, soundEnabledRef.current, isOpponentReply);
       const updated: TreeSnapshot[] = [
         ...snapshots,
-        { fen: chess.fen(), san: mv.san, from: mv.from, to: mv.to },
+        {
+          fen: chess.fen(),
+          san: mv.san,
+          from: mv.from,
+          to: mv.to,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+        },
       ];
       setSnapshots(updated);
       setViewIndex(updated.length - 1);
@@ -392,6 +414,7 @@ export function OpeningTreeTrainer({
       if (
         roundStatus !== 'playing' ||
         isAutoReplying ||
+        isRollingBack ||
         mistakeReview !== null ||
         viewIndex !== snapshots.length - 1
       ) {
@@ -431,6 +454,7 @@ export function OpeningTreeTrainer({
           san: mv.san,
           from: mv.from,
           to: mv.to,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
           note: matchedEdge.note,
           shapes: matchedEdge.shapes,
           lineTitle: matchedEdge.lineTitles[0],
@@ -456,13 +480,14 @@ export function OpeningTreeTrainer({
         wrongCheckIdRef.current += 1;
         setHintState(null);
         setLastFeedback('correct');
-        setAltMessage(`Transposed via ${mv.san} into another branch of your repertoire.`);
+        setAltMessage(t('Transposed via {move} into another branch of your repertoire.', { move: mv.san }));
         const nextSnap: TreeSnapshot = {
           fen: nextFen,
           san: mv.san,
           from: mv.from,
           to: mv.to,
-          note: `Transposed via ${mv.san} into a known repertoire position.`,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+          note: t('Transposed via {move} into a known repertoire position.', { move: mv.san }),
         };
         const updated = [...snapshots, nextSnap];
         setSnapshots(updated);
@@ -480,11 +505,18 @@ export function OpeningTreeTrainer({
       if (isAltMove) {
         wrongCheckIdRef.current += 1;
         setAltMessage(
-          `${mv.san} is also playable, though your repertoire continues with ${primaryEdge.san}.`
+          t('{move} is also playable, though your repertoire continues with {expected}.', { move: mv.san, expected: primaryEdge.san })
         );
+        setIsRollingBack(true);
         const updated: TreeSnapshot[] = [
           ...snapshots,
-          { fen: nextFen, san: mv.san, from: mv.from, to: mv.to },
+          {
+            fen: nextFen,
+            san: mv.san,
+            from: mv.from,
+            to: mv.to,
+            promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+          },
         ];
         setSnapshots(updated);
         setViewIndex(updated.length - 1);
@@ -494,6 +526,7 @@ export function OpeningTreeTrainer({
           if (sessionRef.current !== sessionId) return;
           setSnapshots((prev) => prev.slice(0, rollbackIndex + 1));
           setViewIndex(rollbackIndex);
+          setIsRollingBack(false);
           setHintState({
             fen: currentSnap.fen,
             from: expectedMove.from,
@@ -511,7 +544,13 @@ export function OpeningTreeTrainer({
 
       const updated: TreeSnapshot[] = [
         ...snapshots,
-        { fen: nextFen, san: mv.san, from: mv.from, to: mv.to },
+        {
+          fen: nextFen,
+          san: mv.san,
+          from: mv.from,
+          to: mv.to,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+        },
       ];
       setSnapshots(updated);
       setViewIndex(updated.length - 1);
@@ -560,7 +599,7 @@ export function OpeningTreeTrainer({
           expectedMove,
           expectedSan: primaryEdge.san,
           evalText: '',
-          message: `Not ${mv.san} - repertoire move is ${primaryEdge.san}.`,
+          message: t('Not {move} - repertoire move is {expected}.', { move: mv.san, expected: primaryEdge.san }),
           isCheckingEngine: false,
           refutationPv: [],
           refutationIndex: 0,
@@ -575,7 +614,7 @@ export function OpeningTreeTrainer({
         expectedMove,
         expectedSan: primaryEdge.san,
         evalText: '',
-        message: `Evaluating ${mv.san} with Stockfish…`,
+        message: t('Evaluating {move} with Stockfish…', { move: mv.san }),
         isCheckingEngine: true,
         refutationPv: [],
         refutationIndex: 0,
@@ -597,7 +636,7 @@ export function OpeningTreeTrainer({
             expectedMove,
             expectedSan: primaryEdge.san,
             evalText: '',
-            message: `Not ${mv.san} - repertoire move is ${primaryEdge.san}.`,
+            message: t('Not {move} - repertoire move is {expected}.', { move: mv.san, expected: primaryEdge.san }),
             isCheckingEngine: false,
             refutationPv: [],
             refutationIndex: 0,
@@ -626,7 +665,7 @@ export function OpeningTreeTrainer({
           setMistakeReview(null);
           setLastFeedback('none');
           setAltMessage(
-            `Strong move (${evalText}), though your repertoire plays ${primaryEdge.san}.`
+            t('Strong move ({eval}), though your repertoire plays {expected}.', { eval: evalText, expected: primaryEdge.san })
           );
           setHintState({
             fen: currentSnap.fen,
@@ -643,8 +682,8 @@ export function OpeningTreeTrainer({
         const cleanReason = evalRes.reason.replace(/\s*·\s*Best was .*$/, '');
         const msg =
           evalRes.classification === 'good'
-            ? `${mv.san} (${evalText}) is playable, though your repertoire plays ${primaryEdge.san}.`
-            : `${mv.san} (${evalText}): ${cleanReason}. Repertoire move is ${primaryEdge.san}.`;
+            ? t('{move} ({eval}) is playable, though your repertoire plays {expected}.', { move: mv.san, eval: evalText, expected: primaryEdge.san })
+            : t('{move} ({eval}): {reason}. Repertoire move is {expected}.', { move: mv.san, eval: evalText, reason: cleanReason, expected: primaryEdge.san });
 
         setMistakeReview({
           rollbackIndex,
@@ -699,7 +738,16 @@ export function OpeningTreeTrainer({
       }
 
       const kept = snapshots.slice(0, viewIndex + 1);
-      setSnapshots([...kept, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }]);
+      setSnapshots([
+        ...kept,
+        {
+          fen: nextFen,
+          san: mv.san,
+          from: mv.from,
+          to: mv.to,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+        },
+      ]);
       setViewIndex(kept.length);
       return true;
     },
@@ -711,6 +759,7 @@ export function OpeningTreeTrainer({
       roundStatus !== 'playing' ||
       mistakeReview !== null ||
       isAutoReplying ||
+      isRollingBack ||
       viewIndex !== snapshots.length - 1
     ) {
       return;
@@ -732,19 +781,19 @@ export function OpeningTreeTrainer({
     }
 
     setHintState({ fen: activeSnap.fen, from, to, stage: 1 });
-  }, [course.side, hintState, isAutoReplying, mistakeReview, roundStatus, snapshots, tree.nodes, viewIndex]);
+  }, [course.side, hintState, isAutoReplying, isRollingBack, mistakeReview, roundStatus, snapshots, tree.nodes, viewIndex]);
 
   const handlePlayVsBot = useCallback(() => {
     if (!onPlayVsBot) return;
     const moves = snapshots
       .slice(1, viewIndex + 1)
       .filter((s): s is TreeSnapshot & { from: string; to: string } => Boolean(s.from && s.to))
-      .map((s) => ({ from: s.from, to: s.to }));
+      .map((s) => ({ from: s.from, to: s.to, promotion: s.promotion }));
     onPlayVsBot(moves, course.side);
   }, [course.side, onPlayVsBot, snapshots, viewIndex]);
 
   useEffect(() => {
-    if (isAutoReplying) return;
+    if (isAutoReplying || isRollingBack) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -780,6 +829,7 @@ export function OpeningTreeTrainer({
     fromMoveOne,
     handleMistakeUndo,
     isAutoReplying,
+    isRollingBack,
     mistakeReview,
     roundStatus,
     snapshots.length,
@@ -829,6 +879,7 @@ export function OpeningTreeTrainer({
 
   const boardDisabled =
     isAutoReplying ||
+    isRollingBack ||
     mistakeReview !== null ||
     (roundStatus === 'playing' && !isAtLatest);
 
@@ -846,8 +897,6 @@ export function OpeningTreeTrainer({
       : null;
 
   const currentNode = activeSnap ? tree.nodes[normalizeFenKey(activeSnap.fen)] : undefined;
-  const opponentMoveNote =
-    activeSnap?.san && activeSnap?.note ? `${activeSnap.san}: ${activeSnap.note}` : null;
 
   const hasNextRefutationMove = Boolean(
     mistakeReview &&
@@ -855,23 +904,8 @@ export function OpeningTreeTrainer({
       mistakeReview.refutationIndex < mistakeReview.refutationPv.length
   );
 
-  const bannerText =
-    roundStatus === 'completed'
-      ? matchedLineTitle
-        ? `Branch complete (${matchedLineTitle})!`
-        : 'Branch complete!'
-      : mistakeReview
-        ? mistakeReview.message
-        : altMessage
-          ? altMessage
-          : isAutoReplying
-            ? 'Opponent is choosing a branch…'
-            : opponentMoveNote
-              ? opponentMoveNote
-              : `Play ${course.side === 'w' ? 'White' : 'Black'}'s move from memory.`;
-
   return (
-    <div className={`lm-game ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+    <div className={`lm-game lm-game--opening ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
       <div className="lm-game-main">
         <div className="lm-player">
           <div className="lm-player-left">
@@ -881,12 +915,12 @@ export function OpeningTreeTrainer({
             <div className="lm-player-info">
               <div className="lm-player-name-row">
                 <span className="lm-player-name">{sessionTitle}</span>
-                <span className="lm-rating">{tree.totalBranches} lines</span>
+                <span className="lm-rating">{t('{count} lines', { count: tree.totalBranches })}</span>
               </div>
               <div className="lm-player-sub">
                 {roundStatus === 'completed' && matchedLineTitle
                   ? matchedLineTitle
-                  : 'Random opponent branches weighted by frequency'}
+                  : t('Random opponent branches weighted by frequency')}
               </div>
             </div>
           </div>
@@ -898,104 +932,42 @@ export function OpeningTreeTrainer({
             </span>
             <button
               type="button"
-              onClick={onExit}
-              className="lm-btn lm-btn-sm"
-              title="Back to course"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Course</span>
-            </button>
-          </div>
-        </div>
-
-        <div
-          className={`lm-panel lm-learn-mobile-prompt ${
-            mistakeReview && !mistakeReview.isCheckingEngine
-              ? 'lm-learn-mobile-prompt--error'
-              : roundStatus === 'completed'
-                ? 'lm-learn-mobile-prompt--success'
-                : ''
-          }`.trim()}
-        >
-          <div className="lm-learn-mobile-prompt-text">{bannerText}</div>
-
-          <div className="lm-learn-mobile-prompt-actions">
-            {mistakeReview && !mistakeReview.isCheckingEngine && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleMistakeUndo}
-                  className="lm-mobile-live-btn"
-                >
-                  Retry
-                </button>
-                <button
-                  type="button"
-                  onClick={handleMistakeShowExpected}
-                  className="lm-icon-btn"
-                  title="Show repertoire move"
-                  aria-label="Show repertoire move"
-                >
-                  <Lightbulb className="h-3.5 w-3.5" />
-                </button>
-                {hasNextRefutationMove && (
-                  <button
-                    type="button"
-                    onClick={handleMistakeStepRefutation}
-                    className="lm-icon-btn"
-                    title="Show refutation"
-                    aria-label="Show refutation"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </>
-            )}
-            {roundStatus === 'completed' && (
-              <button
-                type="button"
-                onClick={() => startRound(fromMoveOne)}
-                className="lm-mobile-live-btn"
-              >
-                Next
-              </button>
-            )}
-            {roundStatus === 'playing' && !mistakeReview && !isAtLatest && (
-              <button
-                type="button"
-                onClick={() => setViewIndex(snapshots.length - 1)}
-                className="lm-mobile-live-btn"
-              >
-                Active
-              </button>
-            )}
-            {onPlayVsBot && viewIndex > 0 && roundStatus === 'completed' && (
-              <button
-                type="button"
-                onClick={handlePlayVsBot}
-                className="lm-icon-btn"
-                title="Play vs Bot from here"
-                aria-label="Play vs Bot from here"
-              >
-                <Swords className="h-3.5 w-3.5" />
-              </button>
-            )}
-            <button
-              type="button"
               onClick={() => setShowEval((prev) => !prev)}
               className={`lm-icon-btn ${showEval ? 'lm-icon-btn--active' : ''}`}
-              title="Toggle eval bar"
-              aria-label="Toggle eval bar"
+              title={t('Toggle eval bar')}
+              aria-label={t('Toggle eval bar')}
             >
               <Cpu className="h-3.5 w-3.5" />
             </button>
+            <button
+              type="button"
+              onClick={() =>
+                setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))
+              }
+              className="lm-icon-btn"
+              title={t('Flip board')}
+              aria-label={t('Flip board')}
+            >
+              <ArrowUpDown className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={onExit}
+              className="lm-btn lm-btn-sm lm-opening-mobile-hide"
+              title={t('Back to course')}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{t('Course')}</span>
+            </button>
           </div>
         </div>
 
-        {snapshots.length > 1 && (
-          <div className="lm-panel lm-learn-mobile-moves" aria-label="Opening moves">
-            <div className="lm-mobile-moves-scroll">
-              {snapshots.slice(1).map((snap, idx) => {
+        <div className="lm-panel lm-learn-mobile-moves" aria-label={t('Opening moves')}>
+          <div ref={mobileMovesScrollRef} className="lm-mobile-moves-scroll">
+            {snapshots.length <= 1 ? (
+              <span className="lm-mobile-moves-empty">{t('Make your move on the board.')}</span>
+            ) : (
+              snapshots.slice(1).map((snap, idx) => {
                 const ply = idx + 1;
                 const active = viewIndex === ply;
                 const moveNum = Math.ceil(ply / 2);
@@ -1004,8 +976,9 @@ export function OpeningTreeTrainer({
                   <span key={`${ply}-${snap.fen}`} className="lm-mobile-move-wrap">
                     {isWhite && <span className="lm-var-num">{moveNum}.</span>}
                     <button
+                      ref={active ? activeMobileMoveRef : null}
                       type="button"
-                      disabled={isAutoReplying}
+                      disabled={isAutoReplying || isRollingBack}
                       onClick={() => setViewIndex(ply)}
                       className={`lm-var-move ${active ? 'active' : ''}`}
                     >
@@ -1013,30 +986,39 @@ export function OpeningTreeTrainer({
                     </button>
                   </span>
                 );
-              })}
-            </div>
-            <div className="lm-learn-mobile-nav">
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
-                disabled={viewIndex <= 0 || isAutoReplying}
-                className="lm-icon-btn"
-                aria-label="Previous move"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
-                disabled={viewIndex >= snapshots.length - 1 || isAutoReplying}
-                className="lm-icon-btn"
-                aria-label="Next move"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
+              })
+            )}
           </div>
-        )}
+          <div className="lm-learn-mobile-nav">
+            {roundStatus === 'playing' && !mistakeReview && !isAtLatest && (
+              <button
+                type="button"
+                onClick={() => setViewIndex(snapshots.length - 1)}
+                className="lm-mobile-live-btn mr-1"
+              >
+                {t('Active')}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+              disabled={viewIndex <= 0 || isAutoReplying || isRollingBack}
+              className="lm-icon-btn"
+              aria-label={t('Previous move')}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+              disabled={viewIndex >= snapshots.length - 1 || isAutoReplying || isRollingBack}
+              className="lm-icon-btn"
+              aria-label={t('Next move')}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
 
         <div className="lm-board-row">
           {showEval && settings.showEvalBar && (
@@ -1066,127 +1048,91 @@ export function OpeningTreeTrainer({
           </div>
         </div>
 
-        <div className="lm-panel lm-toolbar">
-          <div className="lm-toolbar-actions">
-            {mistakeReview ? (
-              <button
-                type="button"
-                onClick={handleMistakeUndo}
-                disabled={mistakeReview.isCheckingEngine}
-                className="lm-btn lm-btn-primary lm-btn-sm"
-              >
-                <Undo2 className="h-3.5 w-3.5" />
-                <span>Try again</span>
-              </button>
-            ) : roundStatus === 'completed' ? (
-              <button
-                type="button"
-                onClick={() => startRound(fromMoveOne)}
-                className="lm-btn lm-btn-primary lm-btn-sm"
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-                <span>Next branch</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleHint}
-                disabled={!isAtLatest || isAutoReplying}
-                className="lm-btn lm-btn-sm"
-              >
-                <Lightbulb className="h-3.5 w-3.5" />
-                <span>{hintState?.stage === 1 ? 'Arrow' : 'Hint'}</span>
-              </button>
-            )}
+        <section
+          className={`lm-panel lm-opening-mobile-coach ${
+            mistakeReview && !mistakeReview.isCheckingEngine
+              ? 'lm-opening-mobile-coach--error'
+              : roundStatus === 'completed'
+                ? 'lm-opening-mobile-coach--success'
+                : ''
+          }`.trim()}
+          aria-live="polite"
+        >
+          <div className="lm-opening-coach-head">
+            <div className="lm-opening-coach-status">
+              <span
+                className="lm-puzzle-turn-swatch"
+                style={{
+                  backgroundColor: course.side === 'w' ? '#ffffff' : '#1f1f1f',
+                }}
+              />
+              <span>
+                {roundStatus === 'completed'
+                  ? t('Branch complete!')
+                  : isAutoReplying
+                    ? t('Opponent is choosing a branch…')
+                    : t('Your move')}
+              </span>
+            </div>
 
-            {mistakeReview ? (
-              <button
-                type="button"
-                onClick={handleMistakeShowExpected}
-                disabled={mistakeReview.isCheckingEngine}
-                className="lm-btn lm-btn-sm"
-              >
-                <Lightbulb className="h-3.5 w-3.5" />
-                <span>Show</span>
-              </button>
-            ) : (
+            <div className="lm-opening-coach-tools">
+              {roundStatus === 'playing' && !mistakeReview && (
+                <button
+                  type="button"
+                  onClick={handleHint}
+                  disabled={!isAtLatest || isAutoReplying || isRollingBack}
+                  className={`lm-icon-btn ${hintState?.stage === 1 ? 'lm-icon-btn--hint' : ''}`}
+                  title={hintState?.stage === 1 ? t('Arrow') : t('Hint')}
+                  aria-label={hintState?.stage === 1 ? t('Arrow') : t('Hint')}
+                >
+                  <Lightbulb className="h-4 w-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => startRound(fromMoveOne)}
-                disabled={isAutoReplying}
-                className="lm-btn lm-btn-sm"
+                disabled={isAutoReplying || isRollingBack}
+                className="lm-icon-btn"
+                title={t('New')}
+                aria-label={t('New')}
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>New</span>
+                <RotateCcw className="h-4 w-4" />
               </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() =>
-                setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))
-              }
-              className="lm-btn lm-btn-sm"
-              title="Flip board"
-            >
-              <ArrowUpDown className="h-3.5 w-3.5" />
-              <span>Flip</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onExit}
-              className="lm-btn lm-btn-sm"
-              title="Exit sparring"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Exit</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <aside className="lm-game-side">
-        <section className="lm-panel">
-          <div className="lm-panel-header">
-            <span>Tree Sparring</span>
-            <span className="lm-rating normal-case tracking-normal">
-              {roundsCompleted} cleared · {streak} streak
-            </span>
+            </div>
           </div>
 
-          <div className="lm-panel-body lm-learn-card-body">
-            {hasRootMoves && (
-              <button
-                type="button"
-                onClick={() => setFromMoveOne((prev) => !prev)}
-                className="lm-link-btn self-start"
-              >
-                {fromMoveOne
-                  ? 'Start: From move 1 (click to start after setup)'
-                  : 'Start: After opening setup (click for move 1)'}
-              </button>
-            )}
-
+          <div className="lm-opening-coach-body">
             {roundStatus === 'completed' ? (
               <>
                 <div className="lm-puzzle-banner lm-puzzle-banner--success">
                   <Check className="h-4 w-4 shrink-0" />
                   <span>
                     {matchedLineTitle
-                      ? `Branch cleared: ${matchedLineTitle}`
-                      : 'Branch cleared cleanly!'}
+                      ? t('Branch cleared: {title}', { title: t(matchedLineTitle) })
+                      : t('Branch cleared cleanly!')}
                   </span>
                 </div>
-                {activeSnap?.note && <p className="lm-learn-text">{activeSnap.note}</p>}
-                <button
-                  type="button"
-                  onClick={() => startRound(fromMoveOne)}
-                  className="lm-btn lm-btn-primary lm-btn-block"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                  <span>Next random branch (Space)</span>
-                </button>
+                {activeSnap?.note && <p className="lm-opening-coach-prompt">{t(activeSnap.note)}</p>}
+                <div className="lm-opening-coach-actions">
+                  <button
+                    type="button"
+                    onClick={() => startRound(fromMoveOne)}
+                    className="lm-btn lm-btn-primary lm-btn-sm"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>{t('Next branch')}</span>
+                  </button>
+                  {onPlayVsBot && viewIndex > 0 && (
+                    <button
+                      type="button"
+                      onClick={handlePlayVsBot}
+                      className="lm-btn lm-btn-sm"
+                    >
+                      <Swords className="h-3.5 w-3.5" />
+                      <span>{t('Play vs Bot from here')}</span>
+                    </button>
+                  )}
+                </div>
               </>
             ) : mistakeReview ? (
               <>
@@ -1195,35 +1141,39 @@ export function OpeningTreeTrainer({
                     mistakeReview.isCheckingEngine ? '' : 'lm-puzzle-banner--error'
                   }`}
                 >
-                  {!mistakeReview.isCheckingEngine && <X className="h-4 w-4 shrink-0" />}
+                  {mistakeReview.isCheckingEngine ? (
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                  ) : (
+                    <X className="h-4 w-4 shrink-0" />
+                  )}
                   <span>{mistakeReview.message}</span>
                 </div>
                 {!mistakeReview.isCheckingEngine && (
-                  <div className="lm-learn-coach-actions">
+                  <div className="lm-opening-coach-actions">
                     <button
                       type="button"
                       onClick={handleMistakeUndo}
-                      className="lm-btn lm-btn-primary lm-btn-block"
+                      className="lm-btn lm-btn-primary lm-btn-sm"
                     >
-                      <Undo2 className="h-4 w-4" />
-                      <span>Try again</span>
+                      <Undo2 className="h-3.5 w-3.5" />
+                      <span>{t('Try again')}</span>
                     </button>
                     <button
                       type="button"
                       onClick={handleMistakeShowExpected}
-                      className="lm-btn lm-btn-sm lm-btn-block"
+                      className="lm-btn lm-btn-sm"
                     >
                       <Lightbulb className="h-3.5 w-3.5" />
-                      <span>Show move ({mistakeReview.expectedSan})</span>
+                      <span>{t('Show move ({move})', { move: mistakeReview.expectedSan })}</span>
                     </button>
                     {hasNextRefutationMove && (
                       <button
                         type="button"
                         onClick={handleMistakeStepRefutation}
-                        className="lm-btn lm-btn-sm lm-btn-block"
+                        className="lm-btn lm-btn-sm"
                       >
                         <Eye className="h-3.5 w-3.5" />
-                        <span>Show refutation</span>
+                        <span>{t('Show refutation')}</span>
                       </button>
                     )}
                   </div>
@@ -1236,123 +1186,40 @@ export function OpeningTreeTrainer({
                     <span>{altMessage}</span>
                   </div>
                 )}
-
-                <div className="lm-puzzle-banner">
-                  <span
-                    className="lm-puzzle-turn-swatch"
-                    style={{
-                      backgroundColor: course.side === 'w' ? '#ffffff' : '#1f1f1f',
-                    }}
-                  />
-                  <span>
-                    {opponentMoveNote
-                      ? opponentMoveNote
-                      : `Play ${course.side === 'w' ? 'White' : 'Black'}'s move from memory.`}
-                  </span>
-                </div>
-
-                {currentNode && currentNode.edges.length > 1 && (
-                  <p className="lm-muted text-xs">
-                    {currentNode.edges.length} possible replies in this position.
-                  </p>
-                )}
-
-                {!isAtLatest && (
-                  <button
-                    type="button"
-                    onClick={() => setViewIndex(snapshots.length - 1)}
-                    className="lm-btn lm-btn-sm lm-btn-block"
-                  >
-                    Return to active position
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={handleHint}
-                  disabled={!isAtLatest || isAutoReplying}
-                  className="lm-btn lm-btn-sm lm-btn-block"
-                >
-                  <Lightbulb className="h-3.5 w-3.5" />
-                  <span>{hintState?.stage === 1 ? 'Show arrow' : 'Hint'}</span>
-                </button>
-              </>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setShowEval((prev) => !prev)}
-              className={`lm-btn lm-btn-sm lm-btn-block ${showEval ? 'lm-btn-primary' : ''}`}
-            >
-              <Cpu className="h-3.5 w-3.5" />
-              <span>{showEval ? 'Stockfish eval: On' : 'Analyze with Stockfish'}</span>
-            </button>
-
-            {onPlayVsBot && viewIndex > 0 && (
-              <button
-                type="button"
-                onClick={handlePlayVsBot}
-                className="lm-btn lm-btn-sm lm-btn-block"
-              >
-                <Swords className="h-3.5 w-3.5" />
-                <span>Play vs Bot from here</span>
-              </button>
-            )}
-          </div>
-        </section>
-
-        <section className="lm-panel">
-          <div className="lm-panel-header">
-            <span>Moves</span>
-            <div className="lm-move-nav">
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
-                disabled={viewIndex <= 0 || isAutoReplying}
-                className="lm-icon-btn"
-                title="Previous move"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
-                disabled={viewIndex >= snapshots.length - 1 || isAutoReplying}
-                className="lm-icon-btn"
-                title="Next move"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="lm-puzzle-line">
-            {snapshots.length <= 1 ? (
-              <span className="lm-muted">Make your move on the board.</span>
-            ) : (
-              snapshots.slice(1).map((snap, idx) => {
-                const ply = idx + 1;
-                const active = viewIndex === ply;
-                const moveNum = Math.ceil(ply / 2);
-                const isWhite = ply % 2 === 1;
-                return (
-                  <span key={`${ply}-${snap.fen}`} className="lm-mobile-move-wrap">
-                    {isWhite && <span className="lm-var-num">{moveNum}.</span>}
+                <p className="lm-opening-coach-prompt">
+                  {isAutoReplying
+                    ? t('Opponent is choosing a branch…')
+                    : t("Play {side}'s move from memory.", {
+                        side: course.side === 'w' ? t('White') : t('Black'),
+                      })}
+                  {currentNode && currentNode.edges.length > 1
+                    ? ` · ${t('{count} possible replies in this position.', { count: currentNode.edges.length })}`
+                    : ''}
+                </p>
+                {activeSnap?.san && activeSnap?.note ? (
+                  <div className="lm-opening-coach-prev">
+                    <span className="lm-san">{activeSnap.san}</span>
+                    <span>{t(activeSnap.note)}</span>
+                  </div>
+                ) : null}
+                {hasRootMoves && (
+                  <div className="lm-opening-coach-actions">
                     <button
                       type="button"
-                      disabled={isAutoReplying}
-                      onClick={() => setViewIndex(ply)}
-                      className={`lm-var-move ${active ? 'active' : ''}`}
+                      onClick={() => setFromMoveOne((prev) => !prev)}
+                      className="lm-link-btn"
                     >
-                      {snap.san}
+                      {fromMoveOne
+                        ? t('Start: From move 1 (click to start after setup)')
+                        : t('Start: After opening setup (click for move 1)')}
                     </button>
-                  </span>
-                );
-              })
+                  </div>
+                )}
+              </>
             )}
           </div>
         </section>
-      </aside>
+      </div>
     </div>
   );
 }

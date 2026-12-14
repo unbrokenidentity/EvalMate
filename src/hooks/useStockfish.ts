@@ -20,6 +20,7 @@ import {
   parseUciMove,
   type UciWorker,
 } from '../engine/uci';
+import { tr } from '../i18n/locales';
 
 interface BotRequest {
   fen: string;
@@ -258,7 +259,7 @@ export function useStockfish() {
     if (openingName) {
       nextTask.onComplete({
         classification: 'book',
-        reason: `Opening theory · ${openingName}`,
+        reason: tr('Opening theory · {name}', { name: openingName }),
         bestMoveSan: null,
         openingName,
       });

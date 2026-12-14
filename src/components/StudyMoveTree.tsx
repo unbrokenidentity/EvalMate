@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef } from 'react';
 import type { StudyNode } from '../types/studio';
 import { formatNagSymbol } from '../utils/studioPgn';
+import { useI18n } from '../i18n/locales';
 
 interface StudyMoveTreeProps {
   root: StudyNode;
@@ -110,6 +111,7 @@ export function StudyMoveTree({
   onSelectNode,
   visibleNodeIds = null,
 }: StudyMoveTreeProps) {
+  const { t } = useI18n();
   const listRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef<HTMLButtonElement | null>(null);
 
@@ -134,7 +136,7 @@ export function StudyMoveTree({
     return (
       <div ref={listRef} className="lm-move-list">
         <div className="lm-empty">
-          {visibleNodeIds ? 'Make the first move on the board' : 'No moves in this chapter'}
+          {visibleNodeIds ? t('Make the first move on the board') : t('No moves in this chapter')}
         </div>
       </div>
     );

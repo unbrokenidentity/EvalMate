@@ -15,6 +15,7 @@ import { makeSquare, makeUci } from 'chessops/util';
 import type { BoardShape, EvalInfo } from '../types/chess';
 import type { ParsedStudio, StudioChapter, StudyNode } from '../types/studio';
 import type { StudioDefaultMode } from '../types/studio';
+import { tr } from '../i18n/locales';
 
 interface CommentExtracted {
   text: string;
@@ -279,7 +280,7 @@ export function parseStudyPgn(
     const chapterName =
       cleanHeader(headers.get('ChapterName')) ??
       cleanHeader(headers.get('Event')) ??
-      `Chapter ${i + 1}`;
+      tr('Chapter {n}', { n: i + 1 });
 
     const annotatorRaw = cleanHeader(headers.get('Annotator'));
     const annotator = annotatorRaw
@@ -332,7 +333,7 @@ export function parseStudyPgn(
 
   return {
     id: studyId,
-    title: firstStudyName ?? `Lichess Study ${studyId}`,
+    title: firstStudyName ?? tr('Lichess Study {id}', { id: studyId }),
     author: firstAuthor,
     chapters,
     rawPgn: normalizedPgn,

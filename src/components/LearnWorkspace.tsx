@@ -23,6 +23,7 @@ import type { GameSettings } from '../hooks/useGameSettings';
 import { useLearnProgress } from '../hooks/useLearnProgress';
 import type { useStockfish } from '../hooks/useStockfish';
 import type { CachedEval } from '../engine/evalCache';
+import { tr, useI18n } from '../i18n/locales';
 import {
   BOARD_THEMES,
   BOT_PRESETS,
@@ -38,6 +39,7 @@ import {
   type MoveClassification,
 } from '../types/chess';
 import { LEARN_CATEGORIES, LEARN_LESSONS } from '../lessons';
+import { getLocalizedLessons } from '../i18n/lessons';
 import { evalToWinPct, evaluateMove } from '../utils/moveEvaluation';
 import { playChessMoveSound, playSound } from '../utils/sound';
 import { ChessBoardPanel } from './ChessBoardPanel';
@@ -216,20 +218,22 @@ function buildCoachReason(params: {
       : null;
 
   const bestSan = evalResult?.bestMoveSan ?? null;
-  const bestSuffix = bestSan && bestSan !== mv.san ? ` · Best was ${bestSan}` : '';
+  const bestSuffix = bestSan && bestSan !== mv.san ? tr(' · Best was {move}', { move: bestSan }) : '';
 
   if (replyChess?.isCheckmate()) {
-    return `Allows checkmate${bestSuffix}`;
+    return `${tr('Allows checkmate')}${bestSuffix}`;
   }
   if (replyChess?.isStalemate()) {
-    return `Allows stalemate${bestSuffix}`;
+    return `${tr('Allows stalemate')}${bestSuffix}`;
   }
   if (replyChess?.isDraw()) {
-    return `Allows a draw${bestSuffix}`;
+    return `${tr('Allows a draw')}${bestSuffix}`;
   }
 
   if (rollbackIndex === 0) {
-    return bestSan && bestSan !== mv.san ? `${failureHint} (Best: ${bestSan})` : failureHint;
+    return bestSan && bestSan !== mv.san
+      ? `${failureHint} (${tr('Best: {move}', { move: bestSan })})`
+      : failureHint;
   }
 
   if (
@@ -244,8 +248,8 @@ function buildCoachReason(params: {
 
   if (bestSuffix) {
     return goal === 'draw'
-      ? `Weakens your defense${bestSuffix}`
-      : `Loses winning chances${bestSuffix}`;
+      ? `${tr('Weakens your defense')}${bestSuffix}`
+      : `${tr('Loses winning chances')}${bestSuffix}`;
   }
 
   return failureHint;
@@ -287,6 +291,8 @@ export function LearnWorkspace({
   onGoBack,
   onLessonActiveChange,
 }: LearnWorkspaceProps) {
+  const { lang, t } = useI18n();
+  const lessons = useMemo(() => getLocalizedLessons(lang), [lang]);
   const { evalInfo, evaluatePosition, evaluateFenOnce, requestBotMove, cancelBotMove, cancelReview } =
     engine;
   const { isLevelCompleted, markLevelCompleted } = useLearnProgress();
@@ -304,9 +310,9 @@ export function LearnWorkspace({
   const selectedLesson = useMemo(
     () =>
       routeLessonId
-        ? (LEARN_LESSONS.find((l) => l.id === routeLessonId) ?? null)
+        ? (lessons.find((l) => l.id === routeLessonId) ?? null)
         : null,
-    [routeLessonId]
+    [lessons, routeLessonId]
   );
 
   const selectedLevel = useMemo(
@@ -337,6 +343,13 @@ export function LearnWorkspace({
   const [coachMistake, setCoachMistake] = useState<CoachMistakeState | null>(null);
   const [coachHint, setCoachHint] = useState<HintState | null>(null);
   const [challengeBestMove, setChallengeBestMove] = useState<BestMove | null>(null);
+
+  const selectedLessonId = selectedLesson?.id ?? null;
+  const selectedLevelId = selectedLevel?.id ?? null;
+  const selectedLessonRef = useRef(selectedLesson);
+  const selectedLevelRef = useRef(selectedLevel);
+  selectedLessonRef.current = selectedLesson;
+  selectedLevelRef.current = selectedLevel;
 
   useEffect(() => {
     onLessonActiveChange?.(selectedLevel !== null);
@@ -377,7 +390,9 @@ export function LearnWorkspace({
 
   useEffect(() => {
     stopAsyncWork();
-    if (!selectedLesson || !selectedLevel) {
+    const currentLesson = selectedLessonRef.current;
+    const currentLevel = selectedLevelRef.current;
+    if (!currentLesson || !currentLevel) {
       startGuidedNextRef.current = false;
       return;
     }
@@ -398,21 +413,21 @@ export function LearnWorkspace({
     setCoachMistake(null);
     setCoachHint(null);
     setChallengeBestMove(null);
-    setBoardOrientation(selectedLevel.boardOrientation);
+    setBoardOrientation(currentLevel.boardOrientation);
 
-    if (selectedLevel.kind === 'theory') {
+    if (currentLevel.kind === 'theory') {
       const startFen = startGuidedImmediately
-        ? selectedLevel.guidedStartFen
-        : selectedLevel.introFen;
+        ? currentLevel.guidedStartFen
+        : currentLevel.introFen;
       setPhase(startGuidedImmediately ? 'guided' : 'intro');
       setSnapshots([{ fen: startFen, san: null, from: null, to: null }]);
       setViewIndex(0);
     } else {
       setPhase('practice');
-      setSnapshots([{ fen: selectedLevel.startFen, san: null, from: null, to: null }]);
+      setSnapshots([{ fen: currentLevel.startFen, san: null, from: null, to: null }]);
       setViewIndex(0);
     }
-  }, [selectedLesson, selectedLevel, stopAsyncWork]);
+  }, [selectedLessonId, selectedLevelId, stopAsyncWork]);
 
   const openLevel = useCallback(
     (lesson: LearnLesson, level: LearnLevel, startGuidedImmediately = false) => {
@@ -914,7 +929,7 @@ export function LearnWorkspace({
             refutationPv: [],
             refutationIndex: 0,
             reason: chess.isStalemate()
-              ? 'Stalemate! Your move left the opponent with no legal moves.'
+              ? t('Stalemate! Your move left the opponent with no legal moves.')
               : selectedLevel.failureHint,
           });
           void evaluateFenOnce(currentSnap.fen).then((beforeRes) => {
@@ -1294,18 +1309,17 @@ export function LearnWorkspace({
         <div className="lm-learn">
           <section className="lm-panel">
             <div className="lm-panel-header">
-              <span>Learn</span>
+              <span>{t('Learn')}</span>
               <span className="lm-rating normal-case tracking-normal">
-                {completedLevelsAll} / {totalLevelsAll} completed
+                {t('{done} / {total} completed', { done: completedLevelsAll, total: totalLevelsAll })}
               </span>
             </div>
 
             <div className="lm-lobby-top">
               <div>
-                <h1 className="lm-lobby-title">Interactive Chess Lessons</h1>
+                <h1 className="lm-lobby-title">{t('Interactive Chess Lessons')}</h1>
                 <p className="lm-lobby-sub">
-                  Choose a section to master essential concepts step by step, then test yourself
-                  across progressive positions against Stockfish.
+                  {t('Choose a section to master essential concepts step by step, then test yourself across progressive positions against Stockfish.')}
                 </p>
               </div>
             </div>
@@ -1313,9 +1327,9 @@ export function LearnWorkspace({
 
           <section className="lm-panel">
             <div className="lm-panel-header">
-              <span>Sections</span>
+              <span>{t('Sections')}</span>
               <span className="lm-muted normal-case tracking-normal">
-                {LEARN_CATEGORIES.length} sections
+                {t('{count} sections', { count: LEARN_CATEGORIES.length })}
               </span>
             </div>
 
@@ -1347,17 +1361,17 @@ export function LearnWorkspace({
 
                       <div className="lm-bot-info">
                         <div className="lm-bot-name">
-                          <span>{category.title}</span>
+                          <span>{t(category.title)}</span>
                           <span className="lm-rating">
                             {doneCount} / {totalCount}
                           </span>
-                          {allDone && <span className="lm-learn-done-pill">Completed</span>}
+                          {allDone && <span className="lm-learn-done-pill">{t('Completed')}</span>}
                         </div>
-                        <div className="lm-bot-desc">{category.description}</div>
+                        <div className="lm-bot-desc">{t(category.description)}</div>
                       </div>
 
                       <div className="lm-bot-meta">
-                        <span className="lm-bot-style">{categoryLessons.length} topics</span>
+                        <span className="lm-bot-style">{t('{count} topics', { count: categoryLessons.length })}</span>
                         <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
                       </div>
                     </button>
@@ -1387,26 +1401,26 @@ export function LearnWorkspace({
                 className="lm-btn lm-btn-sm"
               >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>All sections</span>
+              <span>{t('All sections')}</span>
             </button>
             <span className="lm-rating normal-case tracking-normal">
-              {catDone} / {catTotal} completed
+              {t('{done} / {total} completed', { done: catDone, total: catTotal })}
             </span>
           </div>
 
           <div className="lm-lobby-top">
             <div>
-              <h1 className="lm-lobby-title">{activeCategory.title}</h1>
-              <p className="lm-lobby-sub">{activeCategory.description}</p>
+              <h1 className="lm-lobby-title">{t(activeCategory.title)}</h1>
+              <p className="lm-lobby-sub">{t(activeCategory.description)}</p>
             </div>
           </div>
         </section>
 
         <section className="lm-panel">
           <div className="lm-panel-header">
-            <span>Topics</span>
+            <span>{t('Topics')}</span>
             <span className="lm-muted normal-case tracking-normal">
-              {categoryLessons.length} topics
+              {t('{count} topics', { count: categoryLessons.length })}
             </span>
           </div>
 
@@ -1435,17 +1449,17 @@ export function LearnWorkspace({
 
                     <div className="lm-bot-info">
                       <div className="lm-bot-name">
-                        <span>{lesson.title}</span>
+                        <span>{t(lesson.title)}</span>
                         <span className="lm-rating">
                           {doneLevels} / {totalLevels}
                         </span>
-                        {completed && <span className="lm-learn-done-pill">Completed</span>}
+                        {completed && <span className="lm-learn-done-pill">{t('Completed')}</span>}
                       </div>
-                      <div className="lm-bot-desc">{lesson.subtitle}</div>
+                      <div className="lm-bot-desc">{t(lesson.subtitle)}</div>
                     </div>
 
                     <div className="lm-bot-meta">
-                      <span className="lm-bot-style">{lesson.goalLabel}</span>
+                      <span className="lm-bot-style">{t(lesson.goalLabel)}</span>
                       <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
                     </div>
                   </button>
@@ -1465,7 +1479,7 @@ export function LearnWorkspace({
     ).length;
     const progressPct = totalLevels > 0 ? Math.round((doneLevels / totalLevels) * 100) : 0;
     const categoryTitle =
-      LEARN_CATEGORIES.find((c) => c.id === selectedLesson.categoryId)?.title ?? 'Topics';
+      LEARN_CATEGORIES.find((c) => c.id === selectedLesson.categoryId)?.title ?? t('Topics');
 
     return (
       <div className="lm-learn lm-tab-enter">
@@ -1477,20 +1491,20 @@ export function LearnWorkspace({
               className="lm-btn lm-btn-sm"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{categoryTitle}</span>
+              <span>{t(categoryTitle)}</span>
             </button>
             <span className="lm-rating normal-case tracking-normal">
-              {doneLevels} / {totalLevels} completed
+              {t('{done} / {total} completed', { done: doneLevels, total: totalLevels })}
             </span>
           </div>
 
           <div className="lm-lobby-top">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="lm-lobby-title">{selectedLesson.title}</h1>
+                <h1 className="lm-lobby-title">{t(selectedLesson.title)}</h1>
                 <span className="lm-rating">{selectedLesson.badge}</span>
               </div>
-              <p className="lm-lobby-sub">{selectedLesson.summary}</p>
+              <p className="lm-lobby-sub">{t(selectedLesson.summary)}</p>
               <div className="lm-learn-summary-bar">
                 <div className="lm-progress">
                   <div className="lm-progress-bar" style={{ width: `${progressPct}%` }} />
@@ -1502,9 +1516,9 @@ export function LearnWorkspace({
 
         <section className="lm-panel">
           <div className="lm-panel-header">
-            <span>Levels</span>
+            <span>{t('Levels')}</span>
             <span className="lm-muted normal-case tracking-normal">
-              Explanation &amp; {Math.max(0, totalLevels - 1)} positions
+              {t('Explanation & {count} positions', { count: Math.max(0, totalLevels - 1) })}
             </span>
           </div>
 
@@ -1527,13 +1541,13 @@ export function LearnWorkspace({
 
                   <div className="lm-bot-info">
                     <div className="lm-bot-name">
-                      <span>{`Level ${idx + 1} · ${level.title}`}</span>
+                      <span>{t('Level {num} · {title}', { num: idx + 1, title: level.title })}</span>
                       <span className={`lm-learn-focus-pill ${isTheory ? 'lm-learn-focus-pill--theory' : ''}`}>
-                        {FOCUS_LABELS[level.focus]}
+                        {t(FOCUS_LABELS[level.focus])}
                       </span>
-                      {completed && <span className="lm-learn-done-pill">Completed</span>}
+                      {completed && <span className="lm-learn-done-pill">{t('Completed')}</span>}
                     </div>
-                    <div className="lm-bot-desc">{level.subtitle}</div>
+                    <div className="lm-bot-desc">{t(level.subtitle)}</div>
                   </div>
 
                   <div className="lm-bot-meta">
@@ -1543,7 +1557,7 @@ export function LearnWorkspace({
                       className={`lm-btn lm-btn-sm ${!completed ? 'lm-btn-primary' : ''}`}
                     >
                       <Play className="h-3 w-3 fill-current" />
-                      <span>{completed ? 'Replay' : isTheory ? 'Learn' : 'Play'}</span>
+                      <span>{completed ? t('Replay') : isTheory ? t('Learn') : t('Play')}</span>
                     </button>
                   </div>
                 </li>
@@ -1614,21 +1628,24 @@ export function LearnWorkspace({
   const phaseLabel =
     selectedLevel.kind === 'theory'
       ? phase === 'intro'
-        ? `Level ${currentLevelIndex + 1} · Introduction`
+        ? t('Level {num} · Introduction', { num: currentLevelIndex + 1 })
         : phase === 'checkpoint'
-          ? `Level ${currentLevelIndex + 1} · Quick Check`
+          ? t('Level {num} · Quick Check', { num: currentLevelIndex + 1 })
           : phase === 'guided'
-            ? `Step ${stepIndex + 1} of ${selectedLevel.steps.length}`
-            : 'Theory completed!'
+            ? t('Step {current} of {total}', {
+                current: stepIndex + 1,
+                total: selectedLevel.steps.length,
+              })
+            : t('Theory completed!')
       : coachMistake
-        ? `Coach review (${coachMistake.playedSan})`
+        ? t('Coach review ({move})', { move: coachMistake.playedSan })
         : phase === 'practice'
           ? isBotThinking
-            ? 'Stockfish is thinking…'
+            ? t('Stockfish is thinking…')
             : selectedLevel.objectiveText
           : phase === 'passed'
-            ? 'Level completed!'
-            : 'Position lost';
+            ? t('Level completed!')
+            : t('Position lost');
 
   const activeBoardHint =
     phase === 'practice' && coachHint && coachHint.fen === displayedFen ? coachHint : null;
@@ -1650,7 +1667,7 @@ export function LearnWorkspace({
                 <span className="lm-player-name">
                   {selectedLesson.title} · {currentLevelIndex + 1}/{selectedLesson.levels.length}
                 </span>
-                <span className="lm-rating">{FOCUS_LABELS[selectedLevel.focus]}</span>
+                <span className="lm-rating">{t(FOCUS_LABELS[selectedLevel.focus])}</span>
               </div>
               <div className="lm-player-sub">{phaseLabel}</div>
             </div>
@@ -1658,22 +1675,22 @@ export function LearnWorkspace({
 
           <div className="lm-player-right">
             {selectedLevel.kind === 'practice' &&
-              phase === 'practice' &&
-              selectedLevel.goal === 'draw' && (
-                <span className="lm-rating">
-                  {practiceMoves >= drawTarget
-                    ? 'Hold eval'
-                    : `${practiceMoves} / ${drawTarget} moves`}
-                </span>
-              )}
+            phase === 'practice' &&
+            selectedLevel.goal === 'draw' && (
+              <span className="lm-rating">
+                {practiceMoves >= drawTarget
+                  ? t('Hold eval')
+                  : t('{current} / {target} moves', { current: practiceMoves, target: drawTarget })}
+              </span>
+            )}
             <button
               type="button"
               onClick={backToLevels}
               className="lm-btn lm-btn-sm"
-              title="Back to levels"
+              title={t('Back to levels')}
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Levels</span>
+              <span>{t('Levels')}</span>
             </button>
           </div>
         </div>
@@ -1687,7 +1704,7 @@ export function LearnWorkspace({
                 : ''
           }`.trim()}
         >
-          <div className="lm-learn-mobile-prompt-text">
+           <div className="lm-learn-mobile-prompt-text">
             {selectedLevel.kind === 'theory' && phase === 'intro' && (
               antiExampleActive && selectedLevel.antiExample
                 ? selectedLevel.antiExample.explanation
@@ -1701,7 +1718,7 @@ export function LearnWorkspace({
               (activeMistakeDemo?.message ?? wrongMessage ?? currentStep?.prompt)}
             {selectedLevel.kind === 'theory' &&
               phase === 'passed' &&
-              'Theory complete! Continue to the practice levels.'}
+              t('Theory complete! Continue to the practice levels.')}
             {selectedLevel.kind === 'practice' &&
               phase === 'practice' &&
               (coachMistake
@@ -1722,7 +1739,7 @@ export function LearnWorkspace({
                 onClick={handleDismissMistakeDemo}
                 className="lm-mobile-live-btn"
               >
-                Try again
+                {t('Try again')}
               </button>
             )}
             {coachMistake && (
@@ -1731,17 +1748,17 @@ export function LearnWorkspace({
                   type="button"
                   onClick={handleCoachUndo}
                   className="lm-mobile-live-btn"
-                  title="Undo move and try again"
+                  title={t('Undo move and try again')}
                 >
-                  Undo
+                  {t('Undo')}
                 </button>
                 {coachMistake.bestMove && (
                   <button
                     type="button"
                     onClick={handleCoachShowBestMove}
                     className="lm-icon-btn"
-                    title="Show best move"
-                    aria-label="Show best move"
+                    title={t('Show best move')}
+                    aria-label={t('Show best move')}
                   >
                     <Lightbulb className="h-3.5 w-3.5" />
                   </button>
@@ -1751,21 +1768,21 @@ export function LearnWorkspace({
                     type="button"
                     onClick={handleCoachStepRefutation}
                     className="lm-icon-btn"
-                    title="Show refutation"
-                    aria-label="Show refutation"
+                    title={t('Show refutation')}
+                    aria-label={t('Show refutation')}
                   >
                     <Eye className="h-3.5 w-3.5" />
                   </button>
                 )}
               </>
             )}
-            {(phase === 'guided' || phase === 'practice') && !activeMistakeDemo && !isAtLatest && (
+             {(phase === 'guided' || phase === 'practice') && !activeMistakeDemo && !isAtLatest && (
               <button
                 type="button"
                 onClick={() => setViewIndex(snapshots.length - 1)}
                 className="lm-mobile-live-btn"
               >
-                Active
+                {t('Active')}
               </button>
             )}
             {phase === 'guided' && !activeMistakeDemo && isAtLatest && !showStepHint && (
@@ -1773,8 +1790,8 @@ export function LearnWorkspace({
                 type="button"
                 onClick={() => setShowStepHint(true)}
                 className="lm-icon-btn"
-                title="Show move arrow"
-                aria-label="Show move arrow"
+                title={t('Show move arrow')}
+                aria-label={t('Show move arrow')}
               >
                 <Lightbulb className="h-3.5 w-3.5" />
               </button>
@@ -1784,8 +1801,8 @@ export function LearnWorkspace({
                 type="button"
                 onClick={() => setShowPracticeEval((prev) => !prev)}
                 className={`lm-icon-btn ${showPracticeEval ? 'lm-icon-btn--active' : ''}`}
-                title={showPracticeEval ? 'Eval bar: On' : 'Show eval bar'}
-                aria-label="Toggle eval bar"
+                title={showPracticeEval ? t('Eval bar: On') : t('Show eval bar')}
+                aria-label={t('Toggle eval bar')}
               >
                 <Cpu className="h-3.5 w-3.5" />
               </button>
@@ -1823,7 +1840,7 @@ export function LearnWorkspace({
         )}
 
         {snapshots.length > 1 && (
-          <div className="lm-panel lm-learn-mobile-moves" aria-label="Lesson moves">
+          <div className="lm-panel lm-learn-mobile-moves" aria-label={t('Lesson moves')}>
             <div className="lm-mobile-moves-scroll">
               {snapshots.slice(1).map((snap, idx) => {
                 const ply = idx + 1;
@@ -1847,8 +1864,8 @@ export function LearnWorkspace({
                 onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
                 disabled={viewIndex <= 0 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
-                title="Previous move"
-                aria-label="Previous move"
+                title={t('Previous move')}
+                aria-label={t('Previous move')}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -1857,8 +1874,8 @@ export function LearnWorkspace({
                 onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
                 disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
-                title="Next move"
-                aria-label="Next move"
+                title={t('Next move')}
+                aria-label={t('Next move')}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -1903,7 +1920,7 @@ export function LearnWorkspace({
                   className="lm-btn lm-btn-primary lm-btn-sm"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
-                  <span>{selectedLevel.checkpoint ? 'Continue' : 'Start'}</span>
+                  <span>{selectedLevel.checkpoint ? t('Continue') : t('Start')}</span>
                 </button>
               ) : phase === 'checkpoint' ? (
                 <button
@@ -1913,7 +1930,7 @@ export function LearnWorkspace({
                   className="lm-btn lm-btn-primary lm-btn-sm"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
-                  <span>Start</span>
+                  <span>{t('Start')}</span>
                 </button>
               ) : phase === 'passed' && nextLevel ? (
                 <button
@@ -1922,17 +1939,17 @@ export function LearnWorkspace({
                   className="lm-btn lm-btn-primary lm-btn-sm"
                 >
                   <ArrowRight className="h-3.5 w-3.5" />
-                  <span>Next</span>
+                  <span>{t('Next')}</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={startGuided}
                   className="lm-btn lm-btn-sm"
-                  title="Restart steps"
+                  title={t('Restart steps')}
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span>Restart</span>
+                  <span>{t('Restart')}</span>
                 </button>
               )
             ) : coachMistake ? (
@@ -1940,10 +1957,10 @@ export function LearnWorkspace({
                 type="button"
                 onClick={handleCoachUndo}
                 className="lm-btn lm-btn-primary lm-btn-sm"
-                title="Undo last move"
+                title={t('Undo last move')}
               >
                 <Undo2 className="h-3.5 w-3.5" />
-                <span>Undo</span>
+                <span>{t('Undo')}</span>
               </button>
             ) : phase === 'passed' && nextLevel ? (
               <button
@@ -1952,17 +1969,17 @@ export function LearnWorkspace({
                 className="lm-btn lm-btn-primary lm-btn-sm"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
-                <span>Next</span>
+                <span>{t('Next')}</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={restartPractice}
                 className="lm-btn lm-btn-sm"
-                title="Retry position"
+                title={t('Retry position')}
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>Retry</span>
+                <span>{t('Retry')}</span>
               </button>
             )}
 
@@ -1973,10 +1990,10 @@ export function LearnWorkspace({
                     type="button"
                     onClick={resetIntro}
                     className="lm-btn lm-btn-sm"
-                    title="Reset intro position"
+                    title={t('Reset intro position')}
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Reset</span>
+                    <span>{t('Reset')}</span>
                   </button>
                 ) : (
                   <button
@@ -1986,7 +2003,7 @@ export function LearnWorkspace({
                     title={selectedLevel.antiExample.label}
                   >
                     <Eye className="h-3.5 w-3.5" />
-                    <span>Why not?</span>
+                    <span>{t('Why not?')}</span>
                   </button>
                 )
               ) : activeMistakeDemo ? (
@@ -1996,7 +2013,7 @@ export function LearnWorkspace({
                   className="lm-btn lm-btn-primary lm-btn-sm"
                 >
                   <Undo2 className="h-3.5 w-3.5" />
-                  <span>Retry</span>
+                  <span>{t('Retry')}</span>
                 </button>
               ) : (
                 <button
@@ -2004,10 +2021,10 @@ export function LearnWorkspace({
                   onClick={() => setShowStepHint(true)}
                   disabled={phase !== 'guided' || !isAtLatest || showStepHint}
                   className="lm-btn lm-btn-sm"
-                  title="Show move arrow"
+                  title={t('Show move arrow')}
                 >
                   <Lightbulb className="h-3.5 w-3.5" />
-                  <span>Hint</span>
+                  <span>{t('Hint')}</span>
                 </button>
               )
             ) : coachMistake ? (
@@ -2016,20 +2033,20 @@ export function LearnWorkspace({
                 onClick={handleCoachShowBestMove}
                 disabled={!coachMistake.bestMove}
                 className="lm-btn lm-btn-sm"
-                title="Show best move arrow"
+                title={t('Show best move arrow')}
               >
                 <Lightbulb className="h-3.5 w-3.5" />
-                <span>Best</span>
+                <span>{t('Best')}</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={openTheoryLevel}
                 className="lm-btn lm-btn-sm"
-                title="Review theory steps"
+                title={t('Review theory steps')}
               >
                 <BookOpen className="h-3.5 w-3.5" />
-                <span>Theory</span>
+                <span>{t('Theory')}</span>
               </button>
             )}
 
@@ -2037,20 +2054,20 @@ export function LearnWorkspace({
               type="button"
               onClick={() => setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))}
               className="lm-btn lm-btn-sm"
-              title="Flip board"
+              title={t('Flip board')}
             >
               <ArrowUpDown className="h-3.5 w-3.5" />
-              <span>Flip</span>
+              <span>{t('Flip')}</span>
             </button>
 
             <button
               type="button"
               onClick={backToLevels}
               className="lm-btn lm-btn-sm"
-              title="All levels in topic"
+              title={t('All levels in topic')}
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Levels</span>
+              <span>{t('Levels')}</span>
             </button>
           </div>
         </div>
@@ -2062,16 +2079,16 @@ export function LearnWorkspace({
             <span>
               {selectedLevel.kind === 'theory'
                 ? phase === 'intro'
-                  ? 'Overview'
+                  ? t('Overview')
                   : phase === 'checkpoint'
-                    ? 'Quick check'
+                    ? t('Quick check')
                     : phase === 'guided'
-                      ? `Guided steps · ${stepIndex + 1}/${selectedLevel.steps.length}`
-                      : 'Theory complete'
-                : `Level ${currentLevelIndex + 1} · ${selectedLevel.title}`}
+                      ? t('Guided steps · {current}/{total}', { current: stepIndex + 1, total: selectedLevel.steps.length })
+                      : t('Theory complete')
+                : t('Level {num} · {title}', { num: currentLevelIndex + 1, title: selectedLevel.title })}
             </span>
             <span className="lm-rating normal-case tracking-normal">
-              {FOCUS_LABELS[selectedLevel.focus]}
+              {t(FOCUS_LABELS[selectedLevel.focus])}
             </span>
           </div>
 
@@ -2092,7 +2109,7 @@ export function LearnWorkspace({
                       className="lm-btn lm-btn-sm lm-btn-block"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
-                      <span>Reset board</span>
+                      <span>{t('Reset board')}</span>
                     </button>
                   ) : (
                     <button
@@ -2112,7 +2129,7 @@ export function LearnWorkspace({
                   className="lm-btn lm-btn-primary lm-btn-block"
                 >
                   <Play className="h-4 w-4 fill-current" />
-                  <span>{selectedLevel.checkpoint ? 'Continue' : 'Start guided steps'}</span>
+                  <span>{selectedLevel.checkpoint ? t('Continue') : t('Start guided steps')}</span>
                 </button>
               </>
             )}
@@ -2170,7 +2187,7 @@ export function LearnWorkspace({
                     className="lm-btn lm-btn-primary lm-btn-block"
                   >
                     <Play className="h-4 w-4 fill-current" />
-                    <span>Start guided steps</span>
+                    <span>{t('Start guided steps')}</span>
                   </button>
                 )}
               </>
@@ -2192,7 +2209,7 @@ export function LearnWorkspace({
                       className="lm-btn lm-btn-primary lm-btn-block"
                     >
                       <Undo2 className="h-4 w-4" />
-                      <span>Try again</span>
+                      <span>{t('Try again')}</span>
                     </button>
                   </>
                 ) : (
@@ -2210,7 +2227,7 @@ export function LearnWorkspace({
                         onClick={() => setViewIndex(snapshots.length - 1)}
                         className="lm-btn lm-btn-sm lm-btn-block"
                       >
-                        Return to active step
+                        {t('Return to active step')}
                       </button>
                     )}
 
@@ -2221,119 +2238,119 @@ export function LearnWorkspace({
                       className="lm-btn lm-btn-sm lm-btn-block"
                     >
                       <Lightbulb className="h-3.5 w-3.5" />
-                      <span>{showStepHint ? 'Hint shown' : 'Show hint'}</span>
+                      <span>{showStepHint ? t('Hint shown') : t('Show hint')}</span>
                     </button>
                   </>
                 )}
               </>
             )}
 
-            {selectedLevel.kind === 'theory' && phase === 'passed' && (
-              <>
-                <div className="lm-puzzle-banner lm-puzzle-banner--success">
-                  <Check className="h-4 w-4 shrink-0" />
-                  <span>All guided steps completed!</span>
-                </div>
-                <p className="lm-learn-text">
-                  Now put this concept into practice across 5 positions against Stockfish.
-                </p>
-                <div className="lm-puzzle-post-actions">
-                  {nextLevel && (
-                    <button
-                      type="button"
-                      onClick={() => openLevel(selectedLesson, nextLevel)}
-                      className="lm-btn lm-btn-primary lm-btn-block"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                      <span>Next: {nextLevel.title}</span>
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={backToLevels}
-                    className="lm-btn lm-btn-secondary lm-btn-block"
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                    <span>All levels</span>
-                  </button>
-                </div>
-              </>
-            )}
-
-            {selectedLevel.kind === 'practice' && phase === 'practice' && (
-              <>
-                {coachMistake ? (
-                  <>
-                    <div className="lm-puzzle-banner lm-puzzle-banner--error">
-                      <X className="h-4 w-4 shrink-0" />
-                      <span>
-                        <strong>{coachMistake.playedSan}</strong>
-                        {coachMistake.evalText ? ` (${coachMistake.evalText})` : ''} -{' '}
-                        {coachMistake.reason}
-                      </span>
-                    </div>
-
-                    <div className="lm-learn-coach-actions">
+              {selectedLevel.kind === 'theory' && phase === 'passed' && (
+                <>
+                  <div className="lm-puzzle-banner lm-puzzle-banner--success">
+                    <Check className="h-4 w-4 shrink-0" />
+                    <span>{t('All guided steps completed!')}</span>
+                  </div>
+                  <p className="lm-learn-text">
+                    {t('Now put this concept into practice across 5 positions against Stockfish.')}
+                  </p>
+                  <div className="lm-puzzle-post-actions">
+                    {nextLevel && (
                       <button
                         type="button"
-                        onClick={handleCoachUndo}
+                        onClick={() => openLevel(selectedLesson, nextLevel)}
                         className="lm-btn lm-btn-primary lm-btn-block"
                       >
-                        <Undo2 className="h-4 w-4" />
-                        <span>Undo &amp; try again</span>
+                        <ArrowRight className="h-4 w-4" />
+                        <span>{t('Next: {title}', { title: nextLevel.title })}</span>
                       </button>
-
-                      {coachMistake.bestMove && (
-                        <button
-                          type="button"
-                          onClick={handleCoachShowBestMove}
-                          className="lm-btn lm-btn-sm lm-btn-block"
-                        >
-                          <Lightbulb className="h-3.5 w-3.5" />
-                          <span>Show best move</span>
-                        </button>
-                      )}
-
-                      {hasNextRefutationMove && (
-                        <button
-                          type="button"
-                          onClick={handleCoachStepRefutation}
-                          className="lm-btn lm-btn-sm lm-btn-block"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>Show refutation</span>
-                        </button>
-                      )}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <p className="lm-learn-text">{selectedLevel.subtitle}</p>
-                    <div className="lm-puzzle-banner">
-                      <Flag className="h-4 w-4 shrink-0 text-[var(--green)]" />
-                      <span>{selectedLevel.objectiveText}</span>
-                    </div>
-
-                    {selectedLevel.goal === 'draw' && (
-                      <div className="lm-learn-progress-wrap">
-                        <div className="flex items-center justify-between text-xs font-semibold">
-                          <span className="lm-muted">Defense progress</span>
-                          <span className="lm-mono">
-                            {practiceMoves >= drawTarget
-                              ? 'Hold eval'
-                              : `${practiceMoves} / ${drawTarget}`}
-                          </span>
-                        </div>
-                        <div className="lm-progress">
-                          <div
-                            className="lm-progress-bar"
-                            style={{
-                              width: `${Math.min(100, Math.round((practiceMoves / drawTarget) * 100))}%`,
-                            }}
-                          />
-                        </div>
-                      </div>
                     )}
+                    <button
+                      type="button"
+                      onClick={backToLevels}
+                      className="lm-btn lm-btn-secondary lm-btn-block"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                      <span>{t('All levels')}</span>
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {selectedLevel.kind === 'practice' && phase === 'practice' && (
+                <>
+                  {coachMistake ? (
+                    <>
+                      <div className="lm-puzzle-banner lm-puzzle-banner--error">
+                        <X className="h-4 w-4 shrink-0" />
+                        <span>
+                          <strong>{coachMistake.playedSan}</strong>
+                          {coachMistake.evalText ? ` (${coachMistake.evalText})` : ''} -{' '}
+                          {coachMistake.reason}
+                        </span>
+                      </div>
+
+                      <div className="lm-learn-coach-actions">
+                        <button
+                          type="button"
+                          onClick={handleCoachUndo}
+                          className="lm-btn lm-btn-primary lm-btn-block"
+                        >
+                          <Undo2 className="h-4 w-4" />
+                          <span>{t('Undo & try again')}</span>
+                        </button>
+
+                        {coachMistake.bestMove && (
+                          <button
+                            type="button"
+                            onClick={handleCoachShowBestMove}
+                            className="lm-btn lm-btn-sm lm-btn-block"
+                          >
+                            <Lightbulb className="h-3.5 w-3.5" />
+                            <span>{t('Show best move')}</span>
+                          </button>
+                        )}
+
+                        {hasNextRefutationMove && (
+                          <button
+                            type="button"
+                            onClick={handleCoachStepRefutation}
+                            className="lm-btn lm-btn-sm lm-btn-block"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>{t('Show refutation')}</span>
+                          </button>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p className="lm-learn-text">{selectedLevel.subtitle}</p>
+                      <div className="lm-puzzle-banner">
+                        <Flag className="h-4 w-4 shrink-0 text-[var(--green)]" />
+                        <span>{selectedLevel.objectiveText}</span>
+                      </div>
+
+                      {selectedLevel.goal === 'draw' && (
+                        <div className="lm-learn-progress-wrap">
+                          <div className="flex items-center justify-between text-xs font-semibold">
+                            <span className="lm-muted">{t('Defense progress')}</span>
+                            <span className="lm-mono">
+                              {practiceMoves >= drawTarget
+                                ? t('Hold eval')
+                                : t('{current} / {target} moves', { current: practiceMoves, target: drawTarget })}
+                            </span>
+                          </div>
+                          <div className="lm-progress">
+                            <div
+                              className="lm-progress-bar"
+                              style={{
+                                width: `${Math.min(100, Math.round((practiceMoves / drawTarget) * 100))}%`,
+                              }}
+                            />
+                          </div>
+                        </div>
+                      )}
 
                     {!isAtLatest && (
                       <button
@@ -2341,7 +2358,7 @@ export function LearnWorkspace({
                         onClick={() => setViewIndex(snapshots.length - 1)}
                         className="lm-btn lm-btn-sm lm-btn-block"
                       >
-                        Return to active position
+                        {t('Return to active position')}
                       </button>
                     )}
                   </>
@@ -2355,7 +2372,7 @@ export function LearnWorkspace({
                   }`}
                 >
                   <Cpu className="h-3.5 w-3.5" />
-                  <span>{showPracticeEval ? 'Eval bar: On' : 'Show eval bar'}</span>
+                  <span>{showPracticeEval ? t('Eval bar: On') : t('Show eval bar')}</span>
                 </button>
               </>
             )}
@@ -2374,7 +2391,7 @@ export function LearnWorkspace({
                       className="lm-btn lm-btn-primary lm-btn-block"
                     >
                       <ArrowRight className="h-4 w-4" />
-                      <span>Next: {nextLevel.title}</span>
+                      <span>{t('Next: {title}', { title: nextLevel.title })}</span>
                     </button>
                   )}
                   <button
@@ -2385,7 +2402,7 @@ export function LearnWorkspace({
                     }`}
                   >
                     <Cpu className="h-3.5 w-3.5" />
-                    <span>{showPracticeEval ? 'Engine analysis: On' : 'Analyze with Stockfish'}</span>
+                    <span>{showPracticeEval ? t('Engine analysis: On') : t('Analyze with Stockfish')}</span>
                   </button>
                   <button
                     type="button"
@@ -2393,7 +2410,7 @@ export function LearnWorkspace({
                     className="lm-btn lm-btn-secondary lm-btn-block"
                   >
                     <RotateCcw className="h-4 w-4" />
-                    <span>Practice again</span>
+                    <span>{t('Practice again')}</span>
                   </button>
                   <button
                     type="button"
@@ -2401,7 +2418,7 @@ export function LearnWorkspace({
                     className="lm-btn lm-btn-secondary lm-btn-block"
                   >
                     <ArrowLeft className="h-4 w-4" />
-                    <span>All levels</span>
+                    <span>{t('All levels')}</span>
                   </button>
                 </div>
               </>
@@ -2417,7 +2434,7 @@ export function LearnWorkspace({
                   <div className="lm-puzzle-banner">
                     <Lightbulb className="h-4 w-4 shrink-0 text-[var(--amber)]" />
                     <span>
-                      Best move was{' '}
+                      {tr('Best move was')}{' '}
                       <strong className="lm-mono">
                         {challengeBestMove.from}→{challengeBestMove.to}
                       </strong>
@@ -2431,7 +2448,7 @@ export function LearnWorkspace({
                     className="lm-btn lm-btn-primary lm-btn-block"
                   >
                     <RotateCcw className="h-4 w-4" />
-                    <span>Retry level</span>
+                    <span>{t('Retry level')}</span>
                   </button>
                   <button
                     type="button"
@@ -2441,7 +2458,7 @@ export function LearnWorkspace({
                     }`}
                   >
                     <Cpu className="h-3.5 w-3.5" />
-                    <span>{showPracticeEval ? 'Engine analysis: On' : 'Analyze with Stockfish'}</span>
+                    <span>{showPracticeEval ? t('Engine analysis: On') : t('Analyze with Stockfish')}</span>
                   </button>
                   <button
                     type="button"
@@ -2449,7 +2466,7 @@ export function LearnWorkspace({
                     className="lm-btn lm-btn-secondary lm-btn-block"
                   >
                     <BookOpen className="h-4 w-4" />
-                    <span>Review theory</span>
+                    <span>{t('Review theory')}</span>
                   </button>
                 </div>
               </>
@@ -2459,14 +2476,14 @@ export function LearnWorkspace({
 
         <section className="lm-panel">
           <div className="lm-panel-header">
-            <span>Moves</span>
+            <span>{t('Moves')}</span>
             <div className="lm-move-nav">
               <button
                 type="button"
                 onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
                 disabled={viewIndex <= 0 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
-                title="Previous move"
+                title={t('Previous move')}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -2475,7 +2492,7 @@ export function LearnWorkspace({
                 onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
                 disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
-                title="Next move"
+                title={t('Next move')}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -2486,8 +2503,8 @@ export function LearnWorkspace({
             {snapshots.length <= 1 ? (
               <span className="lm-muted">
                 {phase === 'intro' || phase === 'checkpoint'
-                  ? 'Continue to begin the guided steps.'
-                  : 'Make your move on the board.'}
+                  ? t('Continue to begin the guided steps.')
+                  : t('Make your move on the board.')}
               </span>
             ) : (
               snapshots.slice(1).map((snap, idx) => {

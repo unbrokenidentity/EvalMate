@@ -107,7 +107,7 @@ export function App() {
               ? ''
               : 'lm-main--lobby'
         }`.trim()}>
-        <div key={activeView} className={`lm-view lm-view--${navDir}`}>
+        <div key={activeView} className={`lm-view ${isBoardLayout ? '' : `lm-view--${navDir}`}`.trim()}>
           {activeView === 'home' ? (
             <HomePage
               hasActiveGame={game.hasActiveGame}

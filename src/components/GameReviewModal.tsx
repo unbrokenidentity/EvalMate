@@ -1,5 +1,6 @@
 ﻿import { BarChart3, Eye, RotateCcw, X } from 'lucide-react';
 import { useMemo } from 'react';
+import { useI18n } from '../i18n/locales';
 import type { EvalInfo, GameReviewReport, MoveClassification } from '../types/chess';
 import { getClassificationMeta } from '../utils/moveEvaluation';
 import { Modal } from './Modal';
@@ -35,6 +36,7 @@ const REPORT_ORDER: MoveClassification[] = [
 ];
 
 function EvalSparkline({ evals }: { evals: EvalInfo[] }) {
+  const { t } = useI18n();
   const { linePath, areaPath } = useMemo(() => {
     if (evals.length === 0) return { linePath: '', areaPath: '' };
 
@@ -70,8 +72,8 @@ function EvalSparkline({ evals }: { evals: EvalInfo[] }) {
   return (
     <div className="lm-graph">
       <div className="lm-graph-head">
-        <span>Evaluation graph</span>
-        <span>White ↑ · Black ↓</span>
+        <span>{t('Evaluation graph')}</span>
+        <span>{t('White ↑ · Black ↓')}</span>
       </div>
       <svg viewBox="0 0 420 74" aria-hidden="true">
         <line
@@ -113,10 +115,11 @@ export function GameReviewModal({
   onClose,
   onPlayAgain,
 }: GameReviewModalProps) {
+  const { t } = useI18n();
   const formatAcc = (acc: number | null) => (acc === null ? '-' : `${acc.toFixed(1)}%`);
 
   return (
-    <Modal open={open} onClose={onClose} label="Game review" variant="wide">
+    <Modal open={open} onClose={onClose} label={t('Game review')} variant="wide">
       {isAnalyzing || !report ? (
         <div className="lm-dialog-body">
           <div className="lm-analyzing">
@@ -125,17 +128,20 @@ export function GameReviewModal({
             </div>
 
             <div>
-              <h2 className="lm-dialog-title">Reviewing game</h2>
+              <h2 className="lm-dialog-title">{t('Reviewing game')}</h2>
               <p className="lm-review-sub">
                 {totalPlies > 0
-                  ? `Evaluating move ${Math.max(1, currentPly)} of ${totalPlies} with Stockfish 19…`
-                  : 'Preparing evaluation…'}
+                  ? t('Evaluating move {current} of {total} with Stockfish 19…', {
+                      current: Math.max(1, currentPly),
+                      total: totalPlies,
+                    })
+                  : t('Preparing evaluation…')}
               </p>
             </div>
 
             <div className="flex w-full max-w-sm flex-col gap-2">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="lm-muted">Progress</span>
+                <span className="lm-muted">{t('Progress')}</span>
                 <span className="lm-mono">{progress}%</span>
               </div>
               <div className="lm-progress">
@@ -144,7 +150,7 @@ export function GameReviewModal({
             </div>
 
             <button type="button" onClick={onClose} className="lm-btn lm-btn-ghost">
-              Cancel
+              {t('Cancel')}
             </button>
           </div>
         </div>
@@ -153,13 +159,20 @@ export function GameReviewModal({
           <div className="lm-dialog-header">
             <div className="lm-review-head">
               <div>
-                <h2 className="lm-review-title">Game review · {report.resultTitle}</h2>
+                <h2 className="lm-review-title">
+                  {t('Game review · {result}', { result: t(report.resultTitle) })}
+                </h2>
                 <p className="lm-review-sub">
-                  {report.resultSubtitle}
+                  {t(report.resultSubtitle)}
                   {report.openingName ? ` · ${report.openingName}` : ''}
                 </p>
               </div>
-              <button type="button" onClick={onClose} className="lm-icon-btn" aria-label="Close">
+              <button
+                type="button"
+                onClick={onClose}
+                className="lm-icon-btn"
+                aria-label={t('Close')}
+              >
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -177,14 +190,15 @@ export function GameReviewModal({
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <div className="lm-accuracy-name">{whiteName}</div>
+                    <div className="lm-accuracy-name">{t(whiteName)}</div>
                     <div className="lm-accuracy-meta">
-                      White{whiteElo ? ` · ${whiteElo}` : ''}
+                      {t('White')}
+                      {whiteElo ? ` · ${whiteElo}` : ''}
                     </div>
                   </div>
                 </div>
                 <div className="lm-accuracy-value">
-                  <span className="lm-accuracy-label">Accuracy</span>
+                  <span className="lm-accuracy-label">{t('Accuracy')}</span>
                   <span className="lm-accuracy-number">{formatAcc(report.white.accuracy)}</span>
                 </div>
               </div>
@@ -197,14 +211,15 @@ export function GameReviewModal({
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <div className="lm-accuracy-name">{blackName}</div>
+                    <div className="lm-accuracy-name">{t(blackName)}</div>
                     <div className="lm-accuracy-meta">
-                      Black{blackElo ? ` · ${blackElo}` : ''}
+                      {t('Black')}
+                      {blackElo ? ` · ${blackElo}` : ''}
                     </div>
                   </div>
                 </div>
                 <div className="lm-accuracy-value">
-                  <span className="lm-accuracy-label">Accuracy</span>
+                  <span className="lm-accuracy-label">{t('Accuracy')}</span>
                   <span className="lm-accuracy-number">{formatAcc(report.black.accuracy)}</span>
                 </div>
               </div>
@@ -214,9 +229,9 @@ export function GameReviewModal({
               <table className="lm-table">
                 <thead>
                   <tr>
-                    <th className="num">White</th>
-                    <th className="center">Move quality</th>
-                    <th className="num !text-right">Black</th>
+                    <th className="num">{t('White')}</th>
+                    <th className="center">{t('Move quality')}</th>
+                    <th className="num !text-right">{t('Black')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -231,7 +246,7 @@ export function GameReviewModal({
                         <td>
                           <span className="flex items-center justify-center gap-2">
                             <MoveBadge classification={classification} />
-                            <span className="w-20 text-center font-medium">{meta.label}</span>
+                            <span className="w-24 text-center font-medium">{t(meta.label)}</span>
                           </span>
                         </td>
                         <td
@@ -249,11 +264,11 @@ export function GameReviewModal({
             <div className="lm-review-actions">
               <button type="button" onClick={onClose} className="lm-btn lm-btn-primary">
                 <Eye className="h-4 w-4" />
-                <span>Inspect moves</span>
+                <span>{t('Inspect moves')}</span>
               </button>
               <button type="button" onClick={onPlayAgain} className="lm-btn lm-btn-secondary">
                 <RotateCcw className="h-4 w-4" />
-                <span>{secondaryActionLabel}</span>
+                <span>{t(secondaryActionLabel)}</span>
               </button>
             </div>
           </div>

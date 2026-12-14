@@ -5,6 +5,7 @@ import type {
   MoveClassification,
   MoveEvaluationResult,
 } from '../types/chess';
+import { tr } from '../i18n/locales';
 
 export interface ClassificationMeta {
   label: string;
@@ -375,7 +376,7 @@ export function evaluateMove({
   if (openingName) {
     return {
       classification: 'book',
-      reason: `Opening theory · ${openingName}`,
+      reason: tr('Opening theory · {name}', { name: openingName }),
       bestMoveSan,
       openingName,
     };
@@ -456,37 +457,41 @@ export function evaluateMove({
     classification = 'good';
   }
 
-  const altHint = bestMoveSan && bestMoveSan !== playedSan ? ` · Best was ${bestMoveSan}` : '';
+  const altHint =
+    bestMoveSan && bestMoveSan !== playedSan ? tr(' · Best was {move}', { move: bestMoveSan }) : '';
   let reason = '';
 
   if (classification === 'brilliant') {
-    reason = 'Daring sacrifice that keeps the advantage';
+    reason = tr('Daring sacrifice that keeps the advantage');
   } else if (classification === 'great') {
-    reason = winBefore <= 45 ? 'Only move to save the position' : 'Finds the critical winning move';
+    reason =
+      winBefore <= 45
+        ? tr('Only move to save the position')
+        : tr('Finds the critical winning move');
   } else if (classification === 'best') {
-    reason = 'Strongest engine move';
+    reason = tr('Strongest engine move');
   } else if (classification === 'excellent') {
-    reason = 'Very strong move, close to best';
+    reason = tr('Very strong move, close to best');
   } else if (classification === 'good') {
-    reason = 'Solid playable move';
+    reason = tr('Solid playable move');
   } else if (classification === 'miss') {
     reason = hadMateBefore
-      ? `Missed checkmate in ${Math.abs(before.evalInfo.value)}${altHint}`
-      : `Missed a winning tactical chance${altHint}`;
+      ? tr('Missed checkmate in {n}', { n: Math.abs(before.evalInfo.value) }) + altHint
+      : tr('Missed a winning tactical chance') + altHint;
   } else if (allowedMateAgainst && !alreadyLostToMate) {
-    reason = `Allows checkmate in ${Math.abs(after.evalInfo.value)}${altHint}`;
+    reason = tr('Allows checkmate in {n}', { n: Math.abs(after.evalInfo.value) }) + altHint;
   } else {
     const pvInfo = inspectRefutationPv(fenAfter, after.pv, playerColor);
     if (pvInfo.materialLoss >= 2 && pvInfo.firstMoveSan) {
       reason = pvInfo.gaveCheck
-        ? `Allows a check winning material (${pvInfo.firstMoveSan})${altHint}`
-        : `Loses material to ${pvInfo.firstMoveSan}${altHint}`;
+        ? tr('Allows a check winning material ({move})', { move: pvInfo.firstMoveSan }) + altHint
+        : tr('Loses material to {move}', { move: pvInfo.firstMoveSan }) + altHint;
     } else if (classification === 'inaccuracy') {
-      reason = `Slightly weakens position${altHint}`;
+      reason = tr('Slightly weakens position') + altHint;
     } else if (classification === 'mistake') {
-      reason = `Hurts your position${altHint}`;
+      reason = tr('Hurts your position') + altHint;
     } else {
-      reason = `Severe error losing the advantage${altHint}`;
+      reason = tr('Severe error losing the advantage') + altHint;
     }
   }
 

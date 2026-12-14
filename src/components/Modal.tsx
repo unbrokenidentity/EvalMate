@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState, type ReactNode } from 'react';
 import { pushBackModalHandler } from '../utils/backStack';
+import { useI18n } from '../i18n/locales';
 
 interface ModalProps {
   open: boolean;
@@ -10,6 +11,7 @@ interface ModalProps {
 }
 
 export function Modal({ open, onClose, label, variant = 'default', children }: ModalProps) {
+  const { t } = useI18n();
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
 
@@ -58,7 +60,7 @@ export function Modal({ open, onClose, label, variant = 'default', children }: M
         type="button"
         className="lm-overlay-backdrop"
         onClick={onClose}
-        aria-label={`Close ${label}`}
+        aria-label={t('Close {label}', { label })}
       />
       <div className={`lm-dialog ${sizeClass} ${closing ? 'lm-dialog--closing' : ''}`}>
         {children}

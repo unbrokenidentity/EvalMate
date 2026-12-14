@@ -3,7 +3,6 @@ import { Chess, type Move } from 'chess.js';
 import {
   ArrowLeft,
   ArrowUpDown,
-  Check,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -29,12 +28,13 @@ import {
   type MoveClassification,
 } from '../types/chess';
 import type { OpeningCourse, OpeningSide } from '../types/openings';
-import { getPrincipleTip, OFF_BOOK_PRINCIPLES } from '../utils/offBookPrinciples';
+import { getPrincipleTip } from '../utils/offBookPrinciples';
 import { evaluateMove } from '../utils/moveEvaluation';
 import { buildOpeningTree, normalizeFenKey, type OpeningTree } from '../utils/openingTree';
 import { playChessMoveSound, playSound } from '../utils/sound';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
+import { useI18n } from '../i18n/locales';
 
 type Engine = ReturnType<typeof useStockfish>;
 
@@ -43,6 +43,7 @@ interface OffBookSnapshot {
   san: string | null;
   from: string | null;
   to: string | null;
+  promotion?: 'q' | 'r' | 'b' | 'n';
 }
 
 interface CoachMistakeState {
@@ -69,7 +70,7 @@ interface OpeningOffBookTrainerProps {
 }
 
 const TARGET_SURVIVAL_MOVES = 6;
-const SPARRING_BOT = BOT_PRESETS.find((b) => b.id === 'chloe') ?? BOT_PRESETS[3];
+const SPARRING_BOT = BOT_PRESETS.find((b) => b.id === 'elena') ?? BOT_PRESETS[5];
 const PIECE_VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
 function parseUci(uci: string): { from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' } {
@@ -108,7 +109,13 @@ function buildInitialSetupSnapshots(course: OpeningCourse): OffBookSnapshot[] {
   for (const uci of seedMoves) {
     try {
       const mv = chess.move(parseUci(uci));
-      list.push({ fen: chess.fen(), san: mv.san, from: mv.from, to: mv.to });
+      list.push({
+        fen: chess.fen(),
+        san: mv.san,
+        from: mv.from,
+        to: mv.to,
+        promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+      });
     } catch {
       break;
     }
@@ -196,6 +203,7 @@ export function OpeningOffBookTrainer({
   onExit,
   onPlayVsBot,
 }: OpeningOffBookTrainerProps) {
+  const { t } = useI18n();
   const { evalInfo, evaluatePosition, evaluateFenOnce, requestBotMove, cancelBotMove } = engine;
 
   const tree = useMemo(
@@ -224,6 +232,19 @@ export function OpeningOffBookTrainer({
   const sessionRef = useRef(0);
   const timersRef = useRef<number[]>([]);
   const soundEnabledRef = useRef(settings.soundEnabled);
+
+  const mobileMovesScrollRef = useRef<HTMLDivElement | null>(null);
+  const activeMobileMoveRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const container = mobileMovesScrollRef.current;
+    const active = activeMobileMoveRef.current;
+    if (!container || !active) return;
+
+    const targetLeft =
+      active.offsetLeft - container.clientWidth / 2 + active.offsetWidth / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [viewIndex, snapshots.length]);
 
   useEffect(() => {
     soundEnabledRef.current = settings.soundEnabled;
@@ -269,7 +290,16 @@ export function OpeningOffBookTrainer({
           try {
             const mv = chess.move(devMove);
             playChessMoveSound(chess, mv, soundEnabledRef.current, true);
-            const updated = [...baseSnaps, { fen: chess.fen(), san: mv.san, from: mv.from, to: mv.to }];
+            const updated = [
+              ...baseSnaps,
+              {
+                fen: chess.fen(),
+                san: mv.san,
+                from: mv.from,
+                to: mv.to,
+                promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+              },
+            ];
             setSnapshots(updated);
             setViewIndex(updated.length - 1);
             setLeftTheory(true);
@@ -295,7 +325,16 @@ export function OpeningOffBookTrainer({
               promotion: (botPromo as 'q' | 'r' | 'b' | 'n' | undefined) ?? 'q',
             });
             playChessMoveSound(chess, mv, soundEnabledRef.current, true);
-            const updated = [...baseSnaps, { fen: chess.fen(), san: mv.san, from: mv.from, to: mv.to }];
+            const updated = [
+              ...baseSnaps,
+              {
+                fen: chess.fen(),
+                san: mv.san,
+                from: mv.from,
+                to: mv.to,
+                promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+              },
+            ];
             setSnapshots(updated);
             setViewIndex(updated.length - 1);
             setLeftTheory(true);
@@ -415,7 +454,16 @@ export function OpeningOffBookTrainer({
     try {
       const mv = chess.move(parseUci(uci));
       playChessMoveSound(chess, mv, soundEnabledRef.current, true);
-      const updated = [...snapshots, { fen: chess.fen(), san: mv.san, from: mv.from, to: mv.to }];
+      const updated = [
+        ...snapshots,
+        {
+          fen: chess.fen(),
+          san: mv.san,
+          from: mv.from,
+          to: mv.to,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+        },
+      ];
       setSnapshots(updated);
       setViewIndex(updated.length - 1);
       setCoachMistake((prev) =>
@@ -454,7 +502,16 @@ export function OpeningOffBookTrainer({
       const rollbackIndex = snapshots.length - 1;
       const nextFen = chess.fen();
       const sessionId = sessionRef.current;
-      const nextSnapshots = [...snapshots, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }];
+      const nextSnapshots = [
+        ...snapshots,
+        {
+          fen: nextFen,
+          san: mv.san,
+          from: mv.from,
+          to: mv.to,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+        },
+      ];
       setSnapshots(nextSnapshots);
       setViewIndex(nextSnapshots.length - 1);
       setCoachHint(null);
@@ -475,8 +532,8 @@ export function OpeningOffBookTrainer({
           refutationPv: [],
           refutationIndex: 0,
           reason: chess.isStalemate()
-            ? 'Stalemate! Your move left the opponent with no legal moves.'
-            : 'Allows an immediate draw.',
+            ? t('Stalemate! Your move left the opponent with no legal moves.')
+            : t('Allows an immediate draw.'),
           principleTip: null,
         });
         void evaluateFenOnce(currentSnap.fen).then((beforeRes) => {
@@ -583,7 +640,13 @@ export function OpeningOffBookTrainer({
         triggerReply((replyChess, replyMv) => {
           const updated = [
             ...nextSnapshots,
-            { fen: replyChess.fen(), san: replyMv.san, from: replyMv.from, to: replyMv.to },
+            {
+              fen: replyChess.fen(),
+              san: replyMv.san,
+              from: replyMv.from,
+              to: replyMv.to,
+              promotion: (replyMv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+            },
           ];
           setSnapshots(updated);
           setViewIndex(updated.length - 1);
@@ -610,8 +673,8 @@ export function OpeningOffBookTrainer({
               refutationPv,
               refutationIndex: 0,
               reason: replyChess.isCheckmate()
-                ? `Allows checkmate${evalRes?.bestMoveSan ? ` · Best was ${evalRes.bestMoveSan}` : ''}`
-                : (evalRes?.reason ?? 'Weakens your position.'),
+                ? t('Allows checkmate · Best was {move}', { move: evalRes?.bestMoveSan ?? '' })
+                : (evalRes?.reason ?? t('Weakens your position.')),
               principleTip: tip,
             });
             scheduleTimer(() => {
@@ -682,7 +745,16 @@ export function OpeningOffBookTrainer({
       }
 
       const kept = snapshots.slice(0, viewIndex + 1);
-      setSnapshots([...kept, { fen: nextFen, san: mv.san, from: mv.from, to: mv.to }]);
+      setSnapshots([
+        ...kept,
+        {
+          fen: nextFen,
+          san: mv.san,
+          from: mv.from,
+          to: mv.to,
+          promotion: (mv.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+        },
+      ]);
       setViewIndex(kept.length);
       return true;
     },
@@ -694,7 +766,7 @@ export function OpeningOffBookTrainer({
     const moves = snapshots
       .slice(1, viewIndex + 1)
       .filter((s): s is OffBookSnapshot & { from: string; to: string } => Boolean(s.from && s.to))
-      .map((s) => ({ from: s.from, to: s.to }));
+      .map((s) => ({ from: s.from, to: s.to, promotion: s.promotion }));
     onPlayVsBot(moves, course.side);
   }, [course.side, onPlayVsBot, snapshots, viewIndex]);
 
@@ -801,21 +873,8 @@ export function OpeningOffBookTrainer({
   const activeBoardHint =
     phase === 'playing' && coachHint && coachHint.fen === displayedFen ? coachHint : null;
 
-  const mobileBannerText =
-    phase === 'passed'
-      ? 'Great job! You handled the off-book deviation cleanly.'
-      : coachMistake
-        ? `${coachMistake.playedSan}${coachMistake.evalText ? ` (${coachMistake.evalText})` : ''}: ${coachMistake.reason}`
-        : !isEngineReady
-          ? 'Loading Stockfish coach…'
-          : isBotThinking
-            ? 'Opponent is thinking…'
-            : leftTheory
-              ? `Out of book (${deviationMoveSan})! Play by opening principles (${survivalMoves}/${TARGET_SURVIVAL_MOVES}).`
-              : 'Play your opening move - opponent will deviate soon!';
-
   return (
-    <div className={`lm-game ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+    <div className={`lm-game lm-game--opening ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
       <div className="lm-game-main">
         <div className="lm-player">
           <div className="lm-player-left">
@@ -824,13 +883,13 @@ export function OpeningOffBookTrainer({
             </div>
             <div className="lm-player-info">
               <div className="lm-player-name-row">
-                <span className="lm-player-name">{course.title}</span>
-                <span className="lm-rating">Off-book</span>
+                <span className="lm-player-name">{t(course.title)}</span>
+                <span className="lm-rating">{t('Off-book')}</span>
               </div>
               <div className="lm-player-sub">
                 {leftTheory
-                  ? `Opponent deviated with ${deviationMoveSan} · ${Math.min(survivalMoves, TARGET_SURVIVAL_MOVES)}/${TARGET_SURVIVAL_MOVES} moves`
-                  : 'Waiting for opponent deviation…'}
+                  ? t('Opponent deviated with {move} · {current}/{target} moves', { move: deviationMoveSan ?? '', current: Math.min(survivalMoves, TARGET_SURVIVAL_MOVES), target: TARGET_SURVIVAL_MOVES })
+                  : t('Waiting for opponent deviation…')}
               </div>
             </div>
           </div>
@@ -838,86 +897,49 @@ export function OpeningOffBookTrainer({
           <div className="lm-player-right">
             <button
               type="button"
-              onClick={onExit}
-              className="lm-btn lm-btn-sm"
-              title="Back to course"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Course</span>
-            </button>
-          </div>
-        </div>
-
-        <div
-          className={`lm-panel lm-learn-mobile-prompt ${
-            coachMistake !== null
-              ? 'lm-learn-mobile-prompt--error'
-              : phase === 'passed'
-                ? 'lm-learn-mobile-prompt--success'
-                : ''
-          }`.trim()}
-        >
-          <div className="lm-learn-mobile-prompt-text">{mobileBannerText}</div>
-
-          <div className="lm-learn-mobile-prompt-actions">
-            {coachMistake && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleCoachUndo}
-                  className="lm-mobile-live-btn"
-                >
-                  Undo
-                </button>
-                {coachMistake.bestMove && (
-                  <button
-                    type="button"
-                    onClick={handleCoachShowBestMove}
-                    className="lm-icon-btn"
-                    title="Show best move"
-                    aria-label="Show best move"
-                  >
-                    <Lightbulb className="h-3.5 w-3.5" />
-                  </button>
-                )}
-                {hasNextRefutationMove && (
-                  <button
-                    type="button"
-                    onClick={handleCoachStepRefutation}
-                    className="lm-icon-btn"
-                    title="Show refutation"
-                    aria-label="Show refutation"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </>
-            )}
-            {phase === 'playing' && !coachMistake && !isAtLatest && (
-              <button
-                type="button"
-                onClick={() => setViewIndex(snapshots.length - 1)}
-                className="lm-mobile-live-btn"
-              >
-                Active
-              </button>
-            )}
-            <button
-              type="button"
               onClick={() => setShowEval((prev) => !prev)}
               className={`lm-icon-btn ${showEval ? 'lm-icon-btn--active' : ''}`}
-              title="Toggle eval bar"
-              aria-label="Toggle eval bar"
+              title={t('Toggle eval bar')}
+              aria-label={t('Toggle eval bar')}
             >
               <Cpu className="h-3.5 w-3.5" />
             </button>
+            <button
+              type="button"
+              onClick={() =>
+                setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))
+              }
+              className="lm-icon-btn"
+              title={t('Flip board')}
+              aria-label={t('Flip board')}
+            >
+              <ArrowUpDown className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={onExit}
+              className="lm-btn lm-btn-sm lm-opening-mobile-hide"
+              title={t('Back to course')}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{t('Course')}</span>
+            </button>
           </div>
         </div>
 
-        {snapshots.length > 1 && (
-          <div className="lm-panel lm-learn-mobile-moves" aria-label="Sparring moves">
-            <div className="lm-mobile-moves-scroll">
-              {snapshots.slice(1).map((snap, idx) => {
+        <div className="lm-opening-mobile-progress" aria-hidden="true">
+          <div
+            className="lm-opening-mobile-progress-bar"
+            style={{ width: `${Math.min(100, Math.round((survivalMoves / TARGET_SURVIVAL_MOVES) * 100))}%` }}
+          />
+        </div>
+
+        <div className="lm-panel lm-learn-mobile-moves" aria-label={t('Sparring moves')}>
+          <div ref={mobileMovesScrollRef} className="lm-mobile-moves-scroll">
+            {snapshots.length <= 1 ? (
+              <span className="lm-mobile-moves-empty">{t('Make your move on the board.')}</span>
+            ) : (
+              snapshots.slice(1).map((snap, idx) => {
                 const ply = idx + 1;
                 const active = viewIndex === ply;
                 const moveNum = Math.ceil(ply / 2);
@@ -926,6 +948,7 @@ export function OpeningOffBookTrainer({
                   <span key={`${ply}-${snap.fen}`} className="lm-mobile-move-wrap">
                     {isWhite && <span className="lm-var-num">{moveNum}.</span>}
                     <button
+                      ref={active ? activeMobileMoveRef : null}
                       type="button"
                       disabled={isBotThinking}
                       onClick={() => setViewIndex(ply)}
@@ -935,30 +958,39 @@ export function OpeningOffBookTrainer({
                     </button>
                   </span>
                 );
-              })}
-            </div>
-            <div className="lm-learn-mobile-nav">
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
-                disabled={viewIndex <= 0 || isBotThinking}
-                className="lm-icon-btn"
-                aria-label="Previous move"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
-                disabled={viewIndex >= snapshots.length - 1 || isBotThinking}
-                className="lm-icon-btn"
-                aria-label="Next move"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
+              })
+            )}
           </div>
-        )}
+          <div className="lm-learn-mobile-nav">
+            {phase === 'playing' && !coachMistake && !isAtLatest && (
+              <button
+                type="button"
+                onClick={() => setViewIndex(snapshots.length - 1)}
+                className="lm-mobile-live-btn mr-1"
+              >
+                {t('Active')}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+              disabled={viewIndex <= 0 || isBotThinking}
+              className="lm-icon-btn"
+              aria-label={t('Previous move')}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+              disabled={viewIndex >= snapshots.length - 1 || isBotThinking}
+              className="lm-icon-btn"
+              aria-label={t('Next move')}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
 
         <div className="lm-board-row">
           {showEval && settings.showEvalBar && (
@@ -988,121 +1020,74 @@ export function OpeningOffBookTrainer({
           </div>
         </div>
 
-        <div className="lm-panel lm-toolbar">
-          <div className="lm-toolbar-actions">
-            {coachMistake ? (
-              <button
-                type="button"
-                onClick={handleCoachUndo}
-                className="lm-btn lm-btn-primary lm-btn-sm"
-              >
-                <Undo2 className="h-3.5 w-3.5" />
-                <span>Undo</span>
-              </button>
-            ) : (
+        <section
+          className={`lm-panel lm-opening-mobile-coach ${
+            coachMistake !== null
+              ? 'lm-opening-mobile-coach--error'
+              : phase === 'passed'
+                ? 'lm-opening-mobile-coach--success'
+                : ''
+          }`.trim()}
+          aria-live="polite"
+        >
+          <div className="lm-opening-coach-head">
+            <div className="lm-opening-coach-status">
+              <span
+                className="lm-puzzle-turn-swatch"
+                style={{
+                  backgroundColor: course.side === 'w' ? '#ffffff' : '#1f1f1f',
+                }}
+              />
+              <span>
+                {phase === 'passed'
+                  ? t('Completed!')
+                  : isBotThinking
+                    ? t('Opponent is thinking…')
+                    : leftTheory
+                      ? t('Out of book!')
+                      : t('Your move')}
+              </span>
+            </div>
+
+            <div className="lm-opening-coach-tools">
               <button
                 type="button"
                 onClick={startRound}
-                className={`lm-btn lm-btn-sm ${phase === 'passed' ? 'lm-btn-primary' : ''}`}
-                title="Try a new deviation"
+                className="lm-icon-btn"
+                title={t('Try a new deviation')}
+                aria-label={t('Try a new deviation')}
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>New</span>
+                <RotateCcw className="h-4 w-4" />
               </button>
-            )}
-
-            {coachMistake ? (
-              <button
-                type="button"
-                onClick={handleCoachShowBestMove}
-                disabled={!coachMistake.bestMove}
-                className="lm-btn lm-btn-sm"
-                title="Show best move arrow"
-              >
-                <Lightbulb className="h-3.5 w-3.5" />
-                <span>Best</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowEval((prev) => !prev)}
-                className="lm-btn lm-btn-sm"
-                title="Toggle eval bar"
-              >
-                <Cpu className="h-3.5 w-3.5" />
-                <span>Eval</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() =>
-                setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))
-              }
-              className="lm-btn lm-btn-sm"
-              title="Flip board"
-            >
-              <ArrowUpDown className="h-3.5 w-3.5" />
-              <span>Flip</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onExit}
-              className="lm-btn lm-btn-sm"
-              title="Exit off-book sparring"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Exit</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <aside className="lm-game-side">
-        <section className="lm-panel">
-          <div className="lm-panel-header">
-            <span>Off-Book Survival</span>
-            <span className="lm-rating normal-case tracking-normal">
-              {Math.min(survivalMoves, TARGET_SURVIVAL_MOVES)} / {TARGET_SURVIVAL_MOVES} moves
-            </span>
-          </div>
-
-          <div className="lm-panel-body lm-learn-card-body">
-            <div className="lm-progress">
-              <div
-                className="lm-progress-bar"
-                style={{
-                  width: `${Math.min(100, Math.round((survivalMoves / TARGET_SURVIVAL_MOVES) * 100))}%`,
-                }}
-              />
             </div>
+          </div>
 
+          <div className="lm-opening-coach-body">
             {phase === 'passed' ? (
               <>
                 <div className="lm-puzzle-banner lm-puzzle-banner--success">
                   <Trophy className="h-4 w-4 shrink-0" />
                   <span>
-                    Off-book survival complete! You navigated the deviation cleanly.
+                    {t('Off-book survival complete! You navigated the deviation cleanly.')}
                   </span>
                 </div>
-                <div className="lm-puzzle-post-actions">
+                <div className="lm-opening-coach-actions">
                   <button
                     type="button"
                     onClick={startRound}
-                    className="lm-btn lm-btn-primary lm-btn-block"
+                    className="lm-btn lm-btn-primary lm-btn-sm"
                   >
-                    <RotateCcw className="h-4 w-4" />
-                    <span>Try another deviation</span>
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>{t('Try another deviation')}</span>
                   </button>
                   {onPlayVsBot && (
                     <button
                       type="button"
                       onClick={handlePlayVsBot}
-                      className="lm-btn lm-btn-secondary lm-btn-block"
+                      className="lm-btn lm-btn-sm"
                     >
-                      <Swords className="h-4 w-4" />
-                      <span>Continue full game vs Bot</span>
+                      <Swords className="h-3.5 w-3.5" />
+                      <span>{t('Continue full game vs Bot')}</span>
                     </button>
                   )}
                 </div>
@@ -1119,152 +1104,63 @@ export function OpeningOffBookTrainer({
                 </div>
 
                 {coachMistake.principleTip && (
-                  <div className="lm-puzzle-banner">
+                  <div className="lm-opening-coach-idea">
                     <Compass className="h-4 w-4 shrink-0 text-[var(--green)]" />
                     <span>{coachMistake.principleTip}</span>
                   </div>
                 )}
 
-                <div className="lm-learn-coach-actions">
+                <div className="lm-opening-coach-actions">
                   <button
                     type="button"
                     onClick={handleCoachUndo}
-                    className="lm-btn lm-btn-primary lm-btn-block"
+                    className="lm-btn lm-btn-primary lm-btn-sm"
                   >
-                    <Undo2 className="h-4 w-4" />
-                    <span>Undo &amp; try again</span>
+                    <Undo2 className="h-3.5 w-3.5" />
+                    <span>{t('Undo & try again')}</span>
                   </button>
                   {coachMistake.bestMove && (
                     <button
                       type="button"
                       onClick={handleCoachShowBestMove}
-                      className="lm-btn lm-btn-sm lm-btn-block"
+                      className="lm-btn lm-btn-sm"
                     >
                       <Lightbulb className="h-3.5 w-3.5" />
-                      <span>Show best move</span>
+                      <span>{t('Show best move')}</span>
                     </button>
                   )}
                   {hasNextRefutationMove && (
                     <button
                       type="button"
                       onClick={handleCoachStepRefutation}
-                      className="lm-btn lm-btn-sm lm-btn-block"
+                      className="lm-btn lm-btn-sm"
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      <span>Show refutation</span>
+                      <span>{t('Show refutation')}</span>
                     </button>
                   )}
                 </div>
               </>
+            ) : leftTheory ? (
+              <div className="lm-puzzle-banner">
+                <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--amber)]" />
+                <span>
+                  {t('Opponent played {move}. Play {count} solid moves using opening principles.', {
+                    move: deviationMoveSan ?? '',
+                    count: TARGET_SURVIVAL_MOVES,
+                  })}
+                </span>
+              </div>
             ) : (
-              <>
-                {leftTheory ? (
-                  <div className="lm-puzzle-banner">
-                    <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--amber)]" />
-                    <span>
-                      <strong>Out of book!</strong> Opponent played{' '}
-                      <strong>{deviationMoveSan}</strong>. Play {TARGET_SURVIVAL_MOVES} solid moves
-                      using opening principles.
-                    </span>
-                  </div>
-                  ) : (
-                  <div className="lm-puzzle-banner">
-                    <Check className="h-4 w-4 shrink-0 text-[var(--green)]" />
-                    <span>
-                      {isBotThinking
-                        ? 'Opponent is choosing a deviation...'
-                        : 'Make your opening move - Stockfish Coach is watching.'}
-                    </span>
-                  </div>
-                )}
-
-                {!isAtLatest && (
-                  <button
-                    type="button"
-                    onClick={() => setViewIndex(snapshots.length - 1)}
-                    className="lm-btn lm-btn-sm lm-btn-block"
-                  >
-                    Return to active position
-                  </button>
-                )}
-
-                <div className="lm-openings-principles-card">
-                  <div className="lm-openings-principles-head">
-                    <Compass className="h-3.5 w-3.5 text-[var(--green)]" />
-                    <span>Out-of-book principles</span>
-                  </div>
-                  <ul className="lm-openings-principles-mini">
-                    {OFF_BOOK_PRINCIPLES.map((p) => (
-                      <li key={p.id}>{p.title}</li>
-                    ))}
-                  </ul>
-                </div>
-              </>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setShowEval((prev) => !prev)}
-              className={`lm-btn lm-btn-sm lm-btn-block ${showEval ? 'lm-btn-primary' : ''}`}
-            >
-              <Cpu className="h-3.5 w-3.5" />
-              <span>{showEval ? 'Stockfish eval: On' : 'Show eval bar'}</span>
-            </button>
-          </div>
-        </section>
-
-        <section className="lm-panel">
-          <div className="lm-panel-header">
-            <span>Moves</span>
-            <div className="lm-move-nav">
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
-                disabled={viewIndex <= 0 || isBotThinking}
-                className="lm-icon-btn"
-                title="Previous move"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
-                disabled={viewIndex >= snapshots.length - 1 || isBotThinking}
-                className="lm-icon-btn"
-                title="Next move"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="lm-puzzle-line">
-            {snapshots.length <= 1 ? (
-              <span className="lm-muted">Waiting for first move…</span>
-            ) : (
-              snapshots.slice(1).map((snap, idx) => {
-                const ply = idx + 1;
-                const active = viewIndex === ply;
-                const moveNum = Math.ceil(ply / 2);
-                const isWhite = ply % 2 === 1;
-                return (
-                  <span key={`${ply}-${snap.fen}`} className="lm-mobile-move-wrap">
-                    {isWhite && <span className="lm-var-num">{moveNum}.</span>}
-                    <button
-                      type="button"
-                      disabled={isBotThinking}
-                      onClick={() => setViewIndex(ply)}
-                      className={`lm-var-move ${active ? 'active' : ''}`}
-                    >
-                      {snap.san}
-                    </button>
-                  </span>
-                );
-              })
+              <p className="lm-opening-coach-prompt">
+                {isBotThinking
+                  ? t('Opponent is choosing a deviation...')
+                  : t('Make your opening move - Stockfish Coach is watching.')}
+              </p>
             )}
           </div>
         </section>
-      </aside>
+      </div>
     </div>
   );
 }

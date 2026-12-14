@@ -1,5 +1,6 @@
 ﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, Download, X } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import type { EvalInfo, PositionSnapshot } from '../types/chess';
 import { buildPgn } from '../utils/pgn';
 import { Modal } from './Modal';
@@ -35,6 +36,7 @@ export function ExportPgnModal({
   resignedSide = null,
   onClose,
 }: ExportPgnModalProps) {
+  const { t } = useI18n();
   const [includeTime, setIncludeTime] = useState(true);
   const [includeEval, setIncludeEval] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -92,10 +94,10 @@ export function ExportPgnModal({
   };
 
   return (
-    <Modal open={open} onClose={onClose} label="Export PGN" variant="wide">
+    <Modal open={open} onClose={onClose} label={t('Export PGN')} variant="wide">
       <div className="lm-dialog-header">
-        <h2 className="lm-dialog-title">Export PGN</h2>
-        <button type="button" onClick={onClose} className="lm-icon-btn" aria-label="Close">
+        <h2 className="lm-dialog-title">{t('Export PGN')}</h2>
+        <button type="button" onClick={onClose} className="lm-icon-btn" aria-label={t('Close')}>
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -108,8 +110,8 @@ export function ExportPgnModal({
             onChange={(e) => setIncludeTime(e.target.checked)}
           />
           <span>
-            <strong>Time spent on each move</strong>
-            <small>Adds an elapsed time comment after every move.</small>
+            <strong>{t('Time spent on each move')}</strong>
+            <small>{t('Adds an elapsed time comment after every move.')}</small>
           </span>
         </label>
 
@@ -121,11 +123,11 @@ export function ExportPgnModal({
             onChange={(e) => setIncludeEval(e.target.checked)}
           />
           <span>
-            <strong>Engine evaluation after each move</strong>
+            <strong>{t('Engine evaluation after each move')}</strong>
             <small>
               {canIncludeEval
-                ? 'Stockfish score from the White point of view.'
-                : 'Available after the game ends.'}
+                ? t('Stockfish score from the White point of view.')
+                : t('Available after the game ends.')}
             </small>
           </span>
         </label>
@@ -141,7 +143,7 @@ export function ExportPgnModal({
               </>
             ) : (
               <button type="button" onClick={onAnalyze} className="lm-btn lm-btn-sm">
-                Analyze game
+                {t('Analyze game')}
               </button>
             )}
           </div>
@@ -159,7 +161,7 @@ export function ExportPgnModal({
       <div className="lm-dialog-footer">
         <button type="button" onClick={handleDownload} disabled={evalPending} className="lm-btn">
           <Download className="h-4 w-4" />
-          <span>Download</span>
+          <span>{t('Download')}</span>
         </button>
         <button
           type="button"
@@ -168,7 +170,7 @@ export function ExportPgnModal({
           className="lm-btn lm-btn-primary"
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-          <span>{copied ? 'Copied' : 'Copy'}</span>
+          <span>{copied ? t('Copied') : t('Copy')}</span>
         </button>
       </div>
     </Modal>

@@ -1,4 +1,5 @@
 import { ChevronRight, CirclePlay, Compass, GraduationCap, Layers, Play, Puzzle, Sparkles } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 import type { BotPreset } from '../types/chess';
 
 interface HomePageProps {
@@ -26,6 +27,8 @@ export function HomePage({
   onOpenStudio,
   onOpenMore,
 }: HomePageProps) {
+  const { t } = useI18n();
+
   return (
     <div className="lm-home">
       <section className="lm-panel lm-home-hero">
@@ -33,15 +36,14 @@ export function HomePage({
           <div className="lm-home-hero-top">
             <span className="lm-home-badge">
               <span className="lm-home-dot" />
-              Loading engine…
+              {t('Loading engine…')}
             </span>
           </div>
         )}
 
-        <h1 className="lm-home-title">Play Chess</h1>
+        <h1 className="lm-home-title">{t('Play Chess')}</h1>
         <p className="lm-home-sub">
-          Challenge computer opponents with distinct playstyles or sharpen your tactics with
-          puzzles.
+          {t('Challenge computer opponents with distinct playstyles or sharpen your tactics with puzzles.')}
         </p>
 
         <div className="lm-home-cta">
@@ -51,7 +53,7 @@ export function HomePage({
             className="lm-btn lm-btn-primary lm-home-play-btn"
           >
             <Play className="h-4 w-4 fill-current" />
-            <span>Play vs Computer</span>
+            <span>{t('Play vs Computer')}</span>
           </button>
 
           {hasActiveGame && (
@@ -61,7 +63,7 @@ export function HomePage({
               className="lm-btn lm-home-play-btn opacity-70"
             >
               <CirclePlay className="h-4 w-4" />
-              <span>Resume vs {currentBot.name}</span>
+              <span>{t('Resume vs {name}', { name: currentBot.name })}</span>
             </button>
           )}
         </div>
@@ -73,8 +75,8 @@ export function HomePage({
             <Puzzle className="h-5 w-5" />
           </div>
           <div className="lm-home-card-body">
-            <div className="lm-home-card-title">Puzzles</div>
-            <div className="lm-home-card-sub">Adaptive tactics and motifs</div>
+            <div className="lm-home-card-title">{t('Puzzles')}</div>
+            <div className="lm-home-card-sub">{t('Adaptive tactics and motifs')}</div>
           </div>
           <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
         </button>
@@ -84,8 +86,8 @@ export function HomePage({
             <GraduationCap className="h-5 w-5" />
           </div>
           <div className="lm-home-card-body">
-            <div className="lm-home-card-title">Learn</div>
-            <div className="lm-home-card-sub">Endgame basics &amp; guided lessons</div>
+            <div className="lm-home-card-title">{t('Learn')}</div>
+            <div className="lm-home-card-sub">{t('Endgame basics & guided lessons')}</div>
           </div>
           <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
         </button>
@@ -95,8 +97,8 @@ export function HomePage({
             <Compass className="h-5 w-5" />
           </div>
           <div className="lm-home-card-body">
-            <div className="lm-home-card-title">Openings</div>
-            <div className="lm-home-card-sub">Guided lines for White &amp; Black</div>
+            <div className="lm-home-card-title">{t('Openings')}</div>
+            <div className="lm-home-card-sub">{t('Guided lines for White & Black')}</div>
           </div>
           <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
         </button>
@@ -106,8 +108,8 @@ export function HomePage({
             <Layers className="h-5 w-5" />
           </div>
           <div className="lm-home-card-body">
-            <div className="lm-home-card-title">Studio</div>
-            <div className="lm-home-card-sub">Lichess studies &amp; game reviews</div>
+            <div className="lm-home-card-title">{t('Studio')}</div>
+            <div className="lm-home-card-sub">{t('Lichess studies & game reviews')}</div>
           </div>
           <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
         </button>
@@ -117,8 +119,8 @@ export function HomePage({
             <Sparkles className="h-5 w-5" />
           </div>
           <div className="lm-home-card-body">
-            <div className="lm-home-card-title">Tools & Settings</div>
-            <div className="lm-home-card-sub">Board appearance, PGN tools & more</div>
+            <div className="lm-home-card-title">{t('Tools & Settings')}</div>
+            <div className="lm-home-card-sub">{t('Board appearance, PGN tools & more')}</div>
           </div>
           <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
         </button>

@@ -1,5 +1,6 @@
 ﻿import { useState } from 'react';
 import { ArrowLeft, Cpu, Gamepad2, Grid, Moon, Palette, Sun } from 'lucide-react';
+import { LANGUAGES, useI18n } from '../i18n/locales';
 import type { GameSettings } from '../hooks/useGameSettings';
 import type { Theme } from '../hooks/useTheme';
 import {
@@ -23,7 +24,7 @@ interface SettingsPageProps {
 }
 
 const TABS: Array<{ id: SettingsTab; label: string; icon: typeof Palette }> = [
-  { id: 'theme', label: 'Theme', icon: Palette },
+  { id: 'theme', label: 'General', icon: Palette },
   { id: 'board', label: 'Board & Pieces', icon: Grid },
   { id: 'gameplay', label: 'Gameplay', icon: Gamepad2 },
   { id: 'analysis', label: 'Engine & Eval', icon: Cpu },
@@ -46,22 +47,25 @@ export function SettingsPage({
   hasActiveGame,
   onBack,
 }: SettingsPageProps) {
+  const { lang, setLang, t } = useI18n();
   const [tab, setTab] = useState<SettingsTab>('theme');
   const activeBoard =
-    BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
+    BOARD_THEMES.find((b) => b.id === settings.boardThemeId) ?? BOARD_THEMES[0];
+  const activePieceSet =
+    PIECE_SETS.find((p) => p.id === settings.pieceSetId) ?? PIECE_SETS[0];
 
   return (
     <div className="lm-settings-page">
       <div className="lm-settings-top">
-        <h1 className="lm-lobby-title">Settings</h1>
+        <h1 className="lm-lobby-title">{t('Settings')}</h1>
         <button type="button" onClick={onBack} className="lm-btn lm-btn-sm">
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>{hasActiveGame ? 'Back to game' : 'Back to lobby'}</span>
+          <span>{hasActiveGame ? t('Back to game') : t('Back to lobby')}</span>
         </button>
       </div>
 
       <div className="lm-settings-shell">
-        <nav className="lm-panel lm-settings-nav" aria-label="Settings categories">
+        <nav className="lm-panel lm-settings-nav" aria-label={t('Settings categories')}>
           {TABS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -73,7 +77,7 @@ export function SettingsPage({
                 className={`lm-settings-tab ${active ? 'active' : ''}`}
               >
                 <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
+                <span>{t(item.label)}</span>
               </button>
             );
           })}
@@ -81,35 +85,54 @@ export function SettingsPage({
 
         <section className="lm-panel lm-settings-content">
           <div className="lm-panel-header">
-            <span>{TABS.find((t) => t.id === tab)?.label}</span>
+            <span>{t(TABS.find((item) => item.id === tab)?.label ?? 'Settings')}</span>
           </div>
 
           <div key={tab} className="lm-panel-body lm-settings lm-tab-enter">
             {tab === 'theme' && (
-              <section>
-                <div className="lm-seg">
-                  {(['light', 'dark'] as const).map((t) => {
-                    const Icon = t === 'light' ? Sun : Moon;
-                    return (
+              <>
+                <section>
+                  <h2 className="lm-section-title">{t('Language')}</h2>
+                  <div className="lm-seg">
+                    {LANGUAGES.map((item) => (
                       <button
-                        key={t}
+                        key={item.id}
                         type="button"
-                        onClick={() => onSetTheme(t)}
-                        className={theme === t ? 'active' : ''}
+                        onClick={() => setLang(item.id)}
+                        className={lang === item.id ? 'active' : ''}
                       >
-                        <Icon className="h-3.5 w-3.5" />
-                        <span>{t === 'light' ? 'Light' : 'Dark'}</span>
+                        <span>{item.nativeLabel}</span>
                       </button>
-                    );
-                  })}
-                </div>
-              </section>
+                    ))}
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="lm-section-title">{t('Theme')}</h2>
+                  <div className="lm-seg">
+                    {(['light', 'dark'] as const).map((item) => {
+                      const Icon = item === 'light' ? Sun : Moon;
+                      return (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => onSetTheme(item)}
+                          className={theme === item ? 'active' : ''}
+                        >
+                          <Icon className="h-3.5 w-3.5" />
+                          <span>{item === 'light' ? t('Light') : t('Dark')}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              </>
             )}
 
             {tab === 'board' && (
               <>
                 <section>
-                  <h2 className="lm-section-title">Preview</h2>
+                  <h2 className="lm-section-title">{t('Preview')}</h2>
                   <div className="lm-board-preview-wrap">
                     <div className="lm-board-preview">
                       {PREVIEW_GRID.map((row, r) =>
@@ -148,16 +171,16 @@ export function SettingsPage({
                       )}
                     </div>
                     <div className="lm-board-preview-info">
-                      <div className="lm-board-preview-name">{activeBoard.name}</div>
+                      <div className="lm-board-preview-name">{t(activeBoard.name)}</div>
                       <div className="lm-board-preview-sub">
-                        {PIECE_SETS.find((p) => p.id === settings.pieceSetId)?.name} pieces
+                        {t('{name} pieces', { name: t(activePieceSet.name) })}
                       </div>
                     </div>
                   </div>
                 </section>
 
                 <section>
-                  <h2 className="lm-section-title">Board palette</h2>
+                  <h2 className="lm-section-title">{t('Board palette')}</h2>
                   <div className="lm-theme-grid">
                     {BOARD_THEMES.map((bt) => (
                       <button
@@ -172,14 +195,14 @@ export function SettingsPage({
                           <span style={{ backgroundColor: bt.dark }} />
                           <span style={{ backgroundColor: bt.light }} />
                         </span>
-                        <span>{bt.name}</span>
+                        <span>{t(bt.name)}</span>
                       </button>
                     ))}
                   </div>
                 </section>
 
                 <section>
-                  <h2 className="lm-section-title">Piece set</h2>
+                  <h2 className="lm-section-title">{t('Piece set')}</h2>
                   <div className="lm-piece-grid">
                     {PIECE_SETS.map((ps) => (
                       <button
@@ -192,14 +215,14 @@ export function SettingsPage({
                           <img src={`/pieces/${ps.id}/wN.svg`} alt="" draggable={false} />
                           <img src={`/pieces/${ps.id}/bQ.svg`} alt="" draggable={false} />
                         </span>
-                        <span>{ps.name}</span>
+                        <span>{t(ps.name)}</span>
                       </button>
                     ))}
                   </div>
                 </section>
 
                 <section>
-                  <h2 className="lm-section-title">Display</h2>
+                  <h2 className="lm-section-title">{t('Display')}</h2>
                   <label className="lm-check-row">
                     <input
                       type="checkbox"
@@ -207,8 +230,8 @@ export function SettingsPage({
                       onChange={(e) => onUpdateSetting('showCoordinates', e.target.checked)}
                     />
                     <span>
-                      <strong>Board coordinates</strong>
-                      <small>Show rank and file labels (a–h, 1–8).</small>
+                      <strong>{t('Board coordinates')}</strong>
+                      <small>{t('Show rank and file labels (a–h, 1–8).')}</small>
                     </span>
                   </label>
 
@@ -219,8 +242,8 @@ export function SettingsPage({
                       onChange={(e) => onUpdateSetting('highlightLastMove', e.target.checked)}
                     />
                     <span>
-                      <strong>Highlight last move</strong>
-                      <small>Mark the origin and destination squares of the previous move.</small>
+                      <strong>{t('Highlight last move')}</strong>
+                      <small>{t('Mark the origin and destination squares of the previous move.')}</small>
                     </span>
                   </label>
 
@@ -231,8 +254,20 @@ export function SettingsPage({
                       onChange={(e) => onUpdateSetting('pieceAnimation', e.target.checked)}
                     />
                     <span>
-                      <strong>Piece animations</strong>
-                      <small>Smoothly slide pieces when moving on the board.</small>
+                      <strong>{t('Piece animations')}</strong>
+                      <small>{t('Smoothly slide pieces when moving on the board.')}</small>
+                    </span>
+                  </label>
+
+                  <label className="lm-check-row">
+                    <input
+                      type="checkbox"
+                      checked={settings.figurineNotation}
+                      onChange={(e) => onUpdateSetting('figurineNotation', e.target.checked)}
+                    />
+                    <span>
+                      <strong>{t('Figurine notation')}</strong>
+                      <small>{t('Show piece icons instead of letters in move lists (♘f3).')}</small>
                     </span>
                   </label>
                 </section>
@@ -248,8 +283,8 @@ export function SettingsPage({
                     onChange={(e) => onUpdateSetting('soundEnabled', e.target.checked)}
                   />
                   <span>
-                    <strong>Move sounds</strong>
-                    <small>Play sound effects for moves, captures, checks, and game end.</small>
+                    <strong>{t('Move sounds')}</strong>
+                    <small>{t('Play sound effects for moves, captures, checks, and game end.')}</small>
                   </span>
                 </label>
 
@@ -260,8 +295,8 @@ export function SettingsPage({
                     onChange={(e) => onUpdateSetting('premovesEnabled', e.target.checked)}
                   />
                   <span>
-                    <strong>Premoves</strong>
-                    <small>Queue a move while the bot is thinking.</small>
+                    <strong>{t('Premoves')}</strong>
+                    <small>{t('Queue a move while the bot is thinking.')}</small>
                   </span>
                 </label>
 
@@ -272,8 +307,10 @@ export function SettingsPage({
                     onChange={(e) => onUpdateSetting('autoQueen', e.target.checked)}
                   />
                   <span>
-                    <strong>Always promote to Queen</strong>
-                    <small>Skip the promotion picker and automatically promote pawns to a queen.</small>
+                    <strong>{t('Always promote to Queen')}</strong>
+                    <small>
+                      {t('Skip the promotion picker and automatically promote pawns to a queen.')}
+                    </small>
                   </span>
                 </label>
               </section>
@@ -288,8 +325,8 @@ export function SettingsPage({
                     onChange={(e) => onUpdateSetting('showEvalBar', e.target.checked)}
                   />
                   <span>
-                    <strong>Evaluation bar</strong>
-                    <small>Show real-time Stockfish advantage bar beside the board.</small>
+                    <strong>{t('Evaluation bar')}</strong>
+                    <small>{t('Show real-time Stockfish advantage bar beside the board.')}</small>
                   </span>
                 </label>
 
@@ -300,8 +337,10 @@ export function SettingsPage({
                     onChange={(e) => onUpdateSetting('moveAnalysisEnabled', e.target.checked)}
                   />
                   <span>
-                    <strong>Live move evaluation</strong>
-                    <small>Rate your moves with badges and short explanations while you play.</small>
+                    <strong>{t('Live move evaluation')}</strong>
+                    <small>
+                      {t('Rate your moves with badges and short explanations while you play.')}
+                    </small>
                   </span>
                 </label>
               </section>

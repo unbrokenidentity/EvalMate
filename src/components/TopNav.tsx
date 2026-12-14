@@ -1,4 +1,5 @@
 ﻿import { ArrowLeft, GraduationCap, Home, Layers, Menu, Puzzle, Settings, User } from 'lucide-react';
+import { useI18n } from '../i18n/locales';
 
 export type AppView =
   | 'home'
@@ -31,6 +32,7 @@ export function TopNav({
   hideBottomNav = false,
   onBack,
 }: TopNavProps) {
+  const { t } = useI18n();
   const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game';
   const isPuzzlesTab = activeView === 'puzzles';
   const isLearnTab = activeView === 'learn' || activeView === 'openings';
@@ -47,7 +49,7 @@ export function TopNav({
                 type="button"
                 onClick={onBack}
                 className="lm-header-back"
-                aria-label="Back"
+                aria-label={t('Back')}
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -57,62 +59,62 @@ export function TopNav({
               type="button"
               onClick={() => onSelectView('home')}
               className="lm-logo"
-              aria-label="EvalMate home"
+              aria-label={t('EvalMate home')}
             >
               <span className="lm-logo-mark" aria-hidden="true" />
               <span>eval</span>
               <span className="lm-logo-mate">mate</span>
             </button>
 
-            <nav className="lm-nav" aria-label="Main navigation">
+            <nav className="lm-nav" aria-label={t('Main navigation')}>
               <button
                 type="button"
                 onClick={() => onSelectView('home')}
                 className={`lm-nav-link ${activeView === 'home' ? 'active' : ''}`}
               >
-                Home
+                {t('Home')}
               </button>
               <button
                 type="button"
                 onClick={() => onSelectView('bots')}
                 className={`lm-nav-link ${activeView === 'bots' ? 'active' : ''}`}
               >
-                Play
+                {t('Play')}
               </button>
               <button
                 type="button"
                 onClick={() => onSelectView('puzzles')}
                 className={`lm-nav-link ${activeView === 'puzzles' ? 'active' : ''}`}
               >
-                Puzzles
+                {t('Puzzles')}
               </button>
               <button
                 type="button"
                 onClick={() => onSelectView('learn')}
                 className={`lm-nav-link ${activeView === 'learn' ? 'active' : ''}`}
               >
-                Learn
+                {t('Learn')}
               </button>
               <button
                 type="button"
                 onClick={() => onSelectView('openings')}
                 className={`lm-nav-link ${activeView === 'openings' ? 'active' : ''}`}
               >
-                Openings
+                {t('Openings')}
               </button>
               <button
                 type="button"
                 onClick={() => onSelectView('studio')}
                 className={`lm-nav-link ${activeView === 'studio' ? 'active' : ''}`}
               >
-                Studio
+                {t('Studio')}
               </button>
               <button
                 type="button"
                 onClick={() => onSelectView('import')}
                 className={`lm-nav-link ${activeView === 'import' ? 'active' : ''}`}
               >
-                Import
+                {t('Import')}
               </button>
 
               {hasActiveGame && (
@@ -121,7 +123,7 @@ export function TopNav({
                   onClick={() => onSelectView('game')}
                   className={`lm-nav-link lm-nav-game ${activeView === 'game' ? 'active' : ''}`}
                 >
-                  vs {currentBotName}
+                  {t('vs {name}', { name: currentBotName })}
                 </button>
               )}
 
@@ -130,24 +132,24 @@ export function TopNav({
                 onClick={() => onSelectView('more')}
                 className={`lm-nav-link ${activeView === 'more' ? 'active' : ''}`}
               >
-                More
+                {t('More')}
               </button>
             </nav>
           </div>
 
           <div className="lm-header-actions">
             {!isEngineReady && (
-              <span className="lm-engine-status" title="Loading Stockfish">
+              <span className="lm-engine-status" title={t('Loading Stockfish')}>
                 <span className="lm-engine-dot" />
-                <span>Loading engine…</span>
+                <span>{t('Loading engine…')}</span>
               </span>
             )}
 
             <button
               type="button"
               onClick={() => onSelectView('settings')}
-              title="Settings"
-              aria-label="Open settings"
+              title={t('Settings')}
+              aria-label={t('Open settings')}
               className={`lm-header-btn lm-header-settings ${
                 activeView === 'settings' ? 'active' : ''
               }`}
@@ -158,8 +160,8 @@ export function TopNav({
             <button
               type="button"
               onClick={() => onSelectView('more')}
-              title="Profile & menu"
-              aria-label="Profile"
+              title={t('Profile & menu')}
+              aria-label={t('Profile')}
               className={`lm-profile-btn ${activeView === 'more' ? 'active' : ''}`}
             >
               <User className="h-4 w-4" />
@@ -169,7 +171,7 @@ export function TopNav({
       </header>
 
       {!hideBottomNav && (
-        <nav className="lm-bottom-nav" aria-label="Bottom navigation">
+        <nav className="lm-bottom-nav" aria-label={t('Bottom navigation')}>
           <button
             type="button"
             onClick={() => onSelectView('home')}
@@ -179,7 +181,7 @@ export function TopNav({
             <span className="lm-bottom-pill">
               <Home className="h-5 w-5" />
             </span>
-            <span>Home</span>
+            <span>{t('Home')}</span>
           </button>
 
           <button
@@ -191,7 +193,7 @@ export function TopNav({
             <span className="lm-bottom-pill">
               <Puzzle className="h-5 w-5" />
             </span>
-            <span>Puzzles</span>
+            <span>{t('Puzzles')}</span>
           </button>
 
           <button
@@ -203,7 +205,7 @@ export function TopNav({
             <span className="lm-bottom-pill">
               <GraduationCap className="h-5 w-5" />
             </span>
-            <span>Learn</span>
+            <span>{t('Learn')}</span>
           </button>
 
           <button
@@ -215,7 +217,7 @@ export function TopNav({
             <span className="lm-bottom-pill">
               <Layers className="h-5 w-5" />
             </span>
-            <span>Studio</span>
+            <span>{t('Studio')}</span>
           </button>
 
           <button
@@ -227,7 +229,7 @@ export function TopNav({
             <span className="lm-bottom-pill">
               <Menu className="h-5 w-5" />
             </span>
-            <span>More</span>
+            <span>{t('More')}</span>
           </button>
         </nav>
       )}
