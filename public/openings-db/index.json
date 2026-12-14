@@ -130,7 +130,7 @@
     "title": "King's Gambit",
     "eco": "C30",
     "side": "w",
-    "category": "gambit",
+    "category": "1.e4",
     "description": "Sharp tactical gambit sacrificing the f-pawn for rapid central and f-file play.",
     "previewFen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
     "previewLastMove": {
@@ -278,5 +278,19 @@
       "to": "f5"
     },
     "linesCount": 17
+  },
+  {
+    "id": "vs-alien-gambit",
+    "title": "vs Alien Gambit",
+    "eco": "B15",
+    "side": "b",
+    "category": "gambit",
+    "description": "Punish White's 6.Nxf7 sacrifice against the Caro-Kann by striking the center with 7...c5! and sidestepping every Ne5+ and Bc4+ trap.",
+    "previewFen": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+    "previewLastMove": {
+      "from": "g5",
+      "to": "f7"
+    },
+    "linesCount": 9
   }
 ]

@@ -44,6 +44,8 @@ type ActiveTrainerSession =
       items: TrainerQueueItem[];
       courseIntro: CourseIntroConfig | null;
       knownCourseFens?: Set<string>;
+      scope: 'full' | 'main' | 'subset';
+      courseLinesTotal?: number;
     }
   | {
       kind: 'tree';
@@ -536,6 +538,7 @@ export function OpeningsWorkspace({
           title: t('Overview: {title}', { title: t(course.title) }),
           items: [],
           courseIntro: buildCourseIntroConfig(course),
+          scope: 'subset',
         };
       }
 
@@ -575,6 +578,8 @@ export function OpeningsWorkspace({
       const now = Date.now();
       let title = t(course.title);
       let seedFromProgress = false;
+      let sessionScope: 'full' | 'main' | 'subset' = 'subset';
+      let courseLinesTotal: number | undefined;
       const knownCourseFens = collectCourseFenSet(course);
 
       const courseIntro =
@@ -585,7 +590,12 @@ export function OpeningsWorkspace({
       if (target === 'essentials') {
         title = t('Essentials: {title}', { title: t(course.title) });
         seedFromProgress = true;
-        for (const line of getEssentialLines(course)) {
+        const essentialLines = getEssentialLines(course);
+        const allCourseLines = course.sections.flatMap((s) => s.lines);
+        const essentialIds = new Set(essentialLines.map((l) => l.id));
+        sessionScope = allCourseLines.every((l) => essentialIds.has(l.id)) ? 'full' : 'main';
+        courseLinesTotal = allCourseLines.length;
+        for (const line of essentialLines) {
           if (!getLineProgress(course.id, line.id)) {
             items.push({
               courseId: course.id,
@@ -599,6 +609,8 @@ export function OpeningsWorkspace({
       } else if (target === 'learn') {
         title = t('Learn: {title}', { title: t(course.title) });
         seedFromProgress = true;
+        sessionScope = 'full';
+        courseLinesTotal = course.sections.flatMap((s) => s.lines).length;
         for (const section of course.sections) {
           for (const line of section.lines) {
             if (!getLineProgress(course.id, line.id)) {
@@ -646,6 +658,8 @@ export function OpeningsWorkspace({
         }
       } else if (target === 'all') {
         title = t('Drill All: {title}', { title: t(course.title) });
+        sessionScope = 'full';
+        courseLinesTotal = course.sections.flatMap((s) => s.lines).length;
         for (const section of course.sections) {
           for (const line of section.lines) {
             items.push({
@@ -687,7 +701,15 @@ export function OpeningsWorkspace({
           startMode: prog ? 'drill' : 'guided',
         });
         if (items.length === 0) return null;
-        return { kind: 'lines', title, items, courseIntro: null, knownCourseFens };
+        return {
+          kind: 'lines',
+          title,
+          items,
+          courseIntro: null,
+          knownCourseFens,
+          scope: sessionScope,
+          courseLinesTotal,
+        };
       } else {
         return null;
       }
@@ -697,7 +719,15 @@ export function OpeningsWorkspace({
       }
 
       if (!skipRepeatedMoves) {
-        return { kind: 'lines', title, items, courseIntro, knownCourseFens };
+        return {
+          kind: 'lines',
+          title,
+          items,
+          courseIntro,
+          knownCourseFens,
+          scope: sessionScope,
+          courseLinesTotal,
+        };
       }
 
       const preCovered = new Map<string, OpeningLine[]>();
@@ -722,6 +752,8 @@ export function OpeningsWorkspace({
         items: applySharedPrefixSkip(items, preCovered),
         courseIntro,
         knownCourseFens,
+        scope: sessionScope,
+        courseLinesTotal,
       };
     },
     [getLineProgress, isIntroCompleted, skipRepeatedMoves]
@@ -779,6 +811,7 @@ export function OpeningsWorkspace({
         title: t('Daily Review'),
         items: applySharedPrefixSkip(items),
         courseIntro: null,
+        scope: 'subset',
       });
       onOpeningsRouteChange?.('review', 'due');
     } finally {
@@ -945,6 +978,8 @@ export function OpeningsWorkspace({
         sessionTitle={trainerSession.title}
         courseIntro={trainerSession.courseIntro}
         knownCourseFens={trainerSession.knownCourseFens}
+        sessionScope={trainerSession.scope}
+        courseLinesTotal={trainerSession.courseLinesTotal}
         settings={settings}
         engine={engine}
         isEngineReady={isEngineReady}

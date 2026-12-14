@@ -855,6 +855,7 @@ export const esMessages: Record<string, string> = {
     'Cometiste un error en esta línea. ¡Se volvió a poner en cola hasta resolverla sin fallos!',
   'Retry immediately': 'Reintentar ahora',
   'All {count} lines mastered!': '¡Las {count} líneas dominadas!',
+  'All {count} main lines studied!': '¡Todas las líneas principales ({count}) estudiadas!',
   'Back to repertoire': 'Volver al repertorio',
   'Follow the arrow: play {move}.': 'Sigue la flecha: juega {move}.',
   'Follow the green arrow: play {move}.': 'Sigue la flecha verde: juega {move}.',

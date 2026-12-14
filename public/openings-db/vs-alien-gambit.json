@@ -1,0 +1,1547 @@
+{
+  "id": "vs-alien-gambit",
+  "title": "vs Alien Gambit",
+  "eco": "B15",
+  "side": "b",
+  "category": "gambit",
+  "description": "Punish White's 6.Nxf7 sacrifice against the Caro-Kann by striking the center with 7...c5! and sidestepping every Ne5+ and Bc4+ trap.",
+  "ideas": [
+    "Black's plan: accept the unsound knight sacrifice with 6...Kxf7, immediately strike White's center with 7...c5! (before White castles and plays Re1), tuck the king safely onto g8 on checks, and develop ...Nc6 and ...Bd6 to keep an extra piece.",
+    "White's plan: exploit the exposed black king on f7 using rapid development (Nf3, Bc4+, Bd3, O-O, Re1) and recurring Ne5+ forks against pieces on g4, d5, f5, or e6.",
+    "Traps to avoid: never pin with 7...Bg4?? (8.Ne5+! wins the bishop back with attack), never grab the pawn with 8...Qxd5?? after 8.d5 (9.Bc4! wins the queen), and never block 8.Bc4+ with 8...Be6?? (9.Ne5+!)."
+  ],
+  "introSlides": [
+    {
+      "text": "Welcome to the Anti-Alien Gambit guide! In the Caro-Kann (1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5 h6), White sacrifices a full knight with 6.Nxf7!? to strip your king of castling rights.",
+      "fen": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+      "lastMove": {
+        "from": "g5",
+        "to": "f7"
+      },
+      "shapes": [
+        {
+          "orig": "e8",
+          "dest": "f7",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "text": "The #1 trap after 6...Kxf7 7.Nf3: the natural pin 7...Bg4?? is a fatal blunder! Because your king sits on f7, the pin is an illusion — 8.Ne5+! forks your king and g4 bishop, winning the piece straight back with a crushing attack.",
+      "fen": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+      "lastMove": {
+        "from": "g1",
+        "to": "f3"
+      },
+      "shapes": [
+        {
+          "orig": "c8",
+          "dest": "g4",
+          "brush": "red"
+        },
+        {
+          "orig": "f3",
+          "dest": "e5",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "text": "The cleanest refutation is 7...c5! Meet a flank/king-hunt sacrifice with an immediate counterstrike in the center, threatening ...cxd4 and ...Nc6 before White finishes developing.",
+      "fen": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+      "lastMove": {
+        "from": "g1",
+        "to": "f3"
+      },
+      "shapes": [
+        {
+          "orig": "c6",
+          "dest": "c5",
+          "brush": "green"
+        },
+        {
+          "orig": "c5",
+          "dest": "d4",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "text": "Watch out for 8.d5! The d5 pawn is poisoned: grabbing 8...Qxd5?? loses your queen to 9.Bc4! (9...Qxc4 10.Ne5+ forks king and queen). Instead, tuck the king away with 8...Kg8! and hit back with 9...b5!.",
+      "fen": "rnbq1b1r/pp2pkp1/5n1p/2pP4/8/5N2/PPP2PPP/R1BQKB1R b KQ - 0 8",
+      "lastMove": {
+        "from": "d4",
+        "to": "d5"
+      },
+      "shapes": [
+        {
+          "orig": "d8",
+          "dest": "d5",
+          "brush": "red"
+        },
+        {
+          "orig": "f7",
+          "dest": "g8",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "text": "Finally, never panic if White chases your h8 rook with Ng6: after 10...Nc6 11.Ng6 cxd4 12.Nxh8 Kxh8, two minor pieces plus central control easily beat a rook! Now let's master the refutation step by step.",
+      "fen": "r1bq1bkr/pp4p1/2n1pn1p/2p1N3/2BP4/2P5/PP3PPP/R1BQK2R w KQ - 1 11",
+      "lastMove": {
+        "from": "b8",
+        "to": "c6"
+      },
+      "shapes": [
+        {
+          "orig": "c5",
+          "dest": "d4",
+          "brush": "green"
+        },
+        {
+          "orig": "g8",
+          "dest": "h8",
+          "brush": "blue"
+        }
+      ]
+    }
+  ],
+  "rootMoves": [
+    "e2e4",
+    "c7c6",
+    "d2d4",
+    "d7d5",
+    "b1c3",
+    "d5e4",
+    "c3e4",
+    "g8f6",
+    "e4g5",
+    "h7h6",
+    "g5f7",
+    "e8f7"
+  ],
+  "previewFen": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+  "previewLastMove": {
+    "from": "g5",
+    "to": "f7"
+  },
+  "linesCount": 9,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Refutation: 7...c5!",
+      "description": "Core responses against 7.Nf3 and every major follow-up trap.",
+      "lines": [
+        {
+          "id": "alien-7c5-8bc4",
+          "title": "Main Line: 7.Nf3 c5! 8.Bc4+ e6",
+          "idea": "Accept the knight, strike immediately with 7...c5!, block 8.Bc4+ calmly with 8...e6, and trade down central tension with ...Nc6 and ...cxd4 to consolidate your extra piece.",
+          "frequencyPct": 35,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent",
+              "note": "White opens with the king's pawn."
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player",
+              "note": "Play the Caro-Kann Defense, preparing a solid ...d5 challenge."
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent",
+              "note": "White builds a classical two-pawn center."
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player",
+              "note": "Contest e4 immediately."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent",
+              "note": "White defends e4 (3.Nd2 reaches the exact same position)."
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player",
+              "note": "Release the central tension."
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent",
+              "note": "White recaptures with the knight."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player",
+              "note": "Challenge the centralized e4 knight (Tartakower Variation)."
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent",
+              "note": "White skips Nxf6+ and jumps to g5, eyeing f7."
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player",
+              "altValidUcis": [
+                "c6c5"
+              ],
+              "note": "Question the g5 knight (if you want to invite and refute the Alien Gambit)."
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent",
+              "note": "The Alien Gambit! White sacrifices a knight to drag your king out."
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player",
+              "note": "Accept the free piece cleanly — ignoring the knight loses your queen or rook."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White's most dangerous move, preparing Ne5+ and Bd3."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/5N2/PPP2PPP/R1BQKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "The #1 refutation! Strike White's d4 anchor immediately before White completes development.",
+              "mistakeNotes": {
+                "c8g4": "Trap! 7...Bg4?? looks like a natural pin, but your king is on f7: 8.Ne5+! forks king and bishop (after 8...Kg8 9.Bc4+ e6 10.Nxg4 or 8...Ke8 9.Nxg4), returning the extra piece into a lost position!",
+                "d8d5": "Blunder! 7...Qd5? walks straight into 8.Ne5+ Kg8 9.Bc4!, pinning your queen to the king and winning it on the spot!",
+                "c8f5": "7...Bf5?! gives White easy play after 8.Ne5+ Kg8 9.Bc4+ e6 10.g4! and sets nasty traps like 10...Be4 11.Bxe6+ Kh7 12.g5 Bxh1? 13.g6#. Play 7...c5! instead."
+              }
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4+",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/2BP4/5N2/PPP2PPP/R1BQK2R b KQ - 1 8",
+              "actor": "opponent",
+              "note": "White throws in the check along the a2-g8 diagonal."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1b1r/pp3kp1/4pn1p/2p5/2BP4/5N2/PPP2PPP/R1BQK2R w KQ - 0 9",
+              "actor": "player",
+              "note": "Block the check solidly with the pawn (defended by c8).",
+              "mistakeNotes": {
+                "c8e6": "Trap! 8...Be6?? drops the bishop to 9.Ne5+! Kg8 10.Bxe6+ with a winning attack!",
+                "f7g6": "Blunder! 8...Kg6?? walks into a mating net after 9.Qd3+ (or 9.Ne5+ Kh7 10.Bd3+)."
+              }
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1b1r/pp3kp1/4pn1p/2p5/2BP4/5N2/PPP2PPP/R1BQ1RK1 b - - 1 9",
+              "actor": "opponent",
+              "note": "White castles and prepares Re1."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1b1r/pp3kp1/2n1pn1p/2p5/2BP4/5N2/PPP2PPP/R1BQ1RK1 w - - 2 10",
+              "actor": "player",
+              "note": "Develop actively, pile pressure onto d4, and cover the e5 outpost!"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "r1bq1b1r/pp3kp1/2n1pn1p/2p5/2BP4/2P2N2/PP3PPP/R1BQ1RK1 b - - 0 10",
+              "actor": "opponent",
+              "note": "White shores up d4."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1b1r/pp3kp1/2n1pn1p/8/2Bp4/2P2N2/PP3PPP/R1BQ1RK1 w - - 0 11",
+              "actor": "player",
+              "note": "Open lines in the center while you are up a full piece."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1b1r/pp3kp1/2n1pn1p/8/2BP4/5N2/PP3PPP/R1BQ1RK1 b - - 0 11",
+              "actor": "opponent",
+              "note": "White recaptures with the c-pawn."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "r1bq3r/pp3kp1/2nbpn1p/8/2BP4/5N2/PP3PPP/R1BQ1RK1 w - - 1 12",
+              "actor": "player",
+              "note": "Develop the bishop and clear the back rank for ...Rf8 and ...Kg8. Black is winning cleanly."
+            }
+          ],
+          "checkpoint": {
+            "question": "After 6.Nxf7 Kxf7 7.Nf3, why is the natural pin 7...Bg4?? a serious blunder?",
+            "options": [
+              {
+                "label": "The pin is an illusion: 8.Ne5+! checks your f7 king and wins the g4 bishop back",
+                "correct": true,
+                "feedback": "Correct! With the king on f7, any check on e5 breaks the pin with tempo and wins the bishop on g4."
+              },
+              {
+                "label": "Because White immediately plays 8.Qxg4",
+                "correct": false,
+                "feedback": "The queen can't take on g4 through the f3 knight — it's 8.Ne5+! that breaks the pin with check and attacks g4."
+              }
+            ]
+          }
+        },
+        {
+          "id": "alien-7c5-8ne5",
+          "title": "vs 8.Ne5+ Kg8 (Ng6 Rook Sacrifice)",
+          "idea": "On 8.Ne5+, retreat safely to g8, block 9.Bc4+ with ...e6, and challenge e5 with ...Nc6. Never panic if White takes the h8 rook — two pieces crush a rook here.",
+          "frequencyPct": 29,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/5N2/PPP2PPP/R1BQKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Hit the d4 center right away.",
+              "mistakeNotes": {
+                "c8g4": "7...Bg4?? falls into 8.Ne5+! forking king and bishop."
+              }
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5+",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p1N3/3P4/8/PPP2PPP/R1BQKB1R b KQ - 1 8",
+              "actor": "opponent",
+              "note": "White gives the knight check immediately."
+            },
+            {
+              "uci": "f7g8",
+              "san": "Kg8",
+              "fenAfter": "rnbq1bkr/pp2p1p1/5n1p/2p1N3/3P4/8/PPP2PPP/R1BQKB1R w KQ - 2 9",
+              "actor": "player",
+              "note": "Tuck the king safely toward the corner!",
+              "mistakeNotes": {
+                "f7e8": "8...Ke8? leaves your king stuck in the center where 9.Bd3! threatens Bg6+.",
+                "f7e6": "8...Ke6?? marches your king into the middle of the board: 9.Bc4+ Nd5 10.Qe2 is crushing."
+              }
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4+",
+              "fenAfter": "rnbq1bkr/pp2p1p1/5n1p/2p1N3/2BP4/8/PPP2PPP/R1BQK2R b KQ - 3 9",
+              "actor": "opponent",
+              "note": "White checks on the open diagonal."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1bkr/pp4p1/4pn1p/2p1N3/2BP4/8/PPP2PPP/R1BQK2R w KQ - 0 10",
+              "actor": "player",
+              "note": "Block the check cleanly while keeping the queen free to eye d4."
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbq1bkr/pp4p1/4pn1p/2p1N3/2BP4/2P5/PP3PPP/R1BQK2R b KQ - 0 10",
+              "actor": "opponent",
+              "note": "White reinforces d4."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1bkr/pp4p1/2n1pn1p/2p1N3/2BP4/2P5/PP3PPP/R1BQK2R w KQ - 1 11",
+              "actor": "player",
+              "note": "Challenge the e5 knight and develop with pressure on d4!"
+            },
+            {
+              "uci": "e5g6",
+              "san": "Ng6",
+              "fenAfter": "r1bq1bkr/pp4p1/2n1pnNp/2p5/2BP4/2P5/PP3PPP/R1BQK2R b KQ - 2 11",
+              "actor": "opponent",
+              "note": "White threatens to take your rook on h8."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1bkr/pp4p1/2n1pnNp/8/2Bp4/2P5/PP3PPP/R1BQK2R w KQ - 0 12",
+              "actor": "player",
+              "note": "Let White take the rook! Grab d4 and open lines for your pieces."
+            },
+            {
+              "uci": "g6h8",
+              "san": "Nxh8",
+              "fenAfter": "r1bq1bkN/pp4p1/2n1pn1p/8/2Bp4/2P5/PP3PPP/R1BQK2R b KQ - 0 12",
+              "actor": "opponent",
+              "note": "White wins back an exchange."
+            },
+            {
+              "uci": "g8h8",
+              "san": "Kxh8",
+              "fenAfter": "r1bq1b1k/pp4p1/2n1pn1p/8/2Bp4/2P5/PP3PPP/R1BQK2R w KQ - 0 13",
+              "actor": "player",
+              "note": "Black has two minor pieces for a rook, a safe king, and ...e5 next — completely winning!"
+            }
+          ]
+        },
+        {
+          "id": "alien-7c5-8d5",
+          "title": "vs 8.d5! (The Poisoned Queen Trap)",
+          "idea": "When White pushes 8.d5, DO NOT grab 8...Qxd5?? (9.Bc4! pins the queen to f7). Ignore the pawn, tuck your king on g8, and counterattack the c4 bishop with ...b5!.",
+          "frequencyPct": 11,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/5N2/PPP2PPP/R1BQKB1R w KQ - 0 8",
+              "actor": "player"
+            },
+            {
+              "uci": "d4d5",
+              "san": "d5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2pP4/8/5N2/PPP2PPP/R1BQKB1R b KQ - 0 8",
+              "actor": "opponent",
+              "note": "White baits you with a free d5 pawn!"
+            },
+            {
+              "uci": "f7g8",
+              "san": "Kg8",
+              "fenAfter": "rnbq1bkr/pp2p1p1/5n1p/2pP4/8/5N2/PPP2PPP/R1BQKB1R w KQ - 1 9",
+              "actor": "player",
+              "note": "Ignore the poisoned d5 pawn and tuck your king onto g8 first!",
+              "mistakeNotes": {
+                "d8d5": "TRAP! 8...Qxd5?? loses your queen immediately to 9.Bc4! pinning it to your f7 king (9...Qxc4 10.Ne5+ forks king and queen)!",
+                "e7e6": "8...e6? lets White open lines with tempo via 9.Ne5+ Kg8 10.dxe6 Qxd1+ 11.Kxd1 Bxe6 12.Bc4!. Tuck the king with 8...Kg8 first."
+              }
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4",
+              "fenAfter": "rnbq1bkr/pp2p1p1/5n1p/2pP4/2B5/5N2/PPP2PPP/R1BQK2R b KQ - 2 9",
+              "actor": "opponent",
+              "note": "White activates the bishop anyway."
+            },
+            {
+              "uci": "b7b5",
+              "san": "b5",
+              "fenAfter": "rnbq1bkr/p3p1p1/5n1p/1ppP4/2B5/5N2/PPP2PPP/R1BQK2R w KQ - 0 10",
+              "actor": "player",
+              "note": "Strike the c4 bishop immediately! (If 10.Bb3 c4 traps it!)"
+            },
+            {
+              "uci": "c4b5",
+              "san": "Bxb5",
+              "fenAfter": "rnbq1bkr/p3p1p1/5n1p/1BpP4/8/5N2/PPP2PPP/R1BQK2R b KQ - 0 10",
+              "actor": "opponent",
+              "note": "White grabs the b5 pawn."
+            },
+            {
+              "uci": "d8a5",
+              "san": "Qa5+",
+              "fenAfter": "rnb2bkr/p3p1p1/5n1p/qBpP4/8/5N2/PPP2PPP/R1BQK2R w KQ - 1 11",
+              "actor": "player",
+              "note": "Double-attack the king and b5 bishop!"
+            },
+            {
+              "uci": "c1d2",
+              "san": "Bd2",
+              "fenAfter": "rnb2bkr/p3p1p1/5n1p/qBpP4/8/5N2/PPPB1PPP/R2QK2R b KQ - 2 11",
+              "actor": "opponent",
+              "note": "White blocks the check."
+            },
+            {
+              "uci": "a5b5",
+              "san": "Qxb5",
+              "fenAfter": "rnb2bkr/p3p1p1/5n1p/1qpP4/8/5N2/PPPB1PPP/R2QK2R w KQ - 0 12",
+              "actor": "player",
+              "note": "Cleanly win the bishop — Black is two pieces up!"
+            }
+          ],
+          "checkpoint": {
+            "question": "Why does 8...Qxd5?? lose on the spot after 7.Nf3 c5 8.d5?",
+            "options": [
+              {
+                "label": "9.Bc4! pins the queen to the f7 king (and 9...Qxc4 10.Ne5+ forks king and queen)",
+                "correct": true,
+                "feedback": "Exactly! Always step the king to g8 before thinking about grabbing central pawns."
+              },
+              {
+                "label": "9.Ne5+ forks the king and queen immediately",
+                "correct": false,
+                "feedback": "Wait — 9.Ne5+ allows 9...Qxe5+! It's 9.Bc4! that sets up the deadly pin and fork."
+              }
+            ]
+          }
+        },
+        {
+          "id": "alien-7c5-8dxc5",
+          "title": "vs 8.dxc5 Qxd1+ (Endgame Simplification)",
+          "idea": "If White captures 8.dxc5, immediately trade queens with 8...Qxd1+! Without queens, White has zero attack and Black wins an easy endgame a full piece up.",
+          "frequencyPct": 8,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/5N2/PPP2PPP/R1BQKB1R w KQ - 0 8",
+              "actor": "player"
+            },
+            {
+              "uci": "d4c5",
+              "san": "dxc5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2P5/8/5N2/PPP2PPP/R1BQKB1R b KQ - 0 8",
+              "actor": "opponent",
+              "note": "White grabs the c5 pawn and opens the d-file."
+            },
+            {
+              "uci": "d8d1",
+              "san": "Qxd1+",
+              "fenAfter": "rnb2b1r/pp2pkp1/5n1p/2P5/8/5N2/PPP2PPP/R1BqKB1R w KQ - 0 9",
+              "actor": "player",
+              "note": "Trade queens immediately! Without queens, White's attack vanishes."
+            },
+            {
+              "uci": "e1d1",
+              "san": "Kxd1",
+              "fenAfter": "rnb2b1r/pp2pkp1/5n1p/2P5/8/5N2/PPP2PPP/R1BK1B1R b - - 0 9",
+              "actor": "opponent",
+              "note": "White is forced to recapture with the king."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1b2b1r/pp2pkp1/2n2n1p/2P5/8/5N2/PPP2PPP/R1BK1B1R w - - 1 10",
+              "actor": "player",
+              "altValidUcis": [
+                "c8g4"
+              ],
+              "note": "Develop actively, stop Ne5+, and prepare ...e5."
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4+",
+              "fenAfter": "r1b2b1r/pp2pkp1/2n2n1p/2P5/2B5/5N2/PPP2PPP/R1BK3R b - - 2 10",
+              "actor": "opponent",
+              "note": "White tries to stay active with check."
+            },
+            {
+              "uci": "c8e6",
+              "san": "Be6",
+              "fenAfter": "r4b1r/pp2pkp1/2n1bn1p/2P5/2B5/5N2/PPP2PPP/R1BK3R w - - 3 11",
+              "actor": "player",
+              "note": "Now that e5 is guarded by Nc6, 10...Be6! trades off White's best piece cleanly."
+            },
+            {
+              "uci": "c4e6",
+              "san": "Bxe6+",
+              "fenAfter": "r4b1r/pp2pkp1/2n1Bn1p/2P5/8/5N2/PPP2PPP/R1BK3R b - - 0 11",
+              "actor": "opponent",
+              "note": "White swaps bishops."
+            },
+            {
+              "uci": "f7e6",
+              "san": "Kxe6",
+              "fenAfter": "r4b1r/pp2p1p1/2n1kn1p/2P5/8/5N2/PPP2PPP/R1BK3R w - - 0 12",
+              "actor": "player",
+              "note": "Your king is totally safe in the endgame and you are a clean piece up!"
+            }
+          ]
+        },
+        {
+          "id": "alien-7c5-8c3",
+          "title": "vs 8.c3 Nc6 9.Bd3 cxd4 10.cxd4 Bg4!",
+          "idea": "When White reinforces d4 with 8.c3, play 8...Nc6 to cover e5! Once e5 is guarded by your c6 knight, 10...Bg4! becomes completely safe and strong.",
+          "frequencyPct": 5,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/5N2/PPP2PPP/R1BQKB1R w KQ - 0 8",
+              "actor": "player"
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/2P2N2/PP3PPP/R1BQKB1R b KQ - 0 8",
+              "actor": "opponent",
+              "note": "White supports d4 solidly."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1b1r/pp2pkp1/2n2n1p/2p5/3P4/2P2N2/PP3PPP/R1BQKB1R w KQ - 1 9",
+              "actor": "player",
+              "note": "Develop the knight to guard e5 and pressure d4!",
+              "mistakeNotes": {
+                "c8g4": "8...Bg4? is still a blunder! 9.Ne5+! forks king and bishop on g4 because e5 is unguarded."
+              }
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "r1bq1b1r/pp2pkp1/2n2n1p/2p5/3P4/2PB1N2/PP3PPP/R1BQK2R b KQ - 2 9",
+              "actor": "opponent",
+              "note": "White aims at g6/h7."
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1b1r/pp2pkp1/2n2n1p/8/3p4/2PB1N2/PP3PPP/R1BQK2R w KQ - 0 10",
+              "actor": "player",
+              "note": "Open the center."
+            },
+            {
+              "uci": "c3d4",
+              "san": "cxd4",
+              "fenAfter": "r1bq1b1r/pp2pkp1/2n2n1p/8/3P4/3B1N2/PP3PPP/R1BQK2R b KQ - 0 10",
+              "actor": "opponent",
+              "note": "White recaptures with an isolated d4 pawn."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r2q1b1r/pp2pkp1/2n2n1p/8/3P2b1/3B1N2/PP3PPP/R1BQK2R w KQ - 1 11",
+              "actor": "player",
+              "note": "NOW ...Bg4! works! Because Nc6 covers e5, 11.Ne5+ Nxe5 wins a piece for Black, and d4 is under heavy fire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Checks & Alternative Setups",
+      "description": "Immediate 7.Bc4+, 7.Bd3, the 10.O-O Qxd4 trade, and the artificial castling defense.",
+      "lines": [
+        {
+          "id": "alien-7bc4",
+          "title": "vs Immediate 7.Bc4+ e6",
+          "idea": "Block 7.Bc4+ cleanly with 7...e6 (never 7...Be6? or 7...Kg6??), then strike with 8...c5! and tuck the king onto g8.",
+          "frequencyPct": 5,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4+",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/2BP4/8/PPP2PPP/R1BQK1NR b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White checks immediately before Nf3."
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1b1r/pp3kp1/2p1pn1p/8/2BP4/8/PPP2PPP/R1BQK1NR w KQ - 0 8",
+              "actor": "player",
+              "note": "Block cleanly with the e-pawn.",
+              "mistakeNotes": {
+                "f7g6": "Blunder! 7...Kg6?? runs into 8.Qd3+ Kh5 9.Bf7+ g6 10.Qxg6+ Kh4 11.Nf3#!",
+                "c8e6": "7...Be6? allows 8.Bxe6+ Kxe6 9.Nf3 leaving your king exposed in the center. Play 7...e6!"
+              }
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp3kp1/2p1pn1p/8/2BP4/5N2/PPP2PPP/R1BQK2R b KQ - 1 8",
+              "actor": "opponent",
+              "note": "White develops the knight."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp3kp1/4pn1p/2p5/2BP4/5N2/PPP2PPP/R1BQK2R w KQ - 0 9",
+              "actor": "player",
+              "note": "Strike the center immediately!"
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5+",
+              "fenAfter": "rnbq1b1r/pp3kp1/4pn1p/2p1N3/2BP4/8/PPP2PPP/R1BQK2R b KQ - 1 9",
+              "actor": "opponent",
+              "note": "White jumps into e5 with check."
+            },
+            {
+              "uci": "f7g8",
+              "san": "Kg8",
+              "fenAfter": "rnbq1bkr/pp4p1/4pn1p/2p1N3/2BP4/8/PPP2PPP/R1BQK2R w KQ - 2 10",
+              "actor": "player",
+              "note": "Retreat safely to g8.",
+              "mistakeNotes": {
+                "f7e7": "9...Ke7?? walks into 10.Ng6+! forking your king and h8 rook!",
+                "f7e8": "9...Ke8? leaves your king stuck in the middle."
+              }
+            },
+            {
+              "uci": "c2c3",
+              "san": "c3",
+              "fenAfter": "rnbq1bkr/pp4p1/4pn1p/2p1N3/2BP4/2P5/PP3PPP/R1BQK2R b KQ - 0 10",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bq1bkr/pp4p1/2n1pn1p/2p1N3/2BP4/2P5/PP3PPP/R1BQK2R w KQ - 1 11",
+              "actor": "player",
+              "note": "Transposes straight back into our main winning line!"
+            }
+          ]
+        },
+        {
+          "id": "alien-10oo-qxd4",
+          "title": "Punishing 10.O-O? with 10...Qxd4!",
+          "idea": "After 9.Bc4+ e6 (with your king safe on g8), if White lazily castles 10.O-O? leaving d4 hanging, take 10...Qxd4! and force a queen trade with 11...Qe4!.",
+          "frequencyPct": 4,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/5N2/PPP2PPP/R1BQKB1R w KQ - 0 8",
+              "actor": "player"
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5+",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p1N3/3P4/8/PPP2PPP/R1BQKB1R b KQ - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f7g8",
+              "san": "Kg8",
+              "fenAfter": "rnbq1bkr/pp2p1p1/5n1p/2p1N3/3P4/8/PPP2PPP/R1BQKB1R w KQ - 2 9",
+              "actor": "player"
+            },
+            {
+              "uci": "f1c4",
+              "san": "Bc4+",
+              "fenAfter": "rnbq1bkr/pp2p1p1/5n1p/2p1N3/2BP4/8/PPP2PPP/R1BQK2R b KQ - 3 9",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1bkr/pp4p1/4pn1p/2p1N3/2BP4/8/PPP2PPP/R1BQK2R w KQ - 0 10",
+              "actor": "player"
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq1bkr/pp4p1/4pn1p/2p1N3/2BP4/8/PPP2PPP/R1BQ1RK1 b - - 1 10",
+              "actor": "opponent",
+              "note": "White castles without defending d4."
+            },
+            {
+              "uci": "d8d4",
+              "san": "Qxd4",
+              "fenAfter": "rnb2bkr/pp4p1/4pn1p/2p1N3/2Bq4/8/PPP2PPP/R1BQ1RK1 w - - 0 11",
+              "actor": "player",
+              "altValidUcis": [
+                "c5d4"
+              ],
+              "note": "Now that e6 blocks the c4 bishop and the king is on g8, d4 is completely free!"
+            },
+            {
+              "uci": "d1e2",
+              "san": "Qe2",
+              "fenAfter": "rnb2bkr/pp4p1/4pn1p/2p1N3/2Bq4/8/PPP1QPPP/R1B2RK1 b - - 1 11",
+              "actor": "opponent",
+              "note": "White tries to keep queens on."
+            },
+            {
+              "uci": "d4e4",
+              "san": "Qe4",
+              "fenAfter": "rnb2bkr/pp4p1/4pn1p/2p1N3/2B1q3/8/PPP1QPPP/R1B2RK1 w - - 2 12",
+              "actor": "player",
+              "note": "Force the queen trade (defended by Nf6)! White has zero attack left."
+            }
+          ]
+        },
+        {
+          "id": "alien-artificial-castle",
+          "title": "Solid Plan: Artificial Castling (7...e6 & ...Rf8)",
+          "idea": "If you prefer a rock-solid setup with 7...e6, play ...Bd6, ...O-O? no — ...Rf8 and ...Kg8 (artificial castling). Crucially: against 11.Ne5, NEVER take 11...Bxe5??; hit with 11...c5! instead.",
+          "frequencyPct": 2,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQ - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e7e6",
+              "san": "e6",
+              "fenAfter": "rnbq1b1r/pp3kp1/2p1pn1p/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQ - 0 8",
+              "actor": "player",
+              "note": "Alternative solid plan: open the dark-squared bishop to prepare artificial castling."
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1b1r/pp3kp1/2p1pn1p/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQ - 1 8",
+              "actor": "opponent",
+              "note": "White aims at g6/h7."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbq3r/pp3kp1/2pbpn1p/8/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 2 9",
+              "actor": "player",
+              "note": "Develop the bishop and clear the f8 square for the rook."
+            },
+            {
+              "uci": "e1g1",
+              "san": "O-O",
+              "fenAfter": "rnbq3r/pp3kp1/2pbpn1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 b - - 3 9",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h8f8",
+              "san": "Rf8",
+              "fenAfter": "rnbq1r2/pp3kp1/2pbpn1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 4 10",
+              "actor": "player",
+              "note": "Step 1 of artificial castling: activate the rook on f8."
+            },
+            {
+              "uci": "f1e1",
+              "san": "Re1",
+              "fenAfter": "rnbq1r2/pp3kp1/2pbpn1p/8/3P4/3B1N2/PPP2PPP/R1BQR1K1 b - - 5 10",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f7g8",
+              "san": "Kg8",
+              "fenAfter": "rnbq1rk1/pp4p1/2pbpn1p/8/3P4/3B1N2/PPP2PPP/R1BQR1K1 w - - 6 11",
+              "actor": "player",
+              "note": "Step 2 of artificial castling: tuck the king safely behind f8 and f6."
+            },
+            {
+              "uci": "f3e5",
+              "san": "Ne5",
+              "fenAfter": "rnbq1rk1/pp4p1/2pbpn1p/4N3/3P4/3B4/PPP2PPP/R1BQR1K1 b - - 7 11",
+              "actor": "opponent",
+              "note": "White plants the knight on e5."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1rk1/pp4p1/3bpn1p/2p1N3/3P4/3B4/PPP2PPP/R1BQR1K1 w - - 0 12",
+              "actor": "player",
+              "note": "Ignore the e5 knight and undermine White's center with ...c5!",
+              "mistakeNotes": {
+                "d6e5": "Trap! 11...Bxe5?? 12.dxe5 Nd5 13.Qh5! opens the d-file and attacks h6/g6 with strong compensation. Leave the knight alone and play 11...c5!"
+              }
+            }
+          ]
+        },
+        {
+          "id": "alien-7bd3",
+          "title": "vs Slow 7.Bd3 c5!",
+          "idea": "Against 7.Bd3, play 7...c5! 8.Nf3 cxd4 9.Nxd4 e5! to kick the knight and seize the center while staying up a full piece.",
+          "frequencyPct": 1,
+          "steps": [
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c7c6",
+              "san": "c6",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d7d5",
+              "san": "d5",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "player"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d5e4",
+              "san": "dxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+              "actor": "player"
+            },
+            {
+              "uci": "c3e4",
+              "san": "Nxe4",
+              "fenAfter": "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+              "actor": "player"
+            },
+            {
+              "uci": "e4g5",
+              "san": "Ng5",
+              "fenAfter": "rnbqkb1r/pp2pppp/2p2n2/6N1/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "h7h6",
+              "san": "h6",
+              "fenAfter": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+              "actor": "player"
+            },
+            {
+              "uci": "g5f7",
+              "san": "Nxf7",
+              "fenAfter": "rnbqkb1r/pp2pNp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e8f7",
+              "san": "Kxf7",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/8/PPP2PPP/R1BQKBNR w KQ - 0 7",
+              "actor": "player"
+            },
+            {
+              "uci": "f1d3",
+              "san": "Bd3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/2p2n1p/8/3P4/3B4/PPP2PPP/R1BQK1NR b KQ - 1 7",
+              "actor": "opponent",
+              "note": "White places the bishop on d3 first."
+            },
+            {
+              "uci": "c6c5",
+              "san": "c5",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/3B4/PPP2PPP/R1BQK1NR w KQ - 0 8",
+              "actor": "player",
+              "note": "Attack the center immediately!"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/2p5/3P4/3B1N2/PPP2PPP/R1BQK2R b KQ - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c5d4",
+              "san": "cxd4",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/8/3p4/3B1N2/PPP2PPP/R1BQK2R w KQ - 0 9",
+              "actor": "player",
+              "note": "Open the center before White consolidates.",
+              "mistakeNotes": {
+                "b8c6": "8...Nc6? right away lets White strike with 9.Ne5+! Nxe5 10.dxe5 opening the d3-h7 diagonal against your king."
+              }
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nxd4",
+              "fenAfter": "rnbq1b1r/pp2pkp1/5n1p/8/3N4/3B4/PPP2PPP/R1BQK2R b KQ - 0 9",
+              "actor": "opponent",
+              "note": "White recaptures centrally."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbq1b1r/pp3kp1/5n1p/4p3/3N4/3B4/PPP2PPP/R1BQK2R w KQ - 0 10",
+              "actor": "player",
+              "altValidUcis": [
+                "e7e6"
+              ],
+              "note": "Kick the knight with tempo and claim central space!",
+              "mistakeNotes": {
+                "b8c6": "TRAP! 9...Nc6? walks into 10.Nxc6 bxc6?? 11.Bg6+! winning your queen on d8!"
+              }
+            },
+            {
+              "uci": "d4f3",
+              "san": "Nf3",
+              "fenAfter": "rnbq1b1r/pp3kp1/5n1p/4p3/8/3B1N2/PPP2PPP/R1BQK2R b KQ - 1 10",
+              "actor": "opponent",
+              "note": "White's knight is pushed back."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bd6",
+              "fenAfter": "rnbq3r/pp3kp1/3b1n1p/4p3/8/3B1N2/PPP2PPP/R1BQK2R w KQ - 2 11",
+              "actor": "player",
+              "altValidUcis": [
+                "b8c6"
+              ],
+              "note": "Guard e5 and prepare ...Re8 and ...Kg8 with a decisive extra piece."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

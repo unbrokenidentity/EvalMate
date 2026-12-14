@@ -854,6 +854,7 @@ export const ruMessages: Record<string, string> = {
     'В этом варианте допущена ошибка. Он снова добавлен в очередь, пока не пройдёте чисто!',
   'Retry immediately': 'Повторить сразу',
   'All {count} lines mastered!': 'Все линии ({count}) освоены!',
+  'All {count} main lines studied!': 'Все основные линии ({count}) изучены!',
   'Back to repertoire': 'Назад к репертуару',
   'Follow the arrow: play {move}.': 'Следуйте стрелке: сыграйте {move}.',
   'Follow the green arrow: play {move}.': 'Следуйте зелёной стрелке: сыграйте {move}.',

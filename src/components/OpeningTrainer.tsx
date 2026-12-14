@@ -101,6 +101,8 @@ interface OpeningTrainerProps {
     side: OpeningSide
   ) => void;
   knownCourseFens?: Set<string>;
+  sessionScope?: 'full' | 'main' | 'subset';
+  courseLinesTotal?: number;
 }
 
 function parseUci(uci: string): { from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' } {
@@ -159,6 +161,8 @@ export function OpeningTrainer({
   onExit,
   onPlayVsBot,
   knownCourseFens,
+  sessionScope = 'subset',
+  courseLinesTotal,
 }: OpeningTrainerProps) {
   const { t } = useI18n();
   const { evalInfo, evaluatePosition, evaluateFenOnce } = engine;
@@ -1841,7 +1845,17 @@ export function OpeningTrainer({
               <>
                 <div className="lm-puzzle-banner lm-puzzle-banner--success">
                   <Trophy className="h-4 w-4 shrink-0" />
-                  <span>{t('All {count} lines mastered!', { count: completedLines })}</span>
+                  <span>
+                    {sessionScope === 'full'
+                      ? t('All {count} lines mastered!', {
+                          count: courseLinesTotal ?? completedLines,
+                        })
+                      : sessionScope === 'main'
+                        ? t('All {count} main lines studied!', { count: completedLines })
+                        : t('Session complete! You mastered {count} lines.', {
+                            count: completedLines,
+                          })}
+                  </span>
                 </div>
                 <div className="lm-opening-coach-actions">
                   <button
