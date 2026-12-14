@@ -1,0 +1,1197 @@
+{
+  "id": "vs-englund-gambit",
+  "title": "vs Englund Gambit",
+  "eco": "A40",
+  "side": "w",
+  "category": "gambit",
+  "description": "Accept 1.d4 e5 cleanly with 2.dxe5, dodge the infamous 6.Bc3?? Qc1# trap with 6.Nc3!, and refute every gambit sideline.",
+  "ideas": [
+    "White's plan: always accept the free central pawn with 2.dxe5, defend it cleanly with 3.Nf3 and 4.Bf4, meet 4...Qb4+ 5.Bd2 Qxb2 with 6.Nc3!, and chase the black queen with Rb1 and Nd5! to convert a huge lead in development.",
+    "Black's plan: sacrifice a pawn on move 1 to lure White out of normal 1.d4 setups, target b2 and f4 with ...Qb4+, and hope White plays the natural-looking 6.Bc3?? (which drops a piece or walks into 8...Qc1#).",
+    "Traps to avoid: never play 6.Bc3?? (6...Bb4! wins), never play 5.Nc3?? (5...Qxf4), never play 7.Rb1? against 6...Nb4 (play 7.Nd4! guarding c2), and against 2...Bc5 3.Nf3 d6 4.exd6 Ne7 NEVER take 5.dxe7?? (5...Bxf2+! wins the queen)."
+  ],
+  "introSlides": [
+    {
+      "text": "Welcome to the Anti-Englund Gambit guide! After 1.d4 e5, always accept the pawn with 2.dxe5. Black usually tries 2...Nc6 3.Nf3 Qe7 to pressure e5 and prepare ...Qb4+.",
+      "fen": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+      "lastMove": {
+        "from": "d4",
+        "to": "e5"
+      },
+      "shapes": [
+        {
+          "orig": "b8",
+          "dest": "c6",
+          "brush": "blue"
+        },
+        {
+          "orig": "d8",
+          "dest": "e7",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "text": "The #1 trap in the entire opening! After 4.Bf4 Qb4+ 5.Bd2 Qxb2, the natural move 6.Bc3?? loses on the spot to 6...Bb4! (7.Qd2 Bxc3 8.Qxc3 Qc1# is mate!).",
+      "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+      "lastMove": {
+        "from": "b4",
+        "to": "b2"
+      },
+      "shapes": [
+        {
+          "orig": "d2",
+          "dest": "c3",
+          "brush": "red"
+        },
+        {
+          "orig": "f8",
+          "dest": "b4",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "text": "The exact refutation is 6.Nc3!! It defends a2, develops a piece, and prepares 7.Rb1! to kick the queen out. Black's queen is completely stranded on b2.",
+      "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+      "lastMove": {
+        "from": "b4",
+        "to": "b2"
+      },
+      "shapes": [
+        {
+          "orig": "b1",
+          "dest": "c3",
+          "brush": "green"
+        },
+        {
+          "orig": "a1",
+          "dest": "b1",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "text": "After 6...Bb4 7.Rb1! Qa3, leap forward with 8.Nd5! (threatening Nxc7+ and Rb5!). Black has to give up castling rights with ...Kd8 just to stay in the game.",
+      "fen": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/q1N2N2/P1PBPPPP/1R1QKB1R w Kkq - 4 8",
+      "lastMove": {
+        "from": "b2",
+        "to": "a3"
+      },
+      "shapes": [
+        {
+          "orig": "c3",
+          "dest": "d5",
+          "brush": "green"
+        },
+        {
+          "orig": "b1",
+          "dest": "b5",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "text": "Watch out for the sneaky 2...Bc5 3.Nf3 d6 4.exd6 Ne7 trap! Never greedily play 5.dxe7?? because 5...Bxf2+! 6.Kxf2 Qxd1 wins your queen. Simply develop with 5.Nc3!.",
+      "fen": "rnbqk2r/ppp1nppp/3P4/2b5/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 1 5",
+      "lastMove": {
+        "from": "g8",
+        "to": "e7"
+      },
+      "shapes": [
+        {
+          "orig": "d6",
+          "dest": "e7",
+          "brush": "red"
+        },
+        {
+          "orig": "b1",
+          "dest": "c3",
+          "brush": "green"
+        }
+      ]
+    }
+  ],
+  "rootMoves": [
+    "d2d4",
+    "e7e5",
+    "d4e5"
+  ],
+  "previewFen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/2N2N2/PqPBPPPP/R2QKB1R b KQkq - 1 6",
+  "previewLastMove": {
+    "from": "b1",
+    "to": "c3"
+  },
+  "linesCount": 9,
+  "sections": [
+    {
+      "id": "main-lines",
+      "title": "Main Line: 2...Nc6 3.Nf3 Qe7",
+      "description": "Refuting the ...Qb4+ queen raid and every major follow-up trick.",
+      "lines": [
+        {
+          "id": "englund-6nc3-8nd5",
+          "title": "Main Refutation: 6.Nc3! Bb4 7.Rb1 Qa3 8.Nd5!",
+          "idea": "Play 6.Nc3! instead of 6.Bc3??, kick the queen with 7.Rb1!, then dominate with 8.Nd5! and 9.Rb5! to force ...Kd8 and keep a decisive advantage.",
+          "frequencyPct": 42,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player",
+              "note": "Claim the center with the queen's pawn."
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent",
+              "note": "The Englund Gambit! Black offers a pawn to drag you into tactical traps."
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player",
+              "note": "Always accept the pawn cleanly — declining gives Black an easy game."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent",
+              "note": "Black attacks e5 and prepares ...Qe7."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop the knight and defend e5."
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4",
+              "actor": "opponent",
+              "note": "Black piles onto e5 and threatens ...Qb4+."
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 4 4",
+              "actor": "player",
+              "note": "Develop with tempo and protect e5 cleanly."
+            },
+            {
+              "uci": "e7b4",
+              "san": "Qb4+",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 5 5",
+              "actor": "opponent",
+              "note": "The signature Englund check, attacking your king, f4 bishop, and b2 pawn."
+            },
+            {
+              "uci": "f4d2",
+              "san": "Bd2",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/1q6/5N2/PPPBPPPP/RN1QKB1R b KQkq - 6 5",
+              "actor": "player",
+              "note": "Step the bishop back to block the check and save it!",
+              "mistakeNotes": {
+                "b1c3": "BLUNDER! 5.Nc3?? drops your undefended bishop on f4 after 5...Qxf4!",
+                "d1d2": "Mistake! 5.Qd2?? hangs the b2 pawn and walks into 5...Qxb2 6.Qc3?? Bb4! winning your queen."
+              }
+            },
+            {
+              "uci": "b4b2",
+              "san": "Qxb2",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+              "actor": "opponent",
+              "note": "Black grabs b2 and eyes your rook on a1."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/8/2N2N2/PqPBPPPP/R2QKB1R b KQkq - 1 6",
+              "actor": "player",
+              "note": "The critical move! Shield the a1 rook via Rb1 and leave Black's queen stranded.",
+              "mistakeNotes": {
+                "d2c3": "FATAL TRAP! 6.Bc3?? walks straight into 6...Bb4! (7.Qd2 Bxc3 8.Qxc3 Qc1#). Never block with the bishop!",
+                "a1b1": "6.Rb1? gives away the a2 pawn after 6...Qxa2; play 6.Nc3! first to protect a2 and prepare Rb1."
+              }
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2N2N2/PqPBPPPP/R2QKB1R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black pins your c3 knight, hoping you won't notice the attack on a1."
+            },
+            {
+              "uci": "a1b1",
+              "san": "Rb1",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2N2N2/PqPBPPPP/1R1QKB1R b Kkq - 3 7",
+              "actor": "player",
+              "note": "Save the rook with tempo, attacking the exposed black queen!",
+              "mistakeNotes": {
+                "c3d5": "7.Nd5? allows 7...Bxd2+ 8.Nxd2 Qxe5 losing your edge; kick the queen first with 7.Rb1!",
+                "a2a3": "BLUNDER! 7.a3?? loses the c3 knight to 7...Bxc3!"
+              }
+            },
+            {
+              "uci": "b2a3",
+              "san": "Qa3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/q1N2N2/P1PBPPPP/1R1QKB1R w Kkq - 4 8",
+              "actor": "opponent",
+              "note": "Black retreats to a3, keeping pressure on c3 and a2."
+            },
+            {
+              "uci": "c3d5",
+              "san": "Nd5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/3NP3/1b6/q4N2/P1PBPPPP/1R1QKB1R b Kkq - 5 8",
+              "actor": "player",
+              "altValidUcis": [
+                "b1b3"
+              ],
+              "note": "Jump into d5! You threaten both Bxb4 and Nxc7+."
+            },
+            {
+              "uci": "b4a5",
+              "san": "Ba5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/b2NP3/8/q4N2/P1PBPPPP/1R1QKB1R w Kkq - 6 9",
+              "actor": "opponent",
+              "note": "Black tries to keep the dark-squared bishop on the board."
+            },
+            {
+              "uci": "b1b5",
+              "san": "Rb5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/bR1NP3/8/q4N2/P1PBPPPP/3QKB1R b Kkq - 7 9",
+              "actor": "player",
+              "note": "Attack the a5 bishop! (9...Qxa2 loses to 10.Bxa5 Nxa5 11.Nxc7+.)"
+            },
+            {
+              "uci": "a5d2",
+              "san": "Bxd2+",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/1R1NP3/8/q4N2/P1PbPPPP/3QKB1R w Kkq - 0 10",
+              "actor": "opponent",
+              "note": "Black trades off the bishop with check."
+            },
+            {
+              "uci": "d1d2",
+              "san": "Qxd2",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/1R1NP3/8/q4N2/P1PQPPPP/4KB1R b Kkq - 0 10",
+              "actor": "player",
+              "note": "Recapture with the queen, threatening Nxc7+!"
+            },
+            {
+              "uci": "e8d8",
+              "san": "Kd8",
+              "fenAfter": "r1bk2nr/pppp1ppp/2n5/1R1NP3/8/q4N2/P1PQPPPP/4KB1R w K - 1 11",
+              "actor": "opponent",
+              "note": "Black is forced to move the king to defend c7."
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "r1bk2nr/pppp1ppp/2n5/1R1NP3/4P3/q4N2/P1PQ1PPP/4KB1R b K - 0 11",
+              "actor": "player",
+              "note": "Open the f1 bishop and dominate the center — White is completely winning!"
+            }
+          ],
+          "checkpoint": {
+            "question": "After 4.Bf4 Qb4+ 5.Bd2 Qxb2, why is 6.Bc3?? a fatal blunder instead of 6.Nc3!?",
+            "options": [
+              {
+                "label": "6...Bb4! pins the c3 bishop, and 7.Qd2 Bxc3 8.Qxc3 Qc1# is checkmate!",
+                "correct": true,
+                "feedback": "Spot on! That is the #1 trap Englund players play for. 6.Nc3! completely prevents it."
+              },
+              {
+                "label": "Because 6...Qxa1+ wins the rook on a1 immediately",
+                "correct": false,
+                "feedback": "The d1 queen guards a1! The real killer after 6.Bc3?? is 6...Bb4!, pinning the bishop and threatening Qc1#."
+              }
+            ]
+          }
+        },
+        {
+          "id": "englund-7qxc3",
+          "title": "vs 7...Qxc3 (Winning the Queen)",
+          "idea": "If Black panics after 7.Rb1! and takes 7...Qxc3, calmly play 8.Bxc3 Bxc3+ 9.Nd2! Bxe5 10.e3 — you have a queen for a knight and two pawns.",
+          "frequencyPct": 11,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player"
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 4 4",
+              "actor": "player"
+            },
+            {
+              "uci": "e7b4",
+              "san": "Qb4+",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 5 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f4d2",
+              "san": "Bd2",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/1q6/5N2/PPPBPPPP/RN1QKB1R b KQkq - 6 5",
+              "actor": "player"
+            },
+            {
+              "uci": "b4b2",
+              "san": "Qxb2",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/8/2N2N2/PqPBPPPP/R2QKB1R b KQkq - 1 6",
+              "actor": "player"
+            },
+            {
+              "uci": "f8b4",
+              "san": "Bb4",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2N2N2/PqPBPPPP/R2QKB1R w KQkq - 2 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "a1b1",
+              "san": "Rb1",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2N2N2/PqPBPPPP/1R1QKB1R b Kkq - 3 7",
+              "actor": "player"
+            },
+            {
+              "uci": "b2c3",
+              "san": "Qxc3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2q2N2/P1PBPPPP/1R1QKB1R w Kkq - 0 8",
+              "actor": "opponent",
+              "note": "Black sacrifices the queen for two minor pieces (a common blitz trick)."
+            },
+            {
+              "uci": "d2c3",
+              "san": "Bxc3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2B2N2/P1P1PPPP/1R1QKB1R b Kkq - 0 8",
+              "actor": "player",
+              "note": "Capture the queen cleanly."
+            },
+            {
+              "uci": "b4c3",
+              "san": "Bxc3+",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2b2N2/P1P1PPPP/1R1QKB1R w Kkq - 0 9",
+              "actor": "opponent",
+              "note": "Black checks on c3."
+            },
+            {
+              "uci": "f3d2",
+              "san": "Nd2",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2b5/P1PNPPPP/1R1QKB1R b Kkq - 1 9",
+              "actor": "player",
+              "note": "Block the check with your knight!",
+              "mistakeNotes": {
+                "d1d2": "BLUNDER! 9.Qd2?? gives the queen right back after 9...Bxd2+!"
+              }
+            },
+            {
+              "uci": "c3e5",
+              "san": "Bxe5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4b3/8/8/P1PNPPPP/1R1QKB1R w Kkq - 0 10",
+              "actor": "opponent",
+              "note": "Black grabs the e5 pawn."
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/4b3/8/4P3/P1PN1PPP/1R1QKB1R b Kkq - 0 10",
+              "actor": "player",
+              "altValidUcis": [
+                "g2g3",
+                "e2e4"
+              ],
+              "note": "Develop smoothly (Bd3, O-O) — White is up a queen for a knight and two pawns!"
+            }
+          ]
+        },
+        {
+          "id": "englund-6nb4-7nd4",
+          "title": "vs 6...Nb4 (The c2 Fork Trick)",
+          "idea": "Against 6...Nb4 (threatening ...Nxc2+), defend c2 actively with 7.Nd4!, then chase the queen with 8.Rb1 and 9.Ndb5!.",
+          "frequencyPct": 7,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player"
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 4 4",
+              "actor": "player"
+            },
+            {
+              "uci": "e7b4",
+              "san": "Qb4+",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 5 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f4d2",
+              "san": "Bd2",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/1q6/5N2/PPPBPPPP/RN1QKB1R b KQkq - 6 5",
+              "actor": "player"
+            },
+            {
+              "uci": "b4b2",
+              "san": "Qxb2",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1b1kbnr/pppp1ppp/2n5/4P3/8/2N2N2/PqPBPPPP/R2QKB1R b KQkq - 1 6",
+              "actor": "player"
+            },
+            {
+              "uci": "c6b4",
+              "san": "Nb4",
+              "fenAfter": "r1b1kbnr/pppp1ppp/8/4P3/1n6/2N2N2/PqPBPPPP/R2QKB1R w KQkq - 2 7",
+              "actor": "opponent",
+              "note": "Black threatens a deadly fork with 7...Nxc2+!"
+            },
+            {
+              "uci": "f3d4",
+              "san": "Nd4",
+              "fenAfter": "r1b1kbnr/pppp1ppp/8/4P3/1n1N4/2N5/PqPBPPPP/R2QKB1R b KQkq - 3 7",
+              "actor": "player",
+              "note": "Guard c2 actively with your knight and prepare Rb1 + Ndb5!",
+              "mistakeNotes": {
+                "a1b1": "7.Rb1? lets Black play 7...Nxc2+ 8.Qxc2 Qxc2, trading off your queen when c2 was left unguarded. Defend c2 with 7.Nd4!",
+                "a1c1": "7.Rc1? allows 7...Nxa2! grabbing another pawn with tempo on your rook. Play 7.Nd4! instead."
+              }
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/2b1P3/1n1N4/2N5/PqPBPPPP/R2QKB1R w KQkq - 4 8",
+              "actor": "opponent",
+              "note": "Black pressures the d4 knight."
+            },
+            {
+              "uci": "a1b1",
+              "san": "Rb1",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/2b1P3/1n1N4/2N5/PqPBPPPP/1R1QKB1R b Kkq - 5 8",
+              "actor": "player",
+              "note": "Now kick the queen!"
+            },
+            {
+              "uci": "b2a3",
+              "san": "Qa3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/2b1P3/1n1N4/q1N5/P1PBPPPP/1R1QKB1R w Kkq - 6 9",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4b5",
+              "san": "Ndb5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/1Nb1P3/1n6/q1N5/P1PBPPPP/1R1QKB1R b Kkq - 7 9",
+              "actor": "player",
+              "note": "Attack the queen AND threaten Nxc7+!"
+            },
+            {
+              "uci": "a3a5",
+              "san": "Qa5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/qNb1P3/1n6/2N5/P1PBPPPP/1R1QKB1R w Kkq - 8 10",
+              "actor": "opponent"
+            },
+            {
+              "uci": "a2a3",
+              "san": "a3",
+              "fenAfter": "r1b1k1nr/pppp1ppp/8/qNb1P3/1n6/P1N5/2PBPPPP/1R1QKB1R b Kkq - 0 10",
+              "actor": "player",
+              "note": "Kick the b4 knight away from defending c6 and c7!"
+            },
+            {
+              "uci": "b4c6",
+              "san": "Nc6",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/qNb1P3/8/P1N5/2PBPPPP/1R1QKB1R w Kkq - 1 11",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c3d5",
+              "san": "Nd5",
+              "fenAfter": "r1b1k1nr/pppp1ppp/2n5/qNbNP3/8/P7/2PBPPPP/1R1QKB1R b Kkq - 2 11",
+              "actor": "player",
+              "note": "Both c7 and the black queen are doomed — completely winning!"
+            }
+          ]
+        },
+        {
+          "id": "englund-4d6",
+          "title": "vs 4...d6 (Queen Drop Back: 6.Qc1!)",
+          "idea": "If Black plays 4...d6, capture 5.exd6 and meet 5...Qf6 (double-attacking f4 and b2) with the cool retreat 6.Qc1!, keeping your extra pawn cleanly.",
+          "frequencyPct": 8,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player"
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 4 4",
+              "actor": "player"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1b1kbnr/ppp1qppp/2np4/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black tries to trade off your e5 pawn and gain open lines."
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "r1b1kbnr/ppp1qppp/2nP4/8/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 0 5",
+              "actor": "player",
+              "note": "Accept the trade cleanly.",
+              "mistakeNotes": {
+                "c1g5": "5.Bg5? allows 5...f6! 6.exf6 Nxf6 giving Black free development; trade first with 5.exd6!"
+              }
+            },
+            {
+              "uci": "e7f6",
+              "san": "Qf6",
+              "fenAfter": "r1b1kbnr/ppp2ppp/2nP1q2/8/5B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 1 6",
+              "actor": "opponent",
+              "note": "Black attacks BOTH your f4 bishop and b2 pawn!"
+            },
+            {
+              "uci": "d1c1",
+              "san": "Qc1",
+              "fenAfter": "r1b1kbnr/ppp2ppp/2nP1q2/8/5B2/5N2/PPP1PPPP/RNQ1KB1R b KQkq - 2 6",
+              "actor": "player",
+              "note": "Coolly defend both f4 and b2 in one move, staying a clean pawn up!"
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bxd6",
+              "fenAfter": "r1b1k1nr/ppp2ppp/2nb1q2/8/5B2/5N2/PPP1PPPP/RNQ1KB1R w KQkq - 0 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f4d6",
+              "san": "Bxd6",
+              "fenAfter": "r1b1k1nr/ppp2ppp/2nB1q2/8/8/5N2/PPP1PPPP/RNQ1KB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Trade off Black's active bishop."
+            },
+            {
+              "uci": "f6d6",
+              "san": "Qxd6",
+              "fenAfter": "r1b1k1nr/ppp2ppp/2nq4/8/8/5N2/PPP1PPPP/RNQ1KB1R w KQkq - 0 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1b1k1nr/ppp2ppp/2nq4/8/8/2N2N2/PPP1PPPP/R1Q1KB1R b KQkq - 1 8",
+              "actor": "player",
+              "altValidUcis": [
+                "e2e3",
+                "c2c4"
+              ],
+              "note": "Develop naturally and prepare e3, Be2, and O-O up a solid extra pawn."
+            }
+          ]
+        },
+        {
+          "id": "englund-4f6",
+          "title": "vs 4...f6 (Delayed Soller)",
+          "idea": "Against 4...f6, capture 5.exf6 Nxf6 and develop calmly with 6.Nc3, 7.e3, and 8.Be2 — you keep the extra pawn with zero weaknesses.",
+          "frequencyPct": 5,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player"
+            },
+            {
+              "uci": "d8e7",
+              "san": "Qe7",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "r1b1kbnr/ppppqppp/2n5/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 4 4",
+              "actor": "player"
+            },
+            {
+              "uci": "f7f6",
+              "san": "f6",
+              "fenAfter": "r1b1kbnr/ppppq1pp/2n2p2/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 0 5",
+              "actor": "opponent",
+              "note": "Black tries to undermine e5 and open the f-file."
+            },
+            {
+              "uci": "e5f6",
+              "san": "exf6",
+              "fenAfter": "r1b1kbnr/ppppq1pp/2n2P2/8/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 0 5",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Take cleanly — Black's kingside is weakened."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nxf6",
+              "fenAfter": "r1b1kb1r/ppppq1pp/2n2n2/8/5B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1b1kb1r/ppppq1pp/2n2n2/8/5B2/2N2N2/PPP1PPPP/R2QKB1R b KQkq - 1 6",
+              "actor": "player",
+              "note": "Develop actively and keep an eye on b5/d5."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "r1b1kb1r/ppp1q1pp/2np1n2/8/5B2/2N2N2/PPP1PPPP/R2QKB1R w KQkq - 0 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1b1kb1r/ppp1q1pp/2np1n2/8/5B2/2N1PN2/PPP2PPP/R2QKB1R b KQkq - 0 7",
+              "actor": "player",
+              "note": "Open the f1 bishop while keeping the center solid."
+            },
+            {
+              "uci": "c8g4",
+              "san": "Bg4",
+              "fenAfter": "r3kb1r/ppp1q1pp/2np1n2/8/5Bb1/2N1PN2/PPP2PPP/R2QKB1R w KQkq - 1 8",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f1e2",
+              "san": "Be2",
+              "fenAfter": "r3kb1r/ppp1q1pp/2np1n2/8/5Bb1/2N1PN2/PPP1BPPP/R2QK2R b KQkq - 2 8",
+              "actor": "player",
+              "note": "Unpin calmly and prepare O-O with a clear extra pawn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sidelines",
+      "title": "Sidelines & Other Gambits",
+      "description": "Hartlaub-Charlick (2...d6), the 2...Bc5 trap, Felbecker (3...Bc5), and Soller (3...f6).",
+      "lines": [
+        {
+          "id": "englund-2d6-hartlaub",
+          "title": "vs 2...d6 (Hartlaub-Charlick Gambit)",
+          "idea": "Against 2...d6, simply accept 3.exd6 Bxd6 and develop smoothly with Nf3, Nc3, and Bg5 — Black doesn't get enough compensation for the pawn.",
+          "frequencyPct": 11,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3p4/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 0 3",
+              "actor": "opponent",
+              "note": "Black tries to trade off the e5 pawn to develop the f8 bishop with tempo."
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "rnbqkbnr/ppp2ppp/3P4/8/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 3",
+              "actor": "player",
+              "note": "Take it! There is no reason to fear ...Bxd6."
+            },
+            {
+              "uci": "f8d6",
+              "san": "Bxd6",
+              "fenAfter": "rnbqk1nr/ppp2ppp/3b4/8/8/8/PPP1PPPP/RNBQKBNR w KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk1nr/ppp2ppp/3b4/8/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 1 4",
+              "actor": "player",
+              "altValidUcis": [
+                "b1c3"
+              ],
+              "note": "Develop the knight and guard h2/g5."
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2nb4/8/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk1nr/ppp2ppp/2nb4/8/8/2N2N2/PPP1PPPP/R1BQKB1R b KQkq - 3 5",
+              "actor": "player",
+              "note": "Develop cleanly toward the center."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nf6",
+              "fenAfter": "r1bqk2r/ppp2ppp/2nb1n2/8/8/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 4 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "r1bqk2r/ppp2ppp/2nb1n2/6B1/8/2N2N2/PPP1PPPP/R2QKB1R b KQkq - 5 6",
+              "actor": "player",
+              "note": "Pin the f6 knight and follow up with e3, Be2, and O-O with a safe extra pawn."
+            }
+          ]
+        },
+        {
+          "id": "englund-2bc5-trap",
+          "title": "vs 2...Bc5 (The 5.dxe7?? Queen Trap)",
+          "idea": "Against 2...Bc5 3.Nf3 d6 4.exd6 Ne7, DO NOT take 5.dxe7?? (5...Bxf2+! wins your queen). Develop with 5.Nc3! and dominate the center with 6.e4!.",
+          "frequencyPct": 5,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "rnbqk1nr/pppp1ppp/8/2b1P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent",
+              "note": "Black aims at f2 to set a sneaky queen trap."
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "rnbqk1nr/pppp1ppp/8/2b1P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player",
+              "note": "Develop normally."
+            },
+            {
+              "uci": "d7d6",
+              "san": "d6",
+              "fenAfter": "rnbqk1nr/ppp2ppp/3p4/2b1P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e5d6",
+              "san": "exd6",
+              "fenAfter": "rnbqk1nr/ppp2ppp/3P4/2b5/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "note": "Take the pawn cleanly."
+            },
+            {
+              "uci": "g8e7",
+              "san": "Ne7",
+              "fenAfter": "rnbqk2r/ppp1nppp/3P4/2b5/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 1 5",
+              "actor": "opponent",
+              "note": "Black baits you with the e7 knight!"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "rnbqk2r/ppp1nppp/3P4/2b5/8/2N2N2/PPP1PPPP/R1BQKB1R b KQkq - 2 5",
+              "actor": "player",
+              "altValidUcis": [
+                "e2e3",
+                "c1f4"
+              ],
+              "note": "Ignore the trap and develop your knight!",
+              "mistakeNotes": {
+                "d6e7": "TRAP! 5.dxe7?? walks right into 5...Bxf2+! 6.Kxf2 Qxd1, losing your queen on the spot! Play 5.Nc3! instead."
+              }
+            },
+            {
+              "uci": "c5d6",
+              "san": "Bxd6",
+              "fenAfter": "rnbqk2r/ppp1nppp/3b4/8/8/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 0 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e2e4",
+              "san": "e4",
+              "fenAfter": "rnbqk2r/ppp1nppp/3b4/8/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "White has an extra pawn and huge central control!"
+            }
+          ],
+          "checkpoint": {
+            "question": "After 2...Bc5 3.Nf3 d6 4.exd6 Ne7, why is 5.dxe7?? a blunder?",
+            "options": [
+              {
+                "label": "5...Bxf2+! 6.Kxf2 Qxd1 wins White's queen on the spot",
+                "correct": true,
+                "feedback": "Correct! After 5...Bxf2+, the king is deflected from d1 and the queen falls immediately."
+              },
+              {
+                "label": "5...Qxe7 pins the e4 square",
+                "correct": false,
+                "feedback": "Actually 5...Bxf2+! is the killer move, deflecting the king away from defending the d1 queen."
+              }
+            ]
+          }
+        },
+        {
+          "id": "englund-3bc5-felbecker",
+          "title": "vs 3...Bc5 (Felbecker Gambit)",
+          "idea": "Against 3...Bc5, develop 4.Nc3, hold e5 with 5.Bf4 and 6.Bg3, and enjoy a clean extra pawn after 7.e3.",
+          "frequencyPct": 5,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player"
+            },
+            {
+              "uci": "f8c5",
+              "san": "Bc5",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4",
+              "actor": "opponent",
+              "note": "Black skips ...Qe7 and develops the bishop actively."
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1P3/8/2N2N2/PPP1PPPP/R1BQKB1R b KQkq - 4 4",
+              "actor": "player",
+              "altValidUcis": [
+                "c1f4",
+                "c1g5"
+              ],
+              "note": "Develop naturally and control d5/e4."
+            },
+            {
+              "uci": "g8e7",
+              "san": "Nge7",
+              "fenAfter": "r1bqk2r/ppppnppp/2n5/2b1P3/8/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 5 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c1f4",
+              "san": "Bf4",
+              "fenAfter": "r1bqk2r/ppppnppp/2n5/2b1P3/5B2/2N2N2/PPP1PPPP/R2QKB1R b KQkq - 6 5",
+              "actor": "player",
+              "note": "Guard e5 and develop the dark-squared bishop."
+            },
+            {
+              "uci": "e7g6",
+              "san": "Ng6",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n3n1/2b1P3/5B2/2N2N2/PPP1PPPP/R2QKB1R w KQkq - 7 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "f4g3",
+              "san": "Bg3",
+              "fenAfter": "r1bqk2r/pppp1ppp/2n3n1/2b1P3/8/2N2NB1/PPP1PPPP/R2QKB1R b KQkq - 8 6",
+              "actor": "player",
+              "note": "Keep the bishop safe on g3, still watching e5!"
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n3n1/2b1P3/8/2N2NB1/PPP1PPPP/R2QKB1R w KQ - 9 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bq1rk1/pppp1ppp/2n3n1/2b1P3/8/2N1PNB1/PPP2PPP/R2QKB1R b KQ - 0 7",
+              "actor": "player",
+              "note": "Solidify the position and prepare Bd3/Be2 and O-O up a clean pawn."
+            }
+          ]
+        },
+        {
+          "id": "englund-3f6-soller",
+          "title": "vs 3...f6 (Soller Gambit)",
+          "idea": "When Black pushes 3...f6 immediately, capture 4.exf6 Nxf6 and follow up with 5.Bg5, 6.e3, and 7.Nc3 — White keeps the extra pawn comfortably.",
+          "frequencyPct": 6,
+          "steps": [
+            {
+              "uci": "d2d4",
+              "san": "d4",
+              "fenAfter": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+              "actor": "player"
+            },
+            {
+              "uci": "e7e5",
+              "san": "e5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+              "actor": "opponent"
+            },
+            {
+              "uci": "d4e5",
+              "san": "dxe5",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+              "actor": "player"
+            },
+            {
+              "uci": "b8c6",
+              "san": "Nc6",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq - 1 3",
+              "actor": "opponent"
+            },
+            {
+              "uci": "g1f3",
+              "san": "Nf3",
+              "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 2 3",
+              "actor": "player"
+            },
+            {
+              "uci": "f7f6",
+              "san": "f6",
+              "fenAfter": "r1bqkbnr/pppp2pp/2n2p2/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 0 4",
+              "actor": "opponent",
+              "note": "Black tries to open the f-file at the cost of king safety."
+            },
+            {
+              "uci": "e5f6",
+              "san": "exf6",
+              "fenAfter": "r1bqkbnr/pppp2pp/2n2P2/8/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 0 4",
+              "actor": "player",
+              "altValidUcis": [
+                "e2e4"
+              ],
+              "note": "Accept cleanly! You stay up a pawn while Black's dark squares are compromised."
+            },
+            {
+              "uci": "g8f6",
+              "san": "Nxf6",
+              "fenAfter": "r1bqkb1r/pppp2pp/2n2n2/8/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 0 5",
+              "actor": "opponent"
+            },
+            {
+              "uci": "c1g5",
+              "san": "Bg5",
+              "fenAfter": "r1bqkb1r/pppp2pp/2n2n2/6B1/8/5N2/PPP1PPPP/RN1QKB1R b KQkq - 1 5",
+              "actor": "player",
+              "note": "Pin the knight immediately to slow down Black's counterplay."
+            },
+            {
+              "uci": "f8e7",
+              "san": "Be7",
+              "fenAfter": "r1bqk2r/ppppb1pp/2n2n2/6B1/8/5N2/PPP1PPPP/RN1QKB1R w KQkq - 2 6",
+              "actor": "opponent"
+            },
+            {
+              "uci": "e2e3",
+              "san": "e3",
+              "fenAfter": "r1bqk2r/ppppb1pp/2n2n2/6B1/8/4PN2/PPP2PPP/RN1QKB1R b KQkq - 0 6",
+              "actor": "player",
+              "note": "Prepare Be2/Bd3 and O-O cleanly."
+            },
+            {
+              "uci": "e8g8",
+              "san": "O-O",
+              "fenAfter": "r1bq1rk1/ppppb1pp/2n2n2/6B1/8/4PN2/PPP2PPP/RN1QKB1R w KQ - 1 7",
+              "actor": "opponent"
+            },
+            {
+              "uci": "b1c3",
+              "san": "Nc3",
+              "fenAfter": "r1bq1rk1/ppppb1pp/2n2n2/6B1/8/2N1PN2/PPP2PPP/R2QKB1R b KQ - 2 7",
+              "actor": "player",
+              "note": "Develop smoothly and enjoy a rock-solid extra pawn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

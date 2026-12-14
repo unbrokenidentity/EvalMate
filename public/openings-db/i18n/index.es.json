@@ -40,5 +40,9 @@
   "Dutch Defense": "Defensa holandesa",
   "Grab control of e4 from move 1 with ...f5 and build a kingside initiative.": "Toma el control de e4 desde la jugada 1 con ...f5 y construye iniciativa en el flanco de rey.",
   "vs Alien Gambit": "Contra el Gambito Alien",
-  "Punish White's 6.Nxf7 sacrifice against the Caro-Kann by striking the center with 7...c5! and sidestepping every Ne5+ and Bc4+ trap.": "Castiga el sacrificio 6.Nxf7 contra la Caro-Kann golpeando el centro con 7...c5! y evitando todas las trampas con Ne5+ y Bc4+."
+  "Punish White's 6.Nxf7 sacrifice against the Caro-Kann by striking the center with 7...c5! and sidestepping every Ne5+ and Bc4+ trap.": "Castiga el sacrificio 6.Nxf7 contra la Caro-Kann golpeando el centro con 7...c5! y evitando todas las trampas con Ne5+ y Bc4+.",
+  "vs Englund Gambit": "Contra el Gambito Englund",
+  "Accept 1.d4 e5 cleanly with 2.dxe5, dodge the infamous 6.Bc3?? Qc1# trap with 6.Nc3!, and refute every gambit sideline.": "Acepta 1.d4 e5 con 2.dxe5, evita la famosa trampa 6.Bc3?? Qc1# jugando 6.Nc3! y refuta todas las variantes secundarias.",
+  "vs Danish Gambit": "Contra el Gambito Danés",
+  "Defuse White's double-bishop attack with the Schlechter Defense (5...d5!), return one pawn for effortless development, and neutralize the Half-Danish.": "Desactiva el ataque de los dos alfiles con la Defensa Schlechter (5...d5!), devuelve un peón para desarrollarte con facilidad y neutraliza 4.Nxc3."
 }

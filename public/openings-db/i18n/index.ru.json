@@ -40,5 +40,9 @@
   "Dutch Defense": "Голландская защита",
   "Grab control of e4 from move 1 with ...f5 and build a kingside initiative.": "Захватите контроль над полем e4 с первого хода путём ...f5 и развивайте инициативу на королевском фланге.",
   "vs Alien Gambit": "Против Alien Gambit",
-  "Punish White's 6.Nxf7 sacrifice against the Caro-Kann by striking the center with 7...c5! and sidestepping every Ne5+ and Bc4+ trap.": "Накажите жертву 6.Nxf7 против Каро-Канна контрударом 7...c5! по центру, обходя все ловушки с Ne5+ и Bc4+."
+  "Punish White's 6.Nxf7 sacrifice against the Caro-Kann by striking the center with 7...c5! and sidestepping every Ne5+ and Bc4+ trap.": "Накажите жертву 6.Nxf7 против Каро-Канна контрударом 7...c5! по центру, обходя все ловушки с Ne5+ и Bc4+.",
+  "vs Englund Gambit": "Против гамбита Энглунда",
+  "Accept 1.d4 e5 cleanly with 2.dxe5, dodge the infamous 6.Bc3?? Qc1# trap with 6.Nc3!, and refute every gambit sideline.": "Примите 1.d4 e5 ходом 2.dxe5, обойдите знаменитую ловушку 6.Bc3?? Qc1# через 6.Nc3! и опровергните все боковые линии.",
+  "vs Danish Gambit": "Против датского гамбита",
+  "Defuse White's double-bishop attack with the Schlechter Defense (5...d5!), return one pawn for effortless development, and neutralize the Half-Danish.": "Погасите атаку двух слонов защитой Шлехтера (5...d5!), верните одну пешку ради лёгкого развития и нейтрализуйте 4.Nxc3."
 }
