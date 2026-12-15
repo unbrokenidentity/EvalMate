@@ -9,6 +9,7 @@ import {
   Compass,
   Ellipsis,
   GitBranch,
+  Lightbulb,
   Play,
   RotateCcw,
   Search,
@@ -1098,6 +1099,12 @@ export function OpeningsWorkspace({
     }
 
     const isIdeasExpanded = ideasOpenCourseId === activeCourse.id;
+    const hasQuickStart = unlearnedEssentialCount > 0;
+    const hasLearnAll =
+      newLines.length > 0 &&
+      (newLines.length > unlearnedEssentialCount || unlearnedEssentialCount === 0);
+    const hasBothLearn = hasQuickStart && hasLearnAll;
+    const hasIdeas = Boolean(activeCourse.ideas && activeCourse.ideas.length > 0);
     const secondaryActions: Array<{
       id: string;
       label: string;
@@ -1174,6 +1181,9 @@ export function OpeningsWorkspace({
             activeCourse.previewLastMove?.to === sqName;
           const piece = previewBoard[r][c];
           const pieceCode = piece ? `${piece.color}${piece.type.toUpperCase()}` : null;
+          const rankLabel = viewCol === 0 ? String(8 - r) : null;
+          const fileLabel = viewRow === 7 ? FILES[c] : null;
+          const coordColor = isLight ? boardTheme.dark : boardTheme.light;
 
           return (
             <div
@@ -1186,6 +1196,22 @@ export function OpeningsWorkspace({
                   className="lm-opening-mini-hl"
                   style={{ backgroundColor: lastMoveColor }}
                 />
+              )}
+              {rankLabel && (
+                <span
+                  className="lm-opening-mini-coord lm-opening-mini-coord--rank"
+                  style={{ color: coordColor }}
+                >
+                  {rankLabel}
+                </span>
+              )}
+              {fileLabel && (
+                <span
+                  className="lm-opening-mini-coord lm-opening-mini-coord--file"
+                  style={{ color: coordColor }}
+                >
+                  {fileLabel}
+                </span>
               )}
               {pieceCode && (
                 <img
@@ -1217,9 +1243,17 @@ export function OpeningsWorkspace({
             </button>
             <div className="lm-panel-header-actions">
               <span className="lm-rating">{activeCourse.eco}</span>
-              <span className="lm-rating normal-case tracking-normal">
-                {t('{done} / {total} lines', { done: stats.completedCount, total: activeCourse.linesCount })}
-              </span>
+              <div className="lm-opening-header-prog">
+                <span className="lm-rating normal-case tracking-normal">
+                  {t('{done} / {total} lines', {
+                    done: stats.completedCount,
+                    total: activeCourse.linesCount,
+                  })}
+                </span>
+                <div className="lm-progress lm-opening-header-bar" aria-hidden="true">
+                  <div className="lm-progress-bar" style={{ width: `${progressPct}%` }} />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1237,57 +1271,86 @@ export function OpeningsWorkspace({
                 )}
               </div>
               {renderDetailBoard('lm-opening-detail-board--mobile')}
-              <p className="lm-lobby-sub">{t(activeCourse.description)}</p>
-              <div className="lm-learn-summary-bar">
-                <div className="lm-progress">
-                  <div className="lm-progress-bar" style={{ width: `${progressPct}%` }} />
-                </div>
-              </div>
-              {activeCourse.ideas && activeCourse.ideas.length > 0 && (
-                <>
+              <div className={`lm-opening-desc-card ${isIdeasExpanded ? 'is-open' : ''}`}>
+                {hasIdeas ? (
                   <button
                     type="button"
                     onClick={() =>
                       setIdeasOpenCourseId(isIdeasExpanded ? null : activeCourse.id)
                     }
-                    className="lm-opening-ideas-toggle"
+                    className="lm-opening-desc-trigger"
                     aria-expanded={isIdeasExpanded}
                   >
-                    <span>{isIdeasExpanded ? t('Hide details') : t('Show details')}</span>
+                    <span className="lm-opening-desc-icon" aria-hidden="true">
+                      <Lightbulb className="h-4 w-4" />
+                    </span>
+                    <span className="lm-opening-desc-text">
+                      {t(activeCourse.description)}
+                    </span>
                     <ChevronDown
-                      className={`h-3.5 w-3.5 lm-opening-ideas-chevron ${
+                      className={`h-4 w-4 shrink-0 text-[var(--text-muted)] lm-opening-ideas-chevron lm-opening-desc-chevron ${
                         isIdeasExpanded ? 'is-open' : ''
                       }`}
                     />
                   </button>
+                ) : (
+                  <div className="lm-opening-desc-trigger lm-opening-desc-trigger--static">
+                    <span className="lm-opening-desc-icon" aria-hidden="true">
+                      <Lightbulb className="h-4 w-4" />
+                    </span>
+                    <span className="lm-opening-desc-text">
+                      {t(activeCourse.description)}
+                    </span>
+                  </div>
+                )}
+
+                {hasIdeas && (
                   <ul
                     className={`lm-opening-ideas ${
                       isIdeasExpanded ? 'is-open' : ''
-                    } mt-3 list-disc space-y-1 pl-4 text-xs text-[var(--text-muted)]`}
+                    } lm-opening-desc-list`}
                   >
-                    {activeCourse.ideas.map((idea) => (
+                    {activeCourse.ideas!.map((idea) => (
                       <li key={idea}>{t(idea)}</li>
                     ))}
                   </ul>
-                </>
-              )}
-              <div className="lm-opening-actions">
-                {unlearnedEssentialCount > 0 && (
+                )}
+              </div>
+
+              <div className="lm-learn-summary-bar">
+                <div className="lm-progress">
+                  <div className="lm-progress-bar" style={{ width: `${progressPct}%` }} />
+                </div>
+              </div>
+
+              <div
+                className={`lm-opening-actions ${
+                  hasBothLearn ? 'lm-opening-actions--split' : ''
+                }`}
+              >
+                {hasQuickStart && (
                   <button
                     type="button"
                     onClick={() => startCourseTraining('essentials')}
-                    className="lm-btn lm-btn-primary lm-btn-sm lm-opening-primary-btn"
+                    className="lm-btn lm-btn-primary lm-btn-sm lm-opening-primary-btn lm-opening-cta-hero"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
-                    <span>{t('Quick Start: Essentials ({count})', { count: unlearnedEssentialCount })}</span>
+                    <span>
+                      {t('Quick Start: Essentials ({count})', {
+                        count: unlearnedEssentialCount,
+                      })}
+                    </span>
                   </button>
                 )}
-                {newLines.length > 0 && (newLines.length > unlearnedEssentialCount || unlearnedEssentialCount === 0) && (
+
+                {hasLearnAll && (
                   <button
                     type="button"
                     onClick={() => startCourseTraining('learn')}
                     className={`lm-btn lm-btn-sm lm-opening-primary-btn ${
-                      unlearnedEssentialCount === 0 ? 'lm-btn-primary' : ''
+                      unlearnedEssentialCount === 0
+                        ? 'lm-btn-primary lm-opening-cta-hero'
+                        : 'lm-opening-cta-sub'
                     }`}
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
@@ -1298,6 +1361,7 @@ export function OpeningsWorkspace({
                     </span>
                   </button>
                 )}
+
                 {secondaryActions.map((action) => {
                   const Icon = action.icon;
                   return (
@@ -1314,28 +1378,45 @@ export function OpeningsWorkspace({
                     </button>
                   );
                 })}
+
                 <button
                   type="button"
                   onClick={() => setIsCourseMenuOpen(true)}
-                  className="lm-btn lm-btn-sm lm-opening-more-btn"
+                  className={`lm-btn lm-btn-sm lm-opening-more-btn ${
+                    !hasBothLearn ? 'lm-opening-more-btn--wide' : ''
+                  }`}
                   aria-label={t('More actions')}
                   title={t('More actions')}
                 >
                   <Ellipsis className="h-4 w-4" />
+                  {!hasBothLearn && <span>{t('More actions')}</span>}
                 </button>
               </div>
-              <div className="mt-3">
-                <button
-                  type="button"
-                  onClick={() => setSkipRepeatedMoves((prev) => !prev)}
-                  className="lm-link-btn"
-                  aria-pressed={skipRepeatedMoves}
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={skipRepeatedMoves}
+                onClick={() => setSkipRepeatedMoves((prev) => !prev)}
+                className="lm-opening-mode-toggle"
+              >
+                <span className="lm-opening-mode-copy">
+                  <span className="lm-opening-mode-title">
+                    {t('Skip repeated opening moves')}
+                  </span>
+                  <span className="lm-opening-mode-sub">
+                    {skipRepeatedMoves
+                      ? t('Jump straight to the new branch move')
+                      : t('Play every line from move 1')}
+                  </span>
+                </span>
+                <span
+                  className={`lm-switch ${skipRepeatedMoves ? 'is-on' : ''}`}
+                  aria-hidden="true"
                 >
-                  {skipRepeatedMoves
-                    ? t('Mode: Skip repeated opening moves (click to play from move 1)')
-                    : t('Mode: Play every line from move 1 (click to skip repeats)')}
-                </button>
-              </div>
+                  <span className="lm-switch-thumb" />
+                </span>
+              </button>
             </div>
           </div>
         </section>
@@ -1367,12 +1448,11 @@ export function OpeningsWorkspace({
                 const playerMovesCount = line.steps.filter((s) => s.actor === 'player').length;
 
                 return (
-                  <li key={line.id} className="lm-bot-row">
+                  <li key={line.id}>
                     <button
                       type="button"
                       onClick={() => startCourseTraining(`line:${line.id}`)}
-                      className="lm-learn-cat-row"
-                      style={{ width: '100%', textAlign: 'left', padding: '8px 12px' }}
+                      className="lm-bot-row lm-learn-cat-row"
                     >
                       <div
                         className={`lm-learn-icon ${
