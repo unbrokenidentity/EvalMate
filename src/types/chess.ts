@@ -101,6 +101,13 @@ export interface EvalInfo {
   value: number;
 }
 
+export interface EnginePvLine {
+  multipv: number;
+  depth: number;
+  evalInfo: EvalInfo;
+  pv: string[];
+}
+
 export interface BestMove {
   from: string;
   to: string;
@@ -430,6 +437,7 @@ export interface LearnStep {
 
 export interface LearnAntiExample {
   label: string;
+  fen?: string;
   moves: string[];
   shapes?: BoardShape[];
   explanation: string;

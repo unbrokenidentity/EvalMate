@@ -5,13 +5,16 @@ import {
   ArrowLeft,
   BookOpen,
   Check,
+  ChevronDown,
   Compass,
+  Ellipsis,
   GitBranch,
   Play,
   RotateCcw,
   Search,
   ShieldAlert,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import type { GameSettings } from '../hooks/useGameSettings';
 import type { useStockfish } from '../hooks/useStockfish';
@@ -491,6 +494,8 @@ export function OpeningsWorkspace({
   const [isStartingReview, setIsStartingReview] = useState(false);
   const [skipRepeatedMoves, setSkipRepeatedMoves] = useState(true);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [ideasOpenCourseId, setIdeasOpenCourseId] = useState<string | null>(null);
+  const [isCourseMenuOpen, setIsCourseMenuOpen] = useState(false);
 
   const prunedCoursesRef = useRef<Set<string>>(new Set());
 
@@ -943,6 +948,46 @@ export function OpeningsWorkspace({
     }
   }, [onOpeningsRouteChange, routeCourseId]);
 
+  const guideModal = (
+    <Modal
+      open={isGuideOpen}
+      onClose={() => setIsGuideOpen(false)}
+      label={t('Off-book survival guide')}
+      variant="wide"
+    >
+      <div className="lm-dialog-header">
+        <h2 className="lm-dialog-title">{t('What if your opponent leaves theory?')}</h2>
+        <button
+          type="button"
+          onClick={() => setIsGuideOpen(false)}
+          className="lm-icon-btn"
+          aria-label={t('Close')}
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="lm-dialog-body lm-openings-principles-list">
+        {OFF_BOOK_PRINCIPLES.map((item) => (
+          <div key={item.id} className="lm-openings-principle-item">
+            <div className="lm-openings-principle-title">{t(item.title)}</div>
+            <div className="lm-openings-principle-desc">{t(item.description)}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="lm-dialog-footer">
+        <button
+          type="button"
+          onClick={() => setIsGuideOpen(false)}
+          className="lm-btn lm-btn-primary"
+        >
+          {t('Got it')}
+        </button>
+      </div>
+    </Modal>
+  );
+
   if (trainerSession !== null) {
     if (trainerSession.kind === 'tree') {
       return (
@@ -1052,7 +1097,111 @@ export function OpeningsWorkspace({
       }
     }
 
+    const isIdeasExpanded = ideasOpenCourseId === activeCourse.id;
+    const secondaryActions: Array<{
+      id: string;
+      label: string;
+      icon: LucideIcon;
+      primary?: boolean;
+      onClick: () => void;
+    }> = [];
+
+    if (dueLines.length > 0) {
+      secondaryActions.push({
+        id: 'due',
+        label: t('Review due ({count})', { count: dueLines.length }),
+        icon: RotateCcw,
+        primary: newLines.length === 0,
+        onClick: () => startCourseTraining('due'),
+      });
+    }
+    if (mistakeLines.length > 0) {
+      secondaryActions.push({
+        id: 'mistakes',
+        label: t('Mistakes ({count})', { count: mistakeLines.length }),
+        icon: AlertCircle,
+        onClick: () => startCourseTraining('mistakes'),
+      });
+    }
+    if (learnedLinesCount >= 2) {
+      secondaryActions.push({
+        id: 'tree',
+        label: t('Spar learned ({count})', { count: learnedLinesCount }),
+        icon: GitBranch,
+        primary:
+          newLines.length === 0 && dueLines.length === 0 && mistakeLines.length === 0,
+        onClick: () => startCourseTraining('tree'),
+      });
+    }
+    secondaryActions.push(
+      {
+        id: 'tree-all',
+        label: t('Spar full tree'),
+        icon: GitBranch,
+        onClick: () => startCourseTraining('tree-all'),
+      },
+      {
+        id: 'intro',
+        label: t('Overview'),
+        icon: BookOpen,
+        onClick: () => startCourseTraining('intro'),
+      },
+      {
+        id: 'offbook',
+        label: t('Off-book sparring'),
+        icon: ShieldAlert,
+        onClick: () => startCourseTraining('offbook'),
+      },
+      {
+        id: 'guide',
+        label: t('Off-book guide'),
+        icon: Compass,
+        onClick: () => setIsGuideOpen(true),
+      }
+    );
+
+    const renderDetailBoard = (modifier: string) => (
+      <div className={`lm-opening-detail-board ${modifier}`} aria-hidden="true">
+        {Array.from({ length: 64 }, (_, idx) => {
+          const viewRow = Math.floor(idx / 8);
+          const viewCol = idx % 8;
+          const r = isFlipped ? 7 - viewRow : viewRow;
+          const c = isFlipped ? 7 - viewCol : viewCol;
+          const isLight = (r + c) % 2 === 0;
+          const sqName = `${FILES[c]}${8 - r}`;
+          const isHighlighted =
+            activeCourse.previewLastMove?.from === sqName ||
+            activeCourse.previewLastMove?.to === sqName;
+          const piece = previewBoard[r][c];
+          const pieceCode = piece ? `${piece.color}${piece.type.toUpperCase()}` : null;
+
+          return (
+            <div
+              key={sqName}
+              className="lm-opening-mini-sq"
+              style={{ backgroundColor: isLight ? boardTheme.light : boardTheme.dark }}
+            >
+              {isHighlighted && (
+                <span
+                  className="lm-opening-mini-hl"
+                  style={{ backgroundColor: lastMoveColor }}
+                />
+              )}
+              {pieceCode && (
+                <img
+                  src={`/pieces/${settings.pieceSetId}/${pieceCode}.svg`}
+                  alt=""
+                  draggable={false}
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
+
     return (
+      <>
       <div className="lm-learn lm-tab-enter">
         <section className="lm-panel">
           <div className="lm-panel-header">
@@ -1075,43 +1224,7 @@ export function OpeningsWorkspace({
           </div>
 
           <div className="lm-opening-detail-hero">
-            <div className="lm-opening-detail-board" aria-hidden="true">
-              {Array.from({ length: 64 }, (_, idx) => {
-                const viewRow = Math.floor(idx / 8);
-                const viewCol = idx % 8;
-                const r = isFlipped ? 7 - viewRow : viewRow;
-                const c = isFlipped ? 7 - viewCol : viewCol;
-                const isLight = (r + c) % 2 === 0;
-                const sqName = `${FILES[c]}${8 - r}`;
-                const isHighlighted =
-                  activeCourse.previewLastMove?.from === sqName ||
-                  activeCourse.previewLastMove?.to === sqName;
-                const piece = previewBoard[r][c];
-                const pieceCode = piece ? `${piece.color}${piece.type.toUpperCase()}` : null;
-
-                return (
-                  <div
-                    key={sqName}
-                    className="lm-opening-mini-sq"
-                    style={{ backgroundColor: isLight ? boardTheme.light : boardTheme.dark }}
-                  >
-                    {isHighlighted && (
-                      <span
-                        className="lm-opening-mini-hl"
-                        style={{ backgroundColor: lastMoveColor }}
-                      />
-                    )}
-                    {pieceCode && (
-                      <img
-                        src={`/pieces/${settings.pieceSetId}/${pieceCode}.svg`}
-                        alt=""
-                        draggable={false}
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            {renderDetailBoard('lm-opening-detail-board--desktop')}
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -1123,6 +1236,7 @@ export function OpeningsWorkspace({
                   <span className="lm-learn-done-pill">{t('Essentials ready')}</span>
                 )}
               </div>
+              {renderDetailBoard('lm-opening-detail-board--mobile')}
               <p className="lm-lobby-sub">{t(activeCourse.description)}</p>
               <div className="lm-learn-summary-bar">
                 <div className="lm-progress">
@@ -1130,18 +1244,39 @@ export function OpeningsWorkspace({
                 </div>
               </div>
               {activeCourse.ideas && activeCourse.ideas.length > 0 && (
-                <ul className="mt-3 list-disc space-y-1 pl-4 text-xs text-[var(--text-muted)]">
-                  {activeCourse.ideas.map((idea) => (
-                    <li key={idea}>{t(idea)}</li>
-                  ))}
-                </ul>
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setIdeasOpenCourseId(isIdeasExpanded ? null : activeCourse.id)
+                    }
+                    className="lm-opening-ideas-toggle"
+                    aria-expanded={isIdeasExpanded}
+                  >
+                    <span>{isIdeasExpanded ? t('Hide details') : t('Show details')}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 lm-opening-ideas-chevron ${
+                        isIdeasExpanded ? 'is-open' : ''
+                      }`}
+                    />
+                  </button>
+                  <ul
+                    className={`lm-opening-ideas ${
+                      isIdeasExpanded ? 'is-open' : ''
+                    } mt-3 list-disc space-y-1 pl-4 text-xs text-[var(--text-muted)]`}
+                  >
+                    {activeCourse.ideas.map((idea) => (
+                      <li key={idea}>{t(idea)}</li>
+                    ))}
+                  </ul>
+                </>
               )}
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="lm-opening-actions">
                 {unlearnedEssentialCount > 0 && (
                   <button
                     type="button"
                     onClick={() => startCourseTraining('essentials')}
-                    className="lm-btn lm-btn-primary lm-btn-sm"
+                    className="lm-btn lm-btn-primary lm-btn-sm lm-opening-primary-btn"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
                     <span>{t('Quick Start: Essentials ({count})', { count: unlearnedEssentialCount })}</span>
@@ -1151,7 +1286,9 @@ export function OpeningsWorkspace({
                   <button
                     type="button"
                     onClick={() => startCourseTraining('learn')}
-                    className={`lm-btn lm-btn-sm ${unlearnedEssentialCount === 0 ? 'lm-btn-primary' : ''}`}
+                    className={`lm-btn lm-btn-sm lm-opening-primary-btn ${
+                      unlearnedEssentialCount === 0 ? 'lm-btn-primary' : ''
+                    }`}
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
                     <span>
@@ -1161,71 +1298,30 @@ export function OpeningsWorkspace({
                     </span>
                   </button>
                 )}
-                {dueLines.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => startCourseTraining('due')}
-                    className={`lm-btn lm-btn-sm ${newLines.length === 0 ? 'lm-btn-primary' : ''}`}
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>{t('Review due ({count})', { count: dueLines.length })}</span>
-                  </button>
-                )}
-                {mistakeLines.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => startCourseTraining('mistakes')}
-                    className="lm-btn lm-btn-sm"
-                  >
-                    <AlertCircle className="h-3.5 w-3.5" />
-                    <span>{t('Mistakes ({count})', { count: mistakeLines.length })}</span>
-                  </button>
-                )}
-                {learnedLinesCount >= 2 && (
-                  <button
-                    type="button"
-                    onClick={() => startCourseTraining('tree')}
-                    className={`lm-btn lm-btn-sm ${
-                      newLines.length === 0 && dueLines.length === 0 && mistakeLines.length === 0
-                        ? 'lm-btn-primary'
-                        : ''
-                    }`}
-                  >
-                    <GitBranch className="h-3.5 w-3.5" />
-                    <span>{t('Spar learned ({count})', { count: learnedLinesCount })}</span>
-                  </button>
-                )}
+                {secondaryActions.map((action) => {
+                  const Icon = action.icon;
+                  return (
+                    <button
+                      key={action.id}
+                      type="button"
+                      onClick={action.onClick}
+                      className={`lm-btn lm-btn-sm lm-opening-secondary-actions ${
+                        action.primary ? 'lm-btn-primary' : ''
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{action.label}</span>
+                    </button>
+                  );
+                })}
                 <button
                   type="button"
-                  onClick={() => startCourseTraining('tree-all')}
-                  className="lm-btn lm-btn-sm"
+                  onClick={() => setIsCourseMenuOpen(true)}
+                  className="lm-btn lm-btn-sm lm-opening-more-btn"
+                  aria-label={t('More actions')}
+                  title={t('More actions')}
                 >
-                  <GitBranch className="h-3.5 w-3.5" />
-                  <span>{t('Spar full tree')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => startCourseTraining('intro')}
-                  className="lm-btn lm-btn-sm"
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>{t('Overview')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => startCourseTraining('offbook')}
-                  className="lm-btn lm-btn-sm"
-                >
-                  <ShieldAlert className="h-3.5 w-3.5" />
-                  <span>{t('Off-book sparring')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsGuideOpen(true)}
-                  className="lm-btn lm-btn-sm"
-                >
-                  <Compass className="h-3.5 w-3.5" />
-                  <span>{t('Off-book guide')}</span>
+                  <Ellipsis className="h-4 w-4" />
                 </button>
               </div>
               <div className="mt-3">
@@ -1334,6 +1430,47 @@ export function OpeningsWorkspace({
           </section>
         ))}
       </div>
+
+      <Modal
+        open={isCourseMenuOpen}
+        onClose={() => setIsCourseMenuOpen(false)}
+        label={t('More actions')}
+      >
+        <div className="lm-dialog-header">
+          <h2 className="lm-dialog-title">{t('More actions')}</h2>
+          <button
+            type="button"
+            onClick={() => setIsCourseMenuOpen(false)}
+            className="lm-icon-btn"
+            aria-label={t('Close')}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="lm-dialog-body lm-opening-menu-list">
+          {secondaryActions.map((action) => {
+            const Icon = action.icon;
+            return (
+              <button
+                key={action.id}
+                type="button"
+                onClick={() => {
+                  setIsCourseMenuOpen(false);
+                  action.onClick();
+                }}
+                className="lm-opening-menu-item"
+              >
+                <Icon className="h-4 w-4" />
+                <span>{action.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Modal>
+
+      {guideModal}
+      </>
     );
   }
 
@@ -1448,43 +1585,7 @@ export function OpeningsWorkspace({
         renderSection(t('Defense vs Gambits'), 'gambit', gambitCourses)}
     </div>
 
-    <Modal
-      open={isGuideOpen}
-      onClose={() => setIsGuideOpen(false)}
-      label={t('Off-book survival guide')}
-      variant="wide"
-    >
-      <div className="lm-dialog-header">
-        <h2 className="lm-dialog-title">{t('What if your opponent leaves theory?')}</h2>
-        <button
-          type="button"
-          onClick={() => setIsGuideOpen(false)}
-          className="lm-icon-btn"
-          aria-label={t('Close')}
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-
-      <div className="lm-dialog-body lm-openings-principles-list">
-        {OFF_BOOK_PRINCIPLES.map((item) => (
-          <div key={item.id} className="lm-openings-principle-item">
-            <div className="lm-openings-principle-title">{t(item.title)}</div>
-            <div className="lm-openings-principle-desc">{t(item.description)}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="lm-dialog-footer">
-        <button
-          type="button"
-          onClick={() => setIsGuideOpen(false)}
-          className="lm-btn lm-btn-primary"
-        >
-          {t('Got it')}
-        </button>
-      </div>
-    </Modal>
+    {guideModal}
   </>
 );
 }

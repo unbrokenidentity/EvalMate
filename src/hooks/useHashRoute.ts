@@ -21,8 +21,9 @@ const VIEW_ORDER: Record<AppView, number> = {
   openings: 5,
   studio: 6,
   import: 7,
-  more: 8,
-  settings: 9,
+  analysis: 8,
+  more: 9,
+  settings: 10,
 };
 
 function buildRouteFromRaw(
@@ -93,6 +94,7 @@ function buildRouteFromRaw(
   else if (head === 'bots') view = 'bots';
   else if (head === 'more') view = 'more';
   else if (head === 'import') view = 'import';
+  else if (head === 'analysis') view = 'analysis';
   else if (head === 'game') view = allowGame || hasActiveGame ? 'game' : fallbackForGame;
 
   return {

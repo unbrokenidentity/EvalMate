@@ -16,13 +16,13 @@ export const zwischenzugLesson: LearnLesson = {
       title: 'The In-Between Check',
       subtitle: 'Guided walkthrough of inserting an intermediate check before recapturing',
       focus: 'theory',
-      introFen: '4r1k1/pp3ppp/2p5/3q4/3Q4/7P/PP3PP1/4R1K1 w - - 0 1',
+      introFen: '4r1k1/pp3pp1/2p4p/3q4/3Q4/7P/PP3PP1/4R1K1 w - - 0 1',
       introShapes: [
         { orig: 'e1', dest: 'e8', brush: 'green' },
         { orig: 'd4', dest: 'd5', brush: 'blue' },
       ],
       introText:
-        'A Zwischenzug (in-between move) is an unexpected intermediate step played instead of an automatic recapture or queen trade. If you trade queens immediately with 1. Qxd5?, Black plays 1...Rxe1+ and recaptures on d5 with an equal endgame. Inserting 1. Rxe8+! first wins a full rook.',
+        'A Zwischenzug (in-between move) is an unexpected intermediate step played instead of an automatic recapture or queen trade. If you trade queens immediately with 1. Qxd5?, Black inserts 1...Rxe1+ and then recaptures on d5 with ...cxd5, leaving White a full rook down. Inserting 1. Rxe8+! first wins a full rook with check.',
       antiExample: {
         label: 'See why trading queens immediately fails to win',
         moves: ['d4d5', 'e8e1', 'g1h2', 'c6d5'],
@@ -31,26 +31,26 @@ export const zwischenzugLesson: LearnLesson = {
           { orig: 'd5', brush: 'blue' },
         ],
         explanation:
-          'Automatically playing 1. Qxd5? allows Black to insert 1...Rxe1+ 2. Kh2 cxd5, leaving material completely equal.',
+          'Automatically playing 1. Qxd5? allows Black to insert 1...Rxe1+ 2. Kh2 cxd5, winning a full rook and turning the game upside down.',
       },
       checkpoint: {
-        question: 'White to move (Qd4, Re1 vs Qd5, Re8). Why should White play 1. Rxe8+ instead of 1. Qxd5?',
+        question: 'White to move (Qd4, Re1 vs Qd5, Re8, c6-pawn). Why should White play 1. Rxe8+ instead of 1. Qxd5?',
         options: [
           {
-            label: '1. Rxe8+ forces a king move, leaving the Black queen on d5 undefended against 2. Qxd5',
+            label: '1. Rxe8+ wins a full rook with check, and White can still trade queens on d5 afterwards',
             correct: true,
             feedback:
-              'Spot on! Because 1. Rxe8+ is check, Black cannot save the queen on d5 and loses an entire rook.',
+              'Spot on! Because 1. Rxe8+ is check, Black has no time to save the e8-rook; after 1...Kh7 2. Qxd5 cxd5 White stays a full rook ahead.',
           },
           {
             label: '1. Rxe8+ is an immediate checkmate',
             correct: false,
             feedback:
-              'Black’s king can escape to h7, but White wins the queen on d5 next move for a decisive extra rook.',
+              'Black’s king escapes to h7, but White wins the rook on e8 with check and remains a full rook ahead after the queens come off.',
           },
         ],
       },
-      guidedStartFen: '4r1k1/pp3ppp/2p5/3q4/3Q4/7P/PP3PP1/4R1K1 w - - 0 1',
+      guidedStartFen: '4r1k1/pp3pp1/2p4p/3q4/3Q4/7P/PP3PP1/4R1K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       steps: [
@@ -67,17 +67,17 @@ export const zwischenzugLesson: LearnLesson = {
               replyMove: 'e8e1',
               shapes: [{ orig: 'e8', dest: 'e1', brush: 'red' }],
               message:
-                '1. Qxd5? lets Black counter with 1...Rxe1+ 2. Kh2 cxd5, throwing away the winning advantage.',
+                '1. Qxd5? lets Black counter with 1...Rxe1+ 2. Kh2 cxd5, losing a full rook.',
             },
           },
         },
         {
           prompt:
-            'Step 2: Now that Black’s king stepped to h7, capture the queen on d5 with an extra rook.',
+            'Step 2: Now that Black’s king stepped to h7, take the queen on d5 — after 2...cxd5 you stay a full rook ahead.',
           expectedMoves: ['d4d5'],
           contextShapes: [{ orig: 'd5', brush: 'red' }],
           shapes: [{ orig: 'd4', dest: 'd5', brush: 'green' }],
-          wrongHint: 'Play 2. Qxd5 to complete the combination up a full rook.',
+          wrongHint: 'Play 2. Qxd5 to trade queens and keep your extra rook.',
         },
       ],
     },
@@ -103,14 +103,14 @@ export const zwischenzugLesson: LearnLesson = {
       title: 'In-Between Bishop Strike',
       subtitle: 'Do not automatically trade on d4 - insert 1. Bxf7+! first to win the queen',
       focus: 'technique',
-      startFen: 'r3k2r/ppp2ppp/2n5/2b5/2Bq4/4B3/PP3PPP/R2QR1K1 w kq - 0 1',
+      startFen: 'rn3b1r/pp3pp1/2p3B1/3k4/1P1q1P2/8/P4NPP/R2QR2K w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',
       winOnSafePromotion: true,
       objectiveText: 'Insert 1. Bxf7+! before capturing the queen on d4.',
       failureHint:
-        '1. Bxd4? Bxd4 is equal. Play 1. Bxf7+! Kxf7 (or 1...Kf8) 2. Bxd4 winning the queen for two minor pieces.',
+        '1. Qxd4+? Kxd4 only trades queens and gives up the win. Play 1. Bxf7+! Kd6 (forced) 2. Qxd4+ winning the queen.',
       successText: 'Brilliant Zwischenzug! The f7+ check turned an equal trade into a decisive win.',
     },
     {

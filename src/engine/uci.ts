@@ -29,14 +29,14 @@ export function parseUciMove(uci: string): BestMove | null {
   return { from: match[1], to: match[2], promotion: match[3] };
 }
 
-export function parsePvMoves(line: string): string[] {
+export function parsePvMoves(line: string, maxMoves = 8): string[] {
   const pvMatch = line.match(/\bpv\s+(.+)$/);
   if (!pvMatch) return [];
   return pvMatch[1]
     .trim()
     .split(/\s+/)
     .filter((token) => /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(token))
-    .slice(0, 6);
+    .slice(0, maxMoves);
 }
 
 export function parseInfoLine(line: string): ParsedInfoLine | null {

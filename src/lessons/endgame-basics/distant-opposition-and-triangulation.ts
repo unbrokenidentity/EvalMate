@@ -79,10 +79,10 @@ export const distantOppositionAndTriangulationLesson: LearnLesson = {
         {
           prompt:
             'Step 2: Black attacks c5 with ...Kc6. Complete the second corner of your triangle.',
-          expectedMoves: ['e5d4', 'd4e5', 'd4c4'],
+          expectedMoves: ['e5d4', 'd4c4'],
           contextShapes: [{ orig: 'c5', brush: 'blue' }],
           shapes: [{ orig: 'e5', dest: 'd4', brush: 'green' }],
-          wrongHint: 'Move to d4 (or e5/c4 if you started with Kd4) while keeping c5 defended.',
+          wrongHint: 'Move to d4 (after 1. Ke5) or to c4 (after 1. Kd4) while keeping c5 defended.',
           replyMove: 'c6d7',
         },
         {

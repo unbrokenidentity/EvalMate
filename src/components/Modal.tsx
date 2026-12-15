@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { pushBackModalHandler } from '../utils/backStack';
 import { useI18n } from '../i18n/locales';
 
@@ -49,7 +50,7 @@ export function Modal({ open, onClose, label, variant = 'default', children }: M
   const sizeClass =
     variant === 'wide' ? 'lm-dialog--wide' : variant === 'compact' ? 'lm-dialog--win' : '';
 
-  return (
+  return createPortal(
     <div
       className={`lm-overlay ${closing ? 'lm-overlay--closing' : ''}`}
       role="dialog"
@@ -65,6 +66,7 @@ export function Modal({ open, onClose, label, variant = 'default', children }: M
       <div className={`lm-dialog ${sizeClass} ${closing ? 'lm-dialog--closing' : ''}`}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

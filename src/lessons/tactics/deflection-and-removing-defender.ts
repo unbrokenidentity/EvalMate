@@ -95,7 +95,7 @@ export const deflectionAndRemovingDefenderLesson: LearnLesson = {
       title: 'Anastasia’s Queen Deflection',
       subtitle: 'Sacrifice your queen on h7 to deflect the king into the open corridor',
       focus: 'technique',
-      startFen: '7k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1',
+      startFen: 'r6k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',

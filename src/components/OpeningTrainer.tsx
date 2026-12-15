@@ -35,6 +35,7 @@ import { playChessMoveSound, playSound } from '../utils/sound';
 import { evaluateMove } from '../utils/moveEvaluation';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
+import { ChessCommentText } from './ChessCommentText';
 import { useI18n } from '../i18n/locales';
 
 type Engine = ReturnType<typeof useStockfish>;
@@ -198,6 +199,7 @@ export function OpeningTrainer({
   const [isAutoReplying, setIsAutoReplying] = useState(false);
   const [showEval, setShowEval] = useState(false);
   const [isRollingBack, setIsRollingBack] = useState(false);
+  const [commentHighlight, setCommentHighlight] = useState<BoardShape[]>([]);
 
   const sessionRef = useRef(0);
   const timersRef = useRef<number[]>([]);
@@ -1112,10 +1114,10 @@ export function OpeningTrainer({
   const isAtLatest = viewIndex === snapshots.length - 1;
 
   const boardShapes = useMemo<BoardShape[]>(() => {
+    const baseShapes: BoardShape[] = [];
     if (phase === 'course-ideas') {
-      return activeIdeaSlide?.shapes ?? [];
-    }
-    if (mistakeReview) {
+      baseShapes.push(...(activeIdeaSlide?.shapes ?? []));
+    } else if (mistakeReview) {
       if (
         !mistakeReview.isCheckingEngine &&
         mistakeReview.refutationIndex < mistakeReview.refutationPv.length &&
@@ -1123,21 +1125,24 @@ export function OpeningTrainer({
       ) {
         const refUci = mistakeReview.refutationPv[mistakeReview.refutationIndex];
         if (refUci && refUci.length >= 4) {
-          return [{ orig: refUci.slice(0, 2), dest: refUci.slice(2, 4), brush: 'red' }];
+          baseShapes.push({ orig: refUci.slice(0, 2), dest: refUci.slice(2, 4), brush: 'red' });
         }
       }
-      return [];
+    } else if (currentItem && phase === 'guided') {
+      if (isAtLatest && lastFeedback !== 'wrong') {
+        const step = currentItem.line.steps[stepIndex];
+        if (step && step.actor === 'player') {
+          const arrow: BoardShape = {
+            orig: step.uci.slice(0, 2),
+            dest: step.uci.slice(2, 4),
+            brush: 'green',
+          };
+          baseShapes.push(...(step.shapes ?? []), arrow);
+        }
+      }
     }
-    if (!currentItem || phase !== 'guided') return [];
-    if (!isAtLatest || lastFeedback === 'wrong') return [];
-    const step = currentItem.line.steps[stepIndex];
-    if (!step || step.actor !== 'player') return [];
-    const arrow: BoardShape = {
-      orig: step.uci.slice(0, 2),
-      dest: step.uci.slice(2, 4),
-      brush: 'green',
-    };
-    return [...(step.shapes ?? []), arrow];
+    // Merge comment highlights (from ChessCommentText hover/tap)
+    return [...baseShapes, ...commentHighlight];
   }, [
     activeIdeaSlide,
     currentItem,
@@ -1146,6 +1151,7 @@ export function OpeningTrainer({
     mistakeReview,
     phase,
     stepIndex,
+    commentHighlight,
   ]);
 
   const boardTheme =
@@ -1520,7 +1526,15 @@ export function OpeningTrainer({
           <div className="lm-opening-coach-body">
             {phase === 'course-ideas' && activeIdeaSlide && courseIntro && (
               <>
-                <p className="lm-opening-coach-prompt">{t(activeIdeaSlide.text)}</p>
+                <ChessCommentText
+                  text={t(activeIdeaSlide.text)}
+                  fen={displayedFen}
+                  onHighlight={setCommentHighlight}
+                  onClearHighlight={() => setCommentHighlight([])}
+                  figurineNotation={settings.figurineNotation}
+                  turnColor={courseIntro.side}
+                  instanceId="course-ideas"
+                />
                 <div className="lm-opening-coach-actions">
                   <button
                     type="button"
@@ -1609,20 +1623,40 @@ export function OpeningTrainer({
                         <span>{altMessage}</span>
                       </div>
                     )}
-                    <p className="lm-opening-coach-prompt">{guidedPlayerNote}</p>
+                    <ChessCommentText
+                      text={guidedPlayerNote}
+                      fen={displayedFen}
+                      onHighlight={setCommentHighlight}
+                      onClearHighlight={() => setCommentHighlight([])}
+                      figurineNotation={settings.figurineNotation}
+                      turnColor={currentItem?.side ?? 'w'}
+                      instanceId="guided-player"
+                    />
 
                     {prevStepNote && (
-                      <div className="lm-opening-coach-prev">
-                        <span className="lm-san">{prevStepNote.san}</span>
-                        <span>{prevStepNote.note}</span>
-                      </div>
+                      <ChessCommentText
+                        text={prevStepNote.note}
+                        fen={displayedFen}
+                        onHighlight={setCommentHighlight}
+                        onClearHighlight={() => setCommentHighlight([])}
+                        figurineNotation={settings.figurineNotation}
+                        turnColor={currentItem?.side ?? 'w'}
+                        instanceId="guided-prev"
+                        className="lm-opening-coach-prev"
+                      />
                     )}
 
                     {currentItem?.line.idea && viewIndex <= setupCount + 1 && (
-                      <div className="lm-opening-coach-idea">
-                        <strong>{t('Line idea')}: </strong>
-                        <span>{t(currentItem.line.idea)}</span>
-                      </div>
+                      <ChessCommentText
+                        text={t('Line idea: {idea}', { idea: t(currentItem.line.idea) })}
+                        fen={displayedFen}
+                        onHighlight={setCommentHighlight}
+                        onClearHighlight={() => setCommentHighlight([])}
+                        figurineNotation={settings.figurineNotation}
+                        turnColor={currentItem?.side ?? 'w'}
+                        instanceId="guided-idea"
+                        className="lm-opening-coach-idea"
+                      />
                     )}
                   </>
                 )}
@@ -1635,10 +1669,29 @@ export function OpeningTrainer({
                   <Check className="h-4 w-4 shrink-0" />
                   <span>{t('Guided walkthrough finished!')}</span>
                 </div>
-                {lastNote && <p className="lm-opening-coach-prompt">{t(lastNote)}</p>}
+                {lastNote && (
+                  <ChessCommentText
+                    text={t(lastNote)}
+                    fen={displayedFen}
+                    onHighlight={setCommentHighlight}
+                    onClearHighlight={() => setCommentHighlight([])}
+                    figurineNotation={settings.figurineNotation}
+                    turnColor={currentItem?.side ?? 'w'}
+                    instanceId="guided-done-last"
+                  />
+                )}
                 {currentCheckpoint && (
                   <div className="lm-learn-coach-actions">
-                    <p className="lm-learn-text font-medium">{t(currentCheckpoint.question)}</p>
+                    <ChessCommentText
+                      text={t(currentCheckpoint.question)}
+                      fen={displayedFen}
+                      onHighlight={setCommentHighlight}
+                      onClearHighlight={() => setCommentHighlight([])}
+                      figurineNotation={settings.figurineNotation}
+                      turnColor={currentItem?.side ?? 'w'}
+                      instanceId="guided-done-checkpoint-q"
+                      className="lm-learn-text font-medium"
+                    />
                     <div className="lm-learn-checkpoint-opts">
                       {currentCheckpoint.options.map((opt, idx) => {
                         const selected = checkpointSelected === idx;
@@ -1658,7 +1711,15 @@ export function OpeningTrainer({
                                 : ''
                             }`}
                           >
-                            {t(opt.label)}
+                            <ChessCommentText
+                              text={t(opt.label)}
+                              fen={displayedFen}
+                              onHighlight={setCommentHighlight}
+                              onClearHighlight={() => setCommentHighlight([])}
+                              figurineNotation={settings.figurineNotation}
+                              turnColor={currentItem?.side ?? 'w'}
+                              instanceId={`guided-done-checkpoint-opt-${idx}`}
+                            />
                           </button>
                         );
                       })}
@@ -1676,7 +1737,15 @@ export function OpeningTrainer({
                         ) : (
                           <X className="h-4 w-4 shrink-0" />
                         )}
-                        <span>{t(selectedCheckpointOption.feedback)}</span>
+                        <ChessCommentText
+                          text={t(selectedCheckpointOption.feedback)}
+                          fen={displayedFen}
+                          onHighlight={setCommentHighlight}
+                          onClearHighlight={() => setCommentHighlight([])}
+                          figurineNotation={settings.figurineNotation}
+                          turnColor={currentItem?.side ?? 'w'}
+                          instanceId="guided-done-checkpoint-feedback"
+                        />
                       </div>
                     )}
                   </div>
@@ -1752,15 +1821,23 @@ export function OpeningTrainer({
                   </>
                 ) : (
                   <>
-                    <p className="lm-opening-coach-prompt">
-                      {isAutoReplying
-                        ? t('Opponent is playing…')
-                        : hadMistakeInAttempt
+                    <ChessCommentText
+                      text={
+                        isAutoReplying
+                          ? t('Opponent is playing…')
+                          : hadMistakeInAttempt
                           ? t('Mistake recorded - finish this line, then repeat cleanly.')
                           : t('Play the {side} move from memory.', {
                               side: currentItem?.side === 'w' ? t('White') : t('Black'),
-                            })}
-                    </p>
+                            })
+                      }
+                      fen={displayedFen}
+                      onHighlight={setCommentHighlight}
+                      onClearHighlight={() => setCommentHighlight([])}
+                      figurineNotation={settings.figurineNotation}
+                      turnColor={currentItem?.side ?? 'w'}
+                      instanceId="drill-prompt"
+                    />
 
                     {altMessage ? (
                       <div className="lm-puzzle-banner">
@@ -1774,10 +1851,16 @@ export function OpeningTrainer({
                     ) : null}
 
                     {prevStepNote && (
-                      <div className="lm-opening-coach-prev">
-                        <span className="lm-san">{prevStepNote.san}</span>
-                        <span>{prevStepNote.note}</span>
-                      </div>
+                      <ChessCommentText
+                        text={prevStepNote.note}
+                        fen={displayedFen}
+                        onHighlight={setCommentHighlight}
+                        onClearHighlight={() => setCommentHighlight([])}
+                        figurineNotation={settings.figurineNotation}
+                        turnColor={currentItem?.side ?? 'w'}
+                        instanceId="drill-prev"
+                        className="lm-opening-coach-prev"
+                      />
                     )}
                   </>
                 )}
@@ -1790,9 +1873,27 @@ export function OpeningTrainer({
                   <Check className="h-4 w-4 shrink-0" />
                   <span>{t('Clean pass! Scheduled for spaced repetition.')}</span>
                 </div>
-                {lastNote && <p className="lm-opening-coach-prompt">{t(lastNote)}</p>}
+                {lastNote && (
+                  <ChessCommentText
+                    text={t(lastNote)}
+                    fen={displayedFen}
+                    onHighlight={setCommentHighlight}
+                    onClearHighlight={() => setCommentHighlight([])}
+                    figurineNotation={settings.figurineNotation}
+                    turnColor={currentItem?.side ?? 'w'}
+                    instanceId="line-passed-last"
+                  />
+                )}
                 {currentItem?.line.idea && !lastNote && (
-                  <p className="lm-opening-coach-prompt">{t(currentItem.line.idea)}</p>
+                  <ChessCommentText
+                    text={t(currentItem.line.idea)}
+                    fen={displayedFen}
+                    onHighlight={setCommentHighlight}
+                    onClearHighlight={() => setCommentHighlight([])}
+                    figurineNotation={settings.figurineNotation}
+                    turnColor={currentItem?.side ?? 'w'}
+                    instanceId="line-passed-idea"
+                  />
                 )}
                 <div className="lm-opening-coach-actions">
                   <button
@@ -1826,7 +1927,15 @@ export function OpeningTrainer({
                   </span>
                 </div>
                 {currentItem?.line.idea && (
-                  <p className="lm-opening-coach-prompt">{t(currentItem.line.idea)}</p>
+                  <ChessCommentText
+                    text={t(currentItem.line.idea)}
+                    fen={displayedFen}
+                    onHighlight={setCommentHighlight}
+                    onClearHighlight={() => setCommentHighlight([])}
+                    figurineNotation={settings.figurineNotation}
+                    turnColor={currentItem?.side ?? 'w'}
+                    instanceId="line-retry-idea"
+                  />
                 )}
                 <div className="lm-opening-coach-actions">
                   <button

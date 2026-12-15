@@ -328,9 +328,9 @@ export const esLessons: LessonTranslationMap = {
       },
       'drill-1': {
         title: 'La columna h abierta',
-        subtitle: 'La columna h está abierta: invade con la dama para dar mate en 2',
-        objectiveText: 'Invade la columna h con tu dama y fuerza mate en 2.',
-        failureHint: 'Juega 1. Qh6! amenazando 2. Qxh7#. Las negras no tienen defensa.',
+        subtitle: 'La columna h está abierta: invade con la dama para forzar mate en 3',
+        objectiveText: 'Invade la columna h con tu dama y fuerza mate en 3.',
+        failureHint: 'Juega 1. Qh6! Si 1...fxg6, 2. Qxg6+ Kh8 3. Qxh7#. Las negras no tienen defensa contra el mate.',
         successText: '¡Invasión aplastante! Qh6 dejó sin recursos defensivos a las negras.',
       },
       'drill-2': {
@@ -403,7 +403,7 @@ export const esLessons: LessonTranslationMap = {
           },
           {
             prompt: 'Paso 2: Las negras atacan c5 con ...Kc6. Completa el segundo vértice de tu triángulo.',
-            wrongHint: 'Ve a d4 (o e5/c4 si empezaste con Kd4) manteniendo defendido c5.',
+            wrongHint: 'Ve a d4 (tras 1. Ke5) o a c4 (tras 1. Kd4) manteniendo defendido c5.',
           },
           {
             prompt: 'Paso 3: Las negras vuelven a d7. Regresa a d5: ¡misma posición, ahora juegan negras!',
@@ -1439,35 +1439,35 @@ export const esLessons: LessonTranslationMap = {
         title: 'La clavada absoluta',
         subtitle: 'Guía paso a paso para acumular presión sobre una pieza inmovilizada',
         introText:
-          'Una clavada ocurre cuando una pieza no puede moverse sin exponer otra más valiosa detrás. En una clavada absoluta protege al rey y moverla es ilegal. Regla clave: no te precipites a cambiar; suma más atacantes sobre la pieza clavada.',
+          'Una clavada ocurre cuando una pieza no puede moverse sin exponer otra más valiosa detrás. En una clavada absoluta protege al rey y moverla es ilegal. Aquí el alfil negro en e7 está congelado delante del rey en e8. Regla clave: no te precipites a cambiar; suma más atacantes sobre la pieza clavada.',
         antiExample: {
           label: 'Por qué un cambio apresurado pierde la ventaja',
           explanation:
-            'Cambiar de inmediato con 1. Rxe6+? Kxe6 simplifica a un final de peones tablas en vez de ganar toda una torre.',
+            'Cambiar de inmediato con 1. Rxe7+? Kxe7 simplifica a un final de peones tablas en vez de ganar el alfil clavado.',
         },
         checkpoint: {
-          question: 'Las blancas tienen torre en e3 clavando la torre negra e6 contra su rey e8. ¿Cuál es el plan ganador?',
+          question: 'Las blancas tienen torre en e1 clavando al alfil negro e7 contra su rey e8. ¿Cuál es el plan ganador?',
           options: [
             {
-              label: 'Avanzar el peón 1. e4 (preparando e5) y 2. Ke2–d3 para presionar e6',
+              label: 'Avanzar el peón 1. d6! para sumar un segundo atacante sobre e7; cuando el rey se aparte, 2. dxe7+ gana el alfil clavado',
               feedback:
-                '¡Exacto! Una pieza clavada no puede huir, así que sumar atacantes más baratos gana material.',
+                '¡Exacto! Una pieza clavada no puede huir, así que añadir otro atacante gana material.',
             },
             {
-              label: 'Cambiar de inmediato con 1. Rxe6+',
+              label: 'Cambiar de inmediato con 1. Rxe7+',
               feedback:
-                'Cambiar libera la tensión y permite al rey negro recapturar sin perder material extra.',
+                'Cambiar libera la tensión y permite al rey negro recapturar en e7, dejando un final de peones tablas.',
             },
           ],
         },
         steps: [
           {
-            prompt: 'Paso 1: La torre negra en e6 tiene clavada absoluta. Avanza el peón a e4 (preparando e5) para amenazarla.',
-            wrongHint: 'Juega 1. e4 para acercar tu peón a la torre clavada.',
+            prompt: 'Paso 1: El alfil negro en e7 tiene clavada absoluta. Avanza el peón a d6 para atacar al alfil clavado.',
+            wrongHint: 'Juega 1. d6 para sumar un segundo atacante sobre el alfil clavado.',
           },
           {
-            prompt: 'Paso 2: Lleva el rey a e2 para preparar Kd3 y ganar la pieza limpiamente.',
-            wrongHint: 'Juega 2. Ke2 (o Kd2) para acercar el rey y rematar en e6.',
+            prompt: 'Paso 2: El rey negro se apartó a d8, pero el alfil en e7 sigue clavado y atacado. ¡Captúralo con jaque!',
+            wrongHint: 'Juega 2. dxe7+ para ganar el alfil clavado.',
           },
         ],
       },
@@ -1487,10 +1487,10 @@ export const esLessons: LessonTranslationMap = {
       },
       'drill-3': {
         title: 'Clavada contra el rey para mate',
-        subtitle: 'Usa el peón f7 absolutamente clavado para dar mate en 2',
-        objectiveText: 'Aprovecha la clavada del peón f7 para forzar mate en 2 jugadas.',
+        subtitle: 'Usa el peón f7 absolutamente clavado para dar mate en 1',
+        objectiveText: 'Aprovecha la clavada del peón f7 para dar mate en 1 jugada.',
         failureHint:
-          'Juega 1. Qxg6+! Las negras no pueden 1...fxg6 porque f7 está clavado por Bc4; sigue 1...Kh8 2. Qh7#.',
+          '¡Juega 1. Qxg6#! Las negras no pueden 1...fxg6 porque f7 está clavado por Bc4, y la torre de h3 ya cubre h8: jaque mate en una.',
         successText: '¡Clavada mortal! El peón f7 paralizado dejó indefensas a las negras.',
       },
       'drill-4': {
@@ -1516,25 +1516,25 @@ export const esLessons: LessonTranslationMap = {
         title: 'El jaque intermedio',
         subtitle: 'Guía paso a paso para intercalar un jaque antes de recapturar',
         introText:
-          'Un Zwischenzug (jugada intermedia) es una jugada inesperada que se intercala antes de una recaptura o cambio de damas automático. Si cambias damas directo con 1. Qxd5?, las negras juegan 1...Rxe1+ y recapturan en d5 igualando. Intercalar 1. Rxe8+! primero gana una torre entera.',
+          'Un Zwischenzug (jugada intermedia) es una jugada inesperada que se intercala antes de una recaptura o cambio de damas automático. Si cambias damas directo con 1. Qxd5?, las negras intercalan 1...Rxe1+ y luego recapturan en d5 con ...cxd5, dejando a las blancas una torre entera por debajo. Intercalar 1. Rxe8+! primero gana una torre entera con jaque.',
         antiExample: {
           label: 'Por qué cambiar damas de inmediato no gana',
           explanation:
-            'Jugar automáticamente 1. Qxd5? permite a las negras intercalar 1...Rxe1+ 2. Kh2 cxd5, dejando el material igualado.',
+            'Jugar automáticamente 1. Qxd5? permite a las negras intercalar 1...Rxe1+ 2. Kh2 cxd5, ganando una torre entera y dando la vuelta a la partida.',
         },
         checkpoint: {
           question:
-            'Juegan blancas (Qd4, Re1 vs Qd5, Re8). ¿Por qué jugar 1. Rxe8+ en lugar de 1. Qxd5?',
+            'Juegan blancas (Qd4, Re1 vs Qd5, Re8, peón en c6). ¿Por qué jugar 1. Rxe8+ en lugar de 1. Qxd5?',
           options: [
             {
-              label: '1. Rxe8+ obliga a mover el rey y deja a la dama negra de d5 indefensa ante 2. Qxd5',
+              label: '1. Rxe8+ gana una torre entera con jaque, y después las blancas aún pueden cambiar damas en d5',
               feedback:
-                '¡Exacto! Como 1. Rxe8+ es jaque, las negras no pueden salvar su dama de d5 y pierden una torre entera.',
+                '¡Exacto! Como 1. Rxe8+ es jaque, las negras no tienen tiempo de salvar la torre de e8; tras 1...Kh7 2. Qxd5 cxd5 las blancas siguen con una torre entera de ventaja.',
             },
             {
               label: '1. Rxe8+ es jaque mate inmediato',
               feedback:
-                'El rey negro puede ir a h7, pero las blancas ganan la dama de d5 en la jugada siguiente con torre de ventaja.',
+                'El rey negro escapa a h7, pero las blancas ganan la torre de e8 con jaque y mantienen una torre entera de ventaja cuando se cambian las damas.',
             },
           ],
         },
@@ -1543,12 +1543,12 @@ export const esLessons: LessonTranslationMap = {
             prompt: 'Paso 1: En vez de cambiar damas en d5, ¡intercala el jaque intermedio en e8!',
             wrongHint: 'Juega primero 1. Rxe8+: no cambies damas todavía.',
             mistakeDemos: {
-              d4d5: '1. Qxd5? permite a las negras intercalar 1...Rxe1+ 2. Kh2 cxd5, desperdiciando la victoria.',
+              d4d5: '1. Qxd5? permite a las negras intercalar 1...Rxe1+ 2. Kh2 cxd5, perdiendo una torre entera.',
             },
           },
           {
-            prompt: 'Paso 2: Ahora que el rey negro fue a h7, captura la dama en d5 con torre de ventaja.',
-            wrongHint: 'Juega 2. Qxd5 para rematar la combinación con torre de más.',
+            prompt: 'Paso 2: Ahora que el rey negro fue a h7, captura la dama en d5: tras 2...cxd5 sigues con una torre entera de ventaja.',
+            wrongHint: 'Juega 2. Qxd5 para cambiar damas y conservar tu torre de ventaja.',
           },
         ],
       },
@@ -1565,7 +1565,7 @@ export const esLessons: LessonTranslationMap = {
         subtitle: 'No cambies automáticamente en d4: intercala 1. Bxf7+! para ganar la dama',
         objectiveText: 'Intercala 1. Bxf7+! antes de capturar la dama en d4.',
         failureHint:
-          '1. Bxd4? Bxd4 es igualdad. Juega 1. Bxf7+! Kxf7 (o 1...Kf8) 2. Bxd4 ganando la dama por dos piezas menores.',
+          '1. Qxd4+? Kxd4 solo cambia damas y cede la victoria. Juega 1. Bxf7+! Kd6 (forzada) 2. Qxd4+ ganando la dama.',
         successText: '¡Brillante Zwischenzug! El jaque en f7 convirtió un cambio igual en triunfo.',
       },
       'drill-3': {

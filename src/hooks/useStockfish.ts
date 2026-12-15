@@ -3,6 +3,7 @@ import { Chess } from 'chess.js';
 import type {
   BestMove,
   BotPreset,
+  EnginePvLine,
   EvalInfo,
   GameReviewReport,
   MoveEvaluationResult,
@@ -91,6 +92,8 @@ export function useStockfish() {
   const [analysisReady, setAnalysisReady] = useState(false);
   const [engineProgress, setEngineProgress] = useState(0);
   const [evalInfo, setEvalInfo] = useState<EvalInfo | null>({ type: 'cp', value: 20 });
+  const [analysisLines, setAnalysisLines] = useState<EnginePvLine[]>([]);
+  const [analysisDepth, setAnalysisDepth] = useState(0);
 
   const engineMilestonesRef = useRef({
     evalUci: false,
@@ -130,6 +133,11 @@ export function useStockfish() {
   const lastSetEvalRef = useRef<EvalInfo | null>({ type: 'cp', value: 20 });
   const evalDebounceTimerRef = useRef<number | null>(null);
   const pendingHintReqRef = useRef<HintRequest | null>(null);
+  const evalMultiPvRef = useRef(1);
+  const desiredEvalMultiPvRef = useRef(1);
+  const evalTargetDepthRef = useRef(12);
+  const evalLinesMapRef = useRef<Map<number, EnginePvLine>>(new Map());
+  const lastLinesUiUpdateRef = useRef(0);
 
   const botWorkerRef = useRef<UciWorker | null>(null);
   const botSearchingRef = useRef(false);
@@ -160,6 +168,16 @@ export function useStockfish() {
     setEvalInfo(nextEval);
   }, []);
 
+  const commitLinesUi = useCallback((force = false) => {
+    const now = performance.now();
+    if (!force && now - lastLinesUiUpdateRef.current < 160) return;
+    lastLinesUiUpdateRef.current = now;
+    const sorted = Array.from(evalLinesMapRef.current.values()).sort(
+      (a, b) => a.multipv - b.multipv
+    );
+    setAnalysisLines(sorted);
+  }, []);
+
   const startEvalSearch = useCallback((fen: string) => {
     const worker = evalWorkerRef.current;
     if (!worker) return;
@@ -170,10 +188,20 @@ export function useStockfish() {
     latestEvalPvRef.current = [];
     latestEvalDepthRef.current = 0;
     lastEvalUiUpdateRef.current = 0;
+    lastLinesUiUpdateRef.current = 0;
+    evalLinesMapRef.current = new Map();
+    setAnalysisLines([]);
+    setAnalysisDepth(0);
+
+    if (desiredEvalMultiPvRef.current !== evalMultiPvRef.current) {
+      evalMultiPvRef.current = desiredEvalMultiPvRef.current;
+      worker.post(`setoption name MultiPV value ${evalMultiPvRef.current}`);
+    }
+
     evalSearchingRef.current = true;
     evalStopSentRef.current = false;
     worker.post(`position fen ${fen}`);
-    worker.post('go depth 12');
+    worker.post(`go depth ${evalTargetDepthRef.current}`);
   }, []);
 
   const startBotSearch = useCallback((req: BotRequest) => {
@@ -320,6 +348,25 @@ export function useStockfish() {
           if (pendingEvalFenRef.current !== null) return;
 
           const nextEval = normalizeScoreToWhite(info.rawEval, currentEvalFenRef.current);
+
+          if (info.pvMoves.length > 0) {
+            const existing = evalLinesMapRef.current.get(info.pvIdx);
+            if (!existing || info.depth >= existing.depth) {
+              evalLinesMapRef.current.set(info.pvIdx, {
+                multipv: info.pvIdx,
+                depth: info.depth,
+                evalInfo: nextEval,
+                pv: info.pvMoves,
+              });
+              if (evalMultiPvRef.current > 1 && info.depth >= 4) {
+                setAnalysisDepth((prev) => Math.max(prev, info.depth));
+                commitLinesUi(false);
+              }
+            }
+          }
+
+          if (info.pvIdx !== 1) return;
+
           latestEvalScoreRef.current = nextEval;
           latestEvalDepthRef.current = Math.max(latestEvalDepthRef.current, info.depth);
           if (info.depth >= 5) {
@@ -360,16 +407,22 @@ export function useStockfish() {
               evalCacheRef.current.set(currentEvalFenRef.current, {
                 evalInfo: latestEvalScoreRef.current,
                 bestMove,
-                secondBestEval: null,
+                secondBestEval: evalLinesMapRef.current.get(2)?.evalInfo ?? null,
                 pv: latestEvalPvRef.current,
                 depth: latestEvalDepthRef.current,
-                hasMultiPv: false,
+                hasMultiPv: evalMultiPvRef.current >= 2,
               });
             }
           }
 
-          if (pendingEvalFenRef.current === null && latestEvalScoreRef.current) {
-            commitEvalUi(latestEvalScoreRef.current, true);
+          if (pendingEvalFenRef.current === null) {
+            if (latestEvalScoreRef.current) {
+              commitEvalUi(latestEvalScoreRef.current, true);
+            }
+            if (evalMultiPvRef.current > 1) {
+              setAnalysisDepth(latestEvalDepthRef.current);
+              commitLinesUi(true);
+            }
           }
 
           if (
@@ -617,7 +670,7 @@ export function useStockfish() {
       botWorker.terminate();
       analysisWorker.terminate();
     };
-  }, [commitEvalUi, finalizeAnalysisTask, markEngineMilestone, runAnalysisStep, startBotSearch, startEvalSearch]);
+  }, [commitEvalUi, commitLinesUi, finalizeAnalysisTask, markEngineMilestone, runAnalysisStep, startBotSearch, startEvalSearch]);
 
   const evaluatePosition = useCallback(
     (fen: string, immediate = false) => {
@@ -625,6 +678,9 @@ export function useStockfish() {
         window.clearTimeout(evalDebounceTimerRef.current);
         evalDebounceTimerRef.current = null;
       }
+
+      desiredEvalMultiPvRef.current = 1;
+      evalTargetDepthRef.current = 12;
 
       const cached = evalCacheRef.current.get(fen);
       if (cached) {
@@ -656,6 +712,39 @@ export function useStockfish() {
     },
     [commitEvalUi, startEvalSearch]
   );
+
+  const analyzeBoardMultiPv = useCallback(
+    (fen: string, multiPv = 5, targetDepth = 18) => {
+      if (evalDebounceTimerRef.current !== null) {
+        window.clearTimeout(evalDebounceTimerRef.current);
+        evalDebounceTimerRef.current = null;
+      }
+
+      desiredEvalMultiPvRef.current = multiPv;
+      evalTargetDepthRef.current = targetDepth;
+
+      if (!evalWorkerRef.current?.isReady() || evalSearchingRef.current) {
+        pendingEvalFenRef.current = fen;
+        if (evalSearchingRef.current && !evalStopSentRef.current) {
+          evalStopSentRef.current = true;
+          evalWorkerRef.current?.stop();
+        }
+        return;
+      }
+      startEvalSearch(fen);
+    },
+    [startEvalSearch]
+  );
+
+  const stopBoardMultiPv = useCallback(() => {
+    pendingEvalFenRef.current = null;
+    desiredEvalMultiPvRef.current = 1;
+    evalTargetDepthRef.current = 12;
+    if (evalSearchingRef.current && !evalStopSentRef.current) {
+      evalStopSentRef.current = true;
+      evalWorkerRef.current?.stop();
+    }
+  }, []);
 
   const requestHint = useCallback(
     (fen: string, onHint: (move: BestMove | null) => void) => {
@@ -886,6 +975,8 @@ export function useStockfish() {
     isAllEnginesReady: evalReady && botReady && analysisReady,
     engineProgress,
     evalInfo,
+    analysisLines,
+    analysisDepth,
     evaluatePosition,
     evaluateFenOnce,
     requestHint,
@@ -895,5 +986,7 @@ export function useStockfish() {
     cancelReview,
     requestBotMove,
     cancelBotMove,
+    analyzeBoardMultiPv,
+    stopBoardMultiPv,
   };
 }

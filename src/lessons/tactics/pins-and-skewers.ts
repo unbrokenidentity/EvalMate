@@ -16,59 +16,59 @@ export const pinsAndSkewersLesson: LearnLesson = {
       title: 'The Absolute Pin',
       subtitle: 'Guided walkthrough of piling pressure on an immobilized piece',
       focus: 'theory',
-      introFen: '4k3/8/4r3/8/8/4R3/4P3/4K3 w - - 0 1',
+      introFen: '4k3/4b3/8/3P4/8/8/3K4/4R3 w - - 0 1',
       introShapes: [
-        { orig: 'e3', dest: 'e6', brush: 'green' },
-        { orig: 'e6', dest: 'e8', brush: 'red' },
+        { orig: 'e1', dest: 'e7', brush: 'green' },
+        { orig: 'e7', dest: 'e8', brush: 'red' },
       ],
       introText:
-        'A pin occurs when a piece cannot move without exposing a more valuable piece behind it. An absolute pin shields the king - moving the pinned piece is illegal. The core rule: do not rush to trade; pile up more attackers on the pinned piece.',
+        'A pin occurs when a piece cannot move without exposing a more valuable piece behind it. An absolute pin shields the king - moving the pinned piece is illegal. Here Black’s bishop on e7 is frozen in front of the king on e8. The core rule: do not rush to trade; pile up more attackers on the pinned piece.',
       antiExample: {
         label: 'See why a hasty trade loses the edge',
-        moves: ['e3e6', 'e8e6'],
+        moves: ['e1e7', 'e8e7'],
         shapes: [
-          { orig: 'e6', brush: 'blue' },
+          { orig: 'e7', brush: 'blue' },
         ],
         explanation:
-          'Trading immediately with 1. Rxe6+? Kxe6 simplifies into a drawn pawn endgame instead of winning an entire rook.',
+          'Trading immediately with 1. Rxe7+? Kxe7 simplifies into a drawn pawn endgame instead of winning the pinned bishop.',
       },
       checkpoint: {
-        question: 'White has a rook on e3 pinning Black’s rook on e6 to the king on e8. What is the winning plan?',
+        question: 'White has a rook on e1 pinning Black’s bishop on e7 to the king on e8. What is the winning plan?',
         options: [
           {
-            label: 'Advance the pawn with 1. e4 (preparing e5) and 2. Ke2–d3 to add pressure on e6',
+            label: 'Advance the pawn with 1. d6! to add a second attacker on e7; after Black’s king moves, 2. dxe7+ wins the pinned bishop',
             correct: true,
             feedback:
-              'Spot on! Pinned pieces cannot run away, so bringing up cheaper attackers wins maximum material.',
+              'Spot on! Pinned pieces cannot run away, so bringing up another attacker wins maximum material.',
           },
           {
-            label: 'Trade immediately with 1. Rxe6+',
+            label: 'Trade immediately with 1. Rxe7+',
             correct: false,
             feedback:
-              'Trading releases all tension and allows Black’s king to recapture without losing extra material.',
+              'Trading releases all tension and lets Black’s king recapture on e7, leaving a drawn pawn endgame.',
           },
         ],
       },
-      guidedStartFen: '4k3/8/4r3/8/8/4R3/4P3/4K3 w - - 0 1',
+      guidedStartFen: '4k3/4b3/8/3P4/8/8/3K4/4R3 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       steps: [
         {
           prompt:
-            'Step 1: The Black rook on e6 is absolutely pinned. Push your pawn to e4 (preparing e5) to threaten the rook.',
-          expectedMoves: ['e2e4'],
-          contextShapes: [{ orig: 'e6', brush: 'red' }],
-          shapes: [{ orig: 'e2', dest: 'e4', brush: 'green' }],
-          wrongHint: 'Play 1. e4 to advance your pawn toward the pinned rook.',
-          replyMove: 'e8d7',
+            'Step 1: The Black bishop on e7 is absolutely pinned. Push your pawn to d6 to attack the pinned bishop.',
+          expectedMoves: ['d5d6'],
+          contextShapes: [{ orig: 'e7', brush: 'red' }],
+          shapes: [{ orig: 'd5', dest: 'd6', brush: 'green' }],
+          wrongHint: 'Play 1. d6 to bring a second attacker onto the pinned bishop.',
+          replyMove: 'e8d8',
         },
         {
           prompt:
-            'Step 2: Advance your king to e2 to prepare Kd3 and win the piece cleanly.',
-          expectedMoves: ['e1e2', 'e1d2'],
-          contextShapes: [{ orig: 'e6', brush: 'blue' }],
-          shapes: [{ orig: 'e1', dest: 'e2', brush: 'green' }],
-          wrongHint: 'Play 2. Ke2 (or Kd2) to walk your king to support the win on e6.',
+            'Step 2: Black’s king stepped aside to d8, but the bishop on e7 is still pinned and attacked. Capture it with check!',
+          expectedMoves: ['d6e7'],
+          contextShapes: [{ orig: 'e7', brush: 'red' }],
+          shapes: [{ orig: 'd6', dest: 'e7', brush: 'green' }],
+          wrongHint: 'Play 2. dxe7+ to win the pinned bishop.',
         },
       ],
     },
@@ -108,15 +108,15 @@ export const pinsAndSkewersLesson: LearnLesson = {
       id: 'drill-3',
       kind: 'practice',
       title: 'Pin Against the King for Mate',
-      subtitle: 'Exploit the absolutely pinned f7-pawn to deliver checkmate in 2',
+      subtitle: 'Exploit the absolutely pinned f7-pawn to deliver checkmate in 1',
       focus: 'technique',
       startFen: 'r4rk1/ppq2p2/6p1/8/2B3Q1/7R/PP3PP1/6K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',
-      objectiveText: 'Use the pin on the f7-pawn to force checkmate in 2 moves.',
+      objectiveText: 'Use the pin on the f7-pawn to deliver checkmate in 1 move.',
       failureHint:
-        'Play 1. Qxg6+! Black cannot play 1...fxg6 because f7 is pinned by Bc4, so 1...Kh8 2. Qh7# follows.',
+        'Play 1. Qxg6#! Black cannot play 1...fxg6 because f7 is pinned by Bc4, and the rook on h3 already covers h8 — checkmate in one.',
       successText: 'Deadly pin exploit! The paralyzed f7-pawn left Black defenseless.',
     },
     {

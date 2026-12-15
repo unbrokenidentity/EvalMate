@@ -129,7 +129,7 @@ export const knightMatingNetsLesson: LearnLesson = {
       title: 'Anastasia’s Edge Mate',
       subtitle: 'Sacrifice the queen on h7 and seal the king with Ne7 and Rh3#',
       focus: 'technique',
-      startFen: '7k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1',
+      startFen: 'r6k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',

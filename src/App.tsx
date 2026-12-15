@@ -1,4 +1,5 @@
 ﻿import { useCallback, useEffect, useState } from 'react';
+import { AnalysisWorkspace } from './components/AnalysisWorkspace';
 import { BotLobby } from './components/BotLobby';
 import { GameWorkspace } from './components/GameWorkspace';
 import { HomePage } from './components/HomePage';
@@ -46,11 +47,13 @@ export function App() {
     (activeView === 'learn' && isLearnLessonOpen) ||
     (activeView === 'openings' && isOpeningTrainerOpen) ||
     (activeView === 'studio' && isStudioOpen) ||
-    (activeView === 'import' && isImportGameLoaded);
+    (activeView === 'import' && isImportGameLoaded) ||
+    activeView === 'analysis';
 
   const handleMobileBack = useCallback(() => {
     if (activeView === 'game') goBack('bots');
     else if (activeView === 'import') goBack('more');
+    else if (activeView === 'analysis') goBack('more');
     else if (activeView === 'studio' && route.studioId) goBack('studio');
     else if (activeView === 'learn' && route.learnLevelId) {
       goBack(`learn/${route.learnCategoryId}/${route.learnLessonId}`);
@@ -122,7 +125,12 @@ export function App() {
               onOpenMore={() => navigateTo('more')}
             />
           ) : activeView === 'more' ? (
-            <MorePage onOpenSettings={() => navigateTo('settings')} onOpenImport={() => navigateTo('import')} onOpenOpenings={() => navigateTo('openings')} />
+            <MorePage
+              onOpenSettings={() => navigateTo('settings')}
+              onOpenImport={() => navigateTo('import')}
+              onOpenOpenings={() => navigateTo('openings')}
+              onOpenAnalysis={() => navigateTo('analysis')}
+            />
           ) : activeView === 'settings' ? (
             <SettingsPage
               theme={theme}
@@ -196,6 +204,12 @@ export function App() {
               engine={engine}
               isEngineReady={engine.isEngineReady}
               onGameLoadedChange={setIsImportGameLoaded}
+            />
+          ) : activeView === 'analysis' ? (
+            <AnalysisWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
             />
           ) : activeView === 'bots' ? (
             <BotLobby

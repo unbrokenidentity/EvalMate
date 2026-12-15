@@ -38,7 +38,7 @@ import {
   type LearnStep,
   type MoveClassification,
 } from '../types/chess';
-import { LEARN_CATEGORIES, LEARN_LESSONS } from '../lessons';
+import { LEARN_CATEGORIES } from '../lessons';
 import { getLocalizedLessons } from '../i18n/lessons';
 import { evalToWinPct, evaluateMove } from '../utils/moveEvaluation';
 import { playChessMoveSound, playSound } from '../utils/sound';
@@ -472,13 +472,14 @@ export function LearnWorkspace({
     stopAsyncWork();
     const sessionId = sessionRef.current;
     const anti = selectedLevel.antiExample;
+    const startFen = anti.fen ?? selectedLevel.introFen;
     setAntiExampleActive(true);
     setIsPlayingAntiExample(true);
-    setSnapshots([{ fen: selectedLevel.introFen, san: null, from: null, to: null }]);
+    setSnapshots([{ fen: startFen, san: null, from: null, to: null }]);
     setViewIndex(0);
 
-    const simChess = new Chess(selectedLevel.introFen);
-    let running: LearnSnapshot[] = [{ fen: selectedLevel.introFen, san: null, from: null, to: null }];
+    const simChess = new Chess(startFen);
+    let running: LearnSnapshot[] = [{ fen: startFen, san: null, from: null, to: null }];
 
     anti.moves.forEach((uci, idx) => {
       scheduleTimer(() => {
@@ -1288,17 +1289,17 @@ export function LearnWorkspace({
   ]);
 
   const totalLevelsAll = useMemo(
-    () => LEARN_LESSONS.reduce((acc, lesson) => acc + lesson.levels.length, 0),
-    []
+    () => lessons.reduce((acc, lesson) => acc + lesson.levels.length, 0),
+    [lessons]
   );
   const completedLevelsAll = useMemo(
     () =>
-      LEARN_LESSONS.reduce(
+      lessons.reduce(
         (acc, lesson) =>
           acc + lesson.levels.filter((lv) => isLevelCompleted(lesson.id, lv.id)).length,
         0
       ),
-    [isLevelCompleted]
+    [isLevelCompleted, lessons]
   );
 
   if (!selectedLesson) {
@@ -1335,7 +1336,7 @@ export function LearnWorkspace({
 
             <ul className="lm-bot-list">
               {LEARN_CATEGORIES.map((category) => {
-                const categoryLessons = LEARN_LESSONS.filter((l) => l.categoryId === category.id);
+                const categoryLessons = lessons.filter((l) => l.categoryId === category.id);
                 const totalCount = categoryLessons.reduce((acc, l) => acc + l.levels.length, 0);
                 const doneCount = categoryLessons.reduce(
                   (acc, l) =>
@@ -1384,7 +1385,7 @@ export function LearnWorkspace({
       );
     }
 
-    const categoryLessons = LEARN_LESSONS.filter((l) => l.categoryId === activeCategory.id);
+    const categoryLessons = lessons.filter((l) => l.categoryId === activeCategory.id);
     const catTotal = categoryLessons.reduce((acc, l) => acc + l.levels.length, 0);
     const catDone = categoryLessons.reduce(
       (acc, l) => acc + l.levels.filter((lv) => isLevelCompleted(l.id, lv.id)).length,

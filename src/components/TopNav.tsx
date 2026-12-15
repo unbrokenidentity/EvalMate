@@ -11,7 +11,8 @@ export type AppView =
   | 'studio'
   | 'import'
   | 'more'
-  | 'settings';
+  | 'settings'
+  | 'analysis';
 
 interface TopNavProps {
   activeView: AppView;
@@ -37,7 +38,7 @@ export function TopNav({
   const isPuzzlesTab = activeView === 'puzzles';
   const isLearnTab = activeView === 'learn' || activeView === 'openings';
   const isStudioTab = activeView === 'studio';
-  const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import';
+  const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import' || activeView === 'analysis';
 
   return (
     <>

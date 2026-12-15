@@ -16,7 +16,7 @@ export const greekGiftLesson: LearnLesson = {
       title: 'The Classic Sacrifice',
       subtitle: 'Guided walkthrough of the Bxh7+ sacrifice and queen follow-up',
       focus: 'theory',
-      introFen: 'r3r1k1/pbqn1ppp/2p1p3/3pP3/3P4/2PB1N2/PP3PPP/R1BQR1K1 w - - 0 1',
+      introFen: 'r2qr1k1/pb1n1ppp/2p1p3/3pP3/3P4/2PB1N2/PP3PPP/R1BQR1K1 w - - 0 1',
       introShapes: [
         { orig: 'd3', dest: 'h7', brush: 'green' },
         { orig: 'f3', dest: 'g5', brush: 'blue' },
@@ -27,7 +27,8 @@ export const greekGiftLesson: LearnLesson = {
         'The Greek Gift sacrifice (Bxh7+) is possible when the f6-square is controlled (here by White’s e5-pawn), denying Black the defensive knight. After 1. Bxh7+ Kxh7 2. Ng5+ Kg8 3. Qh5, White creates unstoppable mating threats against h7 and f7.',
       antiExample: {
         label: 'See why a defender on f6 refutes it',
-        moves: ['d3h7', 'g8h8'],
+        fen: 'r2qr1k1/pb3ppp/2p1pn2/3pP3/3P4/2PB1N2/PP3PPP/R1BQR1K1 w - - 0 1',
+        moves: ['d3h7', 'f6h7'],
         shapes: [
           { orig: 'f6', brush: 'red' },
           { orig: 'h7', brush: 'blue' },
@@ -52,7 +53,7 @@ export const greekGiftLesson: LearnLesson = {
           },
         ],
       },
-      guidedStartFen: 'r3r1k1/pbqn1ppp/2p1p3/3pP3/3P4/2PB1N2/PP3PPP/R1BQR1K1 w - - 0 1',
+      guidedStartFen: 'r2qr1k1/pb1n1ppp/2p1p3/3pP3/3P4/2PB1N2/PP3PPP/R1BQR1K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       steps: [

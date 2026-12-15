@@ -123,7 +123,7 @@ export const discoveredAndDoubleCheckLesson: LearnLesson = {
       title: 'The Windmill',
       subtitle: 'Alternate discovered checks with bishop and rook to win the Black queen',
       focus: 'technique',
-      startFen: 'r4r1k/ppq2pR1/5B2/8/8/8/PP3PPP/6K1 w - - 0 1',
+      startFen: 'r4r1k/ppq2pR1/5B2/4P3/8/8/PP3PPP/6K1 w - - 0 1',
       playerColor: 'w',
       boardOrientation: 'white',
       goal: 'win',
