@@ -17,11 +17,13 @@ jobs:
 
       - name: Check & sync Lichess Broadcasts
         id: sync
+        env:
+          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
         run: |
           node scripts/sync-broadcasts.mjs \
             --pull-url=https://evalmate-archive.nyclwas1.workers.dev \
             --dir=./dist-archive \
-            --top-pages=1
+            --top-pages=0
 
       - name: Write wrangler.jsonc
         if: steps.sync.outputs.changed == 'true'
