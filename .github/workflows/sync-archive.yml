@@ -25,23 +25,21 @@ jobs:
             --dir=./dist-archive \
             --top-pages=0
 
-      - name: Write wrangler.jsonc
+      - name: Write wrangler.toml
         if: steps.sync.outputs.changed == 'true'
         run: |
-          cat << 'EOF' > ./wrangler.jsonc
-          {
-            "name": "evalmate-archive",
-            "compatibility_date": "2026-12-29",
-            "workers_dev": true,
-            "assets": {
-              "directory": "./dist-archive"
-            }
-          }
+          cat << 'EOF' > ./wrangler.toml
+          name = "evalmate-archive"
+          compatibility_date = "2026-12-29"
+          workers_dev = true
+
+          [assets]
+          directory = "./dist-archive"
           EOF
 
       - name: Deploy updated static assets to Cloudflare Worker
         if: steps.sync.outputs.changed == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
