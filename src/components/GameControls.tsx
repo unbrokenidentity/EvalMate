@@ -6,7 +6,7 @@
   Flag,
   Lightbulb,
   Loader2,
-  RotateCcw,
+  Undo2,
 } from 'lucide-react';
 import { useI18n } from '../i18n/locales';
 import { EvaluationNote, type EvaluatedMoveSummary } from './EvaluationNote';
@@ -63,7 +63,7 @@ export function GameControls({
 
   return (
     <div className="lm-panel lm-toolbar">
-      <div className="lm-toolbar-actions lm-toolbar-actions--game">
+      <div className="lm-toolbar-actions lm-toolbar-actions--game lm-toolbar-actions--labeled">
         {isGameOver ? (
           <button
             type="button"
@@ -73,6 +73,7 @@ export function GameControls({
             className="lm-btn lm-btn-primary lm-btn-sm"
           >
             <BarChart3 className="h-4 w-4" />
+            <span>{t('Review')}</span>
           </button>
         ) : (
           <button
@@ -84,6 +85,7 @@ export function GameControls({
             className="lm-btn lm-btn-sm lm-btn-resign"
           >
             <Flag className="h-4 w-4" />
+            <span>{t('Resign')}</span>
           </button>
         )}
 
@@ -100,6 +102,7 @@ export function GameControls({
           ) : (
             <Lightbulb className="h-4 w-4" />
           )}
+          <span>{t('Hint')}</span>
         </button>
 
         <button
@@ -110,7 +113,8 @@ export function GameControls({
           aria-label={t('Take back move')}
           className="lm-btn lm-btn-sm"
         >
-          <RotateCcw className="h-4 w-4" />
+          <Undo2 className="h-4 w-4" />
+          <span>{t('Undo')}</span>
         </button>
 
         <button
@@ -121,6 +125,7 @@ export function GameControls({
           className="lm-btn lm-btn-sm"
         >
           <ArrowUpDown className="h-4 w-4" />
+          <span>{t('Flip')}</span>
         </button>
 
         <button
@@ -132,6 +137,7 @@ export function GameControls({
           className="lm-btn lm-btn-sm"
         >
           <ChevronLeft className="h-4 w-4" />
+          <span>{t('Prev')}</span>
         </button>
 
         <button
@@ -143,6 +149,7 @@ export function GameControls({
           className="lm-btn lm-btn-sm"
         >
           <ChevronRight className="h-4 w-4" />
+          <span>{t('Next')}</span>
         </button>
       </div>
 

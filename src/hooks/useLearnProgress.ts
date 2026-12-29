@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import type { LearnProgress } from '../types/chess';
+import { createLocalStorageStore } from '../utils/localStorageStore';
 
 const STORAGE_KEY = 'evalmate-learn';
 
@@ -7,11 +8,8 @@ const DEFAULT_PROGRESS: LearnProgress = {
   completedIds: [],
 };
 
-function getInitialProgress(): LearnProgress {
-  if (typeof window === 'undefined') return DEFAULT_PROGRESS;
+function parseProgress(raw: string): LearnProgress | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<LearnProgress>;
     return {
       completedIds: Array.isArray(parsed.completedIds)
@@ -19,20 +17,18 @@ function getInitialProgress(): LearnProgress {
         : [],
     };
   } catch {
-    return DEFAULT_PROGRESS;
+    return null;
   }
 }
+
+const store = createLocalStorageStore<LearnProgress>(STORAGE_KEY, DEFAULT_PROGRESS, parseProgress);
 
 export function makeLearnLevelKey(lessonId: string, levelId: string): string {
   return `${lessonId}:${levelId}`;
 }
 
 export function useLearnProgress() {
-  const [progress, setProgress] = useState<LearnProgress>(getInitialProgress);
-
-  useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-  }, [progress]);
+  const progress = useSyncExternalStore(store.subscribe, store.getSnapshot, () => DEFAULT_PROGRESS);
 
   const isLevelCompleted = useCallback(
     (lessonId: string, levelId: string) =>
@@ -42,7 +38,7 @@ export function useLearnProgress() {
 
   const markLevelCompleted = useCallback((lessonId: string, levelId: string) => {
     const key = makeLearnLevelKey(lessonId, levelId);
-    setProgress((prev) => {
+    store.set((prev) => {
       if (prev.completedIds.includes(key)) return prev;
       return {
         ...prev,
@@ -51,9 +47,12 @@ export function useLearnProgress() {
     });
   }, []);
 
-  return {
-    progress,
-    isLevelCompleted,
-    markLevelCompleted,
-  };
+  return useMemo(
+    () => ({
+      progress,
+      isLevelCompleted,
+      markLevelCompleted,
+    }),
+    [progress, isLevelCompleted, markLevelCompleted]
+  );
 }

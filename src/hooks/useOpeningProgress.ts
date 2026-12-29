@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import type {
   OpeningCourseMeta,
   OpeningLine,
@@ -6,6 +6,7 @@ import type {
   OpeningProgressState,
 } from '../types/openings';
 import { tr } from '../i18n/locales';
+import { createLocalStorageStore } from '../utils/localStorageStore';
 
 const STORAGE_KEY = 'evalmate-openings';
 
@@ -23,13 +24,10 @@ const DEFAULT_STATE: OpeningProgressState = {
   completedIntros: [],
 };
 
-function getInitialState(): OpeningProgressState {
-  if (typeof window === 'undefined') return DEFAULT_STATE;
+function parseState(raw: string): OpeningProgressState | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<OpeningProgressState>;
-    if (!parsed.lines || typeof parsed.lines !== 'object') return DEFAULT_STATE;
+    if (!parsed.lines || typeof parsed.lines !== 'object') return null;
     return {
       lines: parsed.lines,
       completedIntros: Array.isArray(parsed.completedIntros)
@@ -37,9 +35,15 @@ function getInitialState(): OpeningProgressState {
         : [],
     };
   } catch {
-    return DEFAULT_STATE;
+    return null;
   }
 }
+
+const store = createLocalStorageStore<OpeningProgressState>(
+  STORAGE_KEY,
+  DEFAULT_STATE,
+  parseState
+);
 
 export function makeOpeningLineKey(courseId: string, lineId: string): string {
   return `${courseId}:${lineId}`;
@@ -56,11 +60,7 @@ export function formatNextReview(nextReviewAt: number, now = Date.now()): string
 }
 
 export function useOpeningProgress() {
-  const [state, setState] = useState<OpeningProgressState>(getInitialState);
-
-  useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }, [state]);
+  const state = useSyncExternalStore(store.subscribe, store.getSnapshot, () => DEFAULT_STATE);
 
   const getLineProgress = useCallback(
     (courseId: string, lineId: string): OpeningLineProgress | null => {
@@ -74,7 +74,7 @@ export function useOpeningProgress() {
       const key = makeOpeningLineKey(courseId, lineId);
       const now = Date.now();
 
-      setState((prev) => {
+      store.set((prev) => {
         const current = prev.lines[key];
         const nextLevel = cleanAttempt
           ? Math.min(SRS_INTERVALS_MS.length - 1, (current?.level ?? -1) + 1)
@@ -108,13 +108,11 @@ export function useOpeningProgress() {
       let masteredCount = 0;
       let dueCount = 0;
 
-      // Build a set of valid line IDs for this course
       const validLineIds = new Set(courseLines?.map((l) => l.id) ?? []);
 
       for (const [key, entry] of Object.entries(state.lines)) {
         if (!key.startsWith(prefix)) continue;
         const lineId = key.slice(prefix.length);
-        // Skip stale entries for lines that no longer exist in the course
         if (courseLines && !validLineIds.has(lineId)) continue;
         completedCount += 1;
         if (entry.status === 'mastered') masteredCount += 1;
@@ -153,7 +151,7 @@ export function useOpeningProgress() {
   );
 
   const markIntroCompleted = useCallback((courseId: string) => {
-    setState((prev) => {
+    store.set((prev) => {
       const existing = prev.completedIntros ?? [];
       if (existing.includes(courseId)) return prev;
       return {
@@ -165,7 +163,7 @@ export function useOpeningProgress() {
 
   const pruneCourseLines = useCallback((courseId: string, validLineIds: Set<string>) => {
     const prefix = `${courseId}:`;
-    setState((prev) => {
+    store.set((prev) => {
       let changed = false;
       const nextLines: Record<string, OpeningLineProgress> = {};
 
@@ -184,14 +182,26 @@ export function useOpeningProgress() {
     });
   }, []);
 
-  return {
-    progress: state,
-    getLineProgress,
-    recordLineReview,
-    getCourseStats,
-    getTotalDueCount,
-    isIntroCompleted,
-    markIntroCompleted,
-    pruneCourseLines,
-  };
+  return useMemo(
+    () => ({
+      progress: state,
+      getLineProgress,
+      recordLineReview,
+      getCourseStats,
+      getTotalDueCount,
+      isIntroCompleted,
+      markIntroCompleted,
+      pruneCourseLines,
+    }),
+    [
+      state,
+      getLineProgress,
+      recordLineReview,
+      getCourseStats,
+      getTotalDueCount,
+      isIntroCompleted,
+      markIntroCompleted,
+      pruneCourseLines,
+    ]
+  );
 }

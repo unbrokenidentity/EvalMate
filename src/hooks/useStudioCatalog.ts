@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n/locales';
+import { CURATED_STUDIES } from '../studio/catalog';
 import type { CuratedStudyMeta, StudioCategoryId, StudioDefaultMode } from '../types/studio';
 import { fetchLichessStudiesByUser, fetchLichessStudyPgn, type LichessStudySummary } from '../utils/lichessApi';
 import { adminBatchImportStudies, fetchStudiesCatalog, fetchStudyFromServer } from '../utils/studioApi';
@@ -47,6 +48,7 @@ export function useStudioCatalog(
   );
   const [isCatalogLoading, setIsCatalogLoading] = useState(() => !initialCatalog);
   const [isBackendOffline, setIsBackendOffline] = useState(false);
+  const [catalogError, setCatalogError] = useState<'network' | 'server' | null>(null);
   const catalogReqIdRef = useRef(0);
 
   const [categoryFilter, setCategoryFilter] = useState<StudioCategoryId | 'all'>('all');
@@ -61,7 +63,11 @@ export function useStudioCatalog(
   const [isSearchingUser, setIsSearchingUser] = useState(false);
   const [lobbyError, setLobbyError] = useState<string | null>(null);
 
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const clean = window.location.hash.replace(/^#\/?/, '').replace(/^\/+|\/+$/g, '');
+    return clean === 'admin';
+  });
   const [adminKey, setAdminKey] = useState(
     () => (typeof window !== 'undefined' ? window.sessionStorage.getItem('evalmate-admin-key') ?? '' : '')
   );
@@ -111,6 +117,11 @@ export function useStudioCatalog(
             mergedMap.set(cachedMeta.id, cachedMeta);
           }
         }
+        for (const curated of CURATED_STUDIES) {
+          if (!mergedMap.has(curated.id)) {
+            mergedMap.set(curated.id, curated);
+          }
+        }
       }
       const source = Array.from(mergedMap.values());
       const next = filterLocalStudies(source, categoryFilter, debouncedQuery, sortBy);
@@ -138,6 +149,7 @@ export function useStudioCatalog(
 
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
         setIsBackendOffline(true);
+        setCatalogError('network');
         const saved = await getAllOfflineStudies();
         if (catalogReqIdRef.current !== reqId) return;
         setOfflineRecords(saved);
@@ -178,6 +190,7 @@ export function useStudioCatalog(
         });
         if (catalogReqIdRef.current !== reqId) return;
         setIsBackendOffline(false);
+        setCatalogError(null);
         setCatalogTotal(res.total);
         setCatalogPage(res.page);
         setCatalogTotalPages(res.totalPages);
@@ -185,6 +198,9 @@ export function useStudioCatalog(
       } catch {
         if (catalogReqIdRef.current !== reqId) return;
         setIsBackendOffline(true);
+        setCatalogError(
+          typeof navigator !== 'undefined' && navigator.onLine ? 'server' : 'network'
+        );
         const saved = await getAllOfflineStudies();
         if (catalogReqIdRef.current !== reqId) return;
         setOfflineRecords(saved);
@@ -205,10 +221,12 @@ export function useStudioCatalog(
   useEffect(() => {
     const handleOnline = () => {
       setIsBackendOffline(false);
+      setCatalogError(null);
       void loadCatalog(1, false);
     };
     const handleOffline = () => {
       setIsBackendOffline(true);
+      setCatalogError('network');
       void getAllOfflineStudies().then((saved) => {
         setOfflineRecords(saved);
         syncOfflineCatalogView(saved);
@@ -227,6 +245,21 @@ export function useStudioCatalog(
     setCatalogItems((prev) =>
       prev.map((item) => (item.id === studyId ? { ...item, ...patch } : item))
     );
+  }, []);
+
+  const knownCatalogIdsRef = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    knownCatalogIdsRef.current = new Set(catalogItems.map((item) => item.id));
+  }, [catalogItems]);
+
+  const handleCatalogStudyAdded = useCallback((meta: CuratedStudyMeta) => {
+    if (knownCatalogIdsRef.current.has(meta.id)) return;
+    knownCatalogIdsRef.current.add(meta.id);
+    setCatalogItems((prev) => {
+      if (prev.some((item) => item.id === meta.id)) return prev;
+      return [meta, ...prev];
+    });
+    setCatalogTotal((prev) => prev + 1);
   }, []);
 
   const handleDownloadStudy = useCallback(
@@ -432,6 +465,7 @@ export function useStudioCatalog(
     catalogTotalPages,
     isCatalogLoading,
     isBackendOffline,
+    catalogError,
     categoryFilter,
     setCategoryFilter,
     searchQuery,
@@ -475,6 +509,7 @@ export function useStudioCatalog(
     offlineMap,
     loadCatalog,
     updateCatalogItemMeta,
+    handleCatalogStudyAdded,
     handleDownloadStudy,
     handleRemoveOfflineStudy,
     handleSearchUserStudies,

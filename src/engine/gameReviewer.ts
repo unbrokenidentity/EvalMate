@@ -1,29 +1,59 @@
-import { Chess } from 'chess.js';
 import { tr } from '../i18n/locales';
+import { VariantChess, getVariantPositionInfo } from '../utils/chess960';
 import type {
+  BestMove,
   ClassificationCounts,
   GameReviewReport,
   MoveClassification,
   PositionSnapshot,
+  SidePhaseBreakdown,
 } from '../types/chess';
 import {
-  calcMoveAccuracy,
+  calcAccuracyFromLoss,
   calcSideAccuracy,
-  evalToWinPct,
+  estimateGameRating,
+  evalToExpectedPoints,
+  evalToSignedCp,
   evaluateMove,
+  getGamePhase,
   type AccuracyEntry,
+  type GamePhase,
 } from '../utils/moveEvaluation';
-import { loadOpeningBook, lookupOpening } from '../utils/openingBook';
+import { isBookMove, loadOpeningBook, lookupOpening } from '../utils/openingBook';
+
 import { getTerminalEval, type CachedEval } from './evalCache';
 
-interface BuildGameReviewParams {
+export interface PartialMoveUpdate {
+  ply: number;
+  totalPlies: number;
+  evalAfter: CachedEval;
+  result: ReturnType<typeof evaluateMove>;
+}
+
+export interface ReviewFenEvalOptions {
+  multiPv: 1 | 2;
+  depth?: number;
+  isCancelled: () => boolean;
+  onProgress: (completed: number, total: number) => void;
+  onFenEvaluated?: (index: number, result: CachedEval | null) => void;
+}
+
+export interface BuildGameReviewParams {
   snapshots: PositionSnapshot[];
   resignedSide: 'w' | 'b' | null;
-  evaluateFen: (fen: string) => Promise<CachedEval>;
-  isFenCached: (fen: string) => boolean;
+  flaggedSide?: 'w' | 'b' | null;
+  chess960?: boolean;
+  evaluateFens?: (
+    fens: string[],
+    options: ReviewFenEvalOptions
+  ) => Promise<Array<CachedEval | null>>;
+  evaluateFen?: (fen: string) => Promise<CachedEval>;
   isCancelled: () => boolean;
   onProgress: (percent: number, currentPly: number, totalPlies: number) => void;
+  onPartial?: (updates: PartialMoveUpdate[], currentPly: number, totalPlies: number) => void;
 }
+
+type PhaseEntries = Record<GamePhase, AccuracyEntry[]>;
 
 function createEmptyCounts(): ClassificationCounts {
   return {
@@ -40,12 +70,40 @@ function createEmptyCounts(): ClassificationCounts {
   };
 }
 
+function createEmptyEval(): CachedEval {
+  return {
+    evalInfo: { type: 'cp', value: 0 },
+    bestMove: null,
+    secondBestEval: null,
+    pv: [],
+    depth: 0,
+    hasMultiPv: false,
+  };
+}
+
+function createPhaseEntries(): PhaseEntries {
+  return { opening: [], middlegame: [], endgame: [] };
+}
+
+function buildPhaseBreakdown(entries: PhaseEntries): SidePhaseBreakdown {
+  const make = (list: AccuracyEntry[]) => ({
+    accuracy: calcSideAccuracy(list, list.length > 0),
+    moves: list.length,
+  });
+  return {
+    opening: make(entries.opening),
+    middlegame: make(entries.middlegame),
+    endgame: make(entries.endgame),
+  };
+}
+
 function resolveResultSummary(
   snapshots: PositionSnapshot[],
   totalPlies: number,
-  resignedSide: 'w' | 'b' | null
+  resignedSide: 'w' | 'b' | null,
+  flaggedSide?: 'w' | 'b' | null
 ): { resultTitle: string; resultSubtitle: string } {
-  const chess = new Chess(snapshots[0]?.fen);
+  const chess = new VariantChess(snapshots[0]?.fen);
   for (let i = 1; i < snapshots.length; i++) {
     const snap = snapshots[i];
     if (!snap.from || !snap.to) continue;
@@ -62,15 +120,17 @@ function resolveResultSummary(
           | undefined,
       });
     } catch {
-      try {
-        chess.load(snapshots[snapshots.length - 1].fen);
-      } catch {
-        // fallback if snapshot history cannot be replayed from start
-      }
       break;
     }
   }
 
+  if (flaggedSide) {
+    const winner = flaggedSide === 'w' ? tr('Black') : tr('White');
+    return {
+      resultTitle: tr('{winner} Won', { winner }),
+      resultSubtitle: tr('By flag'),
+    };
+  }
   if (resignedSide) {
     const winner = resignedSide === 'w' ? tr('Black') : tr('White');
     return {
@@ -107,66 +167,249 @@ function resolveResultSummary(
 export async function buildGameReviewReport({
   snapshots,
   resignedSide,
+  flaggedSide,
+  chess960 = false,
+  evaluateFens,
   evaluateFen,
-  isFenCached,
   isCancelled,
   onProgress,
+  onPartial,
 }: BuildGameReviewParams): Promise<GameReviewReport | null> {
+  const evaluateBatch = async (
+    batchFens: string[],
+    options: ReviewFenEvalOptions
+  ): Promise<Array<CachedEval | null>> => {
+    if (evaluateFens) return evaluateFens(batchFens, options);
+    if (!evaluateFen) {
+      throw new TypeError('buildGameReviewReport requires evaluateFens or evaluateFen');
+    }
+    const results: Array<CachedEval | null> = [];
+    for (let i = 0; i < batchFens.length; i++) {
+      if (options.isCancelled()) break;
+      const result = await evaluateFen(batchFens[i]);
+      if (options.isCancelled()) break;
+      results.push(result);
+      options.onFenEvaluated?.(i, result);
+      options.onProgress(i + 1, batchFens.length);
+    }
+    while (results.length < batchFens.length) results.push(null);
+    return results;
+  };
+
   await loadOpeningBook();
   if (isCancelled()) return null;
 
   const totalPositions = snapshots.length;
   const totalPlies = Math.max(0, totalPositions - 1);
-  const evals: CachedEval[] = [];
-
   onProgress(0, 0, totalPlies);
 
+  const pass1Results: Array<CachedEval | null> = new Array(snapshots.length).fill(null);
+  let nextPartialPly = 1;
+  let partialInBookPrefix = true;
+  let partialLastOpeningName: string | null = null;
+  const partialUpdates: PartialMoveUpdate[] = [];
+  const flushPartialMoves = () => {
+    while (
+      nextPartialPly <= totalPlies &&
+      pass1Results[nextPartialPly - 1] &&
+      pass1Results[nextPartialPly]
+    ) {
+      const i = nextPartialPly;
+      const snap = snapshots[i];
+      const prev = snapshots[i - 1];
+      const before = pass1Results[i - 1]!;
+      const after = pass1Results[i]!;
+      const moverColor: 'w' | 'b' = prev.fen.split(' ')[1] === 'b' ? 'b' : 'w';
+      const terminalAfter = getTerminalEval(snap.fen);
+      const openingAtPly = terminalAfter ? null : lookupOpening(snap.fen);
+      const promo = snap.san?.match(/=([QRBN])/i)?.[1].toLowerCase();
+      const playedUci = `${snap.from ?? ''}${snap.to ?? ''}${promo ?? ''}`;
+      const bestUci = before.bestMove
+        ? `${before.bestMove.from}${before.bestMove.to}${before.bestMove.promotion ?? ''}`
+        : '';
+      const isTopMove = Boolean(before.bestMove && snap.from && snap.to && playedUci === bestUci);
+      const epBefore = evalToExpectedPoints(before.evalInfo, moverColor);
+      const epAfter = evalToExpectedPoints(after.evalInfo, moverColor);
+      const epLoss = isTopMove ? 0 : Math.max(0, epBefore - epAfter);
+      const signedAfterCp = evalToSignedCp(after.evalInfo, moverColor);
+      const notBlunder =
+        epLoss <= 0.16 &&
+        signedAfterCp > -220 &&
+        !(after.evalInfo.type === 'mate' && signedAfterCp < 0);
+      const inPolyglotBook = isBookMove(prev.fen, playedUci);
+      const contiguousEarlyBook = partialInBookPrefix && i <= 16 && epLoss <= 0.045 && signedAfterCp > -120;
+      const bookApplies = Boolean(i <= 40 && notBlunder && (inPolyglotBook || Boolean(openingAtPly) || contiguousEarlyBook));
+      const openingName = bookApplies ? (openingAtPly ?? partialLastOpeningName ?? 'Opening theory') : null;
+      if (bookApplies && openingAtPly) partialLastOpeningName = openingAtPly;
+      if (!bookApplies && i > 40) partialInBookPrefix = false;
+      if (!bookApplies && !notBlunder) partialInBookPrefix = false;
+      const result = evaluateMove({
+        fenBefore: prev.fen,
+        fenAfter: snap.fen,
+        playedFrom: snap.from ?? '',
+        playedTo: snap.to ?? '',
+        playedPromotion: promo,
+        playedSan: snap.san ?? '',
+        playerColor: moverColor,
+        chess960,
+        before,
+        after,
+        openingName,
+        prevMoveTo: prev.to ?? null,
+      });
+      partialUpdates.push({ ply: i, totalPlies, evalAfter: after, result });
+      nextPartialPly += 1;
+    }
+    if (partialUpdates.length) {
+      onPartial?.(partialUpdates.splice(0), nextPartialPly - 1, totalPlies);
+    }
+  };
+
+  const fens = snapshots.map((snap) => snap.fen);
+  const pass1 = await evaluateBatch(fens, {
+    multiPv: 1,
+    isCancelled,
+    onFenEvaluated: (index, result) => {
+      if (isCancelled()) return;
+      pass1Results[index] = result ?? createEmptyEval();
+      if (onPartial) flushPartialMoves();
+    },
+    onProgress: (completed, total) => {
+      const pct = total > 0 ? Math.round((completed / total) * 85) : 85;
+      onProgress(pct, Math.min(completed, totalPlies), totalPlies);
+    },
+  });
+  if (isCancelled()) return null;
   for (let i = 0; i < totalPositions; i++) {
-    if (isCancelled()) return null;
+    if (!pass1Results[i]) pass1Results[i] = pass1[i] ?? createEmptyEval();
+  }
+  flushPartialMoves();
+  const evals: CachedEval[] = pass1.map((res) => res ?? createEmptyEval());
 
-    const fen = snapshots[i].fen;
-    const wasCached = isFenCached(fen);
-    const res = await evaluateFen(fen);
+  const bookOpeningNames: Array<string | null> = new Array<string | null>(
+    snapshots.length
+  ).fill(null);
+  const pass2FenToSnapshotIndices = new Map<string, number[]>();
+  let lastOpeningName: string | null = null;
+  let inBookPrefix = true;
 
-    if (isCancelled()) return null;
+  for (let i = 1; i < snapshots.length; i++) {
+    const snap = snapshots[i];
+    const prev = snapshots[i - 1];
+    const moverColor: 'w' | 'b' = prev.fen.split(' ')[1] === 'b' ? 'b' : 'w';
+    const before = evals[i - 1];
+    const after = evals[i];
 
-    evals.push(res);
-    const pct = Math.round(((i + 1) / totalPositions) * 100);
-    onProgress(pct, Math.min(i, totalPlies), totalPlies);
+    const terminalAfter = getTerminalEval(snap.fen);
+    const openingAtPly = terminalAfter ? null : lookupOpening(snap.fen);
 
-    if (wasCached) {
-      await new Promise((resolve) => setTimeout(resolve, 12));
+    const promoMatch = snap.san?.match(/=([QRBN])/i);
+    const promo = promoMatch ? promoMatch[1].toLowerCase() : undefined;
+    const playedUci = `${snap.from ?? ''}${snap.to ?? ''}${promo ?? ''}`;
+    const bestUci = before.bestMove
+      ? `${before.bestMove.from}${before.bestMove.to}${before.bestMove.promotion ?? ''}`
+      : '';
+    const isTopMove = Boolean(before.bestMove && snap.from && snap.to && playedUci === bestUci);
+
+    const epBeforeRaw = evalToExpectedPoints(before.evalInfo, moverColor);
+    const epAfterRaw = evalToExpectedPoints(after.evalInfo, moverColor);
+    const epLossRaw = isTopMove ? 0 : Math.max(0, epBeforeRaw - epAfterRaw);
+    const signedAfterCp = evalToSignedCp(after.evalInfo, moverColor);
+    const notBlunder =
+      epLossRaw <= 0.16 &&
+      signedAfterCp > -220 &&
+      !(after.evalInfo.type === 'mate' && signedAfterCp < 0);
+    const inPolyglotBook = isBookMove(prev.fen, playedUci);
+    const contiguousEarlyBook = inBookPrefix && i <= 16 && epLossRaw <= 0.045 && signedAfterCp > -120;
+    const bookApplies = Boolean(i <= 40 && notBlunder && (inPolyglotBook || Boolean(openingAtPly) || contiguousEarlyBook));
+    if (bookApplies) {
+      if (openingAtPly) lastOpeningName = openingAtPly;
+      bookOpeningNames[i] = openingAtPly ?? lastOpeningName ?? 'Opening theory';
+    } else {
+      if (i > 40 || !notBlunder) inBookPrefix = false;
+      if (i <= 40 && !openingAtPly && !inPolyglotBook) inBookPrefix = false;
+    }
+
+    const isTrivialRecap = Boolean(prev.to && snap.to && prev.to === snap.to);
+    const criticalEvalBand = epBeforeRaw >= 0.18 && epBeforeRaw <= 0.88 && epAfterRaw >= 0.40;
+    if (!bookApplies && !isTrivialRecap && (isTopMove || epLossRaw <= 0.008) && criticalEvalBand) {
+      let legalCount = 0;
+      const posInfo = getVariantPositionInfo(prev.fen);
+      if (posInfo) {
+        for (const targets of posInfo.dests.values()) legalCount += targets.length;
+      }
+      if (legalCount >= 4) {
+        const snapshotIndex = i - 1;
+        const existing = pass2FenToSnapshotIndices.get(prev.fen);
+        if (existing) {
+          if (!existing.includes(snapshotIndex)) existing.push(snapshotIndex);
+        } else {
+          pass2FenToSnapshotIndices.set(prev.fen, [snapshotIndex]);
+        }
+      }
     }
   }
 
+  if (pass2FenToSnapshotIndices.size > 0) {
+    const pass2Fens = Array.from(pass2FenToSnapshotIndices.keys());
+    const pass2Results = await evaluateBatch(pass2Fens, {
+      multiPv: 2,
+      depth: 12,
+      isCancelled,
+      onProgress: (completed, total) => {
+        const pct = total > 0 ? 85 + Math.round((completed / total) * 15) : 100;
+        onProgress(Math.min(100, pct), totalPlies, totalPlies);
+      },
+    });
+    if (isCancelled()) return null;
+    for (let idx = 0; idx < pass2Fens.length; idx++) {
+      const result = pass2Results[idx];
+      if (!result) continue;
+      const snapshotIndices = pass2FenToSnapshotIndices.get(pass2Fens[idx]);
+      if (!snapshotIndices) continue;
+      for (const snapshotIndex of snapshotIndices) {
+        evals[snapshotIndex] = result;
+      }
+    }
+  }
+
+  onProgress(100, totalPlies, totalPlies);
   if (isCancelled()) return null;
 
   const whiteCounts = createEmptyCounts();
   const blackCounts = createEmptyCounts();
   const whiteAccuracies: AccuracyEntry[] = [];
   const blackAccuracies: AccuracyEntry[] = [];
+  const whitePhaseEntries = createPhaseEntries();
+  const blackPhaseEntries = createPhaseEntries();
   const classifications: Array<MoveClassification | null> = [null];
   const reasons: Array<string | null> = [null];
   const bestMovesSan: Array<string | null> = [null];
-  let lastOpeningName: string | null = null;
+  const bestMoves: Array<BestMove | null> = [null];
+  const refutationPvs: string[][] = [[]];
   let whiteHasAnyMove = false;
   let blackHasAnyMove = false;
 
   for (let i = 1; i < snapshots.length; i++) {
+    if (isCancelled()) return null;
+
     const snap = snapshots[i];
     const prev = snapshots[i - 1];
     const moverColor: 'w' | 'b' = prev.fen.split(' ')[1] === 'b' ? 'b' : 'w';
     const promoMatch = snap.san?.match(/=([QRBN])/i);
     const promo = promoMatch ? promoMatch[1].toLowerCase() : undefined;
 
-    const terminalAfter = getTerminalEval(snap.fen);
-    const openingName = terminalAfter ? null : lookupOpening(snap.fen);
-    if (openingName) {
-      lastOpeningName = openingName;
-    }
-
     const before = evals[i - 1];
     const after = evals[i];
+
+    const playedUci = `${snap.from ?? ''}${snap.to ?? ''}${promo ?? ''}`;
+    const bestUci = before.bestMove
+      ? `${before.bestMove.from}${before.bestMove.to}${before.bestMove.promotion ?? ''}`
+      : '';
+    const isTopMove = Boolean(before.bestMove && snap.from && snap.to && playedUci === bestUci);
+
+    const epBeforeRaw = evalToExpectedPoints(before.evalInfo, moverColor);
+    const epAfterRaw = evalToExpectedPoints(after.evalInfo, moverColor);
 
     const result = evaluateMove({
       fenBefore: prev.fen,
@@ -176,61 +419,76 @@ export async function buildGameReviewReport({
       playedPromotion: promo,
       playedSan: snap.san ?? '',
       playerColor: moverColor,
+      chess960,
       before,
       after,
-      openingName,
+      openingName: bookOpeningNames[i],
+      prevMoveTo: prev.to ?? null,
     });
 
     classifications.push(result.classification);
     reasons.push(result.reason);
     bestMovesSan.push(result.bestMoveSan);
+    bestMoves.push(before.bestMove ?? null);
+    refutationPvs.push(result.refutationPv ?? after.pv.slice(0, 8));
 
-    const playedUci = `${snap.from ?? ''}${snap.to ?? ''}${promo ?? ''}`;
-    const bestUci = before.bestMove
-      ? `${before.bestMove.from}${before.bestMove.to}${before.bestMove.promotion ?? ''}`
-      : '';
-    const isTopMove = Boolean(
-      before.bestMove && (playedUci === bestUci || playedUci.slice(0, 4) === bestUci.slice(0, 4))
-    );
-
-    const winBefore = evalToWinPct(before.evalInfo, moverColor);
-    const winAfter = evalToWinPct(after.evalInfo, moverColor);
-    const acc = calcMoveAccuracy(before.evalInfo, after.evalInfo, moverColor, isTopMove);
+    const epLoss = Math.max(0, result.epLoss ?? (isTopMove ? 0 : epBeforeRaw - epAfterRaw));
+    const epBefore = result.epBefore ?? epBeforeRaw;
+    const epAfter = result.epAfter ?? epAfterRaw;
+    const accuracy = isTopMove ? 100 : calcAccuracyFromLoss(epLoss);
+    const phase = getGamePhase(i, prev.fen);
 
     if (moverColor === 'w') {
       whiteHasAnyMove = true;
       whiteCounts[result.classification] += 1;
       if (result.classification !== 'book') {
-        whiteAccuracies.push({ accuracy: acc, winBefore, winAfter });
+        const entry: AccuracyEntry = { accuracy, epBefore, epAfter };
+        whiteAccuracies.push(entry);
+        whitePhaseEntries[phase].push(entry);
       }
     } else {
       blackHasAnyMove = true;
       blackCounts[result.classification] += 1;
       if (result.classification !== 'book') {
-        blackAccuracies.push({ accuracy: acc, winBefore, winAfter });
+        const entry: AccuracyEntry = { accuracy, epBefore, epAfter };
+        blackAccuracies.push(entry);
+        blackPhaseEntries[phase].push(entry);
       }
     }
   }
 
-  const { resultTitle, resultSubtitle } = resolveResultSummary(snapshots, totalPlies, resignedSide);
+  if (isCancelled()) return null;
+
+  const whiteAccuracy = calcSideAccuracy(whiteAccuracies, whiteHasAnyMove);
+  const blackAccuracy = calcSideAccuracy(blackAccuracies, blackHasAnyMove);
+  const { resultTitle, resultSubtitle } = resolveResultSummary(snapshots, totalPlies, resignedSide, flaggedSide);
 
   return {
     white: {
-      accuracy: calcSideAccuracy(whiteAccuracies, whiteHasAnyMove),
+      accuracy: whiteAccuracy,
       counts: whiteCounts,
       totalMoves: whiteHasAnyMove ? Math.max(whiteAccuracies.length, whiteCounts.book) : 0,
+      gameRating: estimateGameRating(whiteAccuracy),
     },
     black: {
-      accuracy: calcSideAccuracy(blackAccuracies, blackHasAnyMove),
+      accuracy: blackAccuracy,
       counts: blackCounts,
       totalMoves: blackHasAnyMove ? Math.max(blackAccuracies.length, blackCounts.book) : 0,
+      gameRating: estimateGameRating(blackAccuracy),
     },
     evalTimeline: evals.map((e) => e.evalInfo),
     classifications,
     reasons,
     bestMovesSan,
+    bestMoves,
+    refutationPvs,
+    phases: {
+      white: buildPhaseBreakdown(whitePhaseEntries),
+      black: buildPhaseBreakdown(blackPhaseEntries),
+    },
     openingName: lastOpeningName,
     resultTitle,
     resultSubtitle,
+    reviewVersion: 5,
   };
 }

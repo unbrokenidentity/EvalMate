@@ -17,6 +17,7 @@ interface MoveHistoryProps {
   mainViewIndex: number;
   variation: VariationState | null;
   showBadges: boolean;
+  showLiveButton?: boolean;
   figurineNotation?: boolean;
   canStepBack: boolean;
   canStepForward: boolean;
@@ -40,6 +41,7 @@ export function MoveHistory({
   mainViewIndex,
   variation,
   showBadges,
+  showLiveButton = true,
   figurineNotation = false,
   canStepBack,
   canStepForward,
@@ -170,7 +172,7 @@ export function MoveHistory({
             <button type="button" onClick={onResumeMainline} className="lm-link-btn">
               {t('Resume mainline')}
             </button>
-          ) : isViewingHistory ? (
+          ) : showLiveButton && isViewingHistory ? (
             <button type="button" onClick={() => onSelectPly(totalMoves)} className="lm-link-btn">
               {t('Back to live')}
             </button>

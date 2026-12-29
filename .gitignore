@@ -1,5 +1,6 @@
 ﻿node_modules
 dist
+dist-archive/
 .DS_Store
 *.local
 .env
@@ -8,8 +9,8 @@ dist
 android
 
 scripts/.cache/
-/scripts/
-
-README.md
+/scripts/*
+!/scripts/sync-broadcasts.mjs
 
 .vercel
+.wrangler

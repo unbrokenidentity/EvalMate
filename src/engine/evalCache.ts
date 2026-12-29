@@ -1,5 +1,5 @@
-import { Chess } from 'chess.js';
 import type { BestMove, EvalInfo } from '../types/chess';
+import { getVariantPositionInfo } from '../utils/chess960';
 
 export interface CachedEval {
   evalInfo: EvalInfo;
@@ -37,12 +37,10 @@ export class EvalCache {
 }
 
 export function getTerminalEval(fen: string): EvalInfo | null {
-  const chess = new Chess(fen);
-  if (chess.isCheckmate()) {
-    return { type: 'mate', value: chess.turn() === 'w' ? -1 : 1 };
+  const info = getVariantPositionInfo(fen);
+  if (!info || !info.isGameOver) return null;
+  if (info.inCheck) {
+    return { type: 'mate', value: info.turn === 'w' ? -1 : 1 };
   }
-  if (chess.isStalemate() || chess.isDraw()) {
-    return { type: 'cp', value: 0 };
-  }
-  return null;
+  return { type: 'cp', value: 0 };
 }

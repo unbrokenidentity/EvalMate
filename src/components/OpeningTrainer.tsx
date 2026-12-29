@@ -31,7 +31,8 @@ import {
 } from '../types/chess';
 import type { OpeningIntroSlide, OpeningLine, OpeningSide } from '../types/openings';
 import { normalizeFenKey } from '../utils/openingTree';
-import { playChessMoveSound, playSound } from '../utils/sound';
+import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
+import { safeChess } from '../utils/safeChess';
 import { evaluateMove } from '../utils/moveEvaluation';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
@@ -190,6 +191,18 @@ export function OpeningTrainer({
     (courseIntro?.side ?? items[0]?.side) === 'b' ? 'black' : 'white'
   );
   const [lastFeedback, setLastFeedback] = useState<'none' | 'correct' | 'wrong'>('none');
+
+  const goToViewIndex = useCallback(
+    (nextIndex: number) => {
+      const target = Math.max(0, Math.min(snapshots.length - 1, nextIndex));
+      if (target !== viewIndex) {
+        playSanMoveSound(snapshots[target]?.san ?? null, settings.soundEnabled);
+        setViewIndex(target);
+      }
+    },
+    [settings.soundEnabled, snapshots, viewIndex]
+  );
+
   const [wrongMessage, setWrongMessage] = useState<string | null>(null);
   const [altMessage, setAltMessage] = useState<string | null>(null);
   const [mistakeReview, setMistakeReview] = useState<TrainerMistakeReview | null>(null);
@@ -1054,10 +1067,10 @@ export function OpeningTrainer({
 
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setViewIndex((prev) => Math.max(0, prev - 1));
+        goToViewIndex(viewIndex - 1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1));
+        goToViewIndex(viewIndex + 1);
       } else if (e.key === ' ' || e.key === 'Enter') {
         if (phase === 'guided-done') {
           e.preventDefault();
@@ -1073,6 +1086,7 @@ export function OpeningTrainer({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
     courseIntro,
+    goToViewIndex,
     handleAdvanceQueue,
     handleFinishIntro,
     handleMistakeUndo,
@@ -1083,6 +1097,7 @@ export function OpeningTrainer({
     mistakeReview,
     phase,
     snapshots.length,
+    viewIndex,
   ]);
 
   const activeIdeaSlide =
@@ -1092,7 +1107,7 @@ export function OpeningTrainer({
   const displayedFen = activeIdeaSlide
     ? (activeIdeaSlide.fen ?? courseIntro?.previewFen ?? new Chess().fen())
     : (activeSnap?.fen ?? new Chess().fen());
-  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
+  const displayedChess = useMemo(() => safeChess(displayedFen), [displayedFen]);
 
   useEffect(() => {
     if (isEngineReady && showEval) {
@@ -1324,11 +1339,12 @@ export function OpeningTrainer({
           />
         </div>
 
-        {phase !== 'course-ideas' && (
-          <div className="lm-panel lm-learn-mobile-moves" aria-label={t('Opening moves')}>
+        <div className="lm-panel lm-learn-mobile-moves" aria-label={t('Opening moves')}>
             <div ref={mobileMovesScrollRef} className="lm-mobile-moves-scroll">
               {snapshots.length <= 1 ? (
-                <span className="lm-mobile-moves-empty">{t('Make your move')}</span>
+                <span className="lm-mobile-moves-empty">
+                  {phase === 'course-ideas' ? t('Opening overview') : t('Make your move')}
+                </span>
               ) : (
                 snapshots.slice(1).map((snap, idx) => {
                   const ply = idx + 1;
@@ -1342,7 +1358,7 @@ export function OpeningTrainer({
                         ref={active ? activeMobileMoveRef : null}
                         type="button"
                         disabled={isAutoReplying || isRollingBack}
-                        onClick={() => setViewIndex(ply)}
+                        onClick={() => goToViewIndex(ply)}
                         className={`lm-var-move ${active ? 'active' : ''}`}
                       >
                         {snap.san}
@@ -1356,7 +1372,7 @@ export function OpeningTrainer({
               {phase === 'drill' && !mistakeReview && !isAtLatest && (
                 <button
                   type="button"
-                  onClick={() => setViewIndex(snapshots.length - 1)}
+                  onClick={() => goToViewIndex(snapshots.length - 1)}
                   className="lm-mobile-live-btn mr-1"
                 >
                   {t('Active')}
@@ -1364,7 +1380,7 @@ export function OpeningTrainer({
               )}
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+                onClick={() => goToViewIndex(viewIndex - 1)}
                 disabled={viewIndex <= 0 || isAutoReplying || isRollingBack}
                 className="lm-icon-btn"
                 aria-label={t('Previous move')}
@@ -1373,7 +1389,7 @@ export function OpeningTrainer({
               </button>
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+                onClick={() => goToViewIndex(viewIndex + 1)}
                 disabled={viewIndex >= snapshots.length - 1 || isAutoReplying || isRollingBack}
                 className="lm-icon-btn"
                 aria-label={t('Next move')}
@@ -1382,7 +1398,6 @@ export function OpeningTrainer({
               </button>
             </div>
           </div>
-        )}
 
         <div className="lm-board-row">
           {showEval && settings.showEvalBar && (
@@ -1411,9 +1426,10 @@ export function OpeningTrainer({
             />
           </div>
         </div>
+      </div>
 
-        <section
-          className={`lm-panel lm-opening-mobile-coach ${
+      <section
+        className={`lm-panel lm-opening-mobile-coach ${
             (mistakeReview && !mistakeReview.isCheckingEngine) || wrongMessage || phase === 'line-retry'
               ? 'lm-opening-mobile-coach--error'
               : phase === 'line-passed' || phase === 'session-done' || phase === 'guided-done'
@@ -1535,49 +1551,6 @@ export function OpeningTrainer({
                   turnColor={courseIntro.side}
                   instanceId="course-ideas"
                 />
-                <div className="lm-opening-coach-actions">
-                  <button
-                    type="button"
-                    onClick={() => setIdeaIndex((prev) => Math.max(0, prev - 1))}
-                    disabled={ideaIndex <= 0}
-                    className="lm-btn lm-btn-sm"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" />
-                    <span>{t('Prev')}</span>
-                  </button>
-                  {isLastIntroSlide ? (
-                    <button
-                      type="button"
-                      onClick={handleFinishIntro}
-                      className="lm-btn lm-btn-primary lm-btn-sm"
-                    >
-                      {queue.length > 0 ? (
-                        <Play className="h-3.5 w-3.5 fill-current" />
-                      ) : (
-                        <Check className="h-3.5 w-3.5" />
-                      )}
-                      <span>{queue.length > 0 ? t('Start') : t('Done')}</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setIdeaIndex((prev) => Math.min(courseIntro.slides.length - 1, prev + 1))
-                      }
-                      className="lm-btn lm-btn-primary lm-btn-sm"
-                    >
-                      <span>{t('Next')}</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleFinishIntro}
-                    className="lm-btn lm-btn-sm"
-                  >
-                    <span>{t('Skip')}</span>
-                  </button>
-                </div>
               </>
             )}
 
@@ -1588,26 +1561,6 @@ export function OpeningTrainer({
                     <div className="lm-puzzle-banner lm-puzzle-banner--error">
                       <X className="h-4 w-4 shrink-0" />
                       <span>{mistakeReview.message}</span>
-                    </div>
-                    <div className="lm-opening-coach-actions">
-                      <button
-                        type="button"
-                        onClick={handleMistakeUndo}
-                        className="lm-btn lm-btn-primary lm-btn-sm"
-                      >
-                        <Undo2 className="h-3.5 w-3.5" />
-                        <span>{t('Try again')}</span>
-                      </button>
-                      {hasNextRefutationMove && (
-                        <button
-                          type="button"
-                          onClick={handleMistakeStepRefutation}
-                          className="lm-btn lm-btn-sm"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>{t('Show refutation')}</span>
-                        </button>
-                      )}
                     </div>
                   </>
                 ) : (
@@ -1750,24 +1703,6 @@ export function OpeningTrainer({
                     )}
                   </div>
                 )}
-                <div className="lm-opening-coach-actions">
-                  <button
-                    type="button"
-                    onClick={handleStartDrillFromGuided}
-                    className="lm-btn lm-btn-primary lm-btn-sm"
-                  >
-                    <Play className="h-3.5 w-3.5 fill-current" />
-                    <span>{t('Test from memory')}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => currentItem && startLineRun(currentItem, 'guided')}
-                    className="lm-btn lm-btn-sm"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>{t('Restart')}</span>
-                  </button>
-                </div>
               </>
             )}
 
@@ -1788,36 +1723,6 @@ export function OpeningTrainer({
                       <span>{mistakeReview.message}</span>
                     </div>
 
-                    {!mistakeReview.isCheckingEngine && (
-                      <div className="lm-opening-coach-actions">
-                        <button
-                          type="button"
-                          onClick={handleMistakeUndo}
-                          className="lm-btn lm-btn-primary lm-btn-sm"
-                        >
-                          <Undo2 className="h-3.5 w-3.5" />
-                          <span>{t('Try again')}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleMistakeShowExpected}
-                          className="lm-btn lm-btn-sm"
-                        >
-                          <Lightbulb className="h-3.5 w-3.5" />
-                          <span>{t('Show move ({move})', { move: mistakeReview.expectedSan })}</span>
-                        </button>
-                        {hasNextRefutationMove && (
-                          <button
-                            type="button"
-                            onClick={handleMistakeStepRefutation}
-                            className="lm-btn lm-btn-sm"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            <span>{t('Show refutation')}</span>
-                          </button>
-                        )}
-                      </div>
-                    )}
                   </>
                 ) : (
                   <>
@@ -1895,26 +1800,6 @@ export function OpeningTrainer({
                     instanceId="line-passed-idea"
                   />
                 )}
-                <div className="lm-opening-coach-actions">
-                  <button
-                    type="button"
-                    onClick={handleAdvanceQueue}
-                    className="lm-btn lm-btn-primary lm-btn-sm"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" />
-                    <span>{queueIndex + 1 >= queue.length ? t('Finish') : t('Next')}</span>
-                  </button>
-                  {onPlayVsBot && viewIndex > 0 && (
-                    <button
-                      type="button"
-                      onClick={handlePlayVsBot}
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <Swords className="h-3.5 w-3.5" />
-                      <span>{t('Play vs Bot from here')}</span>
-                    </button>
-                  )}
-                </div>
               </>
             )}
 
@@ -1937,16 +1822,6 @@ export function OpeningTrainer({
                     instanceId="line-retry-idea"
                   />
                 )}
-                <div className="lm-opening-coach-actions">
-                  <button
-                    type="button"
-                    onClick={handleAdvanceQueue}
-                    className="lm-btn lm-btn-primary lm-btn-sm"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" />
-                    <span>{queueIndex + 1 >= queue.length ? t('Finish') : t('Next')}</span>
-                  </button>
-                </div>
               </>
             )}
 
@@ -1966,31 +1841,190 @@ export function OpeningTrainer({
                           })}
                   </span>
                 </div>
-                <div className="lm-opening-coach-actions">
-                  <button
-                    type="button"
-                    onClick={onExit}
-                    className="lm-btn lm-btn-primary lm-btn-sm"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                    <span>{t('Done')}</span>
-                  </button>
-                  {onPlayVsBot && viewIndex > 0 && (
-                    <button
-                      type="button"
-                      onClick={handlePlayVsBot}
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <Swords className="h-3.5 w-3.5" />
-                      <span>{t('Play vs Bot from here')}</span>
-                    </button>
-                  )}
-                </div>
               </>
             )}
           </div>
-        </section>
-      </div>
+
+          {phase === 'course-ideas' && activeIdeaSlide && courseIntro && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={() => setIdeaIndex((prev) => Math.max(0, prev - 1))}
+                disabled={ideaIndex <= 0}
+                className="lm-btn lm-btn-sm"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                <span>{t('Prev')}</span>
+              </button>
+              {isLastIntroSlide ? (
+                <button
+                  type="button"
+                  onClick={handleFinishIntro}
+                  className="lm-btn lm-btn-primary lm-btn-sm"
+                >
+                  {queue.length > 0 ? (
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                  ) : (
+                    <Check className="h-3.5 w-3.5" />
+                  )}
+                  <span>{queue.length > 0 ? t('Start') : t('Done')}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setIdeaIndex((prev) => Math.min(courseIntro.slides.length - 1, prev + 1))
+                  }
+                  className="lm-btn lm-btn-primary lm-btn-sm"
+                >
+                  <span>{t('Next')}</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleFinishIntro}
+                className="lm-btn lm-btn-sm"
+              >
+                <span>{t('Skip')}</span>
+              </button>
+            </div>
+          )}
+
+          {phase === 'guided' && mistakeReview && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={handleMistakeUndo}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <Undo2 className="h-3.5 w-3.5" />
+                <span>{t('Try again')}</span>
+              </button>
+              {hasNextRefutationMove && (
+                <button
+                  type="button"
+                  onClick={handleMistakeStepRefutation}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>{t('Show refutation')}</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {phase === 'guided-done' && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={handleStartDrillFromGuided}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                <span>{t('Test from memory')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => currentItem && startLineRun(currentItem, 'guided')}
+                className="lm-btn lm-btn-sm"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>{t('Restart')}</span>
+              </button>
+            </div>
+          )}
+
+          {phase === 'drill' && mistakeReview && !mistakeReview.isCheckingEngine && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={handleMistakeUndo}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <Undo2 className="h-3.5 w-3.5" />
+                <span>{t('Try again')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleMistakeShowExpected}
+                className="lm-btn lm-btn-sm"
+              >
+                <Lightbulb className="h-3.5 w-3.5" />
+                <span>{t('Show move ({move})', { move: mistakeReview.expectedSan })}</span>
+              </button>
+              {hasNextRefutationMove && (
+                <button
+                  type="button"
+                  onClick={handleMistakeStepRefutation}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>{t('Show refutation')}</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {phase === 'line-passed' && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={handleAdvanceQueue}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+                <span>{queueIndex + 1 >= queue.length ? t('Finish') : t('Next')}</span>
+              </button>
+              {onPlayVsBot && viewIndex > 0 && (
+                <button
+                  type="button"
+                  onClick={handlePlayVsBot}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <Swords className="h-3.5 w-3.5" />
+                  <span>{t('Play vs Bot from here')}</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {phase === 'line-retry' && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={handleAdvanceQueue}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+                <span>{queueIndex + 1 >= queue.length ? t('Finish') : t('Next')}</span>
+              </button>
+            </div>
+          )}
+
+          {phase === 'session-done' && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={onExit}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <Check className="h-3.5 w-3.5" />
+                <span>{t('Done')}</span>
+              </button>
+              {onPlayVsBot && viewIndex > 0 && (
+                <button
+                  type="button"
+                  onClick={handlePlayVsBot}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <Swords className="h-3.5 w-3.5" />
+                  <span>{t('Play vs Bot from here')}</span>
+                </button>
+              )}
+            </div>
+          )}
+      </section>
     </div>
   );
 }

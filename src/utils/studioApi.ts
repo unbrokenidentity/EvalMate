@@ -28,6 +28,10 @@ export interface ServerStudyResponse {
   sourceFetchedAt: string;
 }
 
+export interface SubmitPublicStudyResponse extends ServerStudyResponse {
+  addedToCatalog: boolean;
+}
+
 export interface BatchImportResponse {
   ok: boolean;
   importedCount: number;
@@ -36,6 +40,34 @@ export interface BatchImportResponse {
   imported: string[];
   skipped: string[];
   failed: Array<{ input: string; error: string }>;
+}
+
+const REQUEST_TIMEOUT_MS = 10_000;
+const LONG_REQUEST_TIMEOUT_MS = 30_000;
+
+function isTimeoutError(err: unknown): boolean {
+  return (
+    typeof err === 'object' &&
+    err !== null &&
+    'name' in err &&
+    (err as { name?: unknown }).name === 'TimeoutError'
+  );
+}
+
+async function fetchWithTimeoutRetry(
+  url: string,
+  timeoutMs: number = REQUEST_TIMEOUT_MS
+): Promise<Response> {
+  const attempt = () => fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+
+  try {
+    const res = await attempt();
+    if (res.status < 500) return res;
+  } catch (err) {
+    if (!isTimeoutError(err)) throw err;
+  }
+
+  return attempt();
 }
 
 const inflightCatalogRequests = new Map<string, Promise<CatalogResponse>>();
@@ -60,7 +92,7 @@ export async function fetchStudiesCatalog(params: {
   if (existing) return existing;
 
   const req = (async () => {
-    const res = await fetch(url);
+    const res = await fetchWithTimeoutRetry(url);
     if (!res.ok) {
       throw new Error(tr('Catalog error ({status})', { status: res.status }));
     }
@@ -102,12 +134,37 @@ export async function fetchStudyFromServer(
   forceRefresh = false
 ): Promise<ServerStudyResponse | null> {
   const suffix = forceRefresh ? '?refresh=1' : '';
-  const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(studyId)}${suffix}`);
+  const res = await fetchWithTimeoutRetry(
+    `${API_BASE}/api/studies/${encodeURIComponent(studyId)}${suffix}`,
+    forceRefresh ? LONG_REQUEST_TIMEOUT_MS : REQUEST_TIMEOUT_MS
+  );
   if (res.status === 404) return null;
   if (!res.ok) {
     throw new Error(tr('Server error ({status})', { status: res.status }));
   }
   return (await res.json()) as ServerStudyResponse;
+}
+
+export async function submitPublicStudyToServer(
+  studyId: string
+): Promise<SubmitPublicStudyResponse> {
+  const res = await fetch(`${API_BASE}/api/studies/public`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ urlOrId: studyId }),
+    signal: AbortSignal.timeout(LONG_REQUEST_TIMEOUT_MS),
+  });
+
+  const data = (await res.json().catch(() => null)) as
+    | (SubmitPublicStudyResponse & { error?: string })
+    | null;
+  if (!res.ok) {
+    throw new Error(data?.error || tr('Server error ({status})', { status: res.status }));
+  }
+  if (!data) {
+    throw new Error(tr('Server error ({status})', { status: res.status }));
+  }
+  return { ...data, addedToCatalog: Boolean(data.addedToCatalog) };
 }
 
 export async function adminBatchImportStudies(

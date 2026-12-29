@@ -1,23 +1,30 @@
 ﻿import { ArrowLeft, GraduationCap, Home, Layers, Menu, Puzzle, Settings, User } from 'lucide-react';
 import { useI18n } from '../i18n/locales';
+import { BrandMark } from './BrandMark';
 
 export type AppView =
   | 'home'
   | 'bots'
+  | 'local'
   | 'game'
   | 'puzzles'
   | 'learn'
   | 'openings'
   | 'studio'
+  | 'archive'
+  | 'players'
   | 'import'
   | 'more'
   | 'settings'
-  | 'analysis';
+  | 'analysis'
+  | 'editor'
+  | 'profile';
 
 interface TopNavProps {
   activeView: AppView;
   onSelectView: (view: AppView) => void;
   hasActiveGame: boolean;
+  hasActiveLocalGame?: boolean;
   isEngineReady: boolean;
   currentBotName: string;
   hideBottomNav?: boolean;
@@ -28,17 +35,18 @@ export function TopNav({
   activeView,
   onSelectView,
   hasActiveGame,
+  hasActiveLocalGame = false,
   isEngineReady,
   currentBotName,
   hideBottomNav = false,
   onBack,
 }: TopNavProps) {
   const { t } = useI18n();
-  const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game';
+  const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game' || activeView === 'local';
   const isPuzzlesTab = activeView === 'puzzles';
-  const isLearnTab = activeView === 'learn' || activeView === 'openings';
+  const isLearnTab = activeView === 'learn';
   const isStudioTab = activeView === 'studio';
-  const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import' || activeView === 'analysis';
+  const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import' || activeView === 'analysis' || activeView === 'editor' || activeView === 'archive' || activeView === 'players' || activeView === 'profile';
 
   return (
     <>
@@ -62,7 +70,7 @@ export function TopNav({
               className="lm-logo"
               aria-label={t('EvalMate home')}
             >
-              <span className="lm-logo-mark" aria-hidden="true" />
+              <BrandMark size={22} className="lm-brand-nav" />
               <span>eval</span>
               <span className="lm-logo-mate">mate</span>
             </button>
@@ -110,14 +118,6 @@ export function TopNav({
               >
                 {t('Studio')}
               </button>
-              <button
-                type="button"
-                onClick={() => onSelectView('import')}
-                className={`lm-nav-link ${activeView === 'import' ? 'active' : ''}`}
-              >
-                {t('Import')}
-              </button>
-
               {hasActiveGame && (
                 <button
                   type="button"
@@ -128,10 +128,21 @@ export function TopNav({
                 </button>
               )}
 
+              {hasActiveLocalGame && (
+                <button
+                  type="button"
+                  onClick={() => onSelectView('local')}
+                  className={`lm-nav-link lm-nav-game ${activeView === 'local' ? 'active' : ''}`}
+                >
+                  {t('Pass & Play')}
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => onSelectView('more')}
-                className={`lm-nav-link ${activeView === 'more' ? 'active' : ''}`}
+                className={`lm-nav-link ${isMoreTab ? 'active' : ''}`}
+                aria-current={isMoreTab ? 'page' : undefined}
               >
                 {t('More')}
               </button>
@@ -160,10 +171,10 @@ export function TopNav({
 
             <button
               type="button"
-              onClick={() => onSelectView('more')}
-              title={t('Profile & menu')}
+              onClick={() => onSelectView('profile')}
+              title={t('Profile')}
               aria-label={t('Profile')}
-              className={`lm-profile-btn ${activeView === 'more' ? 'active' : ''}`}
+              className={`lm-profile-btn ${activeView === 'profile' ? 'active' : ''}`}
             >
               <User className="h-4 w-4" />
             </button>

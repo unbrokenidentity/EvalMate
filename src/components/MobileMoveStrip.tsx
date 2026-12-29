@@ -10,6 +10,7 @@ interface MobileMoveStripProps {
   mainViewIndex: number;
   variation: VariationState | null;
   showBadges: boolean;
+  showLiveButton?: boolean;
   figurineNotation?: boolean;
   statusLabel: string;
   onSelectPly: (index: number) => void;
@@ -23,6 +24,7 @@ export function MobileMoveStrip({
   mainViewIndex,
   variation,
   showBadges,
+  showLiveButton = true,
   figurineNotation = false,
   statusLabel,
   onSelectPly,
@@ -112,7 +114,7 @@ export function MobileMoveStrip({
         <button type="button" onClick={onResumeMainline} className="lm-mobile-live-btn">
           {t('Mainline')}
         </button>
-      ) : isViewingHistory ? (
+      ) : showLiveButton && isViewingHistory ? (
         <button
           type="button"
           onClick={() => onSelectPly(totalMoves)}

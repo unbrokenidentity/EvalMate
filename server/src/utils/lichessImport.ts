@@ -51,22 +51,34 @@ export function extractStudyId(input: string): string | null {
   return null;
 }
 
-async function fetchWithRetry(url: string, headers: Record<string, string> = {}): Promise<Response> {
+const FETCH_TIMEOUT_MS = 8000;
+
+interface FetchRetryOptions {
+  timeoutMs?: number;
+  retryOn429?: boolean;
+}
+
+async function fetchWithRetry(
+  url: string,
+  headers: Record<string, string> = {},
+  options: FetchRetryOptions = {}
+): Promise<Response> {
+  const timeoutMs = options.timeoutMs ?? FETCH_TIMEOUT_MS;
+  const requestHeaders = {
+    'User-Agent': 'EvalMate-StudyServer/1.0',
+    ...headers,
+  };
   const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'EvalMate-StudyServer/1.0',
-      ...headers,
-    },
+    headers: requestHeaders,
+    signal: AbortSignal.timeout(timeoutMs),
   });
 
-  if (res.status === 429) {
+  if (res.status === 429 && options.retryOn429 !== false) {
     const retryAfterSec = parseInt(res.headers.get('Retry-After') ?? '12', 10);
     await sleep((Number.isNaN(retryAfterSec) ? 12 : Math.min(retryAfterSec, 65)) * 1000);
     return fetch(url, {
-      headers: {
-        'User-Agent': 'EvalMate-StudyServer/1.0',
-        ...headers,
-      },
+      headers: requestHeaders,
+      signal: AbortSignal.timeout(timeoutMs),
     });
   }
 
@@ -337,6 +349,59 @@ function detectModeFromChapterJson(chapterObj: any): StudyMode {
   return 'study';
 }
 
+async function requestStudyChapterPageInfo(
+  studyId: string,
+  chapterId?: string,
+  fetchOptions: FetchRetryOptions = {}
+): Promise<{
+  chapters: LichessChapterListItem[];
+  activeChapterId: string | null;
+  activeMode: StudyMode;
+}> {
+  const path = chapterId
+    ? `https://lichess.org/study/${encodeURIComponent(studyId)}/${encodeURIComponent(chapterId)}`
+    : `https://lichess.org/study/${encodeURIComponent(studyId)}`;
+
+  const res = await fetchWithRetry(
+    path,
+    {
+      Accept: 'text/html,application/xhtml+xml',
+      'User-Agent': 'Mozilla/5.0 (compatible; EvalMate-StudySync/1.0)',
+    },
+    fetchOptions
+  );
+
+  if (!res.ok) {
+    throw new Error(`Lichess page HTTP ${res.status} for ${studyId}/${chapterId ?? ''}`);
+  }
+
+  const html = await res.text();
+  if (html.includes('Just a moment...') || html.includes('cf-browser-verification')) {
+    throw new Error('CLOUDFLARE_CHALLENGE');
+  }
+
+  const init = extractPageInitData(html);
+  if (!init) {
+    throw new Error(`Could not find page-init-data for ${studyId}/${chapterId ?? ''}`);
+  }
+
+  const studyObj = init?.data?.study ?? init?.data?.analysis?.study ?? init?.study;
+  const rawChapters: any[] = Array.isArray(studyObj?.chapters) ? studyObj.chapters : [];
+  const chapters: LichessChapterListItem[] = rawChapters
+    .filter((c) => typeof c?.id === 'string')
+    .map((c) => ({ id: c.id, name: String(c.name ?? '') }));
+
+  const activeChapter = studyObj?.chapter ?? null;
+  const activeChapterId =
+    typeof activeChapter?.id === 'string' ? activeChapter.id : (chapterId ?? chapters[0]?.id ?? null);
+
+  return {
+    chapters,
+    activeChapterId,
+    activeMode: detectModeFromChapterJson(activeChapter),
+  };
+}
+
 export async function fetchStudyChapterPageInfo(
   studyId: string,
   chapterId?: string
@@ -345,47 +410,12 @@ export async function fetchStudyChapterPageInfo(
   activeChapterId: string | null;
   activeMode: StudyMode;
 }> {
-  return enqueueLichess(async () => {
-    const path = chapterId
-      ? `https://lichess.org/study/${encodeURIComponent(studyId)}/${encodeURIComponent(chapterId)}`
-      : `https://lichess.org/study/${encodeURIComponent(studyId)}`;
-
-    const res = await fetchWithRetry(path, {
-      Accept: 'text/html,application/xhtml+xml',
-      'User-Agent': 'Mozilla/5.0 (compatible; EvalMate-StudySync/1.0)',
-    });
-
-    if (!res.ok) {
-      throw new Error(`Lichess page HTTP ${res.status} for ${studyId}/${chapterId ?? ''}`);
-    }
-
-    const html = await res.text();
-    if (html.includes('Just a moment...') || html.includes('cf-browser-verification')) {
-      throw new Error('CLOUDFLARE_CHALLENGE');
-    }
-
-    const init = extractPageInitData(html);
-    if (!init) {
-      throw new Error(`Could not find page-init-data for ${studyId}/${chapterId ?? ''}`);
-    }
-
-    const studyObj = init?.data?.study ?? init?.data?.analysis?.study ?? init?.study;
-    const rawChapters: any[] = Array.isArray(studyObj?.chapters) ? studyObj.chapters : [];
-    const chapters: LichessChapterListItem[] = rawChapters
-      .filter((c) => typeof c?.id === 'string')
-      .map((c) => ({ id: c.id, name: String(c.name ?? '') }));
-
-    const activeChapter = studyObj?.chapter ?? null;
-    const activeChapterId =
-      typeof activeChapter?.id === 'string' ? activeChapter.id : (chapterId ?? chapters[0]?.id ?? null);
-
-    return {
-      chapters,
-      activeChapterId,
-      activeMode: detectModeFromChapterJson(activeChapter),
-    };
-  });
+  return enqueueLichess(() => requestStudyChapterPageInfo(studyId, chapterId));
 }
+
+const CHAPTER_PAGE_CONCURRENCY = 4;
+const CHAPTER_MODES_BUDGET_MS = 6000;
+const CHAPTER_PAGE_TIMEOUT_MS = 4500;
 
 export async function fetchAllChapterModesFromLichess(
   studyId: string,
@@ -394,7 +424,11 @@ export async function fetchAllChapterModesFromLichess(
   chapterModes: Record<string, StudyMode>;
   overallDefaultMode: StudyMode;
 }> {
-  const first = await fetchStudyChapterPageInfo(studyId);
+  const deadline = Date.now() + CHAPTER_MODES_BUDGET_MS;
+  const first = await requestStudyChapterPageInfo(studyId, undefined, {
+    timeoutMs: CHAPTER_PAGE_TIMEOUT_MS,
+    retryOn429: false,
+  });
   const chapterModes: Record<string, StudyMode> = {};
 
   if (first.activeChapterId) {
@@ -407,6 +441,7 @@ export async function fetchAllChapterModesFromLichess(
   }
 
   const parsedGames = parsePgn(rawPgn);
+  const pending: Array<{ chapterId: string; index: number }> = [];
 
   for (let i = 0; i < orderedIds.length; i++) {
     const chId = orderedIds[i];
@@ -419,9 +454,40 @@ export async function fetchAllChapterModesFromLichess(
       continue;
     }
 
-    const pageInfo = await fetchStudyChapterPageInfo(studyId, chId);
-    chapterModes[chId] = pageInfo.activeMode;
-    chapterModes[String(i)] = pageInfo.activeMode;
+    pending.push({ chapterId: chId, index: i });
+  }
+
+  if (pending.length > 0) {
+    let nextIndex = 0;
+    const worker = async () => {
+      while (nextIndex < pending.length) {
+        const current = pending[nextIndex++];
+        const remainingMs = deadline - Date.now();
+        if (remainingMs <= 500) return;
+        try {
+          const pageInfo = await requestStudyChapterPageInfo(studyId, current.chapterId, {
+            timeoutMs: Math.min(CHAPTER_PAGE_TIMEOUT_MS, remainingMs),
+            retryOn429: false,
+          });
+          chapterModes[current.chapterId] = pageInfo.activeMode;
+          chapterModes[String(current.index)] = pageInfo.activeMode;
+        } catch {
+          // Timed-out or blocked chapter pages fall back to the active chapter mode below.
+        }
+      }
+    };
+    const concurrency = Math.min(CHAPTER_PAGE_CONCURRENCY, pending.length);
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  }
+
+  for (let i = 0; i < orderedIds.length; i++) {
+    const chId = orderedIds[i];
+    if (!chapterModes[chId]) {
+      chapterModes[chId] = first.activeMode;
+    }
+    if (chapterModes[String(i)] === undefined) {
+      chapterModes[String(i)] = chapterModes[chId];
+    }
   }
 
   let playable = 0;
@@ -513,4 +579,46 @@ export function extractStudyMeta(studyId: string, rawPgn: string): ExtractedStud
     detectedCategory: detected.category,
     detectedMode: detected.mode,
   };
+}
+
+export function studyHasPlayableChapter(rawPgn: string): boolean {
+  return parsePgn(rawPgn).some((game) => game.moves.children.length > 0);
+}
+
+const IGNORED_STUDY_IDS = new Set(['settings', 'tutorial', 'discover', 'all']);
+
+export async function scrapeLichessCatalogPage(
+  sort: 'popular' | 'hot' | 'newest',
+  page: number
+): Promise<{ ids: string[]; blockedByCloudflare: boolean }> {
+  return enqueueLichess(async () => {
+    const url = `https://lichess.org/study/all/${sort}?page=${page}`;
+    const res = await fetchWithRetry(url, {
+      Accept: 'text/html,application/xhtml+xml',
+      'User-Agent': 'Mozilla/5.0 (compatible; EvalMate-Bot/1.0)',
+    });
+
+    if (!res.ok) {
+      throw new Error(`Lichess catalog HTTP ${res.status}`);
+    }
+
+    const html = await res.text();
+    if (html.includes('Just a moment...') || html.includes('cf-browser-verification')) {
+      return { ids: [], blockedByCloudflare: true };
+    }
+
+    const ids: string[] = [];
+    const seen = new Set<string>();
+    const re = /href="\/study\/([A-Za-z0-9]{8})"/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(html)) !== null) {
+      const id = m[1];
+      if (!IGNORED_STUDY_IDS.has(id.toLowerCase()) && !seen.has(id)) {
+        seen.add(id);
+        ids.push(id);
+      }
+    }
+
+    return { ids, blockedByCloudflare: false };
+  });
 }

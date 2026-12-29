@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import type { RecentStudioEntry } from '../types/studio';
+import { createLocalStorageStore } from '../utils/localStorageStore';
 
 interface StudioProgressState {
-  completedChapters: string[]; // `${studyId}:${chapterId}`
+  completedChapters: string[];
   recentStudies: RecentStudioEntry[];
 }
 
@@ -14,11 +15,8 @@ const DEFAULT_STATE: StudioProgressState = {
   recentStudies: [],
 };
 
-function getInitialState(): StudioProgressState {
-  if (typeof window === 'undefined') return DEFAULT_STATE;
+function parseState(raw: string): StudioProgressState | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<StudioProgressState>;
     return {
       completedChapters: Array.isArray(parsed.completedChapters)
@@ -35,20 +33,22 @@ function getInitialState(): StudioProgressState {
         : [],
     };
   } catch {
-    return DEFAULT_STATE;
+    return null;
   }
 }
+
+const store = createLocalStorageStore<StudioProgressState>(
+  STORAGE_KEY,
+  DEFAULT_STATE,
+  parseState
+);
 
 export function makeStudioChapterKey(studyId: string, chapterId: string): string {
   return `${studyId}:${chapterId}`;
 }
 
 export function useStudioProgress() {
-  const [state, setState] = useState<StudioProgressState>(getInitialState);
-
-  useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }, [state]);
+  const state = useSyncExternalStore(store.subscribe, store.getSnapshot, () => DEFAULT_STATE);
 
   const isChapterCompleted = useCallback(
     (studyId: string, chapterId: string) =>
@@ -58,7 +58,7 @@ export function useStudioProgress() {
 
   const markChapterCompleted = useCallback((studyId: string, chapterId: string) => {
     const key = makeStudioChapterKey(studyId, chapterId);
-    setState((prev) => {
+    store.set((prev) => {
       if (prev.completedChapters.includes(key)) return prev;
       return {
         ...prev,
@@ -68,7 +68,7 @@ export function useStudioProgress() {
   }, []);
 
   const recordRecentStudy = useCallback((entry: Omit<RecentStudioEntry, 'lastOpenedAt'>) => {
-    setState((prev) => {
+    store.set((prev) => {
       const filtered = prev.recentStudies.filter((r) => r.id !== entry.id);
       const next: RecentStudioEntry[] = [
         { ...entry, lastOpenedAt: Date.now() },
@@ -78,11 +78,14 @@ export function useStudioProgress() {
     });
   }, []);
 
-  return {
-    completedChapters: state.completedChapters,
-    recentStudies: state.recentStudies,
-    isChapterCompleted,
-    markChapterCompleted,
-    recordRecentStudy,
-  };
+  return useMemo(
+    () => ({
+      completedChapters: state.completedChapters,
+      recentStudies: state.recentStudies,
+      isChapterCompleted,
+      markChapterCompleted,
+      recordRecentStudy,
+    }),
+    [state, isChapterCompleted, markChapterCompleted, recordRecentStudy]
+  );
 }

@@ -2,6 +2,7 @@
 import { Check, Copy, Download, X } from 'lucide-react';
 import { useI18n } from '../i18n/locales';
 import type { EvalInfo, PositionSnapshot } from '../types/chess';
+import type { GameVariant } from '../types/gameVariants';
 import { buildPgn } from '../utils/pgn';
 import { Modal } from './Modal';
 
@@ -18,6 +19,8 @@ interface ExportPgnModalProps {
   whiteElo?: string;
   blackElo?: string;
   resignedSide?: 'w' | 'b' | null;
+  flaggedSide?: 'w' | 'b' | null;
+  variant?: GameVariant;
   onClose: () => void;
 }
 
@@ -34,6 +37,8 @@ export function ExportPgnModal({
   whiteElo,
   blackElo,
   resignedSide = null,
+  flaggedSide = null,
+  variant,
   onClose,
 }: ExportPgnModalProps) {
   const { t } = useI18n();
@@ -57,7 +62,7 @@ export function ExportPgnModal({
         snapshots,
         includeEval ? evalTimeline : null,
         { includeTime, includeEval },
-        { whiteName, blackName, whiteElo, blackElo, date, resignedSide }
+        { whiteName, blackName, whiteElo, blackElo, date, resignedSide, flaggedSide, variant }
       ),
     [
       snapshots,
@@ -70,6 +75,8 @@ export function ExportPgnModal({
       blackElo,
       date,
       resignedSide,
+      flaggedSide,
+      variant,
     ]
   );
 

@@ -1,15 +1,18 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Chess, type Move } from 'chess.js';
 import {
   ArrowUpDown,
+  ArrowUpRight,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
   Cpu,
+  Eraser,
+  Grid,
   ListTree,
   Loader2,
-  RotateCcw,
+  Scale,
   Upload,
   X,
 } from 'lucide-react';
@@ -24,14 +27,26 @@ import {
 } from '../types/chess';
 import { formatSan } from '../utils/notation';
 import { lookupOpening } from '../utils/openingBook';
-import { parsePgn } from '../utils/pgn';
-import { playChessMoveSound } from '../utils/sound';
+import { parsePgn, type ParsedPgn } from '../utils/pgn';
+import { playSanMoveSound } from '../utils/sound';
+import { lookupCloudEvalMulti } from '../engine/cloudEval';
+import { countFenPieces } from '../utils/safeChess';
+import {
+  isChess960Fen,
+  safeVariantChess,
+  STANDARD_START_FEN,
+  VariantChess,
+  type VariantMoveResult,
+} from '../utils/chess960';
+import { fetchTablebaseData, tablebaseToPvLines } from '../utils/tablebaseApi';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { Modal } from './Modal';
+import { OpeningExplorerPanel } from './OpeningExplorerPanel';
+import { TablebasePanel } from './TablebasePanel';
 
 type Engine = ReturnType<typeof useStockfish>;
-type SideTab = 'moves' | 'engine';
+type SideTab = 'moves' | 'engine' | 'explorer' | 'tablebase';
 
 interface AnalysisNode {
   id: string;
@@ -64,9 +79,12 @@ interface AnalysisWorkspaceProps {
   settings: GameSettings;
   engine: Engine;
   isEngineReady: boolean;
+  initialSeed?: { id: number; fen?: string; pgn?: string } | null;
+  defaultPlayerName?: string;
+  onOpenEditor?: (fen: string) => void;
 }
 
-function createInitialTree(startFen = new Chess().fen()): TreeState {
+function createInitialTree(startFen = STANDARD_START_FEN): TreeState {
   return {
     nodes: {
       '0': {
@@ -107,7 +125,7 @@ function convertPvLine(
   line: EnginePvLine,
   figurine: boolean
 ): FormattedPvLine {
-  const chess = new Chess(fen);
+  const chess = safeVariantChess(fen);
   const moves: Array<{ label: string; uci: string }> = [];
   let firstMove: { from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' } | null = null;
 
@@ -122,7 +140,7 @@ function convertPvLine(
     try {
       const mv = chess.move({ from, to, promotion });
       if (i === 0) {
-        firstMove = { from, to, promotion };
+        firstMove = { from: mv.from, to: mv.to, promotion: mv.promotion };
       }
       const sanText = formatSan(mv.san, figurine);
       const prefix = isWhite ? `${moveNum}.` : i === 0 ? `${moveNum}...` : '';
@@ -214,6 +232,9 @@ export function AnalysisWorkspace({
   settings,
   engine,
   isEngineReady,
+  initialSeed,
+  defaultPlayerName,
+  onOpenEditor,
 }: AnalysisWorkspaceProps) {
   const { t } = useI18n();
   const {
@@ -230,6 +251,10 @@ export function AnalysisWorkspace({
   const [showArrows, setShowArrows] = useState(true);
   const [activeTab, setActiveTab] = useState<SideTab>('moves');
 
+  const [cloudLines, setCloudLines] = useState<EnginePvLine[]>([]);
+  const [cloudDepth, setCloudDepth] = useState(0);
+  const [cloudReady, setCloudReady] = useState(false);
+
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
@@ -239,8 +264,10 @@ export function AnalysisWorkspace({
 
   const activeNode = tree.nodes[tree.activeId] ?? tree.nodes['0'];
   const displayedFen = activeNode.fen;
-  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
-  const legalMovesCount = useMemo(() => displayedChess.moves().length, [displayedChess]);
+  const displayedChess = useMemo(() => safeVariantChess(displayedFen), [displayedFen]);
+  const displayedIsChess960 = useMemo(() => isChess960Fen(displayedFen), [displayedFen]);
+  const legalMovesCount = useMemo(() => displayedChess.legalMoveCount(), [displayedChess]);
+  const displayedPieceCount = useMemo(() => countFenPieces(displayedFen), [displayedFen]);
 
   useEffect(() => {
     const container = mobileScrollRef.current;
@@ -252,17 +279,75 @@ export function AnalysisWorkspace({
   }, [tree.activeId]);
 
   useEffect(() => {
-    if (!isEngineReady) return;
-    if (!engineEnabled || displayedChess.isGameOver()) {
-      stopBoardMultiPv();
-      return;
+    let cancelled = false;
+
+    async function run() {
+      if (!engineEnabled || displayedChess.isGameOver()) {
+        stopBoardMultiPv();
+        setCloudLines([]);
+        setCloudDepth(0);
+        setCloudReady(false);
+        return;
+      }
+
+      setCloudReady(false);
+      const pvCount = Math.min(5, Math.max(1, legalMovesCount));
+
+      const [cloudResult, tbResult] = await Promise.all([
+        lookupCloudEvalMulti(displayedFen, pvCount),
+        displayedPieceCount <= 7 ? fetchTablebaseData(displayedFen) : null,
+      ]);
+
+      if (cancelled) return;
+
+      if (cloudResult && cloudResult.length >= pvCount) {
+        const maxDepth = Math.max(...cloudResult.map((l) => l.depth ?? 0));
+        if (maxDepth >= 22) {
+          const lines: EnginePvLine[] = cloudResult.map((l) => ({
+            multipv: l.multipv,
+            depth: l.depth ?? 0,
+            evalInfo: l.evalInfo ?? { type: 'cp', value: 0 },
+            pv: l.pv,
+          }));
+          setCloudLines(lines);
+          setCloudDepth(maxDepth);
+          setCloudReady(true);
+          return;
+        }
+      }
+
+      setCloudLines([]);
+      setCloudDepth(0);
+      setCloudReady(false);
+
+      if (tbResult) {
+        const tbLines = tablebaseToPvLines(displayedFen, tbResult);
+        if (tbLines.length > 0) {
+          setCloudLines(tbLines);
+          setCloudDepth(99);
+          setCloudReady(true);
+          return;
+        }
+      }
+
+      // Local Stockfish refinement only makes sense once the engine is ready;
+      // Cloud Eval / Tablebase above do not depend on it.
+      if (!isEngineReady) return;
+      analyzeBoardMultiPv(displayedFen, pvCount, 18, displayedIsChess960);
     }
-    const pvCount = Math.min(5, Math.max(1, legalMovesCount));
-    analyzeBoardMultiPv(displayedFen, pvCount, 18);
+
+    void run();
+
+    return () => {
+      cancelled = true;
+      stopBoardMultiPv();
+    };
   }, [
     analyzeBoardMultiPv,
     displayedChess,
     displayedFen,
+    displayedIsChess960,
+    displayedPieceCount,
     engineEnabled,
     isEngineReady,
     legalMovesCount,
@@ -277,6 +362,9 @@ export function AnalysisWorkspace({
 
   const effectiveEvalInfo = useMemo<EvalInfo | null>(() => {
     if (!engineEnabled) return null;
+    if (cloudReady && cloudLines.length > 0) {
+      return cloudLines[0].evalInfo;
+    }
     if (displayedChess.isCheckmate()) {
       return { type: 'mate', value: displayedChess.turn() === 'w' ? -1 : 1 };
     }
@@ -284,14 +372,16 @@ export function AnalysisWorkspace({
       return { type: 'cp', value: 0 };
     }
     return analysisLines[0]?.evalInfo ?? evalInfo;
-  }, [analysisLines, displayedChess, engineEnabled, evalInfo]);
+  }, [analysisLines, cloudLines, cloudReady, displayedChess, engineEnabled, evalInfo]);
+
+    const sourceLines = cloudReady && cloudLines.length > 0 ? cloudLines : analysisLines;
 
   const formattedLines = useMemo(() => {
     if (!engineEnabled || displayedChess.isGameOver()) return [];
-    return analysisLines
+    return sourceLines
       .slice(0, 5)
-      .map((l) => convertPvLine(displayedFen, l, settings.figurineNotation));
-  }, [analysisLines, displayedChess, displayedFen, engineEnabled, settings.figurineNotation]);
+      .map((_l) => convertPvLine(displayedFen, _l, settings.figurineNotation));
+  }, [sourceLines, displayedChess, displayedFen, engineEnabled, settings.figurineNotation]);
 
   const topSummaryLines = useMemo(() => {
     if (formattedLines.length === 0) return [];
@@ -307,8 +397,11 @@ export function AnalysisWorkspace({
     return isForcedOnlyMove ? formattedLines.slice(0, 1) : formattedLines.slice(0, 2);
   }, [displayedChess, formattedLines, legalMovesCount]);
 
+  const effectiveDepth = cloudReady ? cloudDepth : analysisDepth;
+  const isDeepEnough = effectiveDepth >= 8;
+
   const boardShapes = useMemo<BoardShape[]>(() => {
-    if (!engineEnabled || !showArrows || topSummaryLines.length === 0) return [];
+    if (!engineEnabled || !showArrows || topSummaryLines.length === 0 || !isDeepEnough) return [];
     const shapes: BoardShape[] = [];
     if (topSummaryLines[0]?.firstMove) {
       shapes.push({
@@ -321,29 +414,33 @@ export function AnalysisWorkspace({
       shapes.push({
         orig: topSummaryLines[1].firstMove.from,
         dest: topSummaryLines[1].firstMove.to,
-        brush: 'blue',
+        brush: 'second-arrow',
       });
     }
     return shapes;
-  }, [engineEnabled, showArrows, topSummaryLines]);
+  }, [engineEnabled, showArrows, topSummaryLines, isDeepEnough]);
 
   const playMoveFromNode = useCallback(
     (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
       const parent = tree.nodes[tree.activeId] ?? tree.nodes['0'];
-      const chess = new Chess(parent.fen);
-      let mv: Move;
+      const chess = safeVariantChess(parent.fen);
+      let mv: VariantMoveResult;
       try {
         mv = chess.move({ from, to, promotion });
       } catch {
         return false;
       }
 
-      const uci = `${mv.from}${mv.to}${mv.promotion ?? ''}`;
-      playChessMoveSound(chess, mv, settings.soundEnabled, false);
+      const uci = `${mv.from}${mv.rawTo}${mv.promotion ?? ''}`;
+      playSanMoveSound(mv.san, settings.soundEnabled, false);
 
       setTree((prev) => {
         const cur = prev.nodes[prev.activeId] ?? prev.nodes['0'];
-        const existingId = cur.childrenIds.find((cid) => prev.nodes[cid]?.uci === uci);
+        const existingId = cur.childrenIds.find((cid) => {
+          const node = prev.nodes[cid];
+          if (!node) return false;
+          return node.uci === uci || (node.san === mv.san && node.fen === chess.fen());
+        });
         if (existingId) {
           return { ...prev, activeId: existingId };
         }
@@ -386,36 +483,66 @@ export function AnalysisWorkspace({
     [playMoveFromNode]
   );
 
+  const playExplorerMove = useCallback(
+    (uci: string) => {
+      playUciMove(uci);
+    },
+    [playUciMove]
+  );
+
+  const selectNodeId = useCallback(
+    (nextId: string) => {
+      setTree((prev) => {
+        const nextNode = prev.nodes[nextId];
+        if (!nextNode || nextId === prev.activeId) return prev;
+        playSanMoveSound(nextNode.san ?? null, settings.soundEnabled);
+        return { ...prev, activeId: nextId };
+      });
+    },
+    [settings.soundEnabled]
+  );
+
   const stepBack = useCallback(() => {
     setTree((prev) => {
       const cur = prev.nodes[prev.activeId];
       if (!cur || !cur.parentId) return prev;
+      playSanMoveSound(prev.nodes[cur.parentId]?.san ?? null, settings.soundEnabled);
       return { ...prev, activeId: cur.parentId };
     });
-  }, []);
+  }, [settings.soundEnabled]);
 
   const stepForward = useCallback(() => {
     setTree((prev) => {
       const cur = prev.nodes[prev.activeId];
       const nextId = cur?.childrenIds[0];
       if (!nextId) return prev;
+      playSanMoveSound(prev.nodes[nextId]?.san ?? null, settings.soundEnabled);
       return { ...prev, activeId: nextId };
     });
-  }, []);
+  }, [settings.soundEnabled]);
 
   const goToStart = useCallback(() => {
-    setTree((prev) => ({ ...prev, activeId: '0' }));
-  }, []);
+    setTree((prev) => {
+      const root = prev.nodes['0'];
+      if (prev.activeId === '0') return prev;
+      playSanMoveSound(root.san ?? null, settings.soundEnabled);
+      return { ...prev, activeId: '0' };
+    });
+  }, [settings.soundEnabled]);
 
   const goToEnd = useCallback(() => {
     setTree((prev) => {
       let id = prev.activeId;
+      let nextId = id;
       while (prev.nodes[id]?.childrenIds[0]) {
         id = prev.nodes[id].childrenIds[0];
+        nextId = id;
       }
-      return { ...prev, activeId: id };
+      if (nextId === prev.activeId) return prev;
+      playSanMoveSound(prev.nodes[nextId]?.san ?? null, settings.soundEnabled);
+      return { ...prev, activeId: nextId };
     });
-  }, []);
+  }, [settings.soundEnabled]);
 
   useEffect(() => {
     if (isImportOpen) return;
@@ -440,13 +567,60 @@ export function AnalysisWorkspace({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isImportOpen, stepBack, stepForward]);
 
+  const applyPgnToTree = useCallback((pgn: ParsedPgn) => {
+    const next = createInitialTree(pgn.startFen);
+    let parentId = '0';
+    for (let i = 1; i < pgn.snapshots.length; i++) {
+      const snap = pgn.snapshots[i];
+      const id = String(next.counter++);
+      const promotion = snap.san?.includes('=')
+        ? (snap.san.split('=')[1]?.[0]?.toLowerCase() ?? '')
+        : '';
+      next.nodes[id] = {
+        id,
+        parentId,
+        ply: i,
+        san: snap.san,
+        uci: snap.from && snap.to ? `${snap.from}${snap.to}${promotion}` : null,
+        from: snap.from,
+        to: snap.to,
+        fen: snap.fen,
+        childrenIds: [],
+      };
+      next.nodes[parentId].childrenIds.push(id);
+      parentId = id;
+    }
+    next.activeId = parentId;
+    setTree(next);
+  }, []);
+
+  const loadPgnIntoTree = useCallback(
+    (rawPgn: string): boolean => {
+      const pgn = parsePgn(rawPgn);
+      if (!pgn.ok) return false;
+      applyPgnToTree(pgn);
+      return true;
+    },
+    [applyPgnToTree]
+  );
+
+  useEffect(() => {
+    if (!initialSeed) return;
+    if (initialSeed.fen) {
+      setTree(createInitialTree(initialSeed.fen));
+    } else if (initialSeed.pgn) {
+      const pgn = parsePgn(initialSeed.pgn);
+      if (pgn.ok) applyPgnToTree(pgn);
+    }
+  }, [initialSeed, applyPgnToTree]);
+
   const handleImportSubmit = (e: FormEvent) => {
     e.preventDefault();
     const raw = importText.trim();
     if (!raw) return;
 
     try {
-      const fenChess = new Chess(raw);
+      const fenChess = new VariantChess(raw);
       setTree(createInitialTree(fenChess.fen()));
       setIsImportOpen(false);
       setImportText('');
@@ -458,27 +632,7 @@ export function AnalysisWorkspace({
         setImportError(pgn.error ?? t('Invalid FEN or PGN'));
         return;
       }
-      const next = createInitialTree(pgn.startFen);
-      let parentId = '0';
-      for (let i = 1; i < pgn.snapshots.length; i++) {
-        const snap = pgn.snapshots[i];
-        const id = String(next.counter++);
-        next.nodes[id] = {
-          id,
-          parentId,
-          ply: i,
-          san: snap.san,
-          uci: snap.from && snap.to ? `${snap.from}${snap.to}` : null,
-          from: snap.from,
-          to: snap.to,
-          fen: snap.fen,
-          childrenIds: [],
-        };
-        next.nodes[parentId].childrenIds.push(id);
-        parentId = id;
-      }
-      next.activeId = parentId;
-      setTree(next);
+      applyPgnToTree(pgn);
       setIsImportOpen(false);
       setImportText('');
       setImportError(null);
@@ -587,7 +741,7 @@ export function AnalysisWorkspace({
               nodes={tree.nodes}
               activeId={tree.activeId}
               figurine={settings.figurineNotation}
-              onSelect={(id) => setTree((prev) => ({ ...prev, activeId: id }))}
+              onSelect={selectNodeId}
             />
           ))}
 
@@ -606,9 +760,7 @@ export function AnalysisWorkspace({
                   {row.white ? (
                     <button
                       type="button"
-                      onClick={() =>
-                        setTree((prev) => ({ ...prev, activeId: row.white!.id }))
-                      }
+onClick={() => selectNodeId(row.white!.id)}
                       className={`lm-move ${row.white.id === tree.activeId ? 'active' : ''}`}
                     >
                       <span className="lm-move-san">
@@ -624,9 +776,7 @@ export function AnalysisWorkspace({
                   ) : row.black ? (
                     <button
                       type="button"
-                      onClick={() =>
-                        setTree((prev) => ({ ...prev, activeId: row.black!.id }))
-                      }
+onClick={() => selectNodeId(row.black!.id)}
                       className={`lm-move ${row.black.id === tree.activeId ? 'active' : ''}`}
                     >
                       <span className="lm-move-san">
@@ -645,7 +795,7 @@ export function AnalysisWorkspace({
                     nodes={tree.nodes}
                     activeId={tree.activeId}
                     figurine={settings.figurineNotation}
-                    onSelect={(id) => setTree((prev) => ({ ...prev, activeId: id }))}
+                    onSelect={selectNodeId}
                   />
                 ))}
 
@@ -655,9 +805,7 @@ export function AnalysisWorkspace({
                     <span className="lm-move lm-faint">…</span>
                     <button
                       type="button"
-                      onClick={() =>
-                        setTree((prev) => ({ ...prev, activeId: row.black!.id }))
-                      }
+onClick={() => selectNodeId(row.black!.id)}
                       className={`lm-move ${row.black.id === tree.activeId ? 'active' : ''}`}
                     >
                       <span className="lm-move-san">
@@ -674,7 +822,7 @@ export function AnalysisWorkspace({
                     nodes={tree.nodes}
                     activeId={tree.activeId}
                     figurine={settings.figurineNotation}
-                    onSelect={(id) => setTree((prev) => ({ ...prev, activeId: id }))}
+                    onSelect={selectNodeId}
                   />
                 ))}
               </Fragment>
@@ -702,8 +850,10 @@ export function AnalysisWorkspace({
               <span className="lm-mono text-xs font-bold">
                 {effectiveEvalInfo ? formatEvalBadge(effectiveEvalInfo) : '—'}
               </span>
-              {engineEnabled && analysisDepth > 0 && (
-                <span className="lm-rating">d{analysisDepth}</span>
+              {engineEnabled && effectiveDepth > 0 && (
+                <span className="lm-rating">
+                  d{effectiveDepth}{cloudReady ? ' · Cloud' : ''}
+                </span>
               )}
             </div>
 
@@ -738,7 +888,7 @@ export function AnalysisWorkspace({
                       <button
                         ref={node.id === tree.activeId ? activeMobileRef : null}
                         type="button"
-                        onClick={() => setTree((prev) => ({ ...prev, activeId: node.id }))}
+                        onClick={() => selectNodeId(node.id)}
                         className={`lm-var-move ${node.id === tree.activeId ? 'active' : ''}`}
                       >
                         {node.san ? formatSan(node.san, settings.figurineNotation) : ''}
@@ -790,12 +940,13 @@ export function AnalysisWorkspace({
                 highlightLastMove={settings.highlightLastMove}
                 autoQueen={settings.autoQueen}
                 soundEnabled={settings.soundEnabled}
+                variant={displayedIsChess960 ? 'chess960' : 'standard'}
               />
             </div>
           </div>
 
           <div className="lm-panel lm-toolbar">
-            <div className="lm-toolbar-actions lm-toolbar-actions--game">
+            <div className="lm-toolbar-actions lm-toolbar-actions--game lm-toolbar-actions--analysis">
               <button
                 type="button"
                 onClick={() => setIsImportOpen(true)}
@@ -804,13 +955,24 @@ export function AnalysisWorkspace({
               >
                 <Upload className="h-4 w-4" />
               </button>
+              {onOpenEditor && (
+                <button
+                  type="button"
+                  onClick={() => onOpenEditor(displayedFen)}
+                  className="lm-btn lm-btn-sm"
+                  title={t('Board editor')}
+                  aria-label={t('Board editor')}
+                >
+                  <Grid className="h-4 w-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setShowArrows((p) => !p)}
                 className={`lm-btn lm-btn-sm ${showArrows ? 'lm-btn-hint-active' : ''}`}
                 title={t('Engine arrows')}
               >
-                <Cpu className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
@@ -818,7 +980,7 @@ export function AnalysisWorkspace({
                 className="lm-btn lm-btn-sm"
                 title={t('Reset')}
               >
-                <RotateCcw className="h-4 w-4" />
+                <Eraser className="h-4 w-4" />
               </button>
               <button
                 type="button"
@@ -870,12 +1032,46 @@ export function AnalysisWorkspace({
                   <Cpu className="h-3.5 w-3.5" />
                   <span>{t('Lines')}</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('explorer')}
+                  className={`lm-tab ${activeTab === 'explorer' ? 'active' : ''}`}
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  <span>{t('Explorer')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('tablebase')}
+                  className={`lm-tab ${activeTab === 'tablebase' ? 'active' : ''}`}
+                >
+                  <Scale className="h-3.5 w-3.5" />
+                  <span>{t('Tablebase')}</span>
+                  {displayedPieceCount <= 7 && <span className="lm-dot" />}
+                </button>
               </div>
             </div>
 
             <div className="lm-an-body">
               {activeTab === 'moves' && renderMoveTreeTab()}
               {activeTab === 'engine' && renderEngineLinesTab()}
+              {activeTab === 'explorer' && (
+                <OpeningExplorerPanel
+                  fen={displayedFen}
+                  figurineNotation={settings.figurineNotation}
+                  defaultPlayerName={defaultPlayerName}
+                  onPlayMove={playExplorerMove}
+                  onLoadPgn={loadPgnIntoTree}
+                />
+              )}
+              {activeTab === 'tablebase' && (
+                <TablebasePanel
+                  fen={displayedFen}
+                  pieceCount={displayedPieceCount}
+                  figurineNotation={settings.figurineNotation}
+                  onPlayMove={playUciMove}
+                />
+              )}
             </div>
 
             <div className="lm-move-footer">

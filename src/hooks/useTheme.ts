@@ -5,9 +5,9 @@ export type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'evalmate-theme';
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   const stored = window.localStorage.getItem(STORAGE_KEY);
-  return stored === 'dark' ? 'dark' : 'light';
+  return stored === 'light' ? 'light' : 'dark';
 }
 
 export function useTheme() {
@@ -15,8 +15,13 @@ export function useTheme() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
+    const isDark = theme === 'dark';
+    root.classList.toggle('dark', isDark);
     window.localStorage.setItem(STORAGE_KEY, theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', isDark ? '#09090b' : '#f7f7f8');
+    }
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {

@@ -52,6 +52,7 @@ export function StudioWorkspace({
     recordRecentStudy,
     catalogItems: catalog.catalogItems,
     updateCatalogItemMeta: catalog.updateCatalogItemMeta,
+    onCatalogStudyAdded: catalog.handleCatalogStudyAdded,
     offlineMap: catalog.offlineMap,
     setOfflineRecords: catalog.setOfflineRecords,
     downloadingStudyId: catalog.downloadingStudyId,

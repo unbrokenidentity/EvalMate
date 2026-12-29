@@ -17,10 +17,12 @@ import type { Dests, Key } from '@lichess-org/chessground/types';
 import '@lichess-org/chessground/assets/chessground.base.css';
 import '@lichess-org/chessground/assets/chessground.cburnett.css';
 import type { BoardShape, BoardTheme, HintState, MoveClassification } from '../types/chess';
+import type { GameVariant } from '../types/gameVariants';
 import { MoveBadge } from './MoveBadge';
 import { applyPremovesToFen, toPremoveDests, type PendingPremove } from '../utils/premove';
 import { playSound } from '../utils/sound';
 import { useI18n } from '../i18n/locales';
+import { getVariantPositionInfo, isVariantPromotionMove } from '../utils/chess960';
 
 interface ChessBoardPanelProps {
   fen: string;
@@ -42,6 +44,7 @@ interface ChessBoardPanelProps {
   highlightLastMove?: boolean;
   autoQueen?: boolean;
   soundEnabled?: boolean;
+  variant?: GameVariant;
 }
 
 interface PendingPromotion {
@@ -91,10 +94,16 @@ function toDests(chess: Chess): Dests {
   return dests;
 }
 
-function isPromotionMove(chess: Chess, from: string, to: string): boolean {
-  const piece = chess.get(from as Square);
-  if (!piece || piece.type !== 'p') return false;
-  return (piece.color === 'w' && to[1] === '8') || (piece.color === 'b' && to[1] === '1');
+function isPromotionMove(displayFen: string, from: string, to: string, variant: GameVariant): boolean {
+  if (variant === 'chess960') return isVariantPromotionMove(displayFen, from, to);
+  try {
+    const chess = new Chess(displayFen);
+    const piece = chess.get(from as Square);
+    if (!piece || piece.type !== 'p') return false;
+    return (piece.color === 'w' && to[1] === '8') || (piece.color === 'b' && to[1] === '1');
+  } catch {
+    return false;
+  }
 }
 
 export const ChessBoardPanel = memo(function ChessBoardPanel({
@@ -117,6 +126,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   highlightLastMove = true,
   autoQueen = false,
   soundEnabled = true,
+  variant = 'standard',
 }: ChessBoardPanelProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const cgRef = useRef<Api | null>(null);
@@ -130,23 +140,48 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     cgRef.current?.state.dom.bounds.clear();
   }, []);
 
-  const chess = useMemo(() => new Chess(fen), [fen]);
-  const turn = chess.turn();
+  const variantInfo = useMemo(
+    () => (variant === 'chess960' ? getVariantPositionInfo(fen) : null),
+    [fen, variant]
+  );
+
+  let chess: Chess | null = null;
+  let turn: 'w' | 'b' = 'w';
+  let inCheck = false;
+  let isGameOver = false;
+  let boardDests: Dests = new Map();
+  if (variant === 'chess960') {
+    const info = variantInfo;
+    turn = info?.turn ?? 'w';
+    inCheck = info?.inCheck ?? false;
+    isGameOver = info?.isGameOver ?? false;
+    boardDests = (info?.dests ?? new Map()) as Dests;
+  } else {
+    chess = new Chess(fen);
+    turn = chess.turn();
+    inCheck = chess.inCheck();
+    isGameOver = chess.isGameOver();
+    boardDests = toDests(chess);
+  }
+
   const turnColor = turn === 'w' ? 'white' : 'black';
   const movableColor: 'w' | 'b' = analysisMode ? turn : playerColor;
   const movableColorName = movableColor === 'w' ? 'white' : 'black';
-  const isPlayerTurn = (analysisMode || turn === playerColor) && !chess.isGameOver();
+  const isPlayerTurn = (analysisMode || turn === playerColor) && !isGameOver;
+  const effectivePremoves = premovesEnabled && variant !== 'chess960';
   const canInteract =
-    !disabled && !chess.isGameOver() && (isPlayerTurn || (premovesEnabled && !analysisMode));
+    !disabled && !isGameOver && (isPlayerTurn || (effectivePremoves && !analysisMode));
 
   const displayFen = useMemo(
-    () => (pendingPremoves.length > 0 ? applyPremovesToFen(fen, pendingPremoves, playerColor) : fen),
-    [fen, pendingPremoves, playerColor]
+    () =>
+      variant === 'chess960'
+        ? fen
+        : pendingPremoves.length > 0
+          ? applyPremovesToFen(fen, pendingPremoves, playerColor)
+          : fen,
+    [fen, variant, pendingPremoves, playerColor]
   );
-  const displayChess = useMemo(
-    () => new Chess(displayFen, { skipValidation: pendingPremoves.length > 0 }),
-    [displayFen, pendingPremoves.length]
-  );
+  const displayChess = variant === 'chess960' ? null : chess;
 
   const activePromotion =
     pendingPromotion && pendingPromotion.fen === displayFen ? pendingPromotion : null;
@@ -165,6 +200,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     movableColorName,
     soundEnabled,
     pendingPremoves,
+    variant,
   });
 
   useLayoutEffect(() => {
@@ -180,8 +216,9 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       movableColorName,
       soundEnabled,
       pendingPremoves,
+      variant,
     };
-  }, [fen, displayFen, chess, displayChess, onMove, onCancelPremoves, autoQueen, canInteract, movableColorName, soundEnabled, pendingPremoves]);
+  }, [fen, displayFen, chess, displayChess, onMove, onCancelPremoves, autoQueen, canInteract, movableColorName, soundEnabled, pendingPremoves, variant]);
 
   const cancelPremoveSilently = useCallback(() => {
     const cg = cgRef.current;
@@ -201,7 +238,20 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       highlight: { lastMove: highlightLastMove, check: true },
       draggable: { enabled: true, distance: 4, showGhost: true },
       selectable: { enabled: true },
-      drawable: { enabled: true, visible: true, eraseOnMovablePieceClick: true },
+      drawable: {
+        enabled: true,
+        visible: true,
+        eraseOnMovablePieceClick: true,
+        brushes: {
+          green: { key: 'g', color: '#15781B', opacity: 1, lineWidth: 10 },
+          red: { key: 'r', color: '#882020', opacity: 1, lineWidth: 10 },
+          blue: { key: 'b', color: '#003088', opacity: 1, lineWidth: 10 },
+          yellow: { key: 'y', color: '#e68f00', opacity: 1, lineWidth: 10 },
+          'best-arrow': { key: 'ba', color: '#22c55e', opacity: 0.5, lineWidth: 9 },
+          'refutation-arrow': { key: 'ra', color: '#ef4444', opacity: 0.45, lineWidth: 8 },
+          'second-arrow': { key: 'sa', color: '#3b82f6', opacity: 0.32, lineWidth: 8 },
+        },
+      },
       movable: {
         free: false,
         showDests: true,
@@ -209,7 +259,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
           after: (from, to) => {
             const s = latestRef.current;
             moveAttemptedRef.current = true;
-            if (isPromotionMove(s.displayChess, from, to)) {
+            if (isPromotionMove(s.displayFen, from, to, s.variant)) {
               if (s.autoQueen) {
                 if (!s.onMove(from, to, 'q')) {
                   cgRef.current?.set({ fen: s.displayFen });
@@ -234,7 +284,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
           set: (from, to) => {
             const s = latestRef.current;
             moveAttemptedRef.current = true;
-            if (isPromotionMove(s.displayChess, from, to)) {
+            if (isPromotionMove(s.displayFen, from, to, s.variant)) {
               if (s.autoQueen) {
                 if (!s.onMove(from, to, 'q')) {
                   cancelPremoveSilently();
@@ -294,7 +344,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       orientation: boardOrientation,
       coordinates: showCoordinates,
       turnColor,
-      check: chess.inCheck() ? turnColor : false,
+      check: inCheck ? turnColor : false,
       animation: {
         enabled: isPremoveOnlyChange ? false : pieceAnimation,
         duration: 150,
@@ -307,13 +357,14 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       lastMove: highlightLastMove && lastMove ? [lastMove.from as Key, lastMove.to as Key] : undefined,
       movable: {
         color: canInteract ? movableColorName : undefined,
-        dests: canInteract && isPlayerTurn ? toDests(chess) : new Map(),
+        dests: canInteract && isPlayerTurn ? boardDests : new Map(),
       },
       premovable: {
-        enabled: canInteract && premovesEnabled && !analysisMode && !isPlayerTurn,
-        customDests: canInteract && premovesEnabled && !analysisMode && !isPlayerTurn
-          ? toPremoveDests(displayChess, playerColor)
-          : new Map(),
+        enabled: canInteract && effectivePremoves && !analysisMode && !isPlayerTurn,
+        customDests:
+          canInteract && effectivePremoves && !analysisMode && !isPlayerTurn && displayChess
+            ? toPremoveDests(displayChess, playerColor)
+            : new Map(),
       },
     });
 

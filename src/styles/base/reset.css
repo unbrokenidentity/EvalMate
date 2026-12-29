@@ -1,0 +1,102 @@
+/* Base reset, document defaults and scrollbars */
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not(.lm-native),
+  html:not(.lm-native) * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  html:not(.lm-native)::-webkit-scrollbar,
+  html:not(.lm-native) ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html:not(.lm-native)::-webkit-scrollbar-track,
+  html:not(.lm-native) ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html:not(.lm-native)::-webkit-scrollbar-thumb,
+  html:not(.lm-native) ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+
+  html:not(.lm-native)::-webkit-scrollbar-thumb:hover,
+  html:not(.lm-native) ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-faint);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  ::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+html.lm-native,
+html.lm-native body,
+html.lm-native * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.lm-native::-webkit-scrollbar,
+html.lm-native body::-webkit-scrollbar,
+html.lm-native ::-webkit-scrollbar,
+html.lm-native *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.lm-error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100dvh;
+  padding: 24px;
+  text-align: center;
+}
+
+.lm-error-boundary h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.lm-error-boundary p {
+  max-width: 420px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}

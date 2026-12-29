@@ -1,0 +1,73 @@
+/* Design tokens: :root light palette and .dark overrides */
+
+:root {
+  color-scheme: light;
+  --bg: #f7f7f8;
+  --bg-alt: #efeff1;
+  --panel: #ffffff;
+  --panel-alt: #fafafb;
+  --border: rgba(16, 16, 20, 0.07);
+  --border-strong: rgba(16, 16, 20, 0.13);
+  --text: #111113;
+  --text-muted: #6b6b76;
+  --text-faint: #9a9aa5;
+  --hover: rgba(16, 16, 20, 0.045);
+  --ink: #111113;
+  --ink-hover: #2a2a2f;
+  --ink-contrast: #ffffff;
+  --green: #111113;
+  --green-hover: #2a2a2f;
+  --green-soft: rgba(16, 16, 20, 0.07);
+  --active-bg: rgba(16, 16, 20, 0.11);
+  --success: #059669;
+  --success-soft: rgba(16, 185, 129, 0.12);
+  --blue: #2563eb;
+  --red: #e5484d;
+  --amber: #d97706;
+  --seg-active: #ffffff;
+  --seg-shadow: 0 1px 2px rgba(16, 16, 20, 0.12), 0 0 0 0.5px rgba(16, 16, 20, 0.06);
+  --header-bg: #f7f7f8;
+  --header-text: #6b6b76;
+  --header-strong: #111113;
+  --header-hover: rgba(16, 16, 20, 0.05);
+  --card-shadow: 0 1px 2px rgba(16, 16, 20, 0.04), 0 12px 28px -16px rgba(16, 16, 20, 0.1);
+  --board-shadow: 0 2px 4px rgba(16, 16, 20, 0.05), 0 24px 48px -24px rgba(16, 16, 20, 0.28);
+  --shadow: 0 28px 70px -24px rgba(16, 16, 20, 0.35);
+  --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --bg-alt: #17171b;
+  --panel: #111114;
+  --panel-alt: #151519;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text: #ededef;
+  --text-muted: #9a9aa3;
+  --text-faint: #6b6b73;
+  --hover: rgba(255, 255, 255, 0.06);
+  --ink: #f4f4f5;
+  --ink-hover: #ffffff;
+  --ink-contrast: #09090b;
+  --green: #f4f4f5;
+  --green-hover: #ffffff;
+  --green-soft: rgba(255, 255, 255, 0.1);
+  --active-bg: rgba(255, 255, 255, 0.15);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --blue: #60a5fa;
+  --red: #f87171;
+  --amber: #fbbf24;
+  --seg-active: #26262c;
+  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --header-bg: #09090b;
+  --header-text: #9a9aa3;
+  --header-strong: #ededef;
+  --header-hover: rgba(255, 255, 255, 0.07);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --board-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 28px 60px -20px rgba(0, 0, 0, 0.9);
+  --shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.85);
+}

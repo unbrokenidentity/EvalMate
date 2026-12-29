@@ -1,13 +1,18 @@
-﻿import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnalysisWorkspace } from './components/AnalysisWorkspace';
+import { ArchiveWorkspace } from './components/archive/ArchiveWorkspace';
+import { BoardEditorWorkspace } from './components/BoardEditorWorkspace';
 import { BotLobby } from './components/BotLobby';
 import { GameWorkspace } from './components/GameWorkspace';
 import { HomePage } from './components/HomePage';
 import { ImportPgnWorkspace } from './components/ImportPgnWorkspace';
 import { LearnWorkspace } from './components/LearnWorkspace';
+import { LocalGameWorkspace } from './components/LocalGameWorkspace';
 import { MorePage } from './components/MorePage';
 import { OpeningsWorkspace } from './components/OpeningsWorkspace';
-import { PuzzleWorkspace } from './components/PuzzleWorkspace';
+import { PlayersWorkspace } from './components/players/PlayersWorkspace';
+import { PuzzlesRouter } from './components/PuzzlesRouter';
+import { ProfileWorkspace } from './components/profile/ProfileWorkspace';
 import { SettingsPage } from './components/SettingsPage';
 import { SplashScreen } from './components/SplashScreen';
 import { StudioWorkspace } from './components/StudioWorkspace';
@@ -16,46 +21,93 @@ import { useBootSplash } from './hooks/useBootSplash';
 import { useBotGame } from './hooks/useBotGame';
 import { useGameSettings } from './hooks/useGameSettings';
 import { useHashRoute } from './hooks/useHashRoute';
+import { useLocalGame } from './hooks/useLocalGame';
+import { useMaiaEngine } from './hooks/useMaiaEngine';
 import { useStockfish } from './hooks/useStockfish';
 import { useTheme } from './hooks/useTheme';
+import { useUserProfile } from './hooks/useUserProfile';
 import { useAndroidBackButton } from './hooks/useAndroidBackButton';
+import { useOpeningProgress } from './hooks/useOpeningProgress';
 import type { BotLevelId } from './types/chess';
 import { applyPieceSetStyles } from './utils/pieceSets';
+import { prefetchStudiesCatalog } from './utils/studioApi';
+import { hasPersistedBotGame } from './utils/botGameStorage';
+import { useTimeControlSetting } from './utils/timeControlStore';
+import { useVariantSetting } from './utils/gameVariantStore';
 
 export function App() {
   const { theme, setTheme } = useTheme();
   const { settings, setBoardThemeId, setPieceSetId, updateSetting } = useGameSettings();
-  const engine = useStockfish();
-  const { showSplash, splashClosing, splashProgress } = useBootSplash({
-    isAllEnginesReady: engine.isAllEnginesReady,
-    engineProgress: engine.engineProgress,
-  });
+  const engine = useStockfish(settings.reviewDepth);
+  const maia = useMaiaEngine();
+  const profile = useUserProfile();
+  const { timeControlId, setTimeControlId } = useTimeControlSetting();
+  const { variant, setVariant } = useVariantSetting();
+  const { showSplash, splashClosing, splashProgress } = useBootSplash();
 
-  const [hasActiveGameFlag, setHasActiveGameFlag] = useState(false);
+  const [hasActiveGameFlag, setHasActiveGameFlag] = useState(() => hasPersistedBotGame());
+  const [hasActiveLocalGame, setHasActiveLocalGame] = useState(false);
   const [isLearnLessonOpen, setIsLearnLessonOpen] = useState(false);
   const [isStudioOpen, setIsStudioOpen] = useState(false);
+  const [isPlayersOpen, setIsPlayersOpen] = useState(false);
   const [isImportGameLoaded, setIsImportGameLoaded] = useState(false);
   const [isOpeningTrainerOpen, setIsOpeningTrainerOpen] = useState(false);
+  const [isArchiveGameOpen, setIsArchiveGameOpen] = useState(false);
+  const [isProfileGameOpen, setIsProfileGameOpen] = useState(false);
+  const [analysisSeed, setAnalysisSeed] = useState<{ id: number; fen?: string; pgn?: string } | null>(
+    null
+  );
+  const [editorInitialFen, setEditorInitialFen] = useState<string | null>(null);
   const { activeView, route, navDir, navigateTo, navigateToPath, goBack } =
-    useHashRoute(hasActiveGameFlag);
+    useHashRoute(hasActiveGameFlag, hasActiveLocalGame);
+  const localGame = useLocalGame({
+    settings,
+    engine,
+    onGameStarted: () => {
+      setHasActiveLocalGame(true);
+      navigateTo('local');
+    },
+  });
+  const { progress: openingProgress } = useOpeningProgress();
+  const dueOpeningsCount = Object.values(openingProgress.lines).filter(
+    (entry) => entry.nextReviewAt <= Date.now()
+  ).length;
 
   useAndroidBackButton();
 
   const isBoardLayout =
     activeView === 'game' ||
-    activeView === 'puzzles' ||
+    activeView === 'local' ||
+    (activeView === 'puzzles' && route.puzzleMode !== null) ||
     (activeView === 'learn' && isLearnLessonOpen) ||
     (activeView === 'openings' && isOpeningTrainerOpen) ||
     (activeView === 'studio' && isStudioOpen) ||
+    (activeView === 'archive' && isArchiveGameOpen) ||
+    (activeView === 'profile' && isProfileGameOpen) ||
     (activeView === 'import' && isImportGameLoaded) ||
-    activeView === 'analysis';
+    (activeView === 'players' && isPlayersOpen) ||
+    activeView === 'analysis' ||
+    activeView === 'editor';
 
   const handleMobileBack = useCallback(() => {
-    if (activeView === 'game') goBack('bots');
+    if (activeView === 'local') goBack('bots/pass');
+    else if (activeView === 'game') goBack('bots');
     else if (activeView === 'import') goBack('more');
     else if (activeView === 'analysis') goBack('more');
+    else if (activeView === 'puzzles' && route.puzzleMode) goBack('puzzles');
+    else if (activeView === 'editor') goBack('analysis');
     else if (activeView === 'studio' && route.studioId) goBack('studio');
-    else if (activeView === 'learn' && route.learnLevelId) {
+    else if (activeView === 'players' && route.playerGameId) {
+      goBack(`players/${route.playerPlatform}/${route.playerUsername}`);
+    } else if (activeView === 'players' && route.playerUsername) {
+      goBack('players');
+    } else if (activeView === 'archive' && route.archiveGameId && route.archivePlayerId) {
+      goBack(`archive/${route.archivePlayerId}`);
+    } else if (activeView === 'archive' && route.archivePlayerId) {
+      goBack('archive');
+    } else if (activeView === 'profile' && route.profileGameUid) {
+      goBack('profile');
+    } else if (activeView === 'learn' && route.learnLevelId) {
       goBack(`learn/${route.learnCategoryId}/${route.learnLessonId}`);
     } else if (activeView === 'openings' && route.openingCourseId === 'review') {
       goBack('openings');
@@ -64,12 +116,36 @@ export function App() {
     } else if (activeView === 'openings' && route.openingCourseId) {
       goBack('openings');
     } else goBack('');
-  }, [activeView, goBack, route.learnCategoryId, route.learnLessonId, route.learnLevelId, route.openingCourseId, route.openingSectionId, route.studioId]);
+  }, [activeView, goBack, route.archiveGameId, route.archivePlayerId, route.learnCategoryId, route.learnLessonId, route.learnLevelId, route.openingCourseId, route.openingSectionId, route.profileGameUid, route.studioId, route.playerGameId, route.playerPlatform, route.playerUsername, route.puzzleMode]);
 
   const handleGameStarted = useCallback(() => {
     setHasActiveGameFlag(true);
     navigateTo('game');
   }, [navigateTo]);
+
+  const openInAnalysis = useCallback(
+    (seed: { fen?: string; pgn?: string }) => {
+      setAnalysisSeed({ id: Date.now(), ...seed });
+      navigateTo('analysis');
+    },
+    [navigateTo]
+  );
+
+  const openEditor = useCallback(
+    (fen?: string) => {
+      setEditorInitialFen(fen ?? null);
+      navigateTo('editor');
+    },
+    [navigateTo]
+  );
+
+  const openPassAndPlay = useCallback(() => {
+    if (localGame.hasActiveGame) {
+      navigateTo('local');
+      return;
+    }
+    localGame.startGame({ mode: 'pass', variant, timeControlId });
+  }, [localGame, navigateTo, timeControlId, variant]);
 
   const game = useBotGame({
     settings,
@@ -82,12 +158,37 @@ export function App() {
     applyPieceSetStyles(settings.pieceSetId);
   }, [settings.pieceSetId]);
 
+  useEffect(() => {
+    if (activeView === 'bots' || activeView === 'game') {
+      maia.preload();
+    }
+  }, [activeView, maia.preload]);
+
+  // Drop a consumed analysis seed when leaving the Analysis tab so re-entering
+  // it later doesn't reopen the previously imported game.
+  useEffect(() => {
+    if (activeView !== 'analysis') {
+      setAnalysisSeed(null);
+    }
+  }, [activeView]);
+
+  const didPrefetchStudioCatalogRef = useRef(false);
+  useEffect(() => {
+    if (!engine.isEngineReady || didPrefetchStudioCatalogRef.current) return;
+    didPrefetchStudioCatalogRef.current = true;
+    void prefetchStudiesCatalog();
+  }, [engine.isEngineReady]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route.rawPath]);
+
   const handlePlayBot = useCallback(
     (selectedId: BotLevelId) => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      game.startNewGame(selectedId, game.colorChoice);
+      game.startNewGame(selectedId, game.colorChoice, { timeControlId, variant });
     },
-    [game]
+    [game, timeControlId, variant]
   );
 
   return (
@@ -96,6 +197,7 @@ export function App() {
         activeView={activeView}
         onSelectView={navigateTo}
         hasActiveGame={game.hasActiveGame}
+        hasActiveLocalGame={localGame.hasActiveGame}
         isEngineReady={engine.isEngineReady}
         currentBotName={game.currentBot.name}
         hideBottomNav={isBoardLayout}
@@ -106,9 +208,13 @@ export function App() {
         className={`lm-main ${
           isBoardLayout
             ? 'lm-main--game'
-            : activeView === 'learn' || activeView === 'openings' || activeView === 'import' || activeView === 'studio'
+            : activeView === 'learn' || activeView === 'openings' || activeView === 'import' || activeView === 'studio' || activeView === 'archive' || activeView === 'profile' || activeView === 'players'
               ? ''
               : 'lm-main--lobby'
+        } ${
+          (activeView === 'archive' || activeView === 'profile' || activeView === 'players' || activeView === 'analysis' || activeView === 'editor') && isBoardLayout
+            ? 'lm-main--scroll-board'
+            : ''
         }`.trim()}>
         <div key={activeView} className={`lm-view ${isBoardLayout ? '' : `lm-view--${navDir}`}`.trim()}>
           {activeView === 'home' ? (
@@ -116,13 +222,25 @@ export function App() {
               hasActiveGame={game.hasActiveGame}
               currentBot={game.currentBot}
               isEngineReady={engine.isEngineReady}
+              hasLinkedAccounts={profile.accounts.length > 0}
+              isBannerDismissed={profile.bannerDismissed}
               onPlayBots={() => navigateTo('bots')}
               onResumeGame={() => navigateTo('game')}
               onOpenPuzzles={() => navigateTo('puzzles')}
               onOpenLearn={() => navigateTo('learn')}
               onOpenOpenings={() => navigateTo('openings')}
               onOpenStudio={() => navigateTo('studio')}
+              onOpenArchive={() => navigateTo('archive')}
               onOpenMore={() => navigateTo('more')}
+              onOpenProfile={() => navigateTo('profile')}
+              onDismissBanner={profile.dismissBanner}
+              onOpenAnalysis={() => navigateTo('analysis')}
+              onOpenImport={() => navigateTo('import')}
+              onOpenEditor={() => openEditor()}
+              onOpenPlayers={() => navigateTo('players')}
+              onOpenPassAndPlay={openPassAndPlay}
+              hasActiveLocalGame={localGame.hasActiveGame}
+              onResumeLocalGame={() => navigateTo('local')}
             />
           ) : activeView === 'more' ? (
             <MorePage
@@ -130,6 +248,20 @@ export function App() {
               onOpenImport={() => navigateTo('import')}
               onOpenOpenings={() => navigateTo('openings')}
               onOpenAnalysis={() => navigateTo('analysis')}
+              onOpenEditor={() => openEditor()}
+              onOpenArchive={() => navigateTo('archive')}
+              onOpenPlayers={() => navigateTo('players')}
+              onOpenProfile={() => navigateTo('profile')}
+              onOpenBots={() => navigateTo('bots')}
+              onOpenPassAndPlay={openPassAndPlay}
+              hasActiveLocalGame={localGame.hasActiveGame}
+              onResumeLocalGame={() => navigateTo('local')}
+              accounts={profile.accounts}
+              theme={theme}
+              onSetTheme={setTheme}
+              soundEnabled={settings.soundEnabled}
+              onToggleSound={() => updateSetting('soundEnabled', !settings.soundEnabled)}
+              dueOpeningsCount={dueOpeningsCount}
             />
           ) : activeView === 'settings' ? (
             <SettingsPage
@@ -143,11 +275,16 @@ export function App() {
               onBack={() => navigateTo(game.hasActiveGame ? 'game' : 'home')}
             />
           ) : activeView === 'puzzles' ? (
-            <PuzzleWorkspace
+            <PuzzlesRouter
+              mode={route.puzzleMode}
               settings={settings}
               isEngineReady={engine.isEngineReady}
               evalInfo={engine.evalInfo}
               evaluatePosition={engine.evaluatePosition}
+              onSelectMode={(mode) => {
+                navigateToPath(mode ? `puzzles/${mode}` : 'puzzles');
+              }}
+              onOpenInAnalysis={(fen) => openInAnalysis({ fen })}
             />
           ) : activeView === 'learn' ? (
             <LearnWorkspace
@@ -198,6 +335,67 @@ export function App() {
               onExitStudy={() => goBack('studio')}
               onStudioActiveChange={setIsStudioOpen}
             />
+          ) : activeView === 'archive' ? (
+            <ArchiveWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              routePlayerId={route.archivePlayerId}
+              routeGameId={route.archiveGameId}
+              onArchiveRouteChange={(playerId, gameId) => {
+                const parts = ['archive'];
+                if (playerId) parts.push(encodeURIComponent(playerId));
+                if (gameId) parts.push(encodeURIComponent(gameId));
+                navigateToPath(parts.join('/'));
+              }}
+              onGoBack={goBack}
+              onGameActiveChange={setIsArchiveGameOpen}
+              onPlayVsBot={(moves, side) => {
+                game.startGameFromMoves(moves, side);
+              }}
+              onOpenInAnalysis={(pgn) => openInAnalysis({ pgn })}
+            />
+          ) : activeView === 'players' ? (
+            <PlayersWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              routePlatform={route.playerPlatform}
+              routeUsername={route.playerUsername}
+              routeGameId={route.playerGameId}
+              onPlayersRouteChange={(platform, username, gameId) => {
+                const parts = ['players'];
+                if (platform) parts.push(encodeURIComponent(platform));
+                if (username) parts.push(encodeURIComponent(username));
+                if (gameId) parts.push(encodeURIComponent(gameId));
+                navigateToPath(parts.join('/'));
+              }}
+              onGoBack={goBack}
+              onPlayerActiveChange={setIsPlayersOpen}
+              onPlayVsBot={(moves, side) => {
+                game.startGameFromMoves(moves, side);
+              }}
+              onOpenInAnalysis={(pgn) => openInAnalysis({ pgn })}
+            />
+          ) : activeView === 'profile' ? (
+            <ProfileWorkspace
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              profile={profile}
+              routeGameUid={route.profileGameUid}
+              onProfileRouteChange={(gameUid) => {
+                navigateToPath(
+                  gameUid ? `profile/${encodeURIComponent(gameUid)}` : 'profile'
+                );
+              }}
+              onGoBack={goBack}
+              onGameActiveChange={setIsProfileGameOpen}
+              onPlayVsBot={(moves, side) => {
+                game.startGameFromMoves(moves, side);
+              }}
+              onOpenInAnalysis={(pgn) => openInAnalysis({ pgn })}
+            />
           ) : activeView === 'import' ? (
             <ImportPgnWorkspace
               settings={settings}
@@ -210,6 +408,20 @@ export function App() {
               settings={settings}
               engine={engine}
               isEngineReady={engine.isEngineReady}
+              initialSeed={analysisSeed}
+              defaultPlayerName={
+                profile.accounts.find((a) => a.platform === 'lichess')?.username ?? ''
+              }
+              onOpenEditor={(fen) => openEditor(fen)}
+            />
+          ) : activeView === 'editor' ? (
+            <BoardEditorWorkspace
+              settings={settings}
+              initialFen={editorInitialFen}
+              onAnalyzePosition={(fen) => openInAnalysis({ fen })}
+              onPlayVsBotFromFen={(fen, side, botId) => {
+                game.startGameFromFen(fen, side, botId);
+              }}
             />
           ) : activeView === 'bots' ? (
             <BotLobby
@@ -217,6 +429,24 @@ export function App() {
               onChangeColorChoice={game.setColorChoice}
               onPlayBot={handlePlayBot}
               isEngineReady={engine.isEngineReady}
+              maiaStatus={maia.status}
+              maiaProgress={maia.progress}
+              timeControlId={timeControlId}
+              onChangeTimeControlId={setTimeControlId}
+              variant={variant}
+              onChangeVariant={setVariant}
+              initialMode={route.botsMode ?? 'bot'}
+              hasActiveLocalGame={localGame.hasActiveGame}
+              onStartPassAndPlay={openPassAndPlay}
+              onResumePassAndPlay={() => navigateTo('local')}
+            />
+          ) : activeView === 'local' ? (
+            <LocalGameWorkspace
+              localGame={localGame}
+              settings={settings}
+              engine={engine}
+              isEngineReady={engine.isEngineReady}
+              onBackToLobby={() => navigateToPath('bots/pass')}
             />
           ) : (
             <GameWorkspace

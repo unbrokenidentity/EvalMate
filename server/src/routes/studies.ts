@@ -1,11 +1,16 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { StudyModel } from '../models/Study.js';
+import { SyncStateModel } from '../models/SyncState.js';
+import { createRateLimit } from '../utils/rateLimit.js';
 import {
   downloadStudyPgnFromLichess,
   extractStudyId,
   extractStudyMeta,
   listUserStudiesFromLichess,
   fetchAllChapterModesFromLichess,
+  scrapeLichessCatalogPage,
+  studyHasPlayableChapter,
   type StudyCategory,
   type StudyMode,
 } from '../utils/lichessImport.js';
@@ -25,6 +30,12 @@ function clearServerCatalogCache(): void {
   catalogServerCache.clear();
 }
 
+function adminKeysMatch(provided: string, configured: string): boolean {
+  const providedHash = createHash('sha256').update(provided).digest();
+  const configuredHash = createHash('sha256').update(configured).digest();
+  return timingSafeEqual(providedHash, configuredHash);
+}
+
 function requireAdmin(req: Request, res: Response, next: NextFunction): void {
   const configuredKey = process.env.ADMIN_KEY?.trim();
   if (!configuredKey) {
@@ -32,7 +43,7 @@ function requireAdmin(req: Request, res: Response, next: NextFunction): void {
     return;
   }
   const provided = req.header('x-admin-key')?.trim();
-  if (!provided || provided !== configuredKey) {
+  if (!provided || !adminKeysMatch(provided, configuredKey)) {
     res.status(401).json({ error: 'Invalid admin key.' });
     return;
   }
@@ -151,6 +162,9 @@ async function refreshStudyInDb(params: {
   currentChaptersCount: number;
   currentTags: string[];
   currentDescription: string;
+  currentChapterModes?: Record<string, StudyMode>;
+  currentDefaultMode?: StudyMode;
+  fetchChapterModes?: boolean;
 }): Promise<RefreshedStudyFields | null> {
   const existing = inflightRefreshes.get(params.studyId);
   if (existing) return existing;
@@ -181,15 +195,23 @@ async function refreshStudyInDb(params: {
         /^\d+\s+chapters?\s+imported from Lichess\.$/i.test(params.currentDescription);
       const nextDescription = isGenericDesc ? extracted.description : params.currentDescription;
 
-      let chapterModes: Record<string, StudyMode> = {};
-      let overallDefaultMode: StudyMode = extracted.detectedMode;
+      let chapterModes: Record<string, StudyMode> = params.currentChapterModes ?? {};
+      let overallDefaultMode: StudyMode =
+        params.currentDefaultMode ?? extracted.detectedMode;
+      let chapterModesSyncedAt: Date | null = null;
 
-      try {
-        const modesResult = await fetchAllChapterModesFromLichess(params.studyId, freshPgn);
-        chapterModes = modesResult.chapterModes;
-        overallDefaultMode = modesResult.overallDefaultMode;
-      } catch (err) {
-        console.warn(`Failed to fetch chapter modes for ${params.studyId}:`, err instanceof Error ? err.message : err);
+      if (params.fetchChapterModes) {
+        try {
+          const modesResult = await fetchAllChapterModesFromLichess(params.studyId, freshPgn);
+          chapterModes = modesResult.chapterModes;
+          overallDefaultMode = modesResult.overallDefaultMode;
+          chapterModesSyncedAt = new Date();
+        } catch (err) {
+          console.warn(
+            `Failed to fetch chapter modes for ${params.studyId}:`,
+            err instanceof Error ? err.message : err
+          );
+        }
       }
 
       await StudyModel.updateOne(
@@ -202,7 +224,7 @@ async function refreshStudyInDb(params: {
             description: nextDescription,
             sourceFetchedAt: now,
             chapterModes,
-            chapterModesSyncedAt: new Date(),
+            ...(chapterModesSyncedAt ? { chapterModesSyncedAt } : {}),
             defaultMode: overallDefaultMode,
           },
         }
@@ -252,6 +274,10 @@ studiesRouter.get('/studies/:studyId', async (req: Request, res: Response) => {
         currentChaptersCount: doc.chaptersCount,
         currentTags: doc.tags,
         currentDescription: doc.description,
+        currentChapterModes:
+          (doc as { chapterModes?: Record<string, StudyMode> }).chapterModes ?? {},
+        currentDefaultMode: doc.defaultMode as StudyMode,
+        fetchChapterModes: forceRefresh,
       });
       refreshed = forceRefresh
         ? await refreshPromise
@@ -289,6 +315,7 @@ async function importSingleStudy(params: {
   title?: string;
   description?: string;
   tags?: string[];
+  skipChapterModes?: boolean;
 }) {
   const studyId = extractStudyId(params.urlOrId);
   if (!studyId) {
@@ -301,12 +328,14 @@ async function importSingleStudy(params: {
   let chapterModes: Record<string, StudyMode> = {};
   let overallDefaultMode: StudyMode = extracted.detectedMode;
 
-  try {
-    const modesResult = await fetchAllChapterModesFromLichess(studyId, rawPgn);
-    chapterModes = modesResult.chapterModes;
-    overallDefaultMode = modesResult.overallDefaultMode;
-  } catch (err) {
-    console.warn(`Failed to fetch chapter modes for ${studyId}:`, err instanceof Error ? err.message : err);
+  if (!params.skipChapterModes) {
+    try {
+      const modesResult = await fetchAllChapterModesFromLichess(studyId, rawPgn);
+      chapterModes = modesResult.chapterModes;
+      overallDefaultMode = modesResult.overallDefaultMode;
+    } catch (err) {
+      console.warn(`Failed to fetch chapter modes for ${studyId}:`, err instanceof Error ? err.message : err);
+    }
   }
 
   const category: StudyCategory = VALID_CATEGORIES.has(params.category as StudyCategory)
@@ -346,6 +375,149 @@ async function importSingleStudy(params: {
 
   return doc;
 }
+
+const inflightPublicImports = new Map<string, Promise<{ doc: any; added: boolean }>>();
+
+function publicStudyPayload(doc: any, addedToCatalog: boolean) {
+  return {
+    id: doc.studyId,
+    title: doc.title,
+    author: doc.author ?? 'Lichess Community',
+    category: doc.category,
+    level: doc.level,
+    description: doc.description,
+    tags: doc.tags,
+    defaultMode: doc.defaultMode,
+    chapterModes: doc.chapterModes ?? {},
+    chaptersCount: doc.chaptersCount,
+    views: doc.views ?? 0,
+    rawPgn: doc.rawPgn,
+    sourceFetchedAt: doc.sourceFetchedAt,
+    addedToCatalog,
+  };
+}
+
+const publicImportRateLimit = createRateLimit({
+  windowMs: 60_000,
+  max: 30,
+  prefix: 'studies-public',
+});
+
+studiesRouter.post('/studies/public', publicImportRateLimit, async (req: Request, res: Response) => {
+  try {
+    const rawInput = typeof req.body?.urlOrId === 'string' ? req.body.urlOrId : '';
+    const studyId = extractStudyId(rawInput);
+    if (!studyId || !/^[A-Za-z0-9]{8}$/.test(studyId)) {
+      res.status(400).json({ error: 'Invalid Lichess study URL or ID.' });
+      return;
+    }
+
+    const existing = await StudyModel.findOne({ studyId }).select('-__v').lean();
+    if (existing) {
+      res.json(publicStudyPayload(existing, false));
+      return;
+    }
+
+    let task = inflightPublicImports.get(studyId);
+    if (!task) {
+      task = (async () => {
+        const existingNow = await StudyModel.findOne({ studyId }).select('-__v').lean();
+        if (existingNow) {
+          return { doc: existingNow, added: false };
+        }
+
+        const rawPgn = await downloadStudyPgnFromLichess(studyId);
+        const extracted = extractStudyMeta(studyId, rawPgn);
+        if (extracted.chaptersCount < 1 || !studyHasPlayableChapter(rawPgn)) {
+          throw new Error('Study has no chapters with moves.');
+        }
+
+        const doc = await StudyModel.findOneAndUpdate(
+          { studyId },
+          {
+            $setOnInsert: {
+              studyId,
+              title: extracted.title,
+              author: extracted.author ?? 'Lichess Community',
+              description: extracted.description,
+              category: extracted.detectedCategory,
+              level: 'All Levels',
+              tags: extracted.tags,
+              defaultMode: extracted.detectedMode,
+              chaptersCount: extracted.chaptersCount,
+              rawPgn: extracted.rawPgn,
+              sourceFetchedAt: new Date(),
+              chapterModes: {},
+            },
+          },
+          { upsert: true, new: true, setDefaultsOnInsert: true }
+        ).lean();
+
+        clearServerCatalogCache();
+
+        let responseDoc = doc;
+        if (process.env.VERCEL) {
+          try {
+            const modesResult = await fetchAllChapterModesFromLichess(studyId, extracted.rawPgn);
+            const syncedAt = new Date();
+            await StudyModel.updateOne(
+              { studyId },
+              {
+                $set: {
+                  chapterModes: modesResult.chapterModes,
+                  defaultMode: modesResult.overallDefaultMode,
+                  chapterModesSyncedAt: syncedAt,
+                },
+              }
+            ).exec();
+            clearServerCatalogCache();
+            responseDoc = {
+              ...doc,
+              chapterModes: modesResult.chapterModes,
+              defaultMode: modesResult.overallDefaultMode,
+              chapterModesSyncedAt: syncedAt,
+            };
+          } catch (err) {
+            console.warn(
+              `Failed to fetch chapter modes for ${studyId}:`,
+              err instanceof Error ? err.message : err
+            );
+          }
+        } else {
+          void fetchAllChapterModesFromLichess(studyId, extracted.rawPgn)
+            .then(async (modesResult) => {
+              await StudyModel.updateOne(
+                { studyId },
+                {
+                  $set: {
+                    chapterModes: modesResult.chapterModes,
+                    defaultMode: modesResult.overallDefaultMode,
+                    chapterModesSyncedAt: new Date(),
+                  },
+                }
+              ).exec();
+              clearServerCatalogCache();
+            })
+            .catch((err) => {
+              console.warn(
+                `Failed to fetch chapter modes for ${studyId}:`,
+                err instanceof Error ? err.message : err
+              );
+            });
+        }
+
+        return { doc: responseDoc, added: true };
+      })().finally(() => inflightPublicImports.delete(studyId));
+      inflightPublicImports.set(studyId, task);
+    }
+
+    const { doc, added } = await task;
+    res.json(publicStudyPayload(doc, added));
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Failed to import study.';
+    res.status(400).json({ error: msg });
+  }
+});
 
 // import single study
 studiesRouter.post('/admin/studies/import', requireAdmin, async (req: Request, res: Response) => {
@@ -472,6 +644,166 @@ studiesRouter.post(
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Batch import failed.';
       res.status(400).json({ error: message });
+    }
+  }
+);
+
+const FALLBACK_AUTHORS = [
+  'lichess',
+  'NoseKnowsAll',
+  'chessbrah',
+  'agadmator',
+  'LichessStudy',
+];
+
+const CRON_TIME_BUDGET_MS = 18_000;
+const MAX_CATALOG_PAGES = 120;
+
+studiesRouter.all(
+  '/admin/studies/auto-import',
+  requireAdmin,
+  async (req: Request, res: Response) => {
+    const startedAt = Date.now();
+    const deadline = startedAt + CRON_TIME_BUDGET_MS;
+
+    try {
+      const rawLimit = Number(req.query.limit ?? req.body?.limit ?? 6);
+      const limit = Math.min(10, Math.max(1, Number.isFinite(rawLimit) ? rawLimit : 6));
+      let sort: 'popular' | 'hot' | 'newest' = 'popular';
+      if (req.query.sort === 'hot' || req.query.sort === 'newest') {
+        sort = req.query.sort;
+      }
+
+      let state = await SyncStateModel.findOne({ key: 'lichess-auto' });
+      if (!state) {
+        state = await SyncStateModel.create({
+          key: 'lichess-auto',
+          popularPage: 1,
+          hotPage: 1,
+          authorCursor: 0,
+        });
+      }
+
+      const pageField: 'popularPage' | 'hotPage' = sort === 'hot' ? 'hotPage' : 'popularPage';
+      let currentPage = (state.get(pageField) as number | undefined) || 1;
+      let usedSource: 'catalog' | 'authors-api' = 'catalog';
+      const candidateIds: Array<{ id: string; title?: string }> = [];
+
+      for (
+        let pTry = 0;
+        pTry < 8 && candidateIds.length < limit && Date.now() < deadline - 7000;
+        pTry++
+      ) {
+        const scraped = await scrapeLichessCatalogPage(sort, currentPage);
+        if (scraped.blockedByCloudflare) {
+          usedSource = 'authors-api';
+          break;
+        }
+
+        if (scraped.ids.length > 0) {
+          const existingDocs = await StudyModel.find({ studyId: { $in: scraped.ids } })
+            .select('studyId')
+            .lean();
+          const existingSet = new Set(existingDocs.map((d) => d.studyId));
+
+          for (const id of scraped.ids) {
+            if (!existingSet.has(id) && !candidateIds.some((c) => c.id === id)) {
+              candidateIds.push({ id });
+            }
+          }
+        }
+
+        currentPage = currentPage >= MAX_CATALOG_PAGES ? 1 : currentPage + 1;
+      }
+
+      if (usedSource === 'authors-api' || candidateIds.length === 0) {
+        usedSource = 'authors-api';
+        const dbAuthors = await StudyModel.distinct('author');
+        const cleanAuthors = Array.from(
+          new Set([
+            ...FALLBACK_AUTHORS,
+            ...dbAuthors
+              .filter((a): a is string => typeof a === 'string')
+              .map((a) => a.replace(/^@/, '').trim())
+              .filter((a) => /^[A-Za-z0-9_-]{2,30}$/.test(a) && a !== 'Lichess Community'),
+          ])
+        );
+
+        if (cleanAuthors.length > 0) {
+          for (
+            let aTry = 0;
+            aTry < 4 && candidateIds.length < limit && Date.now() < deadline - 7000;
+            aTry++
+          ) {
+            const idx = (state.authorCursor || 0) % cleanAuthors.length;
+            const author = cleanAuthors[idx];
+            state.authorCursor = (idx + 1) % cleanAuthors.length;
+
+            try {
+              const list = await listUserStudiesFromLichess(author);
+              const ids = list.map((s) => s.id);
+              const existingDocs = await StudyModel.find({ studyId: { $in: ids } })
+                .select('studyId')
+                .lean();
+              const existingSet = new Set(existingDocs.map((d) => d.studyId));
+
+              for (const item of list) {
+                if (
+                  !existingSet.has(item.id) &&
+                  !candidateIds.some((c) => c.id === item.id)
+                ) {
+                  candidateIds.push({ id: item.id, title: item.name });
+                }
+              }
+            } catch {
+            }
+          }
+        }
+      }
+
+      const imported: string[] = [];
+      const failed: Array<{ id: string; error: string }> = [];
+
+      for (const target of candidateIds) {
+        if (imported.length >= limit) break;
+        if (Date.now() >= deadline) break;
+
+        try {
+          await importSingleStudy({
+            urlOrId: target.id,
+            title: target.title,
+            skipChapterModes: true,
+          });
+          imported.push(target.id);
+        } catch (err) {
+          failed.push({
+            id: target.id,
+            error: err instanceof Error ? err.message : 'Import failed',
+          });
+        }
+      }
+
+      state.set(pageField, currentPage);
+      state.set('lastRunAt', new Date());
+      await state.save();
+
+      if (imported.length > 0) {
+        clearServerCatalogCache();
+      }
+
+      res.json({
+        ok: true,
+        source: usedSource,
+        nextPage: currentPage,
+        elapsedMs: Date.now() - startedAt,
+        importedCount: imported.length,
+        failedCount: failed.length,
+        imported,
+        failed,
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Auto-import failed.';
+      res.status(500).json({ ok: false, error: message });
     }
   }
 );

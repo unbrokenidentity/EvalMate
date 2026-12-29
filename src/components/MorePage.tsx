@@ -1,111 +1,307 @@
-﻿import { useEffect, useState } from 'react';
-import {
+﻿import {
+  Archive,
   BarChart3,
-  Clock,
+  ChevronRight,
   Compass,
-  Mail,
-  Pencil,
+  Grid,
+  Link2,
+  Moon,
+  Play,
   Settings,
+  Sun,
   Upload,
   User,
   Users,
+  Volume2,
+  VolumeX,
   type LucideIcon,
 } from 'lucide-react';
-import { useI18n } from '../i18n/locales';
+import { LANGUAGES, useI18n } from '../i18n/locales';
+import type { Theme } from '../hooks/useTheme';
+import type { LinkedAccount } from '../types/profile';
+import { platformName } from '../utils/profileFormat';
+import { PlatformBadge, ProfileAvatar } from './profile/PlatformBadge';
 
 interface MorePageProps {
   onOpenSettings: () => void;
   onOpenImport: () => void;
   onOpenOpenings: () => void;
   onOpenAnalysis: () => void;
+  onOpenEditor: () => void;
+  onOpenArchive: () => void;
+  onOpenPlayers: () => void;
+  onOpenProfile: () => void;
+  onOpenBots?: () => void;
+  onOpenPassAndPlay?: () => void;
+  hasActiveLocalGame?: boolean;
+  onResumeLocalGame?: () => void;
+  accounts?: LinkedAccount[];
+  theme?: Theme;
+  onSetTheme?: (theme: Theme) => void;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
+  dueOpeningsCount?: number;
 }
 
-interface MoreItem {
+interface HubTile {
   id: string;
   label: string;
+  sub: string;
   icon: LucideIcon;
-  action?: () => void;
+  accent?: boolean;
+  badge?: string;
+  action: () => void;
 }
 
-interface MoreGroup {
-  title: string;
-  items: MoreItem[];
-}
+export function MorePage({
+  onOpenSettings,
+  onOpenImport,
+  onOpenOpenings,
+  onOpenAnalysis,
+  onOpenEditor,
+  onOpenArchive,
+  onOpenPlayers,
+  onOpenProfile,
+  onOpenBots,
+  onOpenPassAndPlay,
+  accounts = [],
+  theme,
+  onSetTheme,
+  soundEnabled,
+  onToggleSound,
+  dueOpeningsCount = 0,
+}: MorePageProps) {
+  const { lang, setLang, t } = useI18n();
+  const primaryAccount = accounts[0] ?? null;
 
-export function MorePage({ onOpenSettings, onOpenImport, onOpenOpenings, onOpenAnalysis }: MorePageProps) {
-  const { t } = useI18n();
-  const [notice, setNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(null), 2000);
-    return () => window.clearTimeout(timer);
-  }, [notice]);
-
-  const groups: MoreGroup[] = [
+  const featureTiles: HubTile[] = [
     {
-      title: 'Tools',
-      items: [
-        { id: 'import-pgn', label: 'Import PGN', icon: Upload, action: onOpenImport },
-        { id: 'analysis-board', label: 'Analysis board', icon: BarChart3, action: onOpenAnalysis },
-        { id: 'openings', label: 'Openings', icon: Compass, action: onOpenOpenings },
-        { id: 'board-editor', label: 'Board editor', icon: Pencil },
-        { id: 'clock', label: 'Clock', icon: Clock },
-      ],
+      id: 'analysis-board',
+      label: 'Analysis board',
+      sub: 'Stockfish 19 · MultiPV',
+      icon: BarChart3,
+      accent: true,
+      action: onOpenAnalysis,
     },
     {
-      title: 'Community',
-      items: [
-        { id: 'players', label: 'Players', icon: Users },
-        { id: 'friends', label: 'Friends', icon: Users },
-      ],
+      id: 'board-editor',
+      label: 'Board editor',
+      sub: 'Set up any position',
+      icon: Grid,
+      action: onOpenEditor,
     },
     {
-      title: 'Account',
-      items: [
-        { id: 'profile', label: 'Profile', icon: User },
-        { id: 'inbox', label: 'Inbox', icon: Mail },
-        { id: 'settings', label: 'Settings', icon: Settings, action: onOpenSettings },
-      ],
+      id: 'import-pgn',
+      label: 'Import PGN',
+      sub: 'Stockfish 19 review',
+      icon: Upload,
+      accent: true,
+      action: onOpenImport,
     },
+    {
+      id: 'openings',
+      label: 'Openings',
+      sub: 'Guided lines for White & Black',
+      icon: Compass,
+      accent: true,
+      badge: dueOpeningsCount > 0 ? t('{count} due', { count: dueOpeningsCount }) : undefined,
+      action: onOpenOpenings,
+    },
+    {
+      id: 'archive',
+      label: 'Games Archive',
+      sub: '250+ grandmasters & world champions',
+      icon: Archive,
+      accent: true,
+      action: onOpenArchive,
+    },
+    {
+      id: 'players',
+      label: 'Players',
+      sub: 'Chess.com & Lichess',
+      icon: Users,
+      action: onOpenPlayers,
+    },
+    ...(onOpenBots
+      ? [
+          {
+            id: 'bots',
+            label: 'Play vs Computer',
+            sub: 'Choose an opponent',
+            icon: Play,
+            action: onOpenBots,
+          },
+        ]
+      : []),
+    ...(onOpenPassAndPlay
+      ? [
+          {
+            id: 'pass-and-play',
+            label: 'Pass & Play',
+            sub: t('Switch turns on one screen'),
+            icon: Users,
+            action: onOpenPassAndPlay,
+          },
+        ]
+      : []),
   ];
 
   return (
-    <div className="lm-more">
-      {notice && (
-        <div className="lm-more-toast" role="status">
-          {notice}
-        </div>
-      )}
+    <div className="lm-more-hub">
+      <button
+        type="button"
+        onClick={onOpenProfile}
+        className="lm-panel lm-more-profile-card"
+      >
+        {primaryAccount ? (
+          <ProfileAvatar
+            platform={primaryAccount.platform}
+            name={primaryAccount.displayName}
+            username={primaryAccount.username}
+            avatarUrl={primaryAccount.avatarUrl}
+            size="md"
+          />
+        ) : (
+          <span className="lm-more-profile-fallback">
+            <Link2 className="h-5 w-5" />
+          </span>
+        )}
 
-      {groups.map((group) => (
-        <section key={group.title} className="lm-more-group">
-          <h2 className="lm-more-title">{t(group.title)}</h2>
-          <div className="lm-panel lm-more-card">
-            {group.items.map((item) => {
-              const Icon = item.icon;
-              return (
+        <div className="lm-more-profile-body">
+          <div className="lm-more-profile-title">
+            {primaryAccount ? primaryAccount.displayName : t('Link a chess account')}
+          </div>
+          {accounts.length > 0 ? (
+            <div className="lm-more-profile-badges">
+              {accounts.map((acc) => (
+                <span key={acc.platform} className="lm-more-profile-acc">
+                  <PlatformBadge platform={acc.platform} />
+                  <span>@{acc.username}</span>
+                </span>
+              ))}
+            </div>
+          ) : (
+            <div className="lm-more-profile-sub">
+              {t('Connect Chess.com or Lichess to import your games and review them with Stockfish 19.')}
+            </div>
+          )}
+        </div>
+
+        <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-faint)]" />
+      </button>
+
+      {(onSetTheme || onToggleSound) && (
+        <section className="lm-panel lm-more-quickbar">
+          {theme && onSetTheme && (
+            <div className="lm-more-quick-group">
+              <div className="lm-seg lm-more-quick-seg">
+                <button
+                  type="button"
+                  onClick={() => onSetTheme('light')}
+                  className={theme === 'light' ? 'active' : ''}
+                  aria-label={t('Light')}
+                >
+                  <Sun className="h-3.5 w-3.5" />
+                  <span>{t('Light')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSetTheme('dark')}
+                  className={theme === 'dark' ? 'active' : ''}
+                  aria-label={t('Dark')}
+                >
+                  <Moon className="h-3.5 w-3.5" />
+                  <span>{t('Dark')}</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="lm-more-quick-right">
+            <div className="lm-seg lm-more-quick-seg" aria-label={t('Language')}>
+              {LANGUAGES.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => {
-                    if (item.action) {
-                      item.action();
-                    } else {
-                      setNotice(t('{label} - coming soon', { label: t(item.label) }));
-                    }
-                  }}
-                  className="lm-more-row"
+                  onClick={() => setLang(item.id)}
+                  className={lang === item.id ? 'active' : ''}
                 >
-                  <Icon className="h-5 w-5 shrink-0 text-[var(--text-muted)]" />
-                  <span className="lm-more-row-label">{t(item.label)}</span>
-                  {!item.action && <span className="lm-more-soon">{t('Soon')}</span>}
+                  {item.id.toUpperCase()}
                 </button>
-              );
-            })}
+              ))}
+            </div>
+
+            {onToggleSound && (
+              <button
+                type="button"
+                onClick={onToggleSound}
+                className={`lm-icon-btn lm-more-sound-btn ${soundEnabled ? 'lm-icon-btn--active' : ''}`}
+                title={t('Move sounds')}
+                aria-label={t('Move sounds')}
+              >
+                {soundEnabled ? (
+                  <Volume2 className="h-4 w-4" />
+                ) : (
+                  <VolumeX className="h-4 w-4" />
+                )}
+              </button>
+            )}
           </div>
         </section>
-      ))}
+      )}
+
+      <section className="lm-more-group">
+        <div className="lm-more-section-head">
+          <h2 className="lm-more-title">{t('Tools')}</h2>
+        </div>
+
+        <div className="lm-more-grid">
+          {featureTiles.map((tile) => {
+            const Icon = tile.icon;
+            return (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={tile.action}
+                className="lm-panel lm-more-tile"
+              >
+                <div className="lm-more-tile-top">
+                  <span
+                    className={`lm-home-card-icon ${tile.accent ? 'lm-home-card-icon--green' : ''}`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  {tile.badge && <span className="lm-learn-done-pill">{tile.badge}</span>}
+                </div>
+                <div className="lm-more-tile-title">{t(tile.label)}</div>
+                <div className="lm-more-tile-sub">{t(tile.sub)}</div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="lm-more-group">
+        <h2 className="lm-more-title">{t('Account')}</h2>
+        <div className="lm-panel lm-more-card">
+          <button type="button" onClick={onOpenProfile} className="lm-more-row">
+            <User className="h-5 w-5 shrink-0 text-[var(--text-muted)]" />
+            <span className="lm-more-row-label">{t('Profile')}</span>
+            <span className="lm-more-row-meta">
+              {accounts.length > 0
+                ? accounts.map((a) => platformName(a.platform)).join(' · ')
+                : t('Connect')}
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-faint)]" />
+          </button>
+
+          <button type="button" onClick={onOpenSettings} className="lm-more-row">
+            <Settings className="h-5 w-5 shrink-0 text-[var(--text-muted)]" />
+            <span className="lm-more-row-label">{t('Settings')}</span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-faint)]" />
+          </button>
+        </div>
+      </section>
     </div>
   );
 }

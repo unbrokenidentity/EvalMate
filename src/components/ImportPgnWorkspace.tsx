@@ -19,7 +19,14 @@ import {
   type VariationState,
 } from '../types/chess';
 import { parsePgn, type ParsedPgn } from '../utils/pgn';
-import { playChessMoveSound } from '../utils/sound';
+import {
+  applyReviewReportToSnapshots,
+  buildReviewShapes,
+  snapshotsFromBestMove,
+  snapshotsFromUci,
+  withMoveEvaluation,
+} from '../utils/reviewShapes';
+import { playChessMoveSound, playSanMoveSound } from '../utils/sound';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { EvaluationNote, type EvaluatedMoveSummary } from './EvaluationNote';
@@ -28,6 +35,7 @@ import { GameReviewModal } from './GameReviewModal';
 import { MobileMoveStrip } from './MobileMoveStrip';
 import { MoveHistory } from './MoveHistory';
 import { PlayerBanner } from './PlayerBanner';
+import { ReviewProgressBanner } from './ReviewProgressBanner';
 import { useI18n } from '../i18n/locales';
 
 type Engine = ReturnType<typeof useStockfish>;
@@ -69,6 +77,7 @@ export function ImportPgnWorkspace({
   const [reviewCurrentPly, setReviewCurrentPly] = useState(0);
   const [reviewTotalPlies, setReviewTotalPlies] = useState(0);
   const [reviewReport, setReviewReport] = useState<GameReviewReport | null>(null);
+  const [liveEvalTimeline, setLiveEvalTimeline] = useState<Array<EvalInfo | null>>([]);
 
   const sessionRef = useRef(0);
 
@@ -99,10 +108,10 @@ export function ImportPgnWorkspace({
   const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
 
   useEffect(() => {
-    if (isEngineReady && hasLoadedGame) {
+    if (isEngineReady && hasLoadedGame && !isReviewAnalyzing) {
       evaluatePosition(displayedFen, true);
     }
-  }, [displayedFen, evaluatePosition, hasLoadedGame, isEngineReady]);
+  }, [displayedFen, evaluatePosition, hasLoadedGame, isEngineReady, isReviewAnalyzing]);
 
   const effectiveEvalInfo = useMemo<EvalInfo | null>(() => {
     if (!hasLoadedGame) return null;
@@ -112,11 +121,11 @@ export function ImportPgnWorkspace({
     if (displayedChess.isStalemate() || displayedChess.isDraw()) {
       return { type: 'cp', value: 0 };
     }
-    if (!variation && reviewReport?.evalTimeline[viewIndex]) {
-      return reviewReport.evalTimeline[viewIndex];
+    if (!variation) {
+      return liveEvalTimeline[viewIndex] ?? reviewReport?.evalTimeline[viewIndex] ?? evalInfo;
     }
     return evalInfo;
-  }, [displayedChess, evalInfo, hasLoadedGame, reviewReport, variation, viewIndex]);
+  }, [displayedChess, evalInfo, hasLoadedGame, liveEvalTimeline, reviewReport, variation, viewIndex]);
 
   const resignedSide = useMemo<'w' | 'b' | null>(() => {
     if (!parsed?.ok) return null;
@@ -148,7 +157,26 @@ export function ImportPgnWorkspace({
           setReviewCurrentPly(currentPly);
           setReviewTotalPlies(totalPlies);
         },
-        resigned
+        resigned,
+        {
+          depth: settings.reviewDepth,
+          onPartial: (updates) => {
+            if (sessionRef.current !== sessionId) return;
+            setSnapshots((prev) => {
+              const next = [...prev];
+              for (const update of updates) {
+                const snapshot = next[update.ply];
+                if (snapshot) next[update.ply] = withMoveEvaluation(snapshot, update.result);
+              }
+              return next;
+            });
+            setLiveEvalTimeline((prev) => {
+              const next = [...prev];
+              for (const update of updates) next[update.ply] = update.evalAfter.evalInfo;
+              return next;
+            });
+          },
+        }
       );
 
       if (sessionRef.current !== sessionId) return;
@@ -156,16 +184,10 @@ export function ImportPgnWorkspace({
       if (!report) return;
 
       setReviewReport(report);
-      setSnapshots((prev) =>
-        prev.map((snap, idx) => ({
-          ...snap,
-          classification: report.classifications[idx] ?? snap.classification,
-          classificationReason: report.reasons[idx] ?? snap.classificationReason,
-          bestMoveSan: report.bestMovesSan[idx] ?? snap.bestMoveSan,
-        }))
-      );
+      setSnapshots((prev) => applyReviewReportToSnapshots(prev, report));
+      setIsReviewOpen(true);
     },
-    [reviewGame]
+    [reviewGame, settings.reviewDepth]
   );
 
   const handlePasteFromClipboard = async () => {
@@ -203,7 +225,8 @@ export function ImportPgnWorkspace({
     setViewIndex(0);
     setBoardOrientation('white');
     setReviewReport(null);
-    setIsReviewOpen(true);
+    setLiveEvalTimeline([]);
+    setIsReviewOpen(false);
 
     const lastFen = result.snapshots[result.snapshots.length - 1]?.fen;
     const endChess = lastFen ? new Chess(lastFen) : null;
@@ -228,12 +251,16 @@ export function ImportPgnWorkspace({
     setSnapshots([]);
     setVariation(null);
     setReviewReport(null);
+    setLiveEvalTimeline([]);
     setViewIndex(0);
   }, [cancelReview, clearAnalysisQueue]);
 
   const handleOpenReview = useCallback(() => {
-    setIsReviewOpen(true);
-    if (!reviewReport && !isReviewAnalyzing && snapshots.length > 1) {
+    if (reviewReport) {
+      setIsReviewOpen(true);
+      return;
+    }
+    if (!isReviewAnalyzing && snapshots.length > 1) {
       void runImportReview(snapshots, resignedSide);
     }
   }, [isReviewAnalyzing, resignedSide, reviewReport, runImportReview, snapshots]);
@@ -241,47 +268,127 @@ export function ImportPgnWorkspace({
   const stepBackward = useCallback(() => {
     if (variation) {
       if (variation.viewIndex > 0) {
-        setVariation({ ...variation, viewIndex: variation.viewIndex - 1 });
+        const nextIdx = variation.viewIndex - 1;
+        playSanMoveSound(variation.snapshots[nextIdx]?.san, settings.soundEnabled);
+        setVariation({ ...variation, viewIndex: nextIdx });
       } else {
         const target = Math.max(0, variation.baseIndex - 1);
+        playSanMoveSound(snapshots[target]?.san, settings.soundEnabled);
         setVariation(null);
         setViewIndex(target);
       }
       return;
     }
-    setViewIndex((prev) => Math.max(0, prev - 1));
-  }, [variation]);
+    if (viewIndex <= 0) return;
+    const nextIdx = viewIndex - 1;
+    playSanMoveSound(snapshots[nextIdx]?.san, settings.soundEnabled);
+    setViewIndex(nextIdx);
+  }, [settings.soundEnabled, snapshots, variation, viewIndex]);
 
   const stepForward = useCallback(() => {
     if (variation) {
       if (variation.viewIndex < variation.snapshots.length - 1) {
-        setVariation({ ...variation, viewIndex: variation.viewIndex + 1 });
+        const nextIdx = variation.viewIndex + 1;
+        playSanMoveSound(variation.snapshots[nextIdx]?.san, settings.soundEnabled);
+        setVariation({ ...variation, viewIndex: nextIdx });
       }
       return;
     }
-    setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1));
-  }, [snapshots.length, variation]);
+    if (viewIndex >= snapshots.length - 1) return;
+    const nextIdx = viewIndex + 1;
+    playSanMoveSound(snapshots[nextIdx]?.san, settings.soundEnabled);
+    setViewIndex(nextIdx);
+  }, [settings.soundEnabled, snapshots, variation, viewIndex]);
 
   const selectPly = useCallback(
     (index: number) => {
+      const target = Math.max(0, Math.min(snapshots.length - 1, index));
+      if (variation !== null || target !== viewIndex) {
+        playSanMoveSound(snapshots[target]?.san, settings.soundEnabled);
+      }
       setVariation(null);
-      setViewIndex(Math.max(0, Math.min(snapshots.length - 1, index)));
+      setViewIndex(target);
     },
-    [snapshots.length]
+    [settings.soundEnabled, snapshots, variation, viewIndex]
   );
 
-  const selectVariationPly = useCallback((index: number) => {
-    setVariation((prev) =>
-      prev ? { ...prev, viewIndex: Math.max(0, Math.min(prev.snapshots.length - 1, index)) } : prev
-    );
-  }, []);
+  const selectVariationPly = useCallback(
+    (index: number) => {
+      setVariation((prev) => {
+        if (!prev) return prev;
+        const target = Math.max(0, Math.min(prev.snapshots.length - 1, index));
+        if (target !== prev.viewIndex) {
+          playSanMoveSound(prev.snapshots[target]?.san, settings.soundEnabled);
+        }
+        return { ...prev, viewIndex: target };
+      });
+    },
+    [settings.soundEnabled]
+  );
 
   const handleResumeMainline = useCallback(() => {
     if (!variation) return;
     const target = variation.baseIndex;
+    playSanMoveSound(snapshots[target]?.san, settings.soundEnabled);
     setVariation(null);
     setViewIndex(target);
-  }, [variation]);
+  }, [settings.soundEnabled, snapshots, variation]);
+
+  const playLineAsVariation = useCallback(
+    (moves: string[]) => {
+      if (moves.length === 0 || !currentSnapshot) return;
+      const added = snapshotsFromUci(currentSnapshot.fen, moves);
+      if (added.length === 0) return;
+      const baseIndex = variation ? variation.baseIndex : viewIndex;
+      const kept = variation
+        ? variation.snapshots.slice(0, variation.viewIndex + 1)
+        : [snapshots[viewIndex]];
+      setVariation({
+        baseIndex,
+        snapshots: [...kept, ...added],
+        viewIndex: kept.length - 1 + added.length,
+      });
+    },
+    [currentSnapshot, snapshots, variation, viewIndex]
+  );
+
+  const showBestMoveAtPly = useCallback(
+    (ply: number) => {
+      if (ply < 1) return;
+      const prevSnap = snapshots[ply - 1];
+      const bestMove = reviewReport?.bestMoves[ply] ?? snapshots[ply]?.bestMove ?? null;
+      if (!prevSnap || !bestMove) return;
+      const nextSnap = snapshotsFromBestMove(prevSnap.fen, bestMove);
+      if (!nextSnap) return;
+      setVariation({
+        baseIndex: ply - 1,
+        snapshots: [prevSnap, nextSnap],
+        viewIndex: 1,
+      });
+    },
+    [reviewReport, snapshots]
+  );
+
+  const playRefutationAtPly = useCallback(
+    (ply: number) => {
+      const baseSnap = snapshots[ply];
+      const pv = reviewReport?.refutationPvs[ply] ?? snapshots[ply]?.refutationPv ?? [];
+      if (!baseSnap || pv.length === 0) return;
+      const added = snapshotsFromUci(baseSnap.fen, pv);
+      if (added.length === 0) return;
+      setVariation({
+        baseIndex: ply,
+        snapshots: [baseSnap, ...added],
+        viewIndex: added.length,
+      });
+    },
+    [reviewReport, snapshots]
+  );
+
+  const handleReanalyze = useCallback(() => {
+    if (snapshots.length < 2) return;
+    void runImportReview(snapshots, resignedSide);
+  }, [resignedSide, runImportReview, snapshots]);
 
   const handleMove = useCallback(
     (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
@@ -319,7 +426,8 @@ export function ImportPgnWorkspace({
       if (!variation) {
         const mainNext = snapshots[viewIndex + 1];
         if (mainNext && mainNext.fen === nextFen) {
-          selectPly(viewIndex + 1);
+          setVariation(null);
+          setViewIndex(viewIndex + 1);
           return true;
         }
         setVariation({
@@ -354,15 +462,7 @@ export function ImportPgnWorkspace({
             return {
               ...prev,
               snapshots: prev.snapshots.map((snap, idx) =>
-                idx === snapIndex
-                  ? {
-                      ...snap,
-                      classification: result.classification,
-                      classificationReason: result.reason,
-                      bestMoveSan: result.bestMoveSan,
-                      openingName: result.openingName,
-                    }
-                  : snap
+                idx === snapIndex ? withMoveEvaluation(snap, result) : snap
               ),
             };
           });
@@ -463,7 +563,12 @@ export function ImportPgnWorkspace({
   }
 
       const displayedPly = variation ? variation.baseIndex + variation.viewIndex : viewIndex;
-      const isBlackToMove = currentSnapshot.fen.split(' ')[1] === 'b';
+      const moverFen =
+        displayedPly > 0
+          ? (snapshots[displayedPly - 1]?.fen ?? currentSnapshot.fen)
+          : currentSnapshot.fen;
+      const moverTurn = moverFen.split(' ')[1] ?? 'w';
+      const isBlackToMove = moverTurn === 'b';
       const displayedEvaluation: EvaluatedMoveSummary | null =
         currentSnapshot.san && currentSnapshot.classification
           ? {
@@ -471,8 +576,26 @@ export function ImportPgnWorkspace({
               actorLabel: isBlackToMove ? parsed.blackName : parsed.whiteName,
               classification: currentSnapshot.classification,
               reason: currentSnapshot.classificationReason ?? null,
+              bestMoveSan: currentSnapshot.bestMoveSan ?? null,
+              refutationPv: currentSnapshot.refutationPv ?? [],
+              ply: displayedPly,
             }
           : null;
+      const boardShapes = buildReviewShapes(currentSnapshot, settings.showBestMoveArrow);
+      const noteInteractions: { onShowBestMove?: () => void; onFixMistake?: () => void } =
+        variation
+          ? {}
+          : {
+              onShowBestMove:
+                currentSnapshot.bestMove && displayedPly > 0
+                  ? () => showBestMoveAtPly(displayedPly)
+                  : undefined,
+              onFixMistake: displayedPly > 0 ? () => stepBackward() : undefined,
+            };
+      const onPlayVariation =
+        currentSnapshot.refutationPv && currentSnapshot.refutationPv.length > 0
+          ? () => playLineAsVariation(currentSnapshot.refutationPv ?? [])
+          : undefined;
 
   const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
   const topSide: 'w' | 'b' = boardOrientation === 'white' ? 'b' : 'w';
@@ -496,6 +619,19 @@ export function ImportPgnWorkspace({
             onResumeMainline={handleResumeMainline}
             onExportPgn={() => setIsExportOpen(true)}
           />
+
+          {isReviewAnalyzing && (
+            <ReviewProgressBanner
+              currentPly={reviewCurrentPly}
+              totalPlies={reviewTotalPlies}
+              progress={reviewProgress}
+              onCancel={() => {
+                sessionRef.current += 1;
+                cancelReview();
+                setIsReviewAnalyzing(false);
+              }}
+            />
+          )}
 
           <PlayerBanner
             side={topSide}
@@ -526,6 +662,7 @@ export function ImportPgnWorkspace({
                 }
                 lastMoveClassification={currentSnapshot.classification ?? null}
                 hint={null}
+                boardShapes={boardShapes}
                 onMove={handleMove}
                 boardTheme={boardTheme}
                 premovesEnabled={false}
@@ -612,30 +749,32 @@ export function ImportPgnWorkspace({
             </div>
 
             {displayedEvaluation && (
-              <EvaluationNote evaluation={displayedEvaluation} className="lm-eval-note--toolbar" figurineNotation={settings.figurineNotation} />
+              <EvaluationNote
+                evaluation={displayedEvaluation}
+                className="lm-eval-note--toolbar"
+                figurineNotation={settings.figurineNotation}
+                onShowBestMove={noteInteractions.onShowBestMove}
+                onPlayVariation={onPlayVariation}
+                onFixMistake={noteInteractions.onFixMistake}
+              />
             )}
           </div>
         </div>
 
         <aside className="lm-game-side">
-          {isReviewAnalyzing && !isReviewOpen && (
-            <section className="lm-panel lm-import-progress-card">
-              <div className="flex items-center justify-between text-xs font-semibold">
-                <span>{t('Analyzing game…')}</span>
-                <span className="lm-mono">{reviewProgress}%</span>
-              </div>
-              <div className="lm-progress">
-                <div className="lm-progress-bar" style={{ width: `${reviewProgress}%` }} />
-              </div>
-            </section>
-          )}
 
           {displayedEvaluation && (
             <section
               key={`${displayedPly}-${displayedEvaluation.classification}`}
               className="lm-panel lm-eval-card lm-fade-up"
             >
-              <EvaluationNote evaluation={displayedEvaluation} figurineNotation={settings.figurineNotation} />
+              <EvaluationNote
+                evaluation={displayedEvaluation}
+                figurineNotation={settings.figurineNotation}
+                onShowBestMove={noteInteractions.onShowBestMove}
+                onPlayVariation={onPlayVariation}
+                onFixMistake={noteInteractions.onFixMistake}
+              />
             </section>
           )}
 
@@ -673,6 +812,12 @@ export function ImportPgnWorkspace({
         blackName={parsed.blackName}
         blackElo={parsed.blackElo}
         secondaryActionLabel={t('Import another PGN')}
+        snapshots={snapshots}
+        currentViewPly={displayedPly}
+        onSelectPly={selectPly}
+        onShowBestMove={showBestMoveAtPly}
+        onPlayRefutation={playRefutationAtPly}
+        onReanalyze={handleReanalyze}
         onClose={() => setIsReviewOpen(false)}
         onPlayAgain={handleResetToInput}
       />

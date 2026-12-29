@@ -1,0 +1,282 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { GameSettings } from '../../hooks/useGameSettings';
+import type { useStockfish } from '../../hooks/useStockfish';
+import type { ArchiveCacheStatus, ArchiveGameEntry, ArchivePlayerMeta } from '../../types/archive';
+import { BOARD_THEMES } from '../../types/chess';
+import {
+  downloadPlayerOffline,
+  getArchiveCacheStatus,
+  loadArchiveIndex,
+  loadPlayerGames,
+  removePlayerOffline,
+} from '../../utils/archiveDb';
+import { ArchiveGameViewer } from './ArchiveGameViewer';
+import { ArchivePlayerGames, type ArchiveGamesFilterState } from './ArchivePlayerGames';
+import { ArchivePlayersLobby } from './ArchivePlayersLobby';
+
+type Engine = ReturnType<typeof useStockfish>;
+
+interface ArchiveWorkspaceProps {
+  settings: GameSettings;
+  engine: Engine;
+  isEngineReady: boolean;
+  routePlayerId?: string | null;
+  routeGameId?: string | null;
+  onArchiveRouteChange?: (playerId: string | null, gameId?: string | null) => void;
+  onGoBack?: (fallbackPath: string) => void;
+  onGameActiveChange?: (active: boolean) => void;
+  onPlayVsBot?: (
+    moves: Array<{ from: string; to: string; promotion?: string }>,
+    side: 'w' | 'b'
+  ) => void;
+  onOpenInAnalysis?: (pgn: string) => void;
+}
+
+const DEFAULT_FILTERS: ArchiveGamesFilterState = {
+  search: '',
+  side: 'all',
+  outcome: 'all',
+  opening: 'all',
+  sort: 'newest',
+};
+
+export function ArchiveWorkspace({
+  settings,
+  engine,
+  isEngineReady,
+  routePlayerId = null,
+  routeGameId = null,
+  onArchiveRouteChange,
+  onGoBack,
+  onGameActiveChange,
+  onPlayVsBot,
+  onOpenInAnalysis,
+}: ArchiveWorkspaceProps) {
+  const [players, setPlayers] = useState<ArchivePlayerMeta[]>([]);
+  const [isLoadingIndex, setIsLoadingIndex] = useState(true);
+  const [indexError, setIndexError] = useState<string | null>(null);
+
+  const [cacheStatus, setCacheStatus] = useState<ArchiveCacheStatus>({
+    cachedIds: new Set(),
+    pinnedIds: new Set(),
+  });
+  const [downloadingPlayerId, setDownloadingPlayerId] = useState<string | null>(null);
+
+  const [gamesByPlayer, setGamesByPlayer] = useState<Record<string, ArchiveGameEntry[]>>({});
+  const [isLoadingGames, setIsLoadingGames] = useState(false);
+  const [gamesError, setGamesError] = useState<string | null>(null);
+  const [filters, setFilters] = useState<ArchiveGamesFilterState>(DEFAULT_FILTERS);
+  const gamesByPlayerRef = useRef(gamesByPlayer);
+  gamesByPlayerRef.current = gamesByPlayer;
+  const boardTheme =
+    BOARD_THEMES.find((theme) => theme.id === settings.boardThemeId) ?? BOARD_THEMES[0];
+
+  const refreshCacheStatus = useCallback(async () => {
+    const status = await getArchiveCacheStatus();
+    setCacheStatus(status);
+  }, []);
+
+  const fetchIndex = useCallback(async () => {
+    setIsLoadingIndex(true);
+    setIndexError(null);
+    try {
+      const [list, status] = await Promise.all([loadArchiveIndex(), getArchiveCacheStatus()]);
+      setPlayers(list);
+      setCacheStatus(status);
+    } catch (err) {
+      setIndexError(err instanceof Error ? err.message : 'Failed to load archive index.');
+    } finally {
+      setIsLoadingIndex(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void fetchIndex();
+  }, [fetchIndex]);
+
+  const selectedPlayer = useMemo(
+    () => (routePlayerId ? (players.find((p) => p.id === routePlayerId) ?? null) : null),
+    [players, routePlayerId]
+  );
+
+  const fetchPlayerGames = useCallback(
+    async (player: ArchivePlayerMeta, signal?: AbortSignal) => {
+      if (gamesByPlayerRef.current[player.id]) {
+        setGamesError(null);
+        setIsLoadingGames(false);
+        return;
+      }
+      setIsLoadingGames(true);
+      setGamesError(null);
+      try {
+        const list = await loadPlayerGames(player, signal);
+        if (signal?.aborted) return;
+        setGamesByPlayer((prev) => ({ ...prev, [player.id]: list }));
+        setIsLoadingGames(false);
+        void refreshCacheStatus();
+      } catch (err) {
+        if (signal?.aborted) return;
+        setGamesError(err instanceof Error ? err.message : 'Failed to load player games.');
+        setIsLoadingGames(false);
+      }
+    },
+    [refreshCacheStatus]
+  );
+
+  useEffect(() => {
+    if (!selectedPlayer) return;
+    const controller = new AbortController();
+    void fetchPlayerGames(selectedPlayer, controller.signal);
+    return () => controller.abort();
+  }, [fetchPlayerGames, selectedPlayer]);
+
+  useEffect(() => {
+    setFilters(DEFAULT_FILTERS);
+    setGamesError(null);
+  }, [routePlayerId]);
+
+  const playerGames = useMemo(
+    () => (selectedPlayer ? (gamesByPlayer[selectedPlayer.id] ?? []) : []),
+    [gamesByPlayer, selectedPlayer]
+  );
+
+  const filteredGames = useMemo(() => {
+    const q = filters.search.trim().toLowerCase();
+    const list = playerGames.filter((g) => {
+      if (filters.side !== 'all' && g.playerSide !== filters.side) return false;
+      if (filters.outcome !== 'all' && g.playerOutcome !== filters.outcome) return false;
+      if (filters.opening !== 'all' && g.opening !== filters.opening) return false;
+      if (!q) return true;
+      return (
+        g.white.toLowerCase().includes(q) ||
+        g.black.toLowerCase().includes(q) ||
+        g.event.toLowerCase().includes(q) ||
+        g.eco.toLowerCase().includes(q) ||
+        g.opening.toLowerCase().includes(q)
+      );
+    });
+
+    const sorted = [...list];
+    if (filters.sort === 'newest') {
+      sorted.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.date.localeCompare(a.date));
+    } else if (filters.sort === 'oldest') {
+      sorted.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.date.localeCompare(b.date));
+    } else {
+      sorted.sort((a, b) => b.plyCount - a.plyCount);
+    }
+    return sorted;
+  }, [filters, playerGames]);
+
+  const selectedGameIndex = useMemo(() => {
+    if (!routeGameId) return -1;
+    const inFiltered = filteredGames.findIndex((g) => g.id === routeGameId);
+    if (inFiltered >= 0) return inFiltered;
+    return -1;
+  }, [filteredGames, routeGameId]);
+
+  const selectedGame = useMemo(() => {
+    if (!routeGameId) return null;
+    if (selectedGameIndex >= 0) return filteredGames[selectedGameIndex];
+    return playerGames.find((g) => g.id === routeGameId) ?? null;
+  }, [filteredGames, playerGames, routeGameId, selectedGameIndex]);
+
+  useEffect(() => {
+    onGameActiveChange?.(Boolean(selectedPlayer && selectedGame));
+    return () => onGameActiveChange?.(false);
+  }, [onGameActiveChange, selectedGame, selectedPlayer]);
+
+  const handleDownloadOffline = useCallback(
+    async (player: ArchivePlayerMeta) => {
+      if (downloadingPlayerId !== null) return;
+      setDownloadingPlayerId(player.id);
+      try {
+        await downloadPlayerOffline(player);
+        await refreshCacheStatus();
+      } finally {
+        setDownloadingPlayerId(null);
+      }
+    },
+    [downloadingPlayerId, refreshCacheStatus]
+  );
+
+  const handleRemoveOffline = useCallback(
+    async (playerId: string) => {
+      await removePlayerOffline(playerId);
+      await refreshCacheStatus();
+    },
+    [refreshCacheStatus]
+  );
+
+  const goToArchiveLobby = useCallback(() => {
+    if (onArchiveRouteChange) {
+      onArchiveRouteChange(null, null);
+    } else {
+      onGoBack?.('archive');
+    }
+  }, [onArchiveRouteChange, onGoBack]);
+
+  if (selectedPlayer && selectedGame) {
+    return (
+      <ArchiveGameViewer
+        player={selectedPlayer}
+        game={selectedGame}
+        hasPrevGame={selectedGameIndex > 0}
+        hasNextGame={selectedGameIndex >= 0 && selectedGameIndex < filteredGames.length - 1}
+        settings={settings}
+        engine={engine}
+        isEngineReady={isEngineReady}
+        onPrevGame={() => {
+          if (selectedGameIndex > 0) {
+            onArchiveRouteChange?.(selectedPlayer.id, filteredGames[selectedGameIndex - 1].id);
+          }
+        }}
+        onNextGame={() => {
+          if (selectedGameIndex >= 0 && selectedGameIndex < filteredGames.length - 1) {
+            onArchiveRouteChange?.(selectedPlayer.id, filteredGames[selectedGameIndex + 1].id);
+          }
+        }}
+        onBackToGames={goToArchiveLobby}
+        onBackToPlayerGames={() => onArchiveRouteChange?.(selectedPlayer.id, null)}
+        onPlayVsBot={onPlayVsBot}
+        onOpenInAnalysis={onOpenInAnalysis}
+      />
+    );
+  }
+
+  if (selectedPlayer) {
+    return (
+      <ArchivePlayerGames
+        player={selectedPlayer}
+        games={playerGames}
+        filteredGames={filteredGames}
+        filters={filters}
+        onChangeFilters={setFilters}
+        isLoading={isLoadingGames}
+        error={gamesError}
+        isPinnedOffline={cacheStatus.pinnedIds.has(selectedPlayer.id)}
+        isDownloading={downloadingPlayerId === selectedPlayer.id}
+        onBack={goToArchiveLobby}
+        onSelectGame={(gameId) => onArchiveRouteChange?.(selectedPlayer.id, gameId)}
+        onDownloadOffline={() => void handleDownloadOffline(selectedPlayer)}
+        onRemoveOffline={() => void handleRemoveOffline(selectedPlayer.id)}
+        onRetry={() => void fetchPlayerGames(selectedPlayer)}
+        boardTheme={boardTheme}
+        pieceSetId={settings.pieceSetId}
+      />
+    );
+  }
+
+  return (
+    <ArchivePlayersLobby
+      players={players}
+      isLoading={isLoadingIndex}
+      error={indexError}
+      cacheStatus={cacheStatus}
+      downloadingPlayerId={downloadingPlayerId}
+      onSelectPlayer={(playerId) => onArchiveRouteChange?.(playerId, null)}
+      onDownloadOffline={(p) => void handleDownloadOffline(p)}
+      onRemoveOffline={(id) => void handleRemoveOffline(id)}
+      onRetry={() => void fetchIndex()}
+    />
+  );
+}

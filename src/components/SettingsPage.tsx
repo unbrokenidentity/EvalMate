@@ -343,6 +343,45 @@ export function SettingsPage({
                     </small>
                   </span>
                 </label>
+
+                <label className="lm-check-row">
+                  <input
+                    type="checkbox"
+                    checked={settings.showBestMoveArrow}
+                    onChange={(e) => onUpdateSetting('showBestMoveArrow', e.target.checked)}
+                  />
+                  <span>
+                    <strong>{t('Best move arrow on mistakes')}</strong>
+                    <small>
+                      {t('Show the best move arrow when you make an inaccuracy, mistake, or miss.')}
+                    </small>
+                  </span>
+                </label>
+
+                <section>
+                  <h2 className="lm-section-title">{t('Review depth')}</h2>
+                  <div className="lm-seg">
+                    {([12, 14, 16] as const).map((depth) => (
+                      <button
+                        key={depth}
+                        type="button"
+                        onClick={() => onUpdateSetting('reviewDepth', depth)}
+                        className={settings.reviewDepth === depth ? 'active' : ''}
+                      >
+                        <span>
+                          {depth === 12
+                            ? t('Fast · depth 12')
+                            : depth === 14
+                              ? t('Balanced · depth 14')
+                              : t('Deep · depth 16')}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="lm-muted mt-2 text-xs">
+                    {t('Choose how deep Stockfish analyzes each move during game review.')}
+                  </p>
+                </section>
               </section>
             )}
           </div>

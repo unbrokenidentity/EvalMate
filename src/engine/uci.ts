@@ -1,11 +1,25 @@
-import type { BestMove, EvalInfo } from '../types/chess';
+import type { BestMove, EvalInfo, EvalWdl } from '../types/chess';
 
-const STOCKFISH_PATH = '/stockfish/stockfish-19-lite-single.js';
+export const IS_MULTI_THREADED_WASM =
+  typeof window !== 'undefined' &&
+  window.crossOriginIsolated === true &&
+  typeof SharedArrayBuffer !== 'undefined';
+
+const STOCKFISH_PATH = IS_MULTI_THREADED_WASM
+  ? '/stockfish/stockfish-19-lite.js'
+  : '/stockfish/stockfish-19-lite-single.js';
+
+export function getRecommendedThreads(): number {
+  if (!IS_MULTI_THREADED_WASM) return 1;
+  const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
+  return Math.min(4, Math.max(2, Math.floor(cores / 2)));
+}
 
 export interface ParsedInfoLine {
   depth: number;
   pvIdx: number;
   rawEval: EvalInfo;
+  wdl?: EvalWdl;
   pvMoves: string[];
 }
 
@@ -18,6 +32,8 @@ export interface UciWorker {
 
 interface CreateUciWorkerOptions {
   multiPv?: number;
+  hashMb?: number;
+  threads?: number;
   onUciOk?: () => void;
   onReady?: () => void;
   onLine: (line: string) => void;
@@ -49,6 +65,7 @@ export function parseInfoLine(line: string): ParsedInfoLine | null {
 
   const depthMatch = line.match(/\bdepth (\d+)/);
   const pvIdxMatch = line.match(/\bmultipv (\d+)/);
+  const wdlMatch = line.match(/\bwdl (\d+) (\d+) (\d+)/);
 
   return {
     depth: depthMatch ? parseInt(depthMatch[1], 10) : 0,
@@ -57,6 +74,13 @@ export function parseInfoLine(line: string): ParsedInfoLine | null {
       type: scoreMatch[1] as 'cp' | 'mate',
       value: parseInt(scoreMatch[2], 10),
     },
+    wdl: wdlMatch
+      ? {
+          win: parseInt(wdlMatch[1], 10),
+          draw: parseInt(wdlMatch[2], 10),
+          loss: parseInt(wdlMatch[3], 10),
+        }
+      : undefined,
     pvMoves: parsePvMoves(line),
   };
 }
@@ -64,10 +88,21 @@ export function parseInfoLine(line: string): ParsedInfoLine | null {
 // stockfish reports scores from the stm perspective
 export function normalizeScoreToWhite(evalInfo: EvalInfo, fen: string): EvalInfo {
   const turn = fen.split(' ')[1] || 'w';
-  return {
+  const normalized: EvalInfo = {
     type: evalInfo.type,
     value: turn === 'b' ? -evalInfo.value : evalInfo.value,
   };
+  if (evalInfo.wdl) {
+    normalized.wdl =
+      turn === 'b'
+        ? {
+            win: evalInfo.wdl.loss,
+            draw: evalInfo.wdl.draw,
+            loss: evalInfo.wdl.win,
+          }
+        : { ...evalInfo.wdl };
+  }
+  return normalized;
 }
 
 export function createUciWorker(options: CreateUciWorkerOptions): UciWorker {
@@ -79,7 +114,12 @@ export function createUciWorker(options: CreateUciWorkerOptions): UciWorker {
 
     if (line === 'uciok') {
       options.onUciOk?.();
+      if (IS_MULTI_THREADED_WASM && (options.threads ?? 1) > 1) {
+        worker.postMessage(`setoption name Threads value ${options.threads}`);
+      }
       worker.postMessage('setoption name Skill Level value 20');
+      worker.postMessage(`setoption name Hash value ${options.hashMb ?? 32}`);
+      worker.postMessage('setoption name UCI_ShowWDL value true');
       if (options.multiPv !== undefined) {
         worker.postMessage(`setoption name MultiPV value ${options.multiPv}`);
       }

@@ -41,7 +41,8 @@ import {
 import { LEARN_CATEGORIES } from '../lessons';
 import { getLocalizedLessons } from '../i18n/lessons';
 import { evalToWinPct, evaluateMove } from '../utils/moveEvaluation';
-import { playChessMoveSound, playSound } from '../utils/sound';
+import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
+import { safeChess } from '../utils/safeChess';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 
@@ -555,7 +556,7 @@ export function LearnWorkspace({
         ? selectedLevel.startFen
         : new Chess().fen();
   const displayedFen = activeSnap?.fen ?? fallbackFen;
-  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
+  const displayedChess = useMemo(() => safeChess(displayedFen), [displayedFen]);
 
   const isPracticeLevel = selectedLevel?.kind === 'practice';
   const isPostPractice = isPracticeLevel && (phase === 'passed' || phase === 'failed');
@@ -1220,6 +1221,17 @@ export function LearnWorkspace({
     ]
   );
 
+  const goToViewIndex = useCallback(
+    (nextIndex: number) => {
+      const target = Math.max(0, Math.min(snapshots.length - 1, nextIndex));
+      if (target !== viewIndex) {
+        playSanMoveSound(snapshots[target]?.san ?? null, settings.soundEnabled);
+        setViewIndex(target);
+      }
+    },
+    [settings.soundEnabled, snapshots, viewIndex]
+  );
+
   useEffect(() => {
     if (!selectedLevel || isAnimatingReply || isPlayingAntiExample) return;
 
@@ -1234,16 +1246,23 @@ export function LearnWorkspace({
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setViewIndex((prev) => Math.max(0, prev - 1));
+        goToViewIndex(viewIndex - 1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1));
+        goToViewIndex(viewIndex + 1);
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isAnimatingReply, isPlayingAntiExample, selectedLevel, snapshots.length]);
+  }, [
+    goToViewIndex,
+    isAnimatingReply,
+    isPlayingAntiExample,
+    selectedLevel,
+    snapshots.length,
+    viewIndex,
+  ]);
 
   const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
 
@@ -1652,7 +1671,11 @@ export function LearnWorkspace({
     phase === 'practice' && coachHint && coachHint.fen === displayedFen ? coachHint : null;
 
   return (
-    <div className={`lm-game ${showEvalNow && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+    <div
+      className={`lm-game lm-game--learn ${
+        showEvalNow && settings.showEvalBar ? '' : 'lm-game--no-eval'
+      } ${phase === 'checkpoint' ? 'lm-game--checkpoint' : ''}`.trim()}
+    >
       <div className="lm-game-main">
         <div className="lm-player">
           <div className="lm-player-left">
@@ -1851,7 +1874,7 @@ export function LearnWorkspace({
                     key={`${ply}-${snap.fen}`}
                     type="button"
                     disabled={isAnimatingReply || isPlayingAntiExample}
-                    onClick={() => setViewIndex(ply)}
+                    onClick={() => goToViewIndex(ply)}
                     className={`lm-var-move ${active ? 'active' : ''}`}
                   >
                     {snap.san}
@@ -1862,7 +1885,7 @@ export function LearnWorkspace({
             <div className="lm-learn-mobile-nav">
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+                onClick={() => goToViewIndex(viewIndex - 1)}
                 disabled={viewIndex <= 0 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title={t('Previous move')}
@@ -1872,7 +1895,7 @@ export function LearnWorkspace({
               </button>
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+                onClick={() => goToViewIndex(viewIndex + 1)}
                 disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title={t('Next move')}
@@ -2481,7 +2504,7 @@ export function LearnWorkspace({
             <div className="lm-move-nav">
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+                onClick={() => goToViewIndex(viewIndex - 1)}
                 disabled={viewIndex <= 0 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title={t('Previous move')}
@@ -2490,7 +2513,7 @@ export function LearnWorkspace({
               </button>
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+                onClick={() => goToViewIndex(viewIndex + 1)}
                 disabled={viewIndex >= snapshots.length - 1 || isAnimatingReply || isPlayingAntiExample}
                 className="lm-icon-btn"
                 title={t('Next move')}
@@ -2516,7 +2539,7 @@ export function LearnWorkspace({
                     key={`${ply}-${snap.fen}`}
                     type="button"
                     disabled={isAnimatingReply || isPlayingAntiExample}
-                    onClick={() => setViewIndex(ply)}
+                    onClick={() => goToViewIndex(ply)}
                     className={`lm-var-move ${active ? 'active' : ''}`}
                   >
                     {snap.san}

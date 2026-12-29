@@ -1,0 +1,264 @@
+/* Move list, variations and classification badges */
+
+.lm-san {
+  font-weight: 700;
+}
+
+.lm-mobile-moves-scroll {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.lm-mobile-moves-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.lm-mobile-moves-empty {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lm-mobile-moves {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .lm-mobile-moves {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 8px;
+    margin-left: var(--eval-col);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+}
+
+.lm-move-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.lm-move-list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.lm-move-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2px;
+  align-items: stretch;
+  animation: lm-fade-in 150ms ease-out both;
+}
+
+.lm-move-num {
+  padding: 7px 6px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+}
+
+.lm-move {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lm-move:hover {
+  background: var(--hover);
+}
+
+.lm-move.active {
+  background: var(--active-bg);
+  color: var(--text);
+  font-weight: 650;
+}
+
+.lm-move-san {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-move-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+
+.lm-move-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+@media (max-width: 900px) {
+  .lm-move-panel {
+    min-height: 200px;
+    max-height: 280px;
+  }
+}
+
+.lm-variation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin: 4px 4px 6px 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bg-alt);
+  font-size: 12px;
+  animation: lm-fade-in 150ms ease-out both;
+}
+
+.lm-var-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.lm-var-num {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-var-move {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.lm-var-move:hover {
+  background: var(--hover);
+}
+
+.lm-var-move.active {
+  background: var(--active-bg);
+  color: var(--text);
+  font-weight: 650;
+}
+
+.lm-cls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--cls);
+  line-height: 1;
+  user-select: none;
+  vertical-align: middle;
+}
+
+.lm-cls-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lm-cls--md {
+  width: 20px;
+  height: 20px;
+}
+
+.lm-cls--boxed {
+  width: 100%;
+  height: 100%;
+}
+
+.lm-cls-brilliant {
+  --cls: #26c2a3;
+}
+
+.lm-cls-great {
+  --cls: #749bbf;
+}
+
+.lm-cls-best {
+  --cls: #81b64c;
+}
+
+.lm-cls-excellent {
+  --cls: #96bc4b;
+}
+
+.lm-cls-good {
+  --cls: #95b776;
+}
+
+.lm-cls-book {
+  --cls: #a88865;
+}
+
+.lm-cls-inaccuracy {
+  --cls: #f7c631;
+}
+
+.lm-cls-mistake {
+  --cls: #e6912c;
+}
+
+.lm-cls-miss {
+  --cls: #ff7769;
+}
+
+.lm-cls-blunder {
+  --cls: #ca3431;
+}
+
+.lm-bot-row:active,
+.lm-learn-cat-row:active,
+.lm-move:active,
+.lm-var-move:active {
+  transform: scale(0.985);
+}
+
+.lm-var-move--branch {
+  color: var(--text-muted);
+  font-size: 11px;
+}

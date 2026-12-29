@@ -31,7 +31,8 @@ import type { OpeningCourse, OpeningSide } from '../types/openings';
 import { getPrincipleTip } from '../utils/offBookPrinciples';
 import { evaluateMove } from '../utils/moveEvaluation';
 import { buildOpeningTree, normalizeFenKey, type OpeningTree } from '../utils/openingTree';
-import { playChessMoveSound, playSound } from '../utils/sound';
+import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
+import { safeChess } from '../utils/safeChess';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { useI18n } from '../i18n/locales';
@@ -221,6 +222,18 @@ export function OpeningOffBookTrainer({
     course.side === 'b' ? 'black' : 'white'
   );
   const [phase, setPhase] = useState<'playing' | 'passed'>('playing');
+
+  const goToViewIndex = useCallback(
+    (nextIndex: number) => {
+      const target = Math.max(0, Math.min(snapshots.length - 1, nextIndex));
+      if (target !== viewIndex) {
+        playSanMoveSound(snapshots[target]?.san ?? null, settings.soundEnabled);
+        setViewIndex(target);
+      }
+    },
+    [settings.soundEnabled, snapshots, viewIndex]
+  );
+
   const [leftTheory, setLeftTheory] = useState(false);
   const [deviationMoveSan, setDeviationMoveSan] = useState<string | null>(null);
   const [survivalMoves, setSurvivalMoves] = useState(0);
@@ -791,20 +804,20 @@ export function OpeningOffBookTrainer({
 
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setViewIndex((prev) => Math.max(0, prev - 1));
+        goToViewIndex(viewIndex - 1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1));
+        goToViewIndex(viewIndex + 1);
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [coachMistake, handleCoachUndo, isBotThinking, snapshots.length]);
+  }, [coachMistake, goToViewIndex, handleCoachUndo, isBotThinking, snapshots.length, viewIndex]);
 
   const activeSnap = snapshots[viewIndex] ?? snapshots[snapshots.length - 1];
   const displayedFen = activeSnap?.fen ?? new Chess().fen();
-  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
+  const displayedChess = useMemo(() => safeChess(displayedFen), [displayedFen]);
 
   useEffect(() => {
     if (isEngineReady && showEval) {
@@ -951,7 +964,7 @@ export function OpeningOffBookTrainer({
                       ref={active ? activeMobileMoveRef : null}
                       type="button"
                       disabled={isBotThinking}
-                      onClick={() => setViewIndex(ply)}
+                      onClick={() => goToViewIndex(ply)}
                       className={`lm-var-move ${active ? 'active' : ''}`}
                     >
                       {snap.san}
@@ -965,7 +978,7 @@ export function OpeningOffBookTrainer({
             {phase === 'playing' && !coachMistake && !isAtLatest && (
               <button
                 type="button"
-                onClick={() => setViewIndex(snapshots.length - 1)}
+                onClick={() => goToViewIndex(snapshots.length - 1)}
                 className="lm-mobile-live-btn mr-1"
               >
                 {t('Active')}
@@ -973,7 +986,7 @@ export function OpeningOffBookTrainer({
             )}
             <button
               type="button"
-              onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+              onClick={() => goToViewIndex(viewIndex - 1)}
               disabled={viewIndex <= 0 || isBotThinking}
               className="lm-icon-btn"
               aria-label={t('Previous move')}
@@ -982,7 +995,7 @@ export function OpeningOffBookTrainer({
             </button>
             <button
               type="button"
-              onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+              onClick={() => goToViewIndex(viewIndex + 1)}
               disabled={viewIndex >= snapshots.length - 1 || isBotThinking}
               className="lm-icon-btn"
               aria-label={t('Next move')}
@@ -1019,9 +1032,10 @@ export function OpeningOffBookTrainer({
             />
           </div>
         </div>
+      </div>
 
-        <section
-          className={`lm-panel lm-opening-mobile-coach ${
+      <section
+        className={`lm-panel lm-opening-mobile-coach ${
             coachMistake !== null
               ? 'lm-opening-mobile-coach--error'
               : phase === 'passed'
@@ -1071,26 +1085,6 @@ export function OpeningOffBookTrainer({
                     {t('Off-book survival complete! You navigated the deviation cleanly.')}
                   </span>
                 </div>
-                <div className="lm-opening-coach-actions">
-                  <button
-                    type="button"
-                    onClick={startRound}
-                    className="lm-btn lm-btn-primary lm-btn-sm"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>{t('Try another deviation')}</span>
-                  </button>
-                  {onPlayVsBot && (
-                    <button
-                      type="button"
-                      onClick={handlePlayVsBot}
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <Swords className="h-3.5 w-3.5" />
-                      <span>{t('Continue full game vs Bot')}</span>
-                    </button>
-                  )}
-                </div>
               </>
             ) : coachMistake ? (
               <>
@@ -1110,36 +1104,6 @@ export function OpeningOffBookTrainer({
                   </div>
                 )}
 
-                <div className="lm-opening-coach-actions">
-                  <button
-                    type="button"
-                    onClick={handleCoachUndo}
-                    className="lm-btn lm-btn-primary lm-btn-sm"
-                  >
-                    <Undo2 className="h-3.5 w-3.5" />
-                    <span>{t('Undo & try again')}</span>
-                  </button>
-                  {coachMistake.bestMove && (
-                    <button
-                      type="button"
-                      onClick={handleCoachShowBestMove}
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <Lightbulb className="h-3.5 w-3.5" />
-                      <span>{t('Show best move')}</span>
-                    </button>
-                  )}
-                  {hasNextRefutationMove && (
-                    <button
-                      type="button"
-                      onClick={handleCoachStepRefutation}
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <Eye className="h-3.5 w-3.5" />
-                      <span>{t('Show refutation')}</span>
-                    </button>
-                  )}
-                </div>
               </>
             ) : leftTheory ? (
               <div className="lm-puzzle-banner">
@@ -1159,8 +1123,63 @@ export function OpeningOffBookTrainer({
               </p>
             )}
           </div>
-        </section>
-      </div>
+
+          {phase === 'passed' && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={startRound}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>{t('Try another deviation')}</span>
+              </button>
+              {onPlayVsBot && (
+                <button
+                  type="button"
+                  onClick={handlePlayVsBot}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <Swords className="h-3.5 w-3.5" />
+                  <span>{t('Continue full game vs Bot')}</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {coachMistake && (
+            <div className="lm-opening-coach-actions lm-opening-coach-actions--footer">
+              <button
+                type="button"
+                onClick={handleCoachUndo}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                <Undo2 className="h-3.5 w-3.5" />
+                <span>{t('Undo & try again')}</span>
+              </button>
+              {coachMistake.bestMove && (
+                <button
+                  type="button"
+                  onClick={handleCoachShowBestMove}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <Lightbulb className="h-3.5 w-3.5" />
+                  <span>{t('Show best move')}</span>
+                </button>
+              )}
+              {hasNextRefutationMove && (
+                <button
+                  type="button"
+                  onClick={handleCoachStepRefutation}
+                  className="lm-btn lm-btn-sm"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>{t('Show refutation')}</span>
+                </button>
+              )}
+            </div>
+          )}
+      </section>
     </div>
   );
 }

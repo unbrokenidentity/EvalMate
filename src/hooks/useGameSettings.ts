@@ -1,5 +1,11 @@
 ﻿import { useCallback, useEffect, useState } from 'react';
-import { BOARD_THEMES, PIECE_SETS, type BoardThemeId, type PieceSetId } from '../types/chess';
+import {
+  BOARD_THEMES,
+  PIECE_SETS,
+  type BoardThemeId,
+  type PieceSetId,
+  type ReviewDepth,
+} from '../types/chess';
 
 export interface GameSettings {
   boardThemeId: BoardThemeId;
@@ -13,6 +19,8 @@ export interface GameSettings {
   autoQueen: boolean;
   soundEnabled: boolean;
   figurineNotation: boolean;
+  reviewDepth: ReviewDepth;
+  showBestMoveArrow: boolean;
 }
 
 const STORAGE_KEY = 'evalmate-settings';
@@ -29,6 +37,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   autoQueen: false,
   soundEnabled: true,
   figurineNotation: false,
+  reviewDepth: 14,
+  showBestMoveArrow: true,
 };
 
 function getInitialSettings(): GameSettings {
@@ -74,6 +84,14 @@ function getInitialSettings(): GameSettings {
         typeof parsed.figurineNotation === 'boolean'
           ? parsed.figurineNotation
           : DEFAULT_SETTINGS.figurineNotation,
+      reviewDepth:
+        parsed.reviewDepth === 12 || parsed.reviewDepth === 14 || parsed.reviewDepth === 16
+          ? parsed.reviewDepth
+          : DEFAULT_SETTINGS.reviewDepth,
+      showBestMoveArrow:
+        typeof parsed.showBestMoveArrow === 'boolean'
+          ? parsed.showBestMoveArrow
+          : DEFAULT_SETTINGS.showBestMoveArrow,
     };
   } catch {
     return DEFAULT_SETTINGS;

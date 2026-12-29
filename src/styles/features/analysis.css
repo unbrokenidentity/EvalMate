@@ -1,0 +1,605 @@
+/* Analysis board, opening explorer, tablebase, editor */
+
+/* Analysis board */
+.lm-an-topstrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 10px;
+  margin-left: var(--eval-col);
+  border-radius: 12px;
+}
+
+.lm-an-topstrip-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lm-an-topstrip-lines {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.lm-an-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-alt);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lm-an-chip--top {
+  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+  background: var(--green-soft);
+}
+
+.lm-an-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.lm-an-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.lm-an-lines-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lm-an-pv-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lm-an-pv-eval {
+  flex-shrink: 0;
+  min-width: 44px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-alt);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lm-an-pv-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  font-size: 12px;
+}
+
+.lm-an-pv-move {
+  padding: 1px 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.lm-an-pv-move--lead {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.lm-an-pv-move:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .lm-an-side {
+    display: flex;
+    margin-top: 8px;
+  }
+
+  .lm-main--game .lm-game-main {
+    flex-shrink: 0;
+  }
+
+  .lm-an-panel {
+    min-height: 220px;
+    max-height: 260px;
+  }
+}
+
+/* Opening Explorer */
+.lm-exp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.lm-exp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lm-exp-db-seg {
+  flex: 1;
+}
+
+.lm-exp-db-seg button {
+  flex: 1;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.lm-exp-player-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lm-exp-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-alt);
+}
+
+.lm-exp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lm-exp-chip {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.lm-exp-chip.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-contrast);
+}
+
+.lm-exp-opening {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--panel-alt);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.lm-exp-indexing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.lm-exp-token-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-alt);
+}
+
+.lm-exp-token-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.lm-exp-token-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.lm-exp-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lm-exp-moves {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lm-exp-move-row {
+  display: grid;
+  grid-template-columns: 46px 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lm-exp-move-row:hover {
+  background: var(--hover);
+}
+
+.lm-exp-san {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.lm-exp-games {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.lm-exp-games small {
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.lm-exp-bar {
+  display: flex;
+  height: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+.lm-exp-bar-w {
+  background: #f4f4f5;
+  color: #18181b;
+  overflow: hidden;
+}
+
+.lm-exp-bar-d {
+  background: #71717a;
+  color: #fafafa;
+  overflow: hidden;
+}
+
+.lm-exp-bar-b {
+  background: #18181b;
+  color: #fafafa;
+  overflow: hidden;
+}
+
+.lm-exp-games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.lm-exp-games-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lm-exp-game-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-alt);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lm-exp-game-item:hover {
+  background: var(--hover);
+}
+
+.lm-exp-game-players {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.lm-exp-game-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lm-exp-game-meta small {
+  color: var(--text-faint);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Board Editor */
+.lm-ed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+
+.lm-ed-palette {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lm-ed-piece-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lm-ed-piece-btn:hover {
+  background: var(--hover);
+}
+
+.lm-ed-piece-btn.active {
+  border-color: var(--ink);
+  background: var(--green-soft);
+}
+
+.lm-ed-piece-cg {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.lm-ed-piece-cg piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.lm-ed-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lm-ed-board--brush cg-board {
+  cursor: crosshair;
+}
+
+.lm-ed-side-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lm-ed-castling-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.lm-ed-castling-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel-alt);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.lm-ed-castling-opt input {
+  accent-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .lm-ed-piece-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lm-ed-piece-cg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Compact tabs in Analysis sidebar (Moves | Lines | Explorer | Tablebase) */
+.lm-an-panel .lm-tabs {
+  overflow-x: auto;
+  gap: 2px;
+}
+
+.lm-an-panel .lm-tab {
+  padding: 0 9px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+/* Tablebase Panel */
+.lm-tb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.lm-tb-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-alt);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.lm-tb-banner--win {
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.lm-tb-banner--loss {
+  border-color: color-mix(in srgb, var(--red) 35%, transparent);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: var(--red);
+}
+
+.lm-tb-metric {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.lm-tb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lm-tb-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lm-tb-row:hover {
+  background: var(--hover);
+}
+
+.lm-tb-san {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.lm-tb-badge {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lm-tb-badge--win {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.lm-tb-badge--draw {
+  background: var(--bg-alt);
+  color: var(--text-muted);
+}
+
+.lm-tb-badge--loss {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  color: var(--red);
+}
+
+.lm-tb-dist {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}

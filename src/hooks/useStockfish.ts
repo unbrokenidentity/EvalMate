@@ -1,5 +1,4 @@
 ﻿import { useCallback, useEffect, useRef, useState } from 'react';
-import { Chess } from 'chess.js';
 import type {
   BestMove,
   BotPreset,
@@ -8,26 +7,33 @@ import type {
   GameReviewReport,
   MoveEvaluationResult,
   PositionSnapshot,
+  ReviewDepth,
 } from '../types/chess';
 import { selectPersonalityMove, type CandidateMove } from '../utils/botPersonality';
-import { evaluateMove } from '../utils/moveEvaluation';
-import { lookupOpening } from '../utils/openingBook';
+import { evalToExpectedPoints, evaluateMove } from '../utils/moveEvaluation';
+import { isBookMove, lookupOpening } from '../utils/openingBook';
+import { safeVariantChess } from '../utils/chess960';
 import { EvalCache, getTerminalEval, type CachedEval } from '../engine/evalCache';
-import { buildGameReviewReport } from '../engine/gameReviewer';
+import { buildGameReviewReport, type PartialMoveUpdate, type ReviewFenEvalOptions } from '../engine/gameReviewer';
+import { getCachedCloudEval, lookupCloudEval } from '../engine/cloudEval';
+import { ReviewWorkerPool } from '../engine/reviewPool';
 import {
   createUciWorker,
   normalizeScoreToWhite,
   parseInfoLine,
+  getRecommendedThreads,
   parseUciMove,
   type UciWorker,
 } from '../engine/uci';
-import { tr } from '../i18n/locales';
+
+const LIVE_EVAL_DEPTH = 11;
 
 interface BotRequest {
   fen: string;
   preset: BotPreset;
   onMove: (from: string, to: string, promotion?: string) => void;
   minDelayMs?: number;
+  chess960?: boolean;
 }
 
 interface ActiveBotRequest extends BotRequest {
@@ -49,6 +55,7 @@ interface AnalysisTask {
   playedPromotion?: string;
   playedSan: string;
   playerColor: 'w' | 'b';
+  chess960?: boolean;
   onComplete: (result: MoveEvaluationResult) => void;
 }
 
@@ -69,8 +76,8 @@ interface ActiveAnalysisStep {
 }
 
 function getBotThinkDelay(fen: string): number {
-  const chess = new Chess(fen);
-  if (chess.moves().length <= 1) return 500;
+  const chess = safeVariantChess(fen);
+  if (chess.legalMoveCount() <= 1) return 500;
   const inOpening = chess.moveNumber() <= 4;
   const base = inOpening ? 900 : 1500;
   const spread = inOpening ? 900 : 1500;
@@ -86,10 +93,25 @@ function countFenPieces(fen: string): number {
   return count;
 }
 
-export function useStockfish() {
+function resolveReviewDepth(fen: string, baseDepth: number): number {
+  return baseDepth + (countFenPieces(fen) <= 8 ? 2 : 0);
+}
+
+function terminalCachedEval(evalInfo: EvalInfo): CachedEval {
+  return {
+    evalInfo,
+    bestMove: null,
+    secondBestEval: null,
+    pv: [],
+    depth: 99,
+    hasMultiPv: true,
+  };
+}
+
+export function useStockfish(reviewDepth: ReviewDepth = 14) {
+  const reviewDepthRef = useRef<ReviewDepth>(reviewDepth);
+  reviewDepthRef.current = reviewDepth;
   const [evalReady, setEvalReady] = useState(false);
-  const [botReady, setBotReady] = useState(false);
-  const [analysisReady, setAnalysisReady] = useState(false);
   const [engineProgress, setEngineProgress] = useState(0);
   const [evalInfo, setEvalInfo] = useState<EvalInfo | null>({ type: 'cp', value: 20 });
   const [analysisLines, setAnalysisLines] = useState<EnginePvLine[]>([]);
@@ -125,6 +147,9 @@ export function useStockfish() {
 
   const currentEvalFenRef = useRef('');
   const pendingEvalFenRef = useRef<string | null>(null);
+  const pendingEvalChess960Ref = useRef(false);
+  const evalChess960Ref = useRef(false);
+  const botChess960Ref = useRef(false);
   const latestEvalScoreRef = useRef<EvalInfo | null>(null);
   const latestEvalBestRef = useRef<BestMove | null>(null);
   const latestEvalPvRef = useRef<string[]>([]);
@@ -135,9 +160,13 @@ export function useStockfish() {
   const pendingHintReqRef = useRef<HintRequest | null>(null);
   const evalMultiPvRef = useRef(1);
   const desiredEvalMultiPvRef = useRef(1);
-  const evalTargetDepthRef = useRef(12);
+  const evalTargetDepthRef = useRef(LIVE_EVAL_DEPTH);
   const evalLinesMapRef = useRef<Map<number, EnginePvLine>>(new Map());
   const lastLinesUiUpdateRef = useRef(0);
+
+  const ensureBotWorkerRef = useRef<() => void>(() => {});
+  const ensureAnalysisWorkerRef = useRef<() => void>(() => {});
+  const analysisReadyWaitersRef = useRef<Array<() => void>>([]);
 
   const botWorkerRef = useRef<UciWorker | null>(null);
   const botSearchingRef = useRef(false);
@@ -151,12 +180,16 @@ export function useStockfish() {
   const evalStopSentRef = useRef(false);
 
   const analysisWorkerRef = useRef<UciWorker | null>(null);
+  const analysisMultiPvRef = useRef<1 | 2>(2);
+  const analysisChess960Ref = useRef(false);
   const analysisBusyRef = useRef(false);
   const analysisStopSentRef = useRef(false);
   const analysisQueueRef = useRef<AnalysisTask[]>([]);
   const activeAnalysisStepRef = useRef<ActiveAnalysisStep | null>(null);
   const analysisIdleWaiterRef = useRef<(() => void) | null>(null);
   const reviewSessionRef = useRef(0);
+  const reviewPoolRef = useRef<ReviewWorkerPool | null>(null);
+  const reviewActiveRef = useRef(false);
 
   const commitEvalUi = useCallback((nextEval: EvalInfo, force = false) => {
     const prev = lastSetEvalRef.current;
@@ -178,9 +211,17 @@ export function useStockfish() {
     setAnalysisLines(sorted);
   }, []);
 
-  const startEvalSearch = useCallback((fen: string) => {
+  const startEvalSearch = useCallback((fen: string, chess960 = false) => {
     const worker = evalWorkerRef.current;
     if (!worker) return;
+    if (evalChess960Ref.current !== chess960) {
+      evalChess960Ref.current = chess960;
+      worker.post(`setoption name UCI_Chess960 value ${chess960 ? 'true' : 'false'}`);
+    }
+    if (reviewActiveRef.current) {
+      pendingEvalFenRef.current = fen;
+      return;
+    }
 
     currentEvalFenRef.current = fen;
     latestEvalScoreRef.current = null;
@@ -217,6 +258,10 @@ export function useStockfish() {
     };
     botSearchingRef.current = true;
     botStopSentRef.current = false;
+    if (botChess960Ref.current !== Boolean(req.chess960)) {
+      botChess960Ref.current = Boolean(req.chess960);
+      worker.post(`setoption name UCI_Chess960 value ${botChess960Ref.current ? 'true' : 'false'}`);
+    }
     worker.post(`setoption name MultiPV value ${req.preset.multiPv}`);
     worker.post(`position fen ${req.fen}`);
     worker.post(`go depth ${req.preset.depth}`);
@@ -236,11 +281,22 @@ export function useStockfish() {
 
       analysisBusyRef.current = true;
       analysisStopSentRef.current = false;
+      const wantChess960 = Boolean(task.chess960);
+      if (analysisChess960Ref.current !== wantChess960) {
+        analysisChess960Ref.current = wantChess960;
+        worker.post(`setoption name UCI_Chess960 value ${wantChess960 ? 'true' : 'false'}`);
+      }
+      const targetDepth = resolveReviewDepth(fen, LIVE_EVAL_DEPTH);
+      const neededMultiPv: 1 | 2 = step === 'before' ? 2 : 1;
+      if (analysisMultiPvRef.current !== neededMultiPv) {
+        analysisMultiPvRef.current = neededMultiPv;
+        worker.post(`setoption name MultiPV value ${neededMultiPv}`);
+      }
       activeAnalysisStepRef.current = {
         task,
         step,
         fen,
-        targetDepth: 10,
+        targetDepth,
         latestScore: null,
         latestPvMove: null,
         latestPv: [],
@@ -250,13 +306,41 @@ export function useStockfish() {
         evalBefore,
       };
       worker.post(`position fen ${fen}`);
-      worker.post('go depth 10');
+      worker.post(`go depth ${targetDepth}`);
     },
     []
   );
 
   const finalizeAnalysisTask = useCallback(
     (task: AnalysisTask, before: CachedEval, after: CachedEval, openingName: string | null) => {
+      let resolvedOpening = openingName;
+      if (!resolvedOpening) {
+        const moveNum = Number(task.fenBefore.split(' ')[5] ?? '99');
+        if (moveNum <= 20) {
+          const playedUci = `${task.playedFrom}${task.playedTo}${task.playedPromotion ?? ''}`;
+          const inPolyglotBook = isBookMove(task.fenBefore, playedUci);
+          const openingAfter = lookupOpening(task.fenAfter);
+          if (inPolyglotBook || openingAfter) {
+            const epBefore = evalToExpectedPoints(before.evalInfo, task.playerColor);
+            const epAfter = evalToExpectedPoints(after.evalInfo, task.playerColor);
+            const epLoss = Math.max(0, epBefore - epAfter);
+            const afterSigned =
+              after.evalInfo.type === 'mate'
+                ? after.evalInfo.value > 0
+                  ? 100000
+                  : -100000
+                : after.evalInfo.value;
+            const signedAfter = task.playerColor === 'w' ? afterSigned : -afterSigned;
+            const notBlunder =
+              epLoss <= 0.16 &&
+              signedAfter > -220 &&
+              !(after.evalInfo.type === 'mate' && signedAfter < 0);
+            if (notBlunder) {
+              resolvedOpening = openingAfter ?? 'Opening theory';
+            }
+          }
+        }
+      }
       task.onComplete(
         evaluateMove({
           fenBefore: task.fenBefore,
@@ -266,9 +350,10 @@ export function useStockfish() {
           playedPromotion: task.playedPromotion,
           playedSan: task.playedSan,
           playerColor: task.playerColor,
+          chess960: task.chess960,
           before,
           after,
-          openingName,
+          openingName: resolvedOpening,
         })
       );
     },
@@ -276,30 +361,34 @@ export function useStockfish() {
   );
 
   const processNextAnalysis = useCallback(() => {
-    if (!analysisWorkerRef.current?.isReady() || analysisBusyRef.current) return;
+    if (analysisBusyRef.current) return;
+    if (analysisQueueRef.current.length === 0) return;
+    if (!analysisWorkerRef.current?.isReady()) {
+      ensureAnalysisWorkerRef.current();
+      return;
+    }
 
     const nextTask = analysisQueueRef.current.shift();
     if (!nextTask) return;
 
     const terminalAfter = getTerminalEval(nextTask.fenAfter);
-    const openingName = terminalAfter ? null : lookupOpening(nextTask.fenAfter);
+    const beforeDepth = resolveReviewDepth(nextTask.fenBefore, LIVE_EVAL_DEPTH);
+    const afterDepth = resolveReviewDepth(nextTask.fenAfter, LIVE_EVAL_DEPTH);
 
-    if (openingName) {
-      nextTask.onComplete({
-        classification: 'book',
-        reason: tr('Opening theory · {name}', { name: openingName }),
-        bestMoveSan: null,
-        openingName,
-      });
-      processNextAnalysisRef.current();
-      return;
-    }
-
-    const cachedBefore = evalCacheRef.current.get(nextTask.fenBefore);
-    const cachedAfter = evalCacheRef.current.get(nextTask.fenAfter);
+    const cachedBefore =
+      evalCacheRef.current.get(nextTask.fenBefore) ??
+      getCachedCloudEval(nextTask.fenBefore) ??
+      undefined;
+    const cachedAfter =
+      evalCacheRef.current.get(nextTask.fenAfter) ??
+      getCachedCloudEval(nextTask.fenAfter) ??
+      undefined;
     const validBefore =
-      cachedBefore && cachedBefore.hasMultiPv && cachedBefore.depth >= 10 ? cachedBefore : undefined;
-    const validAfter = cachedAfter && cachedAfter.depth >= 10 ? cachedAfter : undefined;
+      cachedBefore && cachedBefore.hasMultiPv && cachedBefore.depth >= beforeDepth
+        ? cachedBefore
+        : undefined;
+    const validAfter =
+      cachedAfter && cachedAfter.depth >= afterDepth ? cachedAfter : undefined;
 
     if (validBefore && (validAfter || terminalAfter)) {
       const afterEval: CachedEval = terminalAfter
@@ -331,6 +420,7 @@ export function useStockfish() {
 
   useEffect(() => {
     const evalWorker = createUciWorker({
+      threads: getRecommendedThreads(),
       multiPv: 1,
       onUciOk: () => markEngineMilestone('evalUci'),
       onReady: () => {
@@ -339,7 +429,7 @@ export function useStockfish() {
         if (pendingEvalFenRef.current) {
           const fen = pendingEvalFenRef.current;
           pendingEvalFenRef.current = null;
-          startEvalSearch(fen);
+          startEvalSearch(fen, pendingEvalChess960Ref.current);
         }
       },
       onLine: (line) => {
@@ -347,7 +437,10 @@ export function useStockfish() {
         if (info) {
           if (pendingEvalFenRef.current !== null) return;
 
-          const nextEval = normalizeScoreToWhite(info.rawEval, currentEvalFenRef.current);
+          const nextEval = normalizeScoreToWhite(
+            info.wdl ? { ...info.rawEval, wdl: info.wdl } : info.rawEval,
+            currentEvalFenRef.current
+          );
 
           if (info.pvMoves.length > 0) {
             const existing = evalLinesMapRef.current.get(info.pvIdx);
@@ -434,20 +527,22 @@ export function useStockfish() {
             req.onHint(bestMove);
           }
 
-          if (pendingEvalFenRef.current) {
+          if (pendingEvalFenRef.current && !reviewActiveRef.current) {
             const fen = pendingEvalFenRef.current;
             pendingEvalFenRef.current = null;
-            startEvalSearch(fen);
+            startEvalSearch(fen, pendingEvalChess960Ref.current);
           }
         }
       },
     });
     evalWorkerRef.current = evalWorker;
 
-    const botWorker = createUciWorker({
+    const ensureBotWorker = () => {
+      if (botWorkerRef.current) return;
+      const botWorker = createUciWorker({
+      threads: getRecommendedThreads(),
       onUciOk: () => markEngineMilestone('botUci'),
       onReady: () => {
-        setBotReady(true);
         markEngineMilestone('botReady');
         if (pendingBotReqRef.current) {
           const req = pendingBotReqRef.current;
@@ -504,7 +599,8 @@ export function useStockfish() {
             activeReq.fen,
             deepestCandidates,
             activeReq.preset,
-            fallbackMove
+            fallbackMove,
+            Boolean(activeReq.chess960)
           );
           if (!chosen) return;
 
@@ -527,14 +623,20 @@ export function useStockfish() {
         }
       },
     });
-    botWorkerRef.current = botWorker;
+      botWorkerRef.current = botWorker;
+    };
+    ensureBotWorkerRef.current = ensureBotWorker;
 
-    const analysisWorker = createUciWorker({
+    const ensureAnalysisWorker = () => {
+      if (analysisWorkerRef.current) return;
+      const analysisWorker = createUciWorker({
+      threads: getRecommendedThreads(),
       multiPv: 2,
+      hashMb: 64,
       onUciOk: () => markEngineMilestone('analysisUci'),
       onReady: () => {
-        setAnalysisReady(true);
         markEngineMilestone('analysisReady');
+        for (const resolve of analysisReadyWaitersRef.current.splice(0)) resolve();
         processNextAnalysisRef.current();
       },
       onLine: (line) => {
@@ -543,7 +645,10 @@ export function useStockfish() {
 
         const info = parseInfoLine(line);
         if (info) {
-          const nextEval = normalizeScoreToWhite(info.rawEval, active.fen);
+          const nextEval = normalizeScoreToWhite(
+            info.wdl ? { ...info.rawEval, wdl: info.wdl } : info.rawEval,
+            active.fen
+          );
 
           if (info.pvIdx === 2) {
             if (info.depth >= active.latestSecondDepth) {
@@ -592,7 +697,7 @@ export function useStockfish() {
             secondBestEval: active.latestSecondScore,
             pv: active.latestPv,
             depth: active.latestDepth || active.targetDepth,
-            hasMultiPv: true,
+            hasMultiPv: analysisMultiPvRef.current >= 2,
           };
 
           const existing = evalCacheRef.current.get(active.fen);
@@ -618,8 +723,13 @@ export function useStockfish() {
 
           if (active.step === 'before') {
             const terminalAfter = getTerminalEval(active.task.fenAfter);
-            const cachedAfter = evalCacheRef.current.get(active.task.fenAfter);
-            const validAfter = cachedAfter && cachedAfter.depth >= 10 ? cachedAfter : undefined;
+            const cachedAfter =
+              evalCacheRef.current.get(active.task.fenAfter) ??
+              getCachedCloudEval(active.task.fenAfter) ??
+              undefined;
+            const afterDepth = resolveReviewDepth(active.task.fenAfter, LIVE_EVAL_DEPTH);
+            const validAfter =
+              cachedAfter && cachedAfter.depth >= afterDepth ? cachedAfter : undefined;
 
             if (terminalAfter || validAfter) {
               const evalAfter: CachedEval = terminalAfter
@@ -648,7 +758,7 @@ export function useStockfish() {
             bestMove: null,
             secondBestEval: null,
             pv: [],
-            depth: 10,
+            depth: resolveReviewDepth(active.task.fenBefore, LIVE_EVAL_DEPTH),
             hasMultiPv: true,
           };
           const completedTask = active.task;
@@ -659,45 +769,57 @@ export function useStockfish() {
         }
       },
     });
-    analysisWorkerRef.current = analysisWorker;
+      analysisWorkerRef.current = analysisWorker;
+    };
+    ensureAnalysisWorkerRef.current = ensureAnalysisWorker;
 
     return () => {
       reviewSessionRef.current += 1;
+      reviewPoolRef.current?.dispose();
+      reviewPoolRef.current = null;
+      reviewActiveRef.current = false;
       if (evalDebounceTimerRef.current !== null) {
         window.clearTimeout(evalDebounceTimerRef.current);
       }
-      evalWorker.terminate();
-      botWorker.terminate();
-      analysisWorker.terminate();
+      ensureBotWorkerRef.current = () => {};
+      ensureAnalysisWorkerRef.current = () => {};
+      evalWorkerRef.current?.terminate();
+      botWorkerRef.current?.terminate();
+      analysisWorkerRef.current?.terminate();
+      evalWorkerRef.current = null;
+      botWorkerRef.current = null;
+      analysisWorkerRef.current = null;
+      for (const resolve of analysisReadyWaitersRef.current.splice(0)) resolve();
     };
   }, [commitEvalUi, commitLinesUi, finalizeAnalysisTask, markEngineMilestone, runAnalysisStep, startBotSearch, startEvalSearch]);
 
   const evaluatePosition = useCallback(
-    (fen: string, immediate = false) => {
+    (fen: string, immediate = false, chess960 = false) => {
       if (evalDebounceTimerRef.current !== null) {
         window.clearTimeout(evalDebounceTimerRef.current);
         evalDebounceTimerRef.current = null;
       }
 
       desiredEvalMultiPvRef.current = 1;
-      evalTargetDepthRef.current = 12;
+      evalTargetDepthRef.current = LIVE_EVAL_DEPTH;
 
       const cached = evalCacheRef.current.get(fen);
       if (cached) {
         commitEvalUi(cached.evalInfo, true);
-        if (cached.depth >= 12) return;
+        if (cached.depth >= LIVE_EVAL_DEPTH) return;
       }
 
       const triggerSearch = () => {
         if (!evalWorkerRef.current?.isReady() || evalSearchingRef.current) {
           pendingEvalFenRef.current = fen;
+          pendingEvalChess960Ref.current = chess960;
           if (evalSearchingRef.current && !evalStopSentRef.current) {
             evalStopSentRef.current = true;
             evalWorkerRef.current?.stop();
           }
           return;
         }
-        startEvalSearch(fen);
+        startEvalSearch(fen, chess960);
       };
 
       if (immediate) {
@@ -714,7 +836,7 @@ export function useStockfish() {
   );
 
   const analyzeBoardMultiPv = useCallback(
-    (fen: string, multiPv = 5, targetDepth = 18) => {
+    (fen: string, multiPv = 5, targetDepth = 18, chess960 = false) => {
       if (evalDebounceTimerRef.current !== null) {
         window.clearTimeout(evalDebounceTimerRef.current);
         evalDebounceTimerRef.current = null;
@@ -725,13 +847,14 @@ export function useStockfish() {
 
       if (!evalWorkerRef.current?.isReady() || evalSearchingRef.current) {
         pendingEvalFenRef.current = fen;
+        pendingEvalChess960Ref.current = chess960;
         if (evalSearchingRef.current && !evalStopSentRef.current) {
           evalStopSentRef.current = true;
           evalWorkerRef.current?.stop();
         }
         return;
       }
-      startEvalSearch(fen);
+      startEvalSearch(fen, chess960);
     },
     [startEvalSearch]
   );
@@ -739,7 +862,7 @@ export function useStockfish() {
   const stopBoardMultiPv = useCallback(() => {
     pendingEvalFenRef.current = null;
     desiredEvalMultiPvRef.current = 1;
-    evalTargetDepthRef.current = 12;
+    evalTargetDepthRef.current = LIVE_EVAL_DEPTH;
     if (evalSearchingRef.current && !evalStopSentRef.current) {
       evalStopSentRef.current = true;
       evalWorkerRef.current?.stop();
@@ -747,7 +870,7 @@ export function useStockfish() {
   }, []);
 
   const requestHint = useCallback(
-    (fen: string, onHint: (move: BestMove | null) => void) => {
+    (fen: string, onHint: (move: BestMove | null) => void, chess960 = false) => {
       const cached = evalCacheRef.current.get(fen);
       if (cached?.bestMove) {
         onHint(cached.bestMove);
@@ -766,7 +889,7 @@ export function useStockfish() {
 
       pendingHintReqRef.current = { fen, onHint };
       if (currentEvalFenRef.current !== fen || !evalSearchingRef.current) {
-        evaluatePosition(fen, true);
+        evaluatePosition(fen, true, chess960);
       }
     },
     [evaluatePosition]
@@ -781,7 +904,8 @@ export function useStockfish() {
       playedPromotion: string | undefined,
       playedSan: string,
       playerColor: 'w' | 'b',
-      onComplete: (result: MoveEvaluationResult) => void
+      onComplete: (result: MoveEvaluationResult) => void,
+      chess960 = false
     ) => {
       analysisQueueRef.current.push({
         fenBefore,
@@ -791,6 +915,7 @@ export function useStockfish() {
         playedPromotion,
         playedSan,
         playerColor,
+        chess960,
         onComplete,
       });
       processNextAnalysis();
@@ -802,61 +927,87 @@ export function useStockfish() {
     analysisQueueRef.current = [];
   }, []);
 
-  const analyzeSingleFenForReview = useCallback((fen: string, targetDepth = 10): Promise<CachedEval> => {
-    const terminal = getTerminalEval(fen);
-    if (terminal) {
-      return Promise.resolve({
-        evalInfo: terminal,
-        bestMove: null,
-        secondBestEval: null,
-        pv: [],
-        depth: 99,
-        hasMultiPv: true,
-      });
-    }
+  const waitForAnalysisWorker = useCallback(async (): Promise<UciWorker | null> => {
+    ensureAnalysisWorkerRef.current();
+    const existing = analysisWorkerRef.current;
+    if (existing?.isReady()) return existing;
+    if (!analysisWorkerRef.current) return null;
 
-    const cached = evalCacheRef.current.get(fen);
-    if (cached && cached.hasMultiPv && cached.depth >= targetDepth) {
-      return Promise.resolve(cached);
-    }
+    await new Promise<void>((resolve) => {
+      analysisReadyWaitersRef.current.push(resolve);
+    });
+    const worker = analysisWorkerRef.current;
+    return worker?.isReady() ? worker : null;
+  }, []);
 
-    return new Promise((resolve) => {
-      const worker = analysisWorkerRef.current;
-      if (!worker || !worker.isReady()) {
-        resolve({
+  const analyzeSingleFenForReview = useCallback(
+    async (fen: string, targetDepth = resolveReviewDepth(fen, reviewDepthRef.current)): Promise<CachedEval> => {
+      const terminal = getTerminalEval(fen);
+      if (terminal) {
+        return {
+          evalInfo: terminal,
+          bestMove: null,
+          secondBestEval: null,
+          pv: [],
+          depth: 99,
+          hasMultiPv: true,
+        };
+      }
+
+      const cached = evalCacheRef.current.get(fen);
+      if (cached && cached.hasMultiPv && cached.depth >= targetDepth) {
+        return cached;
+      }
+
+      const cloud = await lookupCloudEval(fen);
+      if (cloud && cloud.depth >= targetDepth) {
+        evalCacheRef.current.set(fen, cloud);
+        return cloud;
+      }
+
+      const worker = await waitForAnalysisWorker();
+      if (!worker) {
+        return {
           evalInfo: { type: 'cp', value: 0 },
           bestMove: null,
           secondBestEval: null,
           pv: [],
           depth: 0,
           hasMultiPv: true,
-        });
-        return;
+        };
       }
 
-      analysisBusyRef.current = true;
-      analysisStopSentRef.current = false;
-      activeAnalysisStepRef.current = {
-        task: null,
-        step: 'single',
-        fen,
-        targetDepth,
-        latestScore: null,
-        latestPvMove: null,
-        latestPv: [],
-        latestDepth: 0,
-        latestSecondScore: null,
-        latestSecondDepth: 0,
-        evalBefore: null,
-        onSingleComplete: resolve,
-      };
-      worker.post(`position fen ${fen}`);
-      worker.post(`go depth ${targetDepth}`);
-    });
-  }, []);
+      return new Promise((resolve) => {
+        analysisBusyRef.current = true;
+        analysisStopSentRef.current = false;
+        if (analysisMultiPvRef.current !== 2) {
+          analysisMultiPvRef.current = 2;
+          worker.post('setoption name MultiPV value 2');
+        }
+        activeAnalysisStepRef.current = {
+          task: null,
+          step: 'single',
+          fen,
+          targetDepth,
+          latestScore: null,
+          latestPvMove: null,
+          latestPv: [],
+          latestDepth: 0,
+          latestSecondScore: null,
+          latestSecondDepth: 0,
+          evalBefore: null,
+          onSingleComplete: resolve,
+        };
+        worker.post(`position fen ${fen}`);
+        worker.post(`go depth ${targetDepth}`);
+      });
+    },
+    [waitForAnalysisWorker]
+  );
 
   const cancelReview = useCallback(() => {
     reviewSessionRef.current += 1;
+    reviewPoolRef.current?.cancel();
     if (activeAnalysisStepRef.current && activeAnalysisStepRef.current.step === 'single') {
       activeAnalysisStepRef.current.cancelled = true;
       if (!analysisStopSentRef.current) {
@@ -880,7 +1031,7 @@ export function useStockfish() {
         };
       }
 
-      const targetDepth = countFenPieces(fen) <= 6 ? 14 : 10;
+      const targetDepth = resolveReviewDepth(fen, reviewDepthRef.current);
       const cached = evalCacheRef.current.get(fen);
       if (cached && cached.hasMultiPv && cached.depth >= targetDepth) {
         return cached;
@@ -907,10 +1058,28 @@ export function useStockfish() {
     async (
       snapshots: PositionSnapshot[],
       onProgress: (percent: number, currentPly: number, totalPlies: number) => void,
-      resignedSide: 'w' | 'b' | null = null
+      resignedSide: 'w' | 'b' | null = null,
+      options?: {
+        depth?: ReviewDepth;
+        chess960?: boolean;
+        flaggedSide?: 'w' | 'b' | null;
+        onPartial?: (updates: PartialMoveUpdate[], currentPly: number, totalPlies: number) => void;
+      }
     ): Promise<GameReviewReport | null> => {
       const sessionId = ++reviewSessionRef.current;
+      const baseDepth = options?.depth ?? reviewDepthRef.current;
       analysisQueueRef.current = [];
+
+      if (reviewPoolRef.current) {
+        reviewPoolRef.current.dispose();
+        reviewPoolRef.current = null;
+      }
+
+      reviewActiveRef.current = true;
+      if (evalSearchingRef.current && !evalStopSentRef.current) {
+        evalStopSentRef.current = true;
+        evalWorkerRef.current?.stop();
+      }
 
       if (analysisBusyRef.current && activeAnalysisStepRef.current) {
         activeAnalysisStepRef.current.cancelled = true;
@@ -919,23 +1088,165 @@ export function useStockfish() {
           analysisWorkerRef.current?.stop();
         }
         await new Promise<void>((resolve) => {
-          analysisIdleWaiterRef.current = resolve;
+          const done = () => {
+            if (analysisIdleWaiterRef.current === done) {
+              analysisIdleWaiterRef.current = null;
+            }
+            resolve();
+          };
+          analysisIdleWaiterRef.current = done;
+          window.setTimeout(() => {
+            if (analysisIdleWaiterRef.current === done) {
+              analysisIdleWaiterRef.current = null;
+              analysisBusyRef.current = false;
+              activeAnalysisStepRef.current = null;
+              resolve();
+            }
+          }, 1200);
         });
       }
 
-      return buildGameReviewReport({
-        snapshots,
-        resignedSide,
-        evaluateFen: (fen) => analyzeSingleFenForReview(fen, 10),
-        isFenCached: (fen) => {
-          const existing = evalCacheRef.current.get(fen);
-          return Boolean(getTerminalEval(fen)) || Boolean(existing?.hasMultiPv && existing.depth >= 10);
-        },
-        isCancelled: () => reviewSessionRef.current !== sessionId,
-        onProgress,
-      });
+      const pool = new ReviewWorkerPool();
+      reviewPoolRef.current = pool;
+      const isCancelled = () => reviewSessionRef.current !== sessionId;
+
+      const evaluateFens = async (
+        fens: string[],
+        evalOptions: ReviewFenEvalOptions
+      ): Promise<Array<CachedEval | null>> => {
+        const total = fens.length;
+        const results: Array<CachedEval | null> = new Array<CachedEval | null>(total).fill(
+          null
+        );
+        let completed = 0;
+        const report = () => evalOptions.onProgress(completed, total);
+        report();
+
+        const pendingByFen = new Map<string, number[]>();
+
+        for (let i = 0; i < total; i++) {
+          if (evalOptions.isCancelled()) return results;
+          const fen = fens[i];
+          const targetDepth = resolveReviewDepth(fen, evalOptions.depth ?? baseDepth);
+
+          const terminal = getTerminalEval(fen);
+          if (terminal) {
+            results[i] = terminalCachedEval(terminal);
+            evalOptions.onFenEvaluated?.(i, results[i]);
+            completed += 1;
+            report();
+            continue;
+          }
+
+          const cached = evalCacheRef.current.get(fen);
+          if (
+            cached &&
+            cached.depth >= targetDepth &&
+            (evalOptions.multiPv === 1 || cached.hasMultiPv)
+          ) {
+            results[i] = cached;
+            evalOptions.onFenEvaluated?.(i, cached);
+            completed += 1;
+            report();
+            continue;
+          }
+
+          const cloud = getCachedCloudEval(fen);
+          if (evalOptions.isCancelled()) return results;
+          if (
+            cloud &&
+            cloud.depth >= targetDepth &&
+            (evalOptions.multiPv === 1 || cloud.hasMultiPv)
+          ) {
+            evalCacheRef.current.set(fen, cloud);
+            results[i] = cloud;
+            evalOptions.onFenEvaluated?.(i, cloud);
+            completed += 1;
+            report();
+            continue;
+          }
+
+          const indices = pendingByFen.get(fen);
+          if (indices) {
+            indices.push(i);
+          } else {
+            pendingByFen.set(fen, [i]);
+          }
+        }
+
+        if (pendingByFen.size === 0) return results;
+
+        const jobs = Array.from(pendingByFen.entries()).map(([fen, indices]) => ({
+          fen,
+          depth: resolveReviewDepth(fen, evalOptions.depth ?? baseDepth),
+          indices,
+          chess960: Boolean(options?.chess960),
+        }));
+
+        const finished = await pool.runBatch(
+          jobs.map((job) => ({ fen: job.fen, depth: job.depth, chess960: job.chess960 })),
+          evalOptions.multiPv,
+          (index, result) => {
+            const job = jobs[index];
+            const stored: CachedEval = {
+              ...result,
+              secondBestEval: evalOptions.multiPv >= 2 ? result.secondBestEval : null,
+              hasMultiPv: evalOptions.multiPv >= 2,
+            };
+            const existing = evalCacheRef.current.get(job.fen);
+            if (
+              !existing ||
+              (evalOptions.multiPv >= 2 && !existing.hasMultiPv) ||
+              stored.depth >= existing.depth
+            ) {
+              evalCacheRef.current.set(job.fen, stored);
+            }
+            for (const idx of job.indices) {
+              results[idx] = stored;
+              evalOptions.onFenEvaluated?.(idx, stored);
+              completed += 1;
+            }
+            report();
+          },
+          evalOptions.isCancelled
+        );
+
+        if (!finished) return results;
+        return results;
+      };
+
+      try {
+        return await buildGameReviewReport({
+          snapshots,
+          resignedSide,
+          chess960: Boolean(options?.chess960),
+          flaggedSide: options?.flaggedSide ?? null,
+          evaluateFens,
+          isCancelled,
+          onProgress,
+          onPartial: options?.onPartial,
+        });
+      } finally {
+        if (reviewPoolRef.current === pool) {
+          reviewPoolRef.current = null;
+          reviewActiveRef.current = false;
+          const pendingFen = pendingEvalFenRef.current;
+          const pendingChess960 = pendingEvalChess960Ref.current;
+          pendingEvalFenRef.current = null;
+          pendingEvalChess960Ref.current = false;
+          if (pendingFen) {
+            if (evalWorkerRef.current?.isReady() && !evalSearchingRef.current) {
+              startEvalSearch(pendingFen, pendingChess960);
+            } else {
+              pendingEvalFenRef.current = pendingFen;
+              pendingEvalChess960Ref.current = pendingChess960;
+            }
+          }
+        }
+        pool.dispose();
+      }
     },
-    [analyzeSingleFenForReview]
+    [startEvalSearch]
   );
 
   const requestBotMove = useCallback(
@@ -943,9 +1254,15 @@ export function useStockfish() {
       fen: string,
       preset: BotPreset,
       onMove: (from: string, to: string, promotion?: string) => void,
-      options?: { minDelayMs?: number }
+      options?: { minDelayMs?: number; chess960?: boolean }
     ) => {
-      const req: BotRequest = { fen, preset, onMove, minDelayMs: options?.minDelayMs };
+      const req: BotRequest = {
+        fen,
+        preset,
+        onMove,
+        minDelayMs: options?.minDelayMs,
+        chess960: options?.chess960,
+      };
 
       if (!botWorkerRef.current?.isReady() || botSearchingRef.current) {
         pendingBotReqRef.current = req;
@@ -953,6 +1270,7 @@ export function useStockfish() {
           botStopSentRef.current = true;
           botWorkerRef.current?.stop();
         }
+        ensureBotWorkerRef.current();
         return;
       }
       startBotSearch(req);
@@ -971,8 +1289,8 @@ export function useStockfish() {
   }, []);
 
   return {
-    isEngineReady: evalReady && botReady && analysisReady,
-    isAllEnginesReady: evalReady && botReady && analysisReady,
+    isEngineReady: evalReady,
+    isAllEnginesReady: evalReady,
     engineProgress,
     evalInfo,
     analysisLines,

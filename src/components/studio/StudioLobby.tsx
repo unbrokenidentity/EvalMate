@@ -4,7 +4,6 @@ import {
   Layers,
   Link2,
   Loader2,
-  Plus,
   RefreshCw,
   Search,
   Sparkles,
@@ -53,6 +52,7 @@ export function StudioLobby({
     catalogTotalPages,
     isCatalogLoading,
     isBackendOffline,
+    catalogError,
     categoryFilter,
     setCategoryFilter,
     searchQuery,
@@ -86,7 +86,6 @@ export function StudioLobby({
     setAdminSkipExisting,
     isImportingAdmin,
     adminStatus,
-    setAdminStatus,
     offlineRecords,
     offlineOnly,
     setOfflineOnly,
@@ -125,18 +124,6 @@ export function StudioLobby({
                     : t('Offline fallback')
                   : t('{count} courses', { count: catalogTotal })}
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setAdminStatus(null);
-                  setIsAdminOpen(true);
-                }}
-                className="lm-btn lm-btn-sm"
-                title={t('Import studies to MongoDB')}
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>{t('Import to DB')}</span>
-              </button>
             </div>
           </div>
 
@@ -208,7 +195,9 @@ export function StudioLobby({
               <div className="flex items-center gap-2">
                 <WifiOff className="h-4 w-4 shrink-0 text-[var(--amber)]" />
                 <span>
-                  {t('No internet connection - showing only downloaded and cached courses.')}
+                  {catalogError === 'server'
+                    ? t('Server is unreachable right now — showing cached & built-in studies.')
+                    : t('No internet connection - showing only downloaded and cached courses.')}
                 </span>
               </div>
               <button
@@ -233,10 +222,12 @@ export function StudioLobby({
                 {offlineOnly
                   ? t('No offline courses downloaded yet.')
                   : isBackendOffline
-                    ? t('No internet connection. Download or open courses while online to study them offline.')
+                    ? catalogError === 'server'
+                      ? t('Server is unreachable right now — showing cached & built-in studies.')
+                      : t('No internet connection. Download or open courses while online to study them offline.')
                     : t('No studies found.')}
               </span>
-              {offlineOnly ? (
+              {offlineOnly && (
                 <button
                   type="button"
                   onClick={() => setOfflineOnly(false)}
@@ -244,17 +235,6 @@ export function StudioLobby({
                 >
                   <span>{t('Browse all courses')}</span>
                 </button>
-              ) : (
-                !isBackendOffline && (
-                  <button
-                    type="button"
-                    onClick={() => setIsAdminOpen(true)}
-                    className="lm-btn lm-btn-sm lm-btn-primary"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>{t('Import first studies')}</span>
-                  </button>
-                )
               )}
             </div>
           ) : (
@@ -530,7 +510,15 @@ export function StudioLobby({
 
       <StudioAdminModal
         open={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
+        onClose={() => {
+          setIsAdminOpen(false);
+          if (typeof window !== 'undefined') {
+            const clean = window.location.hash.replace(/^#\/?/, '').replace(/^\/+|\/+$/g, '');
+            if (clean === 'admin') {
+              window.history.replaceState(null, '', '#/studio');
+            }
+          }
+        }}
         adminKey={adminKey}
         onChangeAdminKey={setAdminKey}
         adminUrlsText={adminUrlsText}

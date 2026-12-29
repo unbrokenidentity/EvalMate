@@ -3,6 +3,7 @@ import { User } from 'lucide-react';
 import { useI18n } from '../i18n/locales';
 import type { BotPreset } from '../types/chess';
 import { BotIcon } from './BotIcon';
+import { PlayerClock } from './PlayerClock';
 
 interface PlayerBannerProps {
   side: 'w' | 'b';
@@ -13,8 +14,13 @@ interface PlayerBannerProps {
   isThinking: boolean;
   isGameOver: boolean;
   compact?: boolean;
+  showSideDot?: boolean;
   playerName?: string;
   playerElo?: string;
+  showClock?: boolean;
+  clockMs?: number;
+  clockActive?: boolean;
+  clockFlagged?: boolean;
 }
 
 type PieceName = 'queen' | 'rook' | 'bishop' | 'knight' | 'pawn';
@@ -92,8 +98,13 @@ export function PlayerBanner({
   isThinking,
   isGameOver,
   compact = false,
+  showSideDot = false,
   playerName,
   playerElo,
+  showClock = false,
+  clockMs,
+  clockActive = false,
+  clockFlagged = false,
 }: PlayerBannerProps) {
   const { t } = useI18n();
   const name = playerName ?? (isBot ? (bot?.name ?? t('Bot')) : t('You'));
@@ -127,6 +138,12 @@ export function PlayerBanner({
 
         <div className="lm-player-info">
           <div className="lm-player-name-row">
+            {showSideDot && (
+              <span
+                className={`lm-archive-dot lm-archive-dot--${side}`}
+                aria-hidden="true"
+              />
+            )}
             <span className="lm-player-name">{name}</span>
             {isBot && bot && <span className="lm-rating">{bot.eloLabel}</span>}
             {!isBot && playerElo && <span className="lm-rating">{playerElo}</span>}
@@ -149,17 +166,28 @@ export function PlayerBanner({
           </span>
         )}
 
-        {isThinking ? (
-          <span className="lm-player-status">
-            <span className="lm-dot lm-dot--muted" />
-            {t('thinking…')}
-          </span>
-        ) : active ? (
-          <span className="lm-player-status">
-            <span className="lm-dot" />
-            {t('to move')}
-          </span>
-        ) : null}
+        {showClock && clockMs !== undefined ? (
+          <PlayerClock
+            ms={clockMs}
+            active={Boolean(clockActive)}
+            flagged={Boolean(clockFlagged)}
+            label={`${name} clock`}
+          />
+        ) : (
+          <>
+            {isThinking ? (
+              <span className="lm-player-status">
+                <span className="lm-dot lm-dot--muted" />
+                {t('thinking…')}
+              </span>
+            ) : !showClock && active ? (
+              <span className="lm-player-status">
+                <span className="lm-dot" />
+                {t('to move')}
+              </span>
+            ) : null}
+          </>
+        )}
       </div>
     </div>
   );

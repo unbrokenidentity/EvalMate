@@ -83,6 +83,7 @@ export interface BotPreset {
   eloLabel: string;
   style: BotStyle;
   styleLabel: string;
+  engineType?: 'maia' | 'stockfish';
   description: string;
   depth: number;
   multiPv: number;
@@ -96,10 +97,19 @@ export interface BotPreset {
   tier: 1 | 2 | 3;
 }
 
+export type EvalWdl = {
+  win: number;
+  draw: number;
+  loss: number;
+};
+
 export interface EvalInfo {
   type: 'cp' | 'mate';
   value: number;
+  wdl?: EvalWdl;
 }
+
+export type ReviewDepth = 12 | 14 | 16;
 
 export interface EnginePvLine {
   multipv: number;
@@ -126,6 +136,12 @@ export interface MoveEvaluationResult {
   reason: string;
   bestMoveSan: string | null;
   openingName: string | null;
+  bestMove?: BestMove | null;
+  refutationPv?: string[];
+  evalAfter?: EvalInfo | null;
+  epLoss?: number;
+  epBefore?: number;
+  epAfter?: number;
 }
 
 export interface PositionSnapshot {
@@ -136,6 +152,9 @@ export interface PositionSnapshot {
   classification?: MoveClassification | null;
   classificationReason?: string | null;
   bestMoveSan?: string | null;
+  bestMove?: BestMove | null;
+  refutationPv?: string[];
+  evalAfter?: EvalInfo | null;
   openingName?: string | null;
   timeMs?: number | null;
 }
@@ -152,6 +171,18 @@ export interface SideReviewSummary {
   accuracy: number | null;
   counts: ClassificationCounts;
   totalMoves: number;
+  gameRating: number | null;
+}
+
+export interface PhaseAccuracy {
+  accuracy: number | null;
+  moves: number;
+}
+
+export interface SidePhaseBreakdown {
+  opening: PhaseAccuracy;
+  middlegame: PhaseAccuracy;
+  endgame: PhaseAccuracy;
 }
 
 export interface GameReviewReport {
@@ -161,9 +192,16 @@ export interface GameReviewReport {
   classifications: Array<MoveClassification | null>;
   reasons: Array<string | null>;
   bestMovesSan: Array<string | null>;
+  bestMoves: Array<BestMove | null>;
+  refutationPvs: string[][];
+  phases: {
+    white: SidePhaseBreakdown;
+    black: SidePhaseBreakdown;
+  };
   openingName: string | null;
   resultTitle: string;
   resultSubtitle: string;
+  reviewVersion: 5;
 }
 
 export const BOARD_THEMES: BoardTheme[] = [
@@ -206,6 +244,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Leo',
     title: 'Novice',
     eloLabel: '450',
+    engineType: 'maia',
     style: 'aggressive',
     styleLabel: 'Aggressive',
     description: 'Pushes pawns forward and goes for early attacks, often neglecting defense.',
@@ -225,6 +264,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Maya',
     title: 'Beginner',
     eloLabel: '750',
+    engineType: 'maia',
     style: 'tactical',
     styleLabel: 'Tactical',
     description: 'Looks for quick checks and captures, sometimes missing deeper counterplay.',
@@ -244,6 +284,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Oliver',
     title: 'Casual',
     eloLabel: '1050',
+    engineType: 'maia',
     style: 'defensive',
     styleLabel: 'Defensive',
     description: 'Castles early, keeps the king safe, and prefers solid simplifications.',
@@ -263,6 +304,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Chloe',
     title: 'Intermediate',
     eloLabel: '1350',
+    engineType: 'maia',
     style: 'positional',
     styleLabel: 'Positional',
     description: 'Fights for central squares and develops pieces cleanly before attacking.',
@@ -282,6 +324,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Marcus',
     title: 'Club',
     eloLabel: '1600',
+    engineType: 'maia',
     style: 'tactical',
     styleLabel: 'Tactical',
     description: 'Sharp calculator who favors active pieces, forks, and forcing lines.',
@@ -301,6 +344,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Elena',
     title: 'Advanced',
     eloLabel: '1850',
+    engineType: 'maia',
     style: 'defensive',
     styleLabel: 'Solid',
     description: 'Patiently neutralizes threats and grinds down small endgame edges.',
@@ -320,6 +364,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Viktor',
     title: 'Expert',
     eloLabel: '2150',
+    engineType: 'maia',
     style: 'aggressive',
     styleLabel: 'Aggressive',
     description: 'Builds kingside pressure, keeps queens on, and creates complex complications.',
@@ -339,6 +384,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Aria',
     title: 'Master',
     eloLabel: '2450',
+    engineType: 'maia',
     style: 'positional',
     styleLabel: 'Positional',
     description: 'Strong central control, clean piece coordination, and clinical technique.',
@@ -358,6 +404,7 @@ export const BOT_PRESETS: BotPreset[] = [
     name: 'Titan',
     title: 'Grandmaster',
     eloLabel: '2850+',
+    engineType: 'stockfish',
     style: 'universal',
     styleLabel: 'Universal',
     description: 'Full-strength Stockfish 19 search with uncompromising precision.',
@@ -395,12 +442,16 @@ export interface PuzzleProgress {
   difficulty: PuzzleDifficultyId;
   theme: string;
   solvedIds: string[];
+  stormBestScore?: number;
+  stormBestCombo?: number;
+  survivalBestStreak?: number;
+  dailySolvedDates?: string[];
 }
 
 export interface BoardShape {
   orig: string;
   dest?: string;
-  brush: 'green' | 'blue' | 'red' | 'yellow';
+  brush: 'green' | 'blue' | 'red' | 'yellow' | 'best-arrow' | 'refutation-arrow' | 'second-arrow';
 }
 
 export type LearnCategoryId =

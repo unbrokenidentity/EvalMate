@@ -1,0 +1,202 @@
+/* Bot lobby and pass-and-play */
+
+.lm-lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lm-lobby-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px;
+}
+
+.lm-lobby-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.lm-lobby-sub {
+  margin: 6px 0 0;
+  max-width: 520px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lm-lobby-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lm-bot-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-bot-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lm-bot-row:last-child {
+  border-bottom: 0;
+}
+
+.lm-bot-row:hover {
+  background: var(--panel-alt);
+}
+
+.lm-bot-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lm-bot-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lm-bot-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.lm-bot-desc {
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-bot-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.lm-bot-style {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+@media (max-width: 640px) {
+  .lm-lobby-top {
+    padding: 18px;
+  }
+
+  .lm-lobby-title {
+    font-size: 22px;
+  }
+
+  .lm-lobby-side {
+    width: 100%;
+  }
+
+  .lm-lobby-side .lm-seg {
+    display: flex;
+    width: 100%;
+  }
+
+  .lm-lobby-side .lm-seg button {
+    flex: 1;
+    padding: 0 8px;
+  }
+
+  .lm-bot-row {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .lm-bot-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .lm-bot-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .lm-bot-style {
+    display: none;
+  }
+
+  .lm-bot-meta {
+    gap: 8px;
+  }
+}
+
+.lm-lobby-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 24px;
+  padding: 0 28px 24px;
+}
+
+.lm-lobby-mode-bar {
+  padding: 0 28px 16px;
+}
+
+.lm-pass-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 28px 28px;
+}
+
+.lm-pass-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .lm-lobby-options,
+  .lm-lobby-mode-bar,
+  .lm-pass-card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .lm-clock {
+    min-width: 56px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+}

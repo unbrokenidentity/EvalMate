@@ -1,13 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { loadOpeningBook } from '../utils/openingBook';
 import { isAudioRunning, preloadSounds, unlockAudio } from '../utils/sound';
 
-interface UseBootSplashParams {
-  isAllEnginesReady: boolean;
-  engineProgress: number;
-}
-
-export function useBootSplash({ isAllEnginesReady, engineProgress }: UseBootSplashParams) {
+export function useBootSplash() {
   const [bookReady, setBookReady] = useState(false);
   const [soundsReady, setSoundsReady] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
@@ -18,12 +13,6 @@ export function useBootSplash({ isAllEnginesReady, engineProgress }: UseBootSpla
     const boot = (window as unknown as { __lmBootProgress?: number }).__lmBootProgress ?? 0;
     return Math.max(15, boot);
   });
-
-  const bootStartRef = useRef<number>(
-    typeof window !== 'undefined'
-      ? ((window as unknown as { __lmBootStart?: number }).__lmBootStart ?? performance.now())
-      : 0
-  );
 
   useEffect(() => {
     let active = true;
@@ -74,10 +63,10 @@ export function useBootSplash({ isAllEnginesReady, engineProgress }: UseBootSpla
     void win.Capacitor?.Plugins?.SplashScreen?.hide?.();
   }, []);
 
-  const allResourcesReady = bootTimedOut || (bookReady && soundsReady && isAllEnginesReady);
+  const allResourcesReady = bootTimedOut || (bookReady && soundsReady);
   const targetSplashProgress = bootTimedOut
     ? 100
-    : 15 + (soundsReady ? 15 : 0) + (bookReady ? 20 : 0) + Math.round(engineProgress * 0.5);
+    : 15 + (soundsReady ? 35 : 0) + (bookReady ? 50 : 0);
 
   useEffect(() => {
     if (!showSplash) return;
@@ -86,13 +75,9 @@ export function useBootSplash({ isAllEnginesReady, engineProgress }: UseBootSpla
     let finishTimer = 0;
     let closeTimer = 0;
     let completed = false;
-    const minDurationMs = 2000;
 
     const tick = () => {
-      const elapsed = performance.now() - bootStartRef.current;
-      const minElapsed = elapsed >= minDurationMs;
-      const timeCap = minElapsed ? 100 : Math.min(95, (elapsed / minDurationMs) * 95);
-      const ceiling = allResourcesReady && minElapsed ? 100 : Math.min(targetSplashProgress, timeCap);
+      const ceiling = allResourcesReady ? 100 : targetSplashProgress;
 
       setSplashProgress((prev) => {
         const diff = ceiling - prev;
@@ -100,7 +85,7 @@ export function useBootSplash({ isAllEnginesReady, engineProgress }: UseBootSpla
         return prev + Math.max(0.4, diff * 0.14);
       });
 
-      if (allResourcesReady && minElapsed && !completed) {
+      if (allResourcesReady && !completed) {
         completed = true;
         setSplashProgress(100);
         finishTimer = window.setTimeout(() => {
@@ -108,7 +93,7 @@ export function useBootSplash({ isAllEnginesReady, engineProgress }: UseBootSpla
           closeTimer = window.setTimeout(() => {
             setShowSplash(false);
           }, 260);
-        }, 160);
+        }, 120);
         return;
       }
 

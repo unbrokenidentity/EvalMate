@@ -184,3 +184,23 @@ export function playChessMoveSound(
 ): void {
   playSound(getMoveSoundKind(chessAfterMove, move, isOpponent), enabled);
 }
+
+export function getSanSoundKind(
+  san: string | null | undefined,
+  isOpponent = false
+): SoundKind {
+  if (!san) return 'move-self';
+  if (san.includes('+') || san.includes('#')) return 'check';
+  if (san.includes('=')) return 'promote';
+  if (san.startsWith('O-O') || san.startsWith('0-0')) return 'castle';
+  if (san.includes('x')) return 'capture';
+  return isOpponent ? 'move-opponent' : 'move-self';
+}
+
+export function playSanMoveSound(
+  san: string | null | undefined,
+  enabled = true,
+  isOpponent = false
+): void {
+  playSound(getSanSoundKind(san, isOpponent), enabled);
+}

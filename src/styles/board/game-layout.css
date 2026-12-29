@@ -1,0 +1,641 @@
+/* Game layout: players, clocks, captured material, toolbar */
+
+.lm-game {
+  --eval-col: 44px;
+  --board-size: clamp(280px, min(calc(100dvh - 208px), calc(100vw - 440px)), 800px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.lm-game.lm-game--no-eval {
+  --eval-col: 0px;
+}
+
+.lm-game-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: calc(var(--board-size) + var(--eval-col));
+  max-width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.lm-game-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lm-game-side > .lm-panel:first-child {
+  flex-shrink: 0;
+}
+
+@media (min-width: 901px) {
+  .lm-game {
+    --board-size: clamp(280px, min(calc(100dvh - 224px), calc(100vw - 460px)), 800px);
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .lm-game-main {
+    justify-content: center;
+  }
+
+  .lm-game.lm-game--studio-players {
+    --board-size: clamp(240px, min(calc(100dvh - 310px), calc(100vw - 460px)), 760px);
+  }
+
+  .lm-game-side {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .lm-move-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .lm-eval-note--toolbar {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lm-game {
+    --board-size: min(calc(100vw - 32px - var(--eval-col)), calc(100dvh - 305px), 640px);
+    height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    align-content: center;
+  }
+
+  .lm-game-main {
+    height: 100%;
+    justify-content: center;
+  }
+
+  .lm-game--studio .lm-game-main {
+    justify-content: flex-start;
+  }
+
+  .lm-game--learn .lm-game-main {
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .lm-game--learn .lm-game-main > .lm-player,
+  .lm-game--learn .lm-game-main > .lm-learn-mobile-prompt,
+  .lm-game--learn .lm-game-main > .lm-learn-mobile-checkpoint,
+  .lm-game--learn .lm-game-main > .lm-learn-mobile-moves,
+  .lm-game--learn .lm-game-main > .lm-board-row,
+  .lm-game--learn .lm-game-main > .lm-toolbar {
+    flex-shrink: 0;
+  }
+
+  .lm-game.lm-game--studio-players {
+    --board-size: min(calc(100vw - 32px - var(--eval-col)), calc(100dvh - 390px), 620px);
+  }
+
+  .lm-game-side {
+    display: none;
+  }
+
+  .lm-desktop-only {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lm-game {
+    --eval-col: 0px;
+    --board-size: min(calc(100vw - 16px), calc(100dvh - 335px), 640px);
+  }
+
+  .lm-game.lm-game--studio-players {
+    --board-size: min(calc(100vw - 16px), calc(100dvh - 420px), 640px);
+  }
+
+  .lm-game-main {
+    gap: 5px;
+  }
+
+  .lm-game-main .lm-player {
+    min-height: 40px;
+    padding: 4px 10px;
+  }
+
+  .lm-game-main .lm-player--compact {
+    min-height: 30px;
+    padding: 3px 10px;
+  }
+
+  .lm-eval-note--toolbar {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  .lm-eval-note--toolbar .lm-eval-reason {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+.lm-game-main > .lm-player,
+.lm-game-main > .lm-toolbar {
+  margin-left: var(--eval-col);
+}
+
+.lm-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.lm-player--compact {
+  min-height: 34px;
+  padding: 3px 12px;
+}
+
+.lm-player--compact .lm-player-left {
+  gap: 6px;
+}
+
+.lm-player--compact .lm-player-name {
+  font-size: 12px;
+}
+
+.lm-player--active {
+  border-color: color-mix(in srgb, var(--green) 38%, var(--border));
+}
+
+.lm-player-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lm-player-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: var(--bg-alt);
+}
+
+.lm-player-info {
+  min-width: 0;
+}
+
+.lm-player-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.lm-player-name-row .lm-archive-dot {
+  align-self: center;
+}
+
+.lm-player-name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-player-sub {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-player-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lm-player-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.lm-player-status--turn {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.lm-captured {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lm-captured-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lm-captured .lm-cap {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.lm-captured .lm-cap + .lm-cap {
+  margin-left: -7px;
+}
+
+.lm-captured .lm-cap piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  will-change: auto;
+}
+
+.dark .lm-captured .lm-cap piece {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55));
+}
+
+.lm-mat-adv {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.lm-toolbar {
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.lm-toolbar-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lm-toolbar-actions .lm-btn {
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.lm-toolbar-actions--game {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.lm-toolbar-actions--game .lm-btn {
+  padding: 0;
+}
+
+.lm-toolbar-actions--game.lm-toolbar-actions--labeled .lm-btn {
+  flex-direction: column;
+  gap: 3px;
+  height: auto;
+  min-height: 48px;
+  padding: 5px 2px;
+  font-size: 10.5px;
+  line-height: 1.15;
+}
+
+.lm-toolbar-actions--labeled .lm-btn span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .lm-toolbar {
+    padding: 6px;
+  }
+
+  .lm-toolbar-actions--game .lm-btn {
+    height: 40px;
+  }
+
+  .lm-toolbar-actions--game.lm-toolbar-actions--labeled .lm-btn {
+    height: auto;
+    min-height: 52px;
+  }
+}
+
+.lm-mobile-move-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lm-mobile-live-btn {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lm-analyzing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0 8px;
+  text-align: center;
+}
+
+.lm-analyzing-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+}
+
+.lm-toolbar-actions--import {
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+}
+
+.lm-mobile-export-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.lm-mobile-export-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.lm-toolbar-actions--studio {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .lm-game.lm-game--studio {
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  .lm-game--studio .lm-game-main {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .lm-game--studio .lm-player,
+  .lm-game--studio .lm-learn-mobile-moves,
+  .lm-game--studio .lm-board-row,
+  .lm-game--studio .lm-toolbar {
+    flex-shrink: 0;
+  }
+
+  .lm-studio-mobile-comment {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 44px;
+    max-height: 108px;
+    align-items: flex-start;
+    overflow: hidden;
+    padding: 9px 12px;
+  }
+
+  .lm-studio-mobile-comment .lm-learn-mobile-prompt-text {
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    max-height: 84px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .lm-studio-mobile-comment .lm-learn-mobile-prompt-actions {
+    align-self: flex-start;
+  }
+
+  .lm-studio-mobile-comment .lm-studio-md {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .lm-game--learn .lm-learn-mobile-prompt {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 44px;
+    max-height: 108px;
+    align-items: flex-start;
+  }
+
+  .lm-game--learn .lm-learn-mobile-prompt-text {
+    height: auto;
+    max-height: 84px;
+    overflow-y: auto;
+  }
+}
+
+.lm-mobile-var-paren {
+  color: var(--text-faint);
+  font-size: 12px;
+  padding: 0 2px;
+  user-select: none;
+}
+
+.lm-game.lm-game--opening {
+  --board-size: min(calc(100vw - 32px - var(--eval-col)), calc(100dvh - 340px), 520px);
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+  gap: 8px;
+}
+
+.lm-game--opening .lm-game-main > .lm-player,
+.lm-game--opening .lm-learn-mobile-moves {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .lm-game.lm-game--opening {
+    --board-size: min(calc(100vw - 16px - var(--eval-col)), calc(100dvh - 255px), 520px);
+  }
+
+  .lm-game--opening .lm-game-main > .lm-player {
+    min-height: 40px;
+    padding: 5px 10px;
+  }
+}
+
+.lm-toolbar-actions--archive {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .lm-toolbar-actions--archive .lm-btn {
+    height: 40px;
+  }
+
+  .lm-archive-opening-select {
+    max-width: 100%;
+    flex: 1 1 140px;
+  }
+}
+
+/* Mobile archive game viewer: let the page scroll instead of clipping */
+.lm-game--archive {
+  align-content: start;
+}
+
+@media (max-width: 640px) {
+  .lm-game.lm-game--archive {
+    --eval-col: 0px;
+    --board-size: min(calc(100vw - 16px), calc(100dvh - 380px), 640px);
+  }
+}
+
+@media (max-width: 900px) {
+  .lm-game.lm-game--learn.lm-game--checkpoint {
+    --board-size: max(
+      200px,
+      min(calc(100vw - 32px - var(--eval-col)), calc(100dvh - 430px), 640px)
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  .lm-game.lm-game--learn.lm-game--checkpoint {
+    --board-size: max(200px, min(calc(100vw - 16px), calc(100dvh - 460px), 640px));
+  }
+}
+
+.lm-player-selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lm-clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  flex-shrink: 0;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.lm-clock--active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-contrast);
+}
+
+.lm-clock--low.lm-clock--active {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 18%, var(--panel));
+  color: var(--amber);
+}
+
+.lm-clock--critical.lm-clock--active {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 18%, var(--panel));
+  color: var(--red);
+  animation: lm-pulse 1s ease-in-out infinite;
+}
+
+.lm-clock--flagged {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+  color: var(--red);
+}
+
+/* Analysis toolbar with Editor button */
+.lm-toolbar-actions--analysis {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}

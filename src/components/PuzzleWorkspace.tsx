@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chess, type Move } from 'chess.js';
 import {
+  ArrowLeft,
   ArrowUpDown,
   Check,
   ChevronLeft,
@@ -38,7 +39,9 @@ import {
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { Modal } from './Modal';
-import { playChessMoveSound, playSound } from '../utils/sound';
+import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
+import { safeChess } from '../utils/safeChess';
+import { fetchDailyPuzzle, getTodayUtcKey } from '../utils/dailyPuzzle';
 
 interface PuzzleSnapshot {
   fen: string;
@@ -54,6 +57,8 @@ interface PuzzleWorkspaceProps {
   isEngineReady: boolean;
   evalInfo: EvalInfo | null;
   evaluatePosition: (fen: string, immediate?: boolean) => void;
+  mode?: 'classic' | 'daily';
+  onBackToLobby?: () => void;
 }
 
 function parseUci(uci: string): { from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' } {
@@ -68,9 +73,12 @@ export function PuzzleWorkspace({
   isEngineReady,
   evalInfo,
   evaluatePosition,
+  mode = 'classic',
+  onBackToLobby,
 }: PuzzleWorkspaceProps) {
   const { t } = useI18n();
-  const { progress, setDifficulty, setTheme, recordOutcome } = usePuzzleProgress();
+  const { progress, setDifficulty, setTheme, recordOutcome, markDailySolved } = usePuzzleProgress();
+  const isDaily = mode === 'daily';
 
   const [puzzle, setPuzzle] = useState<ChessPuzzle | null>(null);
   const [status, setStatus] = useState<PuzzleStatus>('loading');
@@ -169,12 +177,14 @@ export function PuzzleWorkspace({
       const theme = themeOverride ?? progress.theme;
 
       try {
-        const picked = await pickNextPuzzle({
-          difficulty: diff,
-          userRating: progress.rating,
-          theme,
-          excludeIds: progress.solvedIds,
-        });
+        const picked = isDaily
+          ? await fetchDailyPuzzle()
+          : await pickNextPuzzle({
+              difficulty: diff,
+              userRating: progress.rating,
+              theme,
+              excludeIds: progress.solvedIds,
+            });
 
         if (sessionRef.current !== sessionId) return;
 
@@ -191,7 +201,7 @@ export function PuzzleWorkspace({
         setErrorMessage('Could not load puzzles. Make sure puzzle files exist in public/puzzles.');
       }
     },
-    [clearTimers, progress.difficulty, progress.rating, progress.solvedIds, progress.theme, startPuzzleInstance]
+    [clearTimers, isDaily, progress.difficulty, progress.rating, progress.solvedIds, progress.theme, startPuzzleInstance]
   );
 
   useEffect(() => {
@@ -217,7 +227,7 @@ export function PuzzleWorkspace({
   const analysisActive = isFinished && !isPlayingSolution && showEngineAnalysis;
   const displayedSnap = snapshots[viewIndex] ?? snapshots[snapshots.length - 1];
   const displayedFen = displayedSnap?.fen ?? puzzle?.fen ?? new Chess().fen();
-  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
+  const displayedChess = useMemo(() => safeChess(displayedFen), [displayedFen]);
 
   useEffect(() => {
     if (isEngineReady && analysisActive) {
@@ -260,7 +270,7 @@ export function PuzzleWorkspace({
       const isCorrect = playedUci === expectedUci || isMateMove;
       const nextFen = chess.fen();
       const sessionId = sessionRef.current;
-      const isRated = isAdaptive && !usedHint;
+      const isRated = mode === 'classic' && isAdaptive && !usedHint;
 
       if (!isCorrect) {
         const beforeRating = progress.rating;
@@ -320,6 +330,7 @@ export function PuzzleWorkspace({
         }
         setMoveIndex(nextIndex);
         setStatus('solved');
+        if (isDaily) markDailySolved(getTodayUtcKey());
         setShowEngineAnalysis(true);
         scheduleTimer(() => {
           playSound(hadMistake ? 'game-end' : 'solved', settings.soundEnabled);
@@ -355,6 +366,9 @@ export function PuzzleWorkspace({
     [
       hadMistake,
       isAdaptive,
+      isDaily,
+      markDailySolved,
+      mode,
       moveIndex,
       progress.rating,
       puzzle,
@@ -420,7 +434,7 @@ export function PuzzleWorkspace({
     if (!puzzle || status !== 'playing') return;
     clearTimers();
     const sessionId = sessionRef.current;
-    const isRated = isAdaptive && !usedHint;
+    const isRated = mode === 'classic' && isAdaptive && !usedHint;
 
     if (!hadMistake) {
       if (isRated) {
@@ -509,6 +523,17 @@ export function PuzzleWorkspace({
     startPuzzleInstance(puzzle);
   };
 
+  const goToViewIndex = useCallback(
+    (nextIndex: number) => {
+      const target = Math.max(0, Math.min(snapshots.length - 1, nextIndex));
+      if (target !== viewIndex) {
+        playSanMoveSound(snapshots[target]?.san ?? null, settings.soundEnabled);
+        setViewIndex(target);
+      }
+    },
+    [settings.soundEnabled, snapshots, viewIndex]
+  );
+
   useEffect(() => {
     if (isFiltersOpen || isPlayingSolution) return;
 
@@ -523,15 +548,15 @@ export function PuzzleWorkspace({
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setViewIndex((prev) => Math.max(0, prev - 1));
+        goToViewIndex(viewIndex - 1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1));
+        goToViewIndex(viewIndex + 1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isFiltersOpen, isPlayingSolution, snapshots.length]);
+  }, [goToViewIndex, isFiltersOpen, isPlayingSolution, snapshots.length, viewIndex]);
 
   const boardTheme = BOARD_THEMES.find((t) => t.id === settings.boardThemeId) ?? BOARD_THEMES[0];
 
@@ -570,7 +595,11 @@ export function PuzzleWorkspace({
               <div className="lm-player-info">
                 <div className="lm-player-name-row">
                   <span className="lm-player-name">
-                    {puzzle ? t('Puzzle #{id}', { id: puzzle.id }) : t('Tactical puzzle')}
+                    {isDaily
+                      ? t('Daily Puzzle')
+                      : puzzle
+                        ? t('Puzzle #{id}', { id: puzzle.id })
+                        : t('Tactical puzzle')}
                   </span>
                   {puzzle && <span className="lm-rating">{puzzle.rating}</span>}
                 </div>
@@ -608,15 +637,28 @@ export function PuzzleWorkspace({
                   <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
                   {progress.streak}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setIsFiltersOpen(true)}
-                  className="lm-icon-btn"
-                  aria-label={t('Puzzle filters')}
-                  title={t('Puzzle filters')}
-                >
-                  <Settings className="h-4 w-4" />
-                </button>
+                {!isDaily && (
+                  <button
+                    type="button"
+                    onClick={() => setIsFiltersOpen(true)}
+                    className="lm-icon-btn"
+                    aria-label={t('Puzzle filters')}
+                    title={t('Puzzle filters')}
+                  >
+                    <Settings className="h-4 w-4" />
+                  </button>
+                )}
+                {onBackToLobby && (
+                  <button
+                    type="button"
+                    onClick={onBackToLobby}
+                    className="lm-icon-btn"
+                    aria-label={t('Modes')}
+                    title={t('Modes')}
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -711,7 +753,7 @@ export function PuzzleWorkspace({
               )}
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.max(0, prev - 1))}
+                onClick={() => goToViewIndex(viewIndex - 1)}
                 disabled={viewIndex <= 0 || isPlayingSolution}
                 className="lm-icon-btn"
                 title={t('Previous move')}
@@ -721,7 +763,7 @@ export function PuzzleWorkspace({
               </button>
               <button
                 type="button"
-                onClick={() => setViewIndex((prev) => Math.min(snapshots.length - 1, prev + 1))}
+                onClick={() => goToViewIndex(viewIndex + 1)}
                 disabled={viewIndex >= snapshots.length - 1 || isPlayingSolution}
                 className="lm-icon-btn"
                 title={t('Next move')}
@@ -806,16 +848,40 @@ export function PuzzleWorkspace({
                 <span>{t('Flip')}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => void loadPuzzle()}
-                disabled={status === 'loading'}
-                className="lm-btn lm-btn-primary lm-btn-sm"
-                title={t('Load next puzzle')}
-              >
-                <SkipForward className="h-3.5 w-3.5" />
-                <span>{t('Next')}</span>
-              </button>
+              {onBackToLobby && !isDaily && (
+                <button
+                  type="button"
+                  onClick={onBackToLobby}
+                  className="lm-btn lm-btn-sm"
+                  title={t('Modes')}
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>{t('Modes')}</span>
+                </button>
+              )}
+
+              {isDaily && onBackToLobby ? (
+                <button
+                  type="button"
+                  onClick={onBackToLobby}
+                  className="lm-btn lm-btn-primary lm-btn-sm"
+                  title={t('Modes')}
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>{t('Modes')}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void loadPuzzle()}
+                  disabled={status === 'loading'}
+                  className="lm-btn lm-btn-primary lm-btn-sm"
+                  title={t('Load next puzzle')}
+                >
+                  <SkipForward className="h-3.5 w-3.5" />
+                  <span>{t('Next')}</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -828,15 +894,17 @@ export function PuzzleWorkspace({
                 <span className="lm-rating normal-case tracking-normal">
                   {isAdaptive ? t('Rating: {rating}', { rating: progress.rating }) : t('{rating} · Unrated', { rating: progress.rating })}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setIsFiltersOpen(true)}
-                  className="lm-icon-btn"
-                  aria-label={t('Puzzle filters')}
-                  title={t('Puzzle filters')}
-                >
-                  <Settings className="h-4 w-4" />
-                </button>
+                {!isDaily && (
+                  <button
+                    type="button"
+                    onClick={() => setIsFiltersOpen(true)}
+                    className="lm-icon-btn"
+                    aria-label={t('Puzzle filters')}
+                    title={t('Puzzle filters')}
+                  >
+                    <Settings className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -1007,7 +1075,7 @@ export function PuzzleWorkspace({
                       key={`${ply}-${snap.fen}`}
                       type="button"
                       disabled={isPlayingSolution}
-                      onClick={() => setViewIndex(ply)}
+                      onClick={() => goToViewIndex(ply)}
                       className={`lm-var-move ${active ? 'active' : ''}`}
                     >
                       {snap.san}

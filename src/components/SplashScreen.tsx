@@ -1,14 +1,11 @@
-﻿import { useI18n } from '../i18n/locales';
+﻿import { BrandMark } from './BrandMark';
 
 interface SplashScreenProps {
   progress: number;
   closing: boolean;
 }
 
-export function SplashScreen({ progress, closing }: SplashScreenProps) {
-  const { t } = useI18n();
-  const rounded = Math.min(100, Math.max(0, Math.round(progress)));
-
+export function SplashScreen({ closing }: SplashScreenProps) {
   return (
     <div
       className={`lm-splash ${closing ? 'lm-splash--closing' : ''}`}
@@ -17,20 +14,8 @@ export function SplashScreen({ progress, closing }: SplashScreenProps) {
       aria-busy={!closing}
     >
       <div className="lm-splash-card">
-        <div className="lm-splash-icon" aria-hidden="true">
-          <span className="lm-splash-logo" />
-        </div>
-
+        <BrandMark size={72} animated="slash" className="lm-splash-mark" />
         <div className="lm-splash-brand">evalmate</div>
-
-        <div className="lm-splash-bar">
-          <div className="lm-splash-bar-fill" style={{ width: `${rounded}%` }} />
-        </div>
-
-        <div className="lm-splash-meta">
-          <span>{t('Loading...')}</span>
-          <span className="lm-splash-pct">{rounded}%</span>
-        </div>
       </div>
     </div>
   );

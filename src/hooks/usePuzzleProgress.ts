@@ -1,6 +1,7 @@
-﻿import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import type { PuzzleDifficultyId, PuzzleProgress } from '../types/chess';
 import { calculateNewPuzzleRating } from '../utils/puzzleBank';
+import { createLocalStorageStore } from '../utils/localStorageStore';
 
 const STORAGE_KEY = 'evalmate-puzzles';
 const MAX_STORED_IDS = 600;
@@ -14,13 +15,16 @@ const DEFAULT_PROGRESS: PuzzleProgress = {
   difficulty: 'adaptive',
   theme: 'all',
   solvedIds: [],
+  stormBestScore: 0,
+  stormBestCombo: 0,
+  survivalBestStreak: 0,
+  dailySolvedDates: [],
 };
 
-function getInitialProgress(): PuzzleProgress {
-  if (typeof window === 'undefined') return DEFAULT_PROGRESS;
+const MAX_DAILY_DATES = 30;
+
+function parseProgress(raw: string): PuzzleProgress | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<PuzzleProgress>;
     const validDiff =
       parsed.difficulty === 'adaptive' ||
@@ -39,32 +43,41 @@ function getInitialProgress(): PuzzleProgress {
       difficulty: validDiff ? parsed.difficulty! : 'adaptive',
       theme: typeof parsed.theme === 'string' ? parsed.theme : 'all',
       solvedIds: Array.isArray(parsed.solvedIds)
-        ? parsed.solvedIds.filter((id): id is string => typeof id === 'string').slice(-MAX_STORED_IDS)
+        ? parsed.solvedIds
+            .filter((id): id is string => typeof id === 'string')
+            .slice(-MAX_STORED_IDS)
+        : [],
+      stormBestScore: typeof parsed.stormBestScore === 'number' ? parsed.stormBestScore : 0,
+      stormBestCombo: typeof parsed.stormBestCombo === 'number' ? parsed.stormBestCombo : 0,
+      survivalBestStreak:
+        typeof parsed.survivalBestStreak === 'number' ? parsed.survivalBestStreak : 0,
+      dailySolvedDates: Array.isArray(parsed.dailySolvedDates)
+        ? parsed.dailySolvedDates
+            .filter((d): d is string => typeof d === 'string')
+            .slice(-MAX_DAILY_DATES)
         : [],
     };
   } catch {
-    return DEFAULT_PROGRESS;
+    return null;
   }
 }
 
-export function usePuzzleProgress() {
-  const [progress, setProgress] = useState<PuzzleProgress>(getInitialProgress);
+const store = createLocalStorageStore<PuzzleProgress>(STORAGE_KEY, DEFAULT_PROGRESS, parseProgress);
 
-  useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-  }, [progress]);
+export function usePuzzleProgress() {
+  const progress = useSyncExternalStore(store.subscribe, store.getSnapshot, () => DEFAULT_PROGRESS);
 
   const setDifficulty = useCallback((difficulty: PuzzleDifficultyId) => {
-    setProgress((prev) => ({ ...prev, difficulty }));
+    store.set((prev) => ({ ...prev, difficulty }));
   }, []);
 
   const setTheme = useCallback((theme: string) => {
-    setProgress((prev) => ({ ...prev, theme }));
+    store.set((prev) => ({ ...prev, theme }));
   }, []);
 
   const recordOutcome = useCallback(
     (puzzleId: string, puzzleRating: number, solved: boolean, rated = true) => {
-      setProgress((prev) => {
+      store.set((prev) => {
         const nextRating = rated
           ? calculateNewPuzzleRating(prev.rating, puzzleRating, solved)
           : prev.rating;
@@ -87,10 +100,50 @@ export function usePuzzleProgress() {
     []
   );
 
-  return {
-    progress,
-    setDifficulty,
-    setTheme,
-    recordOutcome,
-  };
+  const recordStormResult = useCallback((score: number, maxCombo: number) => {
+    store.set((prev) => ({
+      ...prev,
+      stormBestScore: Math.max(prev.stormBestScore ?? 0, score),
+      stormBestCombo: Math.max(prev.stormBestCombo ?? 0, maxCombo),
+    }));
+  }, []);
+
+  const recordSurvivalStreak = useCallback((streak: number) => {
+    store.set((prev) => ({
+      ...prev,
+      survivalBestStreak: Math.max(prev.survivalBestStreak ?? 0, streak),
+    }));
+  }, []);
+
+  const markDailySolved = useCallback((dateKey: string) => {
+    store.set((prev) => {
+      const dates = prev.dailySolvedDates ?? [];
+      if (dates.includes(dateKey)) return prev;
+      return {
+        ...prev,
+        dailySolvedDates: [...dates, dateKey].slice(-MAX_DAILY_DATES),
+      };
+    });
+  }, []);
+
+  return useMemo(
+    () => ({
+      progress,
+      setDifficulty,
+      setTheme,
+      recordOutcome,
+      recordStormResult,
+      recordSurvivalStreak,
+      markDailySolved,
+    }),
+    [
+      progress,
+      setDifficulty,
+      setTheme,
+      recordOutcome,
+      recordStormResult,
+      recordSurvivalStreak,
+      markDailySolved,
+    ]
+  );
 }

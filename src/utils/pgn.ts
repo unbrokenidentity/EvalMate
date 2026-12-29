@@ -1,5 +1,7 @@
 ﻿import { Chess } from 'chess.js';
+import { VariantChess, STANDARD_START_FEN } from './chess960';
 import type { EvalInfo, PositionSnapshot } from '../types/chess';
+import type { GameVariant } from '../types/gameVariants';
 import { tr } from '../i18n/locales';
 
 export interface PgnOptions {
@@ -14,6 +16,8 @@ export interface PgnMeta {
   blackElo?: string;
   date: Date;
   resignedSide?: 'w' | 'b' | null;
+  flaggedSide?: 'w' | 'b' | null;
+  variant?: GameVariant;
 }
 
 export interface ParsedPgn {
@@ -48,21 +52,26 @@ function formatEval(info: EvalInfo): string {
   return (info.value / 100).toFixed(2);
 }
 
-function getResult(snapshots: PositionSnapshot[], resignedSide?: 'w' | 'b' | null): string {
+function getResult(
+  snapshots: PositionSnapshot[],
+  resignedSide?: 'w' | 'b' | null,
+  flaggedSide?: 'w' | 'b' | null
+): string {
+  if (flaggedSide === 'w') return '0-1';
+  if (flaggedSide === 'b') return '1-0';
   if (resignedSide === 'w') return '0-1';
   if (resignedSide === 'b') return '1-0';
-  const last = snapshots[snapshots.length - 1];
-  const chess = new Chess();
+  const chess = new VariantChess(snapshots[0]?.fen ?? STANDARD_START_FEN);
   for (let i = 1; i < snapshots.length; i++) {
     const snap = snapshots[i];
     if (!snap.from || !snap.to) continue;
     try {
-      chess.move({ from: snap.from, to: snap.to, promotion: snap.san?.includes('=') ? (snap.san.split('=')[1]?.[0]?.toLowerCase() as 'q' | 'r' | 'b' | 'n' | undefined) : undefined });
+      chess.move({
+        from: snap.from,
+        to: snap.to,
+        promotion: snap.san?.includes('=') ? (snap.san.split('=')[1]?.[0]?.toLowerCase() as 'q' | 'r' | 'b' | 'n' | undefined) : undefined,
+      });
     } catch {
-      try {
-        chess.load(last.fen);
-      } catch {
-      }
       break;
     }
   }
@@ -83,7 +92,7 @@ export function buildPgn(
   options: PgnOptions,
   meta: PgnMeta
 ): string {
-  const result = getResult(snapshots, meta.resignedSide);
+  const result = getResult(snapshots, meta.resignedSide, meta.flaggedSide);
   const year = meta.date.getFullYear();
   const month = String(meta.date.getMonth() + 1).padStart(2, '0');
   const day = String(meta.date.getDate()).padStart(2, '0');
@@ -102,6 +111,17 @@ export function buildPgn(
   const blackElo = parseElo(meta.blackElo);
   if (whiteElo) headers.push(['WhiteElo', whiteElo]);
   if (blackElo) headers.push(['BlackElo', blackElo]);
+
+  const startFen = snapshots[0]?.fen ?? STANDARD_START_FEN;
+  if (meta.variant === 'chess960') {
+    headers.push(['Variant', 'Chess960']);
+    headers.push(['SetUp', '1']);
+    headers.push(['FEN', startFen]);
+  } else if (startFen !== STANDARD_START_FEN) {
+    // Custom position in standard chess: keep it standard, just record the start.
+    headers.push(['SetUp', '1']);
+    headers.push(['FEN', startFen]);
+  }
 
   const tokens: string[] = [];
   let previousHadComment = false;

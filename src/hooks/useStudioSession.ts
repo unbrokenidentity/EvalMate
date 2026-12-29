@@ -18,8 +18,12 @@ import type {
   StudyNode,
 } from '../types/studio';
 import { fetchLichessStudyPgn } from '../utils/lichessApi';
-import { fetchStudyFromServer } from '../utils/studioApi';
-import { getCachedStudyPgn, saveCachedStudyPgn } from '../utils/studioCache';
+import { fetchStudyFromServer, submitPublicStudyToServer } from '../utils/studioApi';
+import {
+  clearCatalogCache,
+  getCachedStudyPgn,
+  saveCachedStudyPgn,
+} from '../utils/studioCache';
 import {
   getAllOfflineStudies,
   getOfflineStudy,
@@ -27,7 +31,7 @@ import {
   type OfflineStudyRecord,
 } from '../utils/offlineStudies';
 import { formatNagSymbol, hydrateStudioChapter, isMistakeNag, parseStudyPgn } from '../utils/studioPgn';
-import { playChessMoveSound, playSound } from '../utils/sound';
+import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
 import { getCachedCommentTranslation, translateChessComment } from '../utils/commentTranslate';
 import {
   CLIENT_STALE_MS,
@@ -40,6 +44,18 @@ import {
 type Engine = ReturnType<typeof useStockfish>;
 
 export const parsedMemoryCache = new Map<string, ParsedStudio>();
+
+function isServerUnavailableError(err: unknown): boolean {
+  if (!(err instanceof Error)) return false;
+  return (
+    err.name === 'TypeError' ||
+    err.name === 'TimeoutError' ||
+    err.name === 'AbortError' ||
+    /failed to fetch|networkerror|network request failed|load failed|fetch failed|aborted/i.test(
+      err.message
+    )
+  );
+}
 
 interface UseStudioSessionParams {
   settings: GameSettings;
@@ -54,6 +70,7 @@ interface UseStudioSessionParams {
   recordRecentStudy: (entry: Omit<RecentStudioEntry, 'lastOpenedAt'>) => void;
   catalogItems: CuratedStudyMeta[];
   updateCatalogItemMeta: (studyId: string, patch: Partial<CuratedStudyMeta>) => void;
+  onCatalogStudyAdded?: (meta: CuratedStudyMeta) => void;
   offlineMap: Map<string, OfflineStudyRecord>;
   setOfflineRecords: (records: OfflineStudyRecord[]) => void;
   downloadingStudyId: string | null;
@@ -75,6 +92,7 @@ export function useStudioSession({
   recordRecentStudy,
   catalogItems,
   updateCatalogItemMeta,
+  onCatalogStudyAdded,
   offlineMap,
   setOfflineRecords,
   downloadingStudyId,
@@ -342,12 +360,25 @@ export function useStudioSession({
 
         if (!rawPgn || (!loadedFromOffline && !chapterModes && !options?.forceRefresh)) {
           try {
-            const fromServer = await fetchStudyFromServer(studyId, Boolean(options?.forceRefresh));
+            let fromServer: Awaited<ReturnType<typeof fetchStudyFromServer>> = null;
+            let addedToCatalog = false;
+            try {
+              fromServer = await fetchStudyFromServer(studyId, Boolean(options?.forceRefresh));
+              if (!fromServer) {
+                const imported = await submitPublicStudyToServer(studyId);
+                fromServer = imported;
+                addedToCatalog = imported.addedToCatalog;
+                if (addedToCatalog) clearCatalogCache();
+              }
+            } catch (err) {
+              if (!isServerUnavailableError(err)) throw err;
+            }
+
             if (fromServer) {
               rawPgn = fromServer.rawPgn;
               fetchedAt = new Date(fromServer.sourceFetchedAt).getTime() || Date.now();
               chapterModes = fromServer.chapterModes ?? chapterModes;
-              metaOverride = metaOverride ?? {
+              const nextMeta: CuratedStudyMeta = {
                 id: fromServer.id,
                 title: fromServer.title,
                 author: fromServer.author ?? 'Lichess Community',
@@ -361,6 +392,7 @@ export function useStudioSession({
                 views: fromServer.views,
                 sourceFetchedAt: fromServer.sourceFetchedAt,
               };
+              metaOverride = metaOverride ?? nextMeta;
               saveCachedStudyPgn(studyId, rawPgn, fetchedAt, chapterModes, metaOverride);
               updateCatalogItemMeta(studyId, {
                 defaultMode: fromServer.defaultMode,
@@ -369,11 +401,10 @@ export function useStudioSession({
                 description: fromServer.description,
                 sourceFetchedAt: fromServer.sourceFetchedAt,
               });
+              if (addedToCatalog) onCatalogStudyAdded?.(nextMeta);
             }
-          } catch {
-            if (!rawPgn) {
-              rawPgn = null;
-            }
+          } catch (err) {
+            if (!isServerUnavailableError(err)) throw err;
           }
         }
 
@@ -486,6 +517,7 @@ export function useStudioSession({
     [
       clearTimers,
       offlineMap,
+      onCatalogStudyAdded,
       onStudyRouteChange,
       recordRecentStudy,
       resetChapterState,
@@ -567,6 +599,7 @@ export function useStudioSession({
   );
 
   const selectNode = useCallback((nodeId: string) => {
+    const node = currentChapter?.nodeMap[nodeId];
     setAdhocBaseId(null);
     setAdhocSnaps([]);
     setAdhocIndex(-1);
@@ -577,23 +610,30 @@ export function useStudioSession({
     setInteractiveErrorText(null);
     setAwaitingNextReply(false);
     setActiveNodeId(nodeId);
-  }, []);
+    playSanMoveSound(node?.san ?? null, settings.soundEnabled);
+  }, [currentChapter, settings.soundEnabled]);
 
   const stepBackward = useCallback(() => {
     if (!currentChapter || !activeNode) return;
     if (adhocIndex > 0) {
-      setAdhocIndex(adhocIndex - 1);
+      const targetIdx = adhocIndex - 1;
+      playSanMoveSound(adhocSnaps[targetIdx]?.san ?? null, settings.soundEnabled);
+      setAdhocIndex(targetIdx);
       return;
     }
     if (adhocIndex === 0) {
+      const targetIdx = adhocIndex - 1;
+      playSanMoveSound(adhocSnaps[targetIdx]?.san ?? null, settings.soundEnabled);
       setAdhocBaseId(null);
       setAdhocSnaps([]);
-      setAdhocIndex(-1);
+      setAdhocIndex(targetIdx);
       return;
     }
 
     const parentId = getParentNodeId(activeNode.id);
     if (parentId) {
+      const parent = currentChapter.nodeMap[parentId];
+      playSanMoveSound(parent?.san ?? null, settings.soundEnabled);
       setHintState(null);
       setAltBranchPrompt(null);
       setInteractiveFeedback('none');
@@ -601,12 +641,14 @@ export function useStudioSession({
       setAwaitingNextReply(false);
       setActiveNodeId(parentId);
     }
-  }, [activeNode, adhocIndex, currentChapter]);
+  }, [activeNode, adhocIndex, adhocSnaps, currentChapter, settings.soundEnabled]);
 
   const stepForward = useCallback(() => {
     if (!currentChapter || !activeNode) return;
     if (adhocBaseId !== null && adhocIndex < adhocSnaps.length - 1) {
-      setAdhocIndex(adhocIndex + 1);
+      const targetIdx = adhocIndex + 1;
+      playSanMoveSound(adhocSnaps[targetIdx]?.san ?? null, settings.soundEnabled);
+      setAdhocIndex(targetIdx);
       return;
     }
     if (adhocBaseId !== null) return;
@@ -615,17 +657,19 @@ export function useStudioSession({
     if (!next) return;
     if (mode === 'interactive' && !interactiveCompleted && !revealedIds.has(next.id)) return;
 
+    playSanMoveSound(next.san ?? null, settings.soundEnabled);
     setHintState(null);
     setActiveNodeId(next.id);
   }, [
     activeNode,
     adhocBaseId,
     adhocIndex,
-    adhocSnaps.length,
+    adhocSnaps,
     currentChapter,
     interactiveCompleted,
     mode,
     revealedIds,
+    settings.soundEnabled,
   ]);
 
   const handleAdvanceInteractiveReply = useCallback(() => {
@@ -1232,7 +1276,7 @@ export function useStudioSession({
   const matchPlayersSubtitle =
     currentChapter && studio
       ? currentChapter.white && currentChapter.black
-        ? `${currentChapter.white}${currentChapter.whiteElo ? ` (${currentChapter.whiteElo})` : ''} vs ${currentChapter.black}${currentChapter.blackElo ? ` (${currentChapter.blackElo})` : ''}${currentChapter.result && currentChapter.result !== '*' ? ` · ${currentChapter.result}` : ''}`
+        ? `♔ ${currentChapter.white} · ♚ ${currentChapter.black}${currentChapter.result && currentChapter.result !== '*' ? ` · ${currentChapter.result}` : ''}`
         : studio.author
           ? t('By {author}', { author: studio.author })
           : t('Chapter {current} of {total}', {

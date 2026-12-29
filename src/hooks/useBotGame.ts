@@ -1,8 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Chess, type Move } from 'chess.js';
+import { Chess } from 'chess.js';
 import type { GameSettings } from './useGameSettings';
 import type { useStockfish } from './useStockfish';
-import { getMoveSoundKind, playChessMoveSound, playSound } from '../utils/sound';
+import { useChessClock } from './useChessClock';
+import { playSanMoveSound, playSound } from '../utils/sound';
+import { isMaiaBot, predictMaiaBotMove } from '../engine/maiaEngine';
+import { applyReviewReportToSnapshots, withMoveEvaluation } from '../utils/reviewShapes';
+import type { PartialMoveUpdate } from '../engine/gameReviewer';
+import { loadPersistedBotGame, savePersistedBotGame, buildChessFromPersisted } from '../utils/botGameStorage';
+import {
+  STANDARD_START_FEN,
+  VariantChess,
+  chess960Fen,
+  generateChess960BackRank,
+  type PromotionPiece,
+  type VariantMoveResult,
+} from '../utils/chess960';
+import type { GameVariant } from '../types/gameVariants';
+import type { TimeControlId } from '../types/timeControl';
 import {
   applyPremovesToFen,
   isPremovePseudoLegal,
@@ -34,11 +49,19 @@ interface UseBotGameParams {
   onGameStarted: () => void;
 }
 
-function createInitialHistory(): GameHistoryState {
+function safeVariantChess(fen: string): VariantChess {
+  try {
+    return new VariantChess(fen);
+  } catch {
+    return new VariantChess();
+  }
+}
+
+function createInitialHistory(startFen: string = STANDARD_START_FEN): GameHistoryState {
   return {
     snapshots: [
       {
-        fen: new Chess().fen(),
+        fen: startFen,
         san: null,
         from: null,
         to: null,
@@ -71,21 +94,57 @@ export function useBotGame({
     cancelBotMove,
   } = engine;
 
-  const gameRef = useRef(new Chess());
+  const [restoredGame] = useState(loadPersistedBotGame);
+  const gameRef = useRef<VariantChess>(buildChessFromPersisted(restoredGame));
   const gameSessionRef = useRef(1);
+  const sessionRef = useRef(1);
   const lastMoveAtRef = useRef(0);
+  const variantRef = useRef<GameVariant>('standard');
+  const startFenRef = useRef<string>(
+    restoredGame?.startFen ??
+      (restoredGame?.variant === 'chess960' && restoredGame.backRank
+        ? chess960Fen(restoredGame.backRank)
+        : STANDARD_START_FEN)
+  );
   const pendingPremovesRef = useRef<PendingPremove[]>([]);
+  const botDelayTimerRef = useRef<number | null>(null);
 
-  const [hasActiveGame, setHasActiveGame] = useState(false);
-  const [historyState, setHistoryState] = useState<GameHistoryState>(createInitialHistory);
+  const clearBotDelayTimer = useCallback(() => {
+    if (botDelayTimerRef.current !== null) {
+      window.clearTimeout(botDelayTimerRef.current);
+      botDelayTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearBotDelayTimer, [clearBotDelayTimer]);
+
+  const [hasActiveGame, setHasActiveGame] = useState(() => Boolean(restoredGame));
+  const [historyState, setHistoryState] = useState<GameHistoryState>(() =>
+    restoredGame
+      ? {
+          snapshots: restoredGame.snapshots,
+          viewIndex: restoredGame.snapshots.length - 1,
+        }
+      : createInitialHistory()
+  );
   const [variation, setVariation] = useState<VariationState | null>(null);
-  const [colorChoice, setColorChoice] = useState<ColorChoice>('w');
-  const [playerColor, setPlayerColor] = useState<'w' | 'b'>('w');
-  const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>('white');
-  const [botId, setBotId] = useState<BotLevelId>('oliver');
+  const [colorChoice, setColorChoice] = useState<ColorChoice>(() => restoredGame?.colorChoice ?? 'w');
+  const [playerColor, setPlayerColor] = useState<'w' | 'b'>(() => restoredGame?.playerColor ?? 'w');
+  const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>(
+    () => restoredGame?.boardOrientation ?? 'white'
+  );
+  const [botId, setBotId] = useState<BotLevelId>(() => restoredGame?.botId ?? 'oliver');
   const [isBotThinking, setIsBotThinking] = useState(false);
   const [winDismissedForFen, setWinDismissedForFen] = useState<string | null>(null);
-  const [resignedSide, setResignedSide] = useState<'w' | 'b' | null>(null);
+  const [resignedSide, setResignedSide] = useState<'w' | 'b' | null>(
+    () => restoredGame?.resignedSide ?? null
+  );
+  const [variant, setVariant] = useState<GameVariant>(() => restoredGame?.variant ?? 'standard');
+  const [backRank, setBackRank] = useState<string | undefined>(() => restoredGame?.backRank);
+  const [flaggedSide, setFlaggedSide] = useState<'w' | 'b' | null>(() => restoredGame?.flaggedSide ?? null);
+  const [timeControlId, setTimeControlId] = useState<TimeControlId>(
+    () => restoredGame?.clock?.timeControlId ?? 'none'
+  );
   const [hintState, setHintState] = useState<HintState | null>(null);
   const [isHintLoading, setIsHintLoading] = useState(false);
   const [pendingPremoves, setPendingPremoves] = useState<PendingPremove[]>([]);
@@ -95,6 +154,10 @@ export function useBotGame({
   const [reviewCurrentPly, setReviewCurrentPly] = useState(0);
   const [reviewTotalPlies, setReviewTotalPlies] = useState(0);
   const [reviewReport, setReviewReport] = useState<GameReviewReport | null>(null);
+  const [partialEvalTimeline, setPartialEvalTimeline] = useState<Array<EvalInfo | null>>([]);
+  const reviewSessionRef = useRef(0);
+
+  variantRef.current = variant;
 
   const currentBot = BOT_PRESETS.find((b) => b.id === botId) ?? BOT_PRESETS[2];
   const mainSnapshot = historyState.snapshots[historyState.viewIndex] ?? historyState.snapshots[0];
@@ -106,8 +169,10 @@ export function useBotGame({
     variation !== null || historyState.viewIndex < historyState.snapshots.length - 1;
   const liveFen = historyState.snapshots[historyState.snapshots.length - 1].fen;
 
-  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
-  const liveChess = useMemo(() => new Chess(liveFen), [liveFen]);
+  const displayedChess = useMemo(() => safeVariantChess(displayedFen), [displayedFen]);
+  const liveChess = useMemo(() => safeVariantChess(liveFen), [liveFen]);
+
+  const liveEvalTimeline = reviewReport?.evalTimeline ?? partialEvalTimeline;
 
   const effectiveEvalInfo = useMemo<EvalInfo | null>(() => {
     if (displayedChess.isCheckmate()) {
@@ -116,36 +181,68 @@ export function useBotGame({
     if (displayedChess.isStalemate() || displayedChess.isDraw()) {
       return { type: 'cp', value: 0 };
     }
-    return evalInfo;
-  }, [displayedChess, evalInfo]);
+    return liveEvalTimeline[historyState.viewIndex] ?? evalInfo;
+  }, [displayedChess, evalInfo, historyState.viewIndex, liveEvalTimeline]);
+
+  const clearPendingPremoves = useCallback(() => {
+    pendingPremovesRef.current = [];
+    setPendingPremoves([]);
+  }, []);
+
+  const handleClockFlag = useCallback(
+    (side: 'w' | 'b') => {
+      const game = gameRef.current;
+      if (game.isGameOver() || resignedSide !== null) return;
+      if (flaggedSide !== null) return;
+      sessionRef.current += 1;
+      cancelBotMove();
+      clearBotDelayTimer();
+      clearAnalysisQueue();
+      clearPendingPremoves();
+      setIsBotThinking(false);
+      setFlaggedSide(side);
+      const sound = side === playerColor ? 'loss' : 'win';
+      playSound(sound, settings.soundEnabled);
+    },
+    [cancelBotMove, clearAnalysisQueue, clearBotDelayTimer, clearPendingPremoves, playerColor, resignedSide, flaggedSide, settings.soundEnabled]
+  );
+
+  const clock = useChessClock(handleClockFlag);
+  const restoreClock = clock.restore;
 
   const liveGame = gameRef.current;
-  const liveGameOver = liveGame.isGameOver() || resignedSide !== null;
+  const liveGameOver = liveGame.isGameOver() || resignedSide !== null || flaggedSide !== null;
   const playerWon =
     (liveGame.isCheckmate() && liveGame.turn() !== playerColor) ||
-    (resignedSide !== null && resignedSide !== playerColor);
+    (resignedSide !== null && resignedSide !== playerColor) ||
+    (flaggedSide !== null && flaggedSide !== playerColor);
   const playerLost =
     (liveGame.isCheckmate() && liveGame.turn() === playerColor) ||
-    resignedSide === playerColor;
+    resignedSide === playerColor ||
+    (flaggedSide !== null && flaggedSide === playerColor);
   const gameOverReason =
-    resignedSide !== null
-      ? 'By resignation'
-      : liveGame.isCheckmate()
-        ? 'By checkmate'
-        : liveGame.isStalemate()
-          ? 'By stalemate'
-          : liveGame.isThreefoldRepetition()
-            ? 'By threefold repetition'
-            : liveGame.isInsufficientMaterial()
-              ? 'By insufficient material'
-              : liveGame.isDraw()
-                ? 'By 50-move rule'
-                : 'Game over';
+    flaggedSide !== null
+      ? 'By flag'
+      : resignedSide !== null
+        ? 'By resignation'
+        : liveGame.isCheckmate()
+          ? 'By checkmate'
+          : liveGame.isStalemate()
+            ? 'By stalemate'
+            : liveGame.isThreefoldRepetition()
+              ? 'By threefold repetition'
+              : liveGame.isInsufficientMaterial()
+                ? 'By insufficient material'
+                : liveGame.isDraw()
+                  ? 'By 50-move rule'
+                  : 'Game over';
 
   const latestRef = useRef({
     playerColor,
     isViewingHistory,
     resignedSide,
+    flaggedSide,
+    variant,
     premovesEnabled: settings.premovesEnabled,
     moveAnalysisEnabled: settings.moveAnalysisEnabled,
     soundEnabled: settings.soundEnabled,
@@ -153,10 +250,15 @@ export function useBotGame({
     triggerBotTurn: (_fen: string, _preset?: BotPreset) => {},
   });
 
+  const historyStateRef = useRef(historyState);
+  historyStateRef.current = historyState;
+
   useEffect(() => {
     latestRef.current.playerColor = playerColor;
     latestRef.current.isViewingHistory = isViewingHistory;
     latestRef.current.resignedSide = resignedSide;
+    latestRef.current.flaggedSide = flaggedSide;
+    latestRef.current.variant = variant;
     latestRef.current.premovesEnabled = settings.premovesEnabled;
     latestRef.current.moveAnalysisEnabled = settings.moveAnalysisEnabled;
     latestRef.current.soundEnabled = settings.soundEnabled;
@@ -166,21 +268,92 @@ export function useBotGame({
     isViewingHistory,
     playerColor,
     resignedSide,
+    flaggedSide,
+    variant,
     settings.moveAnalysisEnabled,
     settings.premovesEnabled,
     settings.soundEnabled,
   ]);
 
   useEffect(() => {
-    if (isEngineReady && isGameViewActive) {
-      evaluatePosition(displayedFen, !isViewingHistory);
+    if (restoredGame?.clock) {
+      restoreClock(restoredGame.clock);
     }
-  }, [isEngineReady, isGameViewActive, displayedFen, isViewingHistory, evaluatePosition]);
+  }, [restoreClock, restoredGame]);
 
-  const clearPendingPremoves = useCallback(() => {
-    pendingPremovesRef.current = [];
-    setPendingPremoves([]);
-  }, []);
+  useEffect(() => {
+    if (isEngineReady && isGameViewActive) {
+      evaluatePosition(displayedFen, !isViewingHistory, variant === 'chess960');
+    }
+  }, [isEngineReady, isGameViewActive, displayedFen, isViewingHistory, evaluatePosition, variant]);
+
+  useEffect(() => {
+    if (!hasActiveGame) return;
+    savePersistedBotGame({
+      moves: gameRef.current.historyMoves(),
+      snapshots: historyState.snapshots,
+      botId,
+      playerColor,
+      boardOrientation,
+      colorChoice,
+      resignedSide,
+      variant,
+      backRank,
+      startFen: startFenRef.current,
+      flaggedSide,
+      clock: clock.getPersisted(),
+    });
+  }, [
+    boardOrientation,
+    botId,
+    colorChoice,
+    hasActiveGame,
+    historyState.snapshots,
+    playerColor,
+    resignedSide,
+    variant,
+    backRank,
+    flaggedSide,
+  ]);
+
+  useEffect(() => {
+    const persist = () => {
+      if (!hasActiveGame) return;
+      savePersistedBotGame({
+        moves: gameRef.current.historyMoves(),
+        snapshots: historyState.snapshots,
+        botId,
+        playerColor,
+        boardOrientation,
+        colorChoice,
+        resignedSide,
+        variant,
+        backRank,
+        startFen: startFenRef.current,
+        flaggedSide,
+        clock: clock.getPersisted(),
+      });
+    };
+    window.addEventListener('beforeunload', persist);
+    window.addEventListener('visibilitychange', persist);
+    return () => {
+      window.removeEventListener('beforeunload', persist);
+      window.removeEventListener('visibilitychange', persist);
+    };
+  }, [
+    hasActiveGame,
+    historyState.snapshots,
+    botId,
+    playerColor,
+    boardOrientation,
+    colorChoice,
+    resignedSide,
+    variant,
+    backRank,
+    flaggedSide,
+  ]);
+
+  const didResumeBotRef = useRef(false);
 
   const takeMoveTime = useCallback((): number => {
     const now = Date.now();
@@ -217,205 +390,287 @@ export function useBotGame({
           setHistoryState((prev) => ({
             ...prev,
             snapshots: prev.snapshots.map((snap, idx) =>
-              idx === plyIndex && snap.fen === fenAfter
-                ? {
-                    ...snap,
-                    classification: result.classification,
-                    classificationReason: result.reason,
-                    bestMoveSan: result.bestMoveSan,
-                    openingName: result.openingName,
-                  }
-                : snap
+              idx === plyIndex && snap.fen === fenAfter ? withMoveEvaluation(snap, result) : snap
             ),
           }));
-        }
+        },
+        variantRef.current === 'chess960'
       );
     },
     [analyzePlayerMove]
   );
 
+  const applyBotMoveResult = useCallback(
+    (
+      targetFen: string,
+      activePreset: BotPreset,
+      sessionId: number,
+      from: string,
+      to: string,
+      promotion?: string
+    ) => {
+      if (gameRef.current.fen() !== targetFen || gameSessionRef.current !== sessionId) {
+        setIsBotThinking(false);
+        return;
+      }
+
+      const activePlayerColor = latestRef.current.playerColor;
+
+      try {
+        const botColor: 'w' | 'b' = activePlayerColor === 'w' ? 'b' : 'w';
+        const move = gameRef.current.move({
+          from,
+          to,
+          promotion: (promotion || 'q') as PromotionPiece,
+        });
+        let nextFen = gameRef.current.fen();
+        const botPlyIndex = gameRef.current.historySan().length;
+
+        clock.press(botColor);
+
+        const botSnap: PositionSnapshot = {
+          fen: nextFen,
+          san: move.san,
+          from: move.from,
+          to: move.to,
+          classification: null,
+          classificationReason: null,
+          bestMoveSan: null,
+          openingName: null,
+          timeMs: takeMoveTime(),
+        };
+
+        if (gameRef.current.isGameOver()) {
+          clock.stop();
+          const resultKind = gameRef.current.isCheckmate()
+            ? gameRef.current.turn() === latestRef.current.playerColor
+              ? 'loss'
+              : 'win'
+            : 'draw';
+          window.setTimeout(() => {
+            playSound(resultKind, latestRef.current.soundEnabled);
+          }, 180);
+        } else {
+          playSanMoveSound(move.san, latestRef.current.soundEnabled, true);
+        }
+
+        const queue = pendingPremovesRef.current;
+        const [premove, ...restPremoves] = queue;
+
+        if (
+          premove &&
+          latestRef.current.variant === 'standard' &&
+          !gameRef.current.isGameOver() &&
+          gameRef.current.turn() === activePlayerColor
+        ) {
+          try {
+            const fenBeforePremove = nextFen;
+            const pm = gameRef.current.move({
+              from: premove.from,
+              to: premove.to,
+              promotion: premove.promotion ?? 'q',
+            });
+            nextFen = gameRef.current.fen();
+            const premovePlyIndex = gameRef.current.historySan().length;
+
+            clock.press(activePlayerColor);
+
+            const premoveSnap: PositionSnapshot = {
+              fen: nextFen,
+              san: pm.san,
+              from: pm.from,
+              to: pm.to,
+              classification: null,
+              classificationReason: null,
+              bestMoveSan: null,
+              openingName: null,
+              timeMs: takeMoveTime(),
+            };
+
+            pendingPremovesRef.current = gameRef.current.isGameOver() ? [] : restPremoves;
+            setPendingPremoves(pendingPremovesRef.current);
+
+            setHistoryState((prev) => {
+              const nextSnapshots: PositionSnapshot[] = [...prev.snapshots, botSnap, premoveSnap];
+              return { snapshots: nextSnapshots, viewIndex: nextSnapshots.length - 1 };
+            });
+
+            scheduleMoveAnalysis(
+              sessionId,
+              botPlyIndex,
+              targetFen,
+              fenBeforePremove,
+              move.from,
+              move.to,
+              move.promotion,
+              move.san,
+              botColor
+            );
+
+            scheduleMoveAnalysis(
+              sessionId,
+              premovePlyIndex,
+              fenBeforePremove,
+              nextFen,
+              pm.from,
+              pm.to,
+              pm.promotion,
+              pm.san,
+              activePlayerColor
+            );
+
+            window.setTimeout(() => {
+              if (!gameRef.current.isGameOver()) {
+                playSanMoveSound(pm.san, latestRef.current.soundEnabled);
+              } else {
+                clock.stop();
+                const resultKind = gameRef.current.isCheckmate()
+                  ? gameRef.current.turn() === activePlayerColor
+                    ? 'loss'
+                    : 'win'
+                  : 'draw';
+                playSound(resultKind, latestRef.current.soundEnabled);
+              }
+            }, 90);
+
+            if (!gameRef.current.isGameOver()) {
+              latestRef.current.triggerBotTurn(nextFen, activePreset);
+              return;
+            }
+
+            setIsBotThinking(false);
+            return;
+          } catch {
+            pendingPremovesRef.current = [];
+            setPendingPremoves([]);
+          }
+        }
+
+        pendingPremovesRef.current = gameRef.current.isGameOver() ? [] : restPremoves;
+        setPendingPremoves(pendingPremovesRef.current);
+
+        setHistoryState((prev) => {
+          const nextSnapshots: PositionSnapshot[] = [...prev.snapshots, botSnap];
+          const wasAtLive = prev.viewIndex === prev.snapshots.length - 1;
+          return {
+            snapshots: nextSnapshots,
+            viewIndex: wasAtLive ? nextSnapshots.length - 1 : prev.viewIndex,
+          };
+        });
+
+        scheduleMoveAnalysis(
+          sessionId,
+          botPlyIndex,
+          targetFen,
+          nextFen,
+          move.from,
+          move.to,
+          move.promotion,
+          move.san,
+          botColor
+        );
+        setIsBotThinking(false);
+      } catch {
+        pendingPremovesRef.current = [];
+        setPendingPremoves([]);
+        setIsBotThinking(false);
+      }
+    },
+    [clock, scheduleMoveAnalysis, takeMoveTime]
+  );
+
   const triggerBotTurn = useCallback(
     (targetFen: string, botPreset?: BotPreset) => {
-      if (gameRef.current.isGameOver()) {
+      if (gameRef.current.isGameOver() || latestRef.current.flaggedSide !== null) {
         setIsBotThinking(false);
         return;
       }
 
       const activePreset = botPreset ?? latestRef.current.currentBot;
-      const activePlayerColor = latestRef.current.playerColor;
       const sessionId = gameSessionRef.current;
 
       setIsBotThinking(true);
-      requestBotMove(targetFen, activePreset, (from, to, promotion) => {
-        if (gameRef.current.fen() !== targetFen || gameSessionRef.current !== sessionId) {
-          setIsBotThinking(false);
-          return;
-        }
 
-        try {
-          const botColor: 'w' | 'b' = activePlayerColor === 'w' ? 'b' : 'w';
-          const move = gameRef.current.move({ from, to, promotion: promotion || 'q' });
-          let nextFen = gameRef.current.fen();
-          const botPlyIndex = gameRef.current.history().length;
+      const handleResult = (from: string, to: string, promotion?: string) =>
+        applyBotMoveResult(targetFen, activePreset, sessionId, from, to, promotion);
 
-          if (gameRef.current.isGameOver()) {
-            const resultKind = gameRef.current.isCheckmate()
-              ? gameRef.current.turn() === latestRef.current.playerColor
-                ? 'loss'
-                : 'win'
-              : 'draw';
-            window.setTimeout(() => {
-              playSound(resultKind, latestRef.current.soundEnabled);
-            }, 180);
-          } else {
-            playChessMoveSound(gameRef.current, move, latestRef.current.soundEnabled, true);
+      if (isMaiaBot(activePreset) && variantRef.current === 'standard') {
+        const snapshots = historyStateRef.current.snapshots;
+        const priorFens = snapshots.slice(Math.max(0, snapshots.length - 8), -1).map((s) => s.fen);
+        const startedAt = performance.now();
+        void predictMaiaBotMove({
+          fen: targetFen,
+          preset: activePreset,
+          priorFens,
+        }).catch(() => null).then((maiaMove) => {
+          if (gameRef.current.fen() !== targetFen || gameSessionRef.current !== sessionId) {
+            return;
           }
-
-          const botSnap: PositionSnapshot = {
-            fen: nextFen,
-            san: move.san,
-            from: move.from,
-            to: move.to,
-            classification: null,
-            classificationReason: null,
-            bestMoveSan: null,
-            openingName: null,
-            timeMs: takeMoveTime(),
-          };
-
-          const queue = pendingPremovesRef.current;
-          const [premove, ...restPremoves] = queue;
-
-          if (
-            premove &&
-            !gameRef.current.isGameOver() &&
-            gameRef.current.turn() === activePlayerColor
-          ) {
-            try {
-              const fenBeforePremove = nextFen;
-              const pm = gameRef.current.move({
-                from: premove.from,
-                to: premove.to,
-                promotion: premove.promotion ?? 'q',
-              });
-              nextFen = gameRef.current.fen();
-              const premovePlyIndex = gameRef.current.history().length;
-              const premoveSoundKind = getMoveSoundKind(gameRef.current, pm);
-
-              const premoveSnap: PositionSnapshot = {
-                fen: nextFen,
-                san: pm.san,
-                from: pm.from,
-                to: pm.to,
-                classification: null,
-                classificationReason: null,
-                bestMoveSan: null,
-                openingName: null,
-                timeMs: takeMoveTime(),
-              };
-
-              pendingPremovesRef.current = gameRef.current.isGameOver() ? [] : restPremoves;
-              setPendingPremoves(pendingPremovesRef.current);
-
-              setHistoryState((prev) => {
-                const nextSnapshots: PositionSnapshot[] = [...prev.snapshots, botSnap, premoveSnap];
-                return { snapshots: nextSnapshots, viewIndex: nextSnapshots.length - 1 };
-              });
-
-              scheduleMoveAnalysis(
-                sessionId,
-                botPlyIndex,
-                targetFen,
-                fenBeforePremove,
-                move.from,
-                move.to,
-                move.promotion,
-                move.san,
-                botColor
-              );
-
-              scheduleMoveAnalysis(
-                sessionId,
-                premovePlyIndex,
-                fenBeforePremove,
-                nextFen,
-                pm.from,
-                pm.to,
-                pm.promotion,
-                pm.san,
-                activePlayerColor
-              );
-
-              window.setTimeout(() => {
-                if (!gameRef.current.isGameOver()) {
-                  playSound(premoveSoundKind, latestRef.current.soundEnabled);
-                } else {
-                  const resultKind = gameRef.current.isCheckmate()
-                    ? gameRef.current.turn() === activePlayerColor
-                      ? 'loss'
-                      : 'win'
-                    : 'draw';
-                  playSound(resultKind, latestRef.current.soundEnabled);
-                }
-              }, 90);
-
-              if (!gameRef.current.isGameOver()) {
-                latestRef.current.triggerBotTurn(nextFen, activePreset);
-                return;
-              }
-
-              setIsBotThinking(false);
-              return;
-            } catch {
-              pendingPremovesRef.current = [];
-              setPendingPremoves([]);
+          if (maiaMove) {
+            const elapsed = performance.now() - startedAt;
+            const minMs = timeControlId === '1+0' ? 280 : 650;
+            const maxMs = timeControlId === '1+0' ? 650 : 1400;
+            const targetDelay = minMs + Math.random() * (maxMs - minMs);
+            const wait = Math.max(0, targetDelay - elapsed);
+            if (wait > 16) {
+              clearBotDelayTimer();
+              botDelayTimerRef.current = window.setTimeout(() => {
+                botDelayTimerRef.current = null;
+                handleResult(maiaMove.from, maiaMove.to, maiaMove.promotion);
+              }, wait);
+            } else {
+              handleResult(maiaMove.from, maiaMove.to, maiaMove.promotion);
             }
+            return;
           }
+          requestBotMove(targetFen, activePreset, handleResult, { chess960: false });
+        });
+        return;
+      }
 
-          pendingPremovesRef.current = gameRef.current.isGameOver() ? [] : restPremoves;
-          setPendingPremoves(pendingPremovesRef.current);
-
-          setHistoryState((prev) => {
-            const nextSnapshots: PositionSnapshot[] = [...prev.snapshots, botSnap];
-            const wasAtLive = prev.viewIndex === prev.snapshots.length - 1;
-            return {
-              snapshots: nextSnapshots,
-              viewIndex: wasAtLive ? nextSnapshots.length - 1 : prev.viewIndex,
-            };
-          });
-
-          scheduleMoveAnalysis(
-            sessionId,
-            botPlyIndex,
-            targetFen,
-            nextFen,
-            move.from,
-            move.to,
-            move.promotion,
-            move.san,
-            botColor
-          );
-          setIsBotThinking(false);
-        } catch {
-          pendingPremovesRef.current = [];
-          setPendingPremoves([]);
-          setIsBotThinking(false);
-        }
+      requestBotMove(targetFen, activePreset, handleResult, {
+        chess960: variantRef.current === 'chess960',
       });
     },
-    [requestBotMove, scheduleMoveAnalysis, takeMoveTime]
+    [applyBotMoveResult, clearBotDelayTimer, requestBotMove, timeControlId, variantRef]
   );
 
   useEffect(() => {
     latestRef.current.triggerBotTurn = triggerBotTurn;
   }, [triggerBotTurn]);
 
+  useEffect(() => {
+    if (didResumeBotRef.current || !restoredGame || !isEngineReady) return;
+    didResumeBotRef.current = true;
+    if (!hasActiveGame || isBotThinking) return;
+    const game = gameRef.current;
+    if (
+      game.isGameOver() ||
+      resignedSide !== null ||
+      flaggedSide !== null ||
+      game.turn() === playerColor
+    ) {
+      return;
+    }
+    triggerBotTurn(game.fen());
+  }, [
+    hasActiveGame,
+    isBotThinking,
+    isEngineReady,
+    playerColor,
+    resignedSide,
+    flaggedSide,
+    restoredGame,
+    triggerBotTurn,
+  ]);
+
   const handlePlayerMove = useCallback(
     (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
       if (
         latestRef.current.isViewingHistory ||
         gameRef.current.isGameOver() ||
-        latestRef.current.resignedSide !== null
+        latestRef.current.resignedSide !== null ||
+        latestRef.current.flaggedSide !== null
       ) {
         return false;
       }
@@ -424,8 +679,11 @@ export function useBotGame({
       const activePlayerColor = latestRef.current.playerColor;
       const isPlayerTurn = game.turn() === activePlayerColor;
 
+      if (isPlayerTurn && clock.flagIfExpired() !== null) return false;
+
       if (!isPlayerTurn) {
         if (!latestRef.current.premovesEnabled) return false;
+        if (latestRef.current.variant !== 'standard') return false;
         if (pendingPremovesRef.current.length >= MAX_PREMOVES) return false;
 
         const virtualFen = applyPremovesToFen(game.fen(), pendingPremovesRef.current, activePlayerColor);
@@ -445,10 +703,12 @@ export function useBotGame({
       const sessionId = gameSessionRef.current;
 
       try {
-        const move = game.move({ from, to, promotion });
+        const move = game.move({ from, to, promotion: promotion as PromotionPiece });
         const nextFen = game.fen();
-        const plyIndex = game.history().length;
+        const plyIndex = game.historySan().length;
         const timeMs = takeMoveTime();
+
+        clock.press(activePlayerColor);
 
         if (game.isGameOver()) {
           const resultKind = game.isCheckmate()
@@ -457,10 +717,11 @@ export function useBotGame({
               : 'win'
             : 'draw';
           window.setTimeout(() => {
+            clock.stop();
             playSound(resultKind, latestRef.current.soundEnabled);
           }, 180);
         } else {
-          playChessMoveSound(game, move, latestRef.current.soundEnabled, false);
+          playSanMoveSound(move.san, latestRef.current.soundEnabled, false);
         }
 
         clearPendingPremoves();
@@ -507,7 +768,7 @@ export function useBotGame({
         return false;
       }
     },
-    [clearPendingPremoves, scheduleMoveAnalysis, takeMoveTime]
+    [clock, clearPendingPremoves, scheduleMoveAnalysis, takeMoveTime]
   );
 
   const stepBackward = useCallback(() => {
@@ -517,19 +778,23 @@ export function useBotGame({
 
     if (variation) {
       if (variation.viewIndex > 0) {
-        setVariation({ ...variation, viewIndex: variation.viewIndex - 1 });
+        const nextIdx = variation.viewIndex - 1;
+        playSanMoveSound(variation.snapshots[nextIdx]?.san, latestRef.current.soundEnabled);
+        setVariation({ ...variation, viewIndex: nextIdx });
       } else {
         const target = Math.max(0, variation.baseIndex - 1);
+        playSanMoveSound(historyStateRef.current.snapshots[target]?.san, latestRef.current.soundEnabled);
         setVariation(null);
         setHistoryState((prev) => ({ ...prev, viewIndex: target }));
       }
       return;
     }
 
-    setHistoryState((prev) => ({
-      ...prev,
-      viewIndex: Math.max(0, prev.viewIndex - 1),
-    }));
+    const prevState = historyStateRef.current;
+    if (prevState.viewIndex <= 0) return;
+    const target = prevState.viewIndex - 1;
+    playSanMoveSound(prevState.snapshots[target]?.san, latestRef.current.soundEnabled);
+    setHistoryState((prev) => ({ ...prev, viewIndex: Math.max(0, prev.viewIndex - 1) }));
   }, [clearPendingPremoves, variation]);
 
   const stepForward = useCallback(() => {
@@ -539,11 +804,17 @@ export function useBotGame({
 
     if (variation) {
       if (variation.viewIndex < variation.snapshots.length - 1) {
-        setVariation({ ...variation, viewIndex: variation.viewIndex + 1 });
+        const nextIdx = variation.viewIndex + 1;
+        playSanMoveSound(variation.snapshots[nextIdx]?.san, latestRef.current.soundEnabled);
+        setVariation({ ...variation, viewIndex: nextIdx });
       }
       return;
     }
 
+    const prevState = historyStateRef.current;
+    if (prevState.viewIndex >= prevState.snapshots.length - 1) return;
+    const target = prevState.viewIndex + 1;
+    playSanMoveSound(prevState.snapshots[target]?.san, latestRef.current.soundEnabled);
     setHistoryState((prev) => ({
       ...prev,
       viewIndex: Math.min(prev.snapshots.length - 1, prev.viewIndex + 1),
@@ -555,13 +826,18 @@ export function useBotGame({
       setHintState(null);
       setIsHintLoading(false);
       clearPendingPremoves();
+      const prevState = historyStateRef.current;
+      const target = Math.max(0, Math.min(prevState.snapshots.length - 1, index));
+      if (variation !== null || target !== prevState.viewIndex) {
+        playSanMoveSound(prevState.snapshots[target]?.san, latestRef.current.soundEnabled);
+      }
       setVariation(null);
       setHistoryState((prev) => ({
         ...prev,
         viewIndex: Math.max(0, Math.min(prev.snapshots.length - 1, index)),
       }));
     },
-    [clearPendingPremoves]
+    [clearPendingPremoves, variation]
   );
 
   const selectVariationPly = useCallback(
@@ -569,11 +845,14 @@ export function useBotGame({
       setHintState(null);
       setIsHintLoading(false);
       clearPendingPremoves();
-      setVariation((prev) =>
-        prev
-          ? { ...prev, viewIndex: Math.max(0, Math.min(prev.snapshots.length - 1, index)) }
-          : prev
-      );
+      setVariation((prev) => {
+        if (!prev) return prev;
+        const target = Math.max(0, Math.min(prev.snapshots.length - 1, index));
+        if (target !== prev.viewIndex) {
+          playSanMoveSound(prev.snapshots[target]?.san, latestRef.current.soundEnabled);
+        }
+        return { ...prev, viewIndex: target };
+      });
     },
     [clearPendingPremoves]
   );
@@ -581,6 +860,7 @@ export function useBotGame({
   const handleResumeMainline = useCallback(() => {
     if (!variation) return;
     const target = variation.baseIndex;
+    playSanMoveSound(historyStateRef.current.snapshots[target]?.san, latestRef.current.soundEnabled);
     setHintState(null);
     setIsHintLoading(false);
     setVariation(null);
@@ -592,12 +872,12 @@ export function useBotGame({
       if (!liveGameOver) return false;
 
       const baseFen = currentSnapshot.fen;
-      const chess = new Chess(baseFen);
+      const chess = new VariantChess(baseFen);
       const mover = chess.turn();
 
-      let move: Move;
+      let move: VariantMoveResult;
       try {
-        move = chess.move({ from, to, promotion });
+        move = chess.move({ from, to, promotion: promotion as PromotionPiece });
       } catch {
         return false;
       }
@@ -619,12 +899,13 @@ export function useBotGame({
         timeMs: null,
       };
 
-      playChessMoveSound(chess, move, latestRef.current.soundEnabled, false);
+      playSanMoveSound(move.san, latestRef.current.soundEnabled, false);
 
       if (!variation) {
         const mainNext = historyState.snapshots[historyState.viewIndex + 1];
         if (mainNext && mainNext.fen === nextFen) {
-          selectPly(historyState.viewIndex + 1);
+          setVariation(null);
+          setHistoryState((prev) => ({ ...prev, viewIndex: prev.viewIndex + 1 }));
           return true;
         }
         setVariation({
@@ -662,19 +943,12 @@ export function useBotGame({
             return {
               ...prev,
               snapshots: prev.snapshots.map((snap, idx) =>
-                idx === snapIndex
-                  ? {
-                      ...snap,
-                      classification: result.classification,
-                      classificationReason: result.reason,
-                      bestMoveSan: result.bestMoveSan,
-                      openingName: result.openingName,
-                    }
-                  : snap
+                idx === snapIndex ? withMoveEvaluation(snap, result) : snap
               ),
             };
           });
-        }
+        },
+        variantRef.current === 'chess960'
       );
 
       return true;
@@ -702,17 +976,21 @@ export function useBotGame({
 
     const targetFen = displayedFen;
     setIsHintLoading(true);
-    requestHint(targetFen, (bestMove) => {
-      setIsHintLoading(false);
-      if (!bestMove) return;
-      if (gameRef.current.fen() !== targetFen) return;
-      setHintState({
-        fen: targetFen,
-        from: bestMove.from,
-        to: bestMove.to,
-        stage: 1,
-      });
-    });
+    requestHint(
+      targetFen,
+      (bestMove) => {
+        setIsHintLoading(false);
+        if (!bestMove) return;
+        if (gameRef.current.fen() !== targetFen) return;
+        setHintState({
+          fen: targetFen,
+          from: bestMove.from,
+          to: bestMove.to,
+          stage: 1,
+        });
+      },
+      variantRef.current === 'chess960'
+    );
   }, [
     displayedFen,
     hintState,
@@ -725,9 +1003,15 @@ export function useBotGame({
   ]);
 
   const startNewGame = useCallback(
-    (selectedBotId: BotLevelId = botId, chosenSide: ColorChoice = colorChoice) => {
+    (
+      selectedBotId: BotLevelId = botId,
+      chosenSide: ColorChoice = colorChoice,
+      options?: { timeControlId?: TimeControlId; variant?: GameVariant }
+    ) => {
+      didResumeBotRef.current = true;
       gameSessionRef.current += 1;
       cancelBotMove();
+      clearBotDelayTimer();
       clearAnalysisQueue();
       cancelReview();
       setIsBotThinking(false);
@@ -746,22 +1030,34 @@ export function useBotGame({
       const resolvedSide: 'w' | 'b' =
         chosenSide === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : chosenSide;
 
-      const freshGame = new Chess();
+      const nextVariant: GameVariant = options?.variant ?? 'standard';
+      const nextTimeControlId: TimeControlId = options?.timeControlId ?? 'none';
+      const nextBackRank = nextVariant === 'chess960' ? generateChess960BackRank() : undefined;
+      const startFen = nextBackRank ? chess960Fen(nextBackRank) : STANDARD_START_FEN;
+      startFenRef.current = startFen;
+
+      const freshGame = new VariantChess(startFen);
       gameRef.current = freshGame;
-      const startFen = freshGame.fen();
 
       latestRef.current.playerColor = resolvedSide;
       latestRef.current.currentBot = botPreset;
       latestRef.current.isViewingHistory = false;
       latestRef.current.resignedSide = null;
+      latestRef.current.flaggedSide = null;
 
       setBotId(botPreset.id);
       setPlayerColor(resolvedSide);
       setBoardOrientation(resolvedSide === 'w' ? 'white' : 'black');
-      setHistoryState(createInitialHistory());
+      setVariant(nextVariant);
+      setBackRank(nextBackRank);
+      setTimeControlId(nextTimeControlId);
+      setFlaggedSide(null);
+      setHistoryState(createInitialHistory(startFen));
       setHasActiveGame(true);
       onGameStarted();
       playSound('game-start', latestRef.current.soundEnabled);
+
+      clock.start(nextTimeControlId, 'w');
 
       if (resolvedSide === 'b') {
         triggerBotTurn(startFen, botPreset);
@@ -773,7 +1069,9 @@ export function useBotGame({
       cancelReview,
       clearAnalysisQueue,
       clearPendingPremoves,
+      clearBotDelayTimer,
       colorChoice,
+      clock,
       onGameStarted,
       triggerBotTurn,
     ]
@@ -785,8 +1083,10 @@ export function useBotGame({
       chosenSide: 'w' | 'b',
       selectedBotId: BotLevelId = botId
     ) => {
+      didResumeBotRef.current = true;
       gameSessionRef.current += 1;
       cancelBotMove();
+      clearBotDelayTimer();
       clearAnalysisQueue();
       cancelReview();
       setIsBotThinking(false);
@@ -802,10 +1102,17 @@ export function useBotGame({
       lastMoveAtRef.current = Date.now();
 
       const botPreset = BOT_PRESETS.find((b) => b.id === selectedBotId) ?? BOT_PRESETS[2];
-      const freshGame = new Chess();
+      setVariant('standard');
+      setBackRank(undefined);
+      setTimeControlId('none');
+      setFlaggedSide(null);
+      clock.reset();
+      startFenRef.current = STANDARD_START_FEN;
+
+      const freshGame = new VariantChess();
       const snapshots: PositionSnapshot[] = [
         {
-          fen: freshGame.fen(),
+          fen: STANDARD_START_FEN,
           san: null,
           from: null,
           to: null,
@@ -821,7 +1128,7 @@ export function useBotGame({
           const mv = freshGame.move({
             from: m.from,
             to: m.to,
-            promotion: (m.promotion as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+            promotion: (m.promotion as PromotionPiece | undefined) ?? undefined,
           });
           snapshots.push({
             fen: freshGame.fen(),
@@ -867,6 +1174,85 @@ export function useBotGame({
       cancelReview,
       clearAnalysisQueue,
       clearPendingPremoves,
+      clearBotDelayTimer,
+      clock,
+      onGameStarted,
+      triggerBotTurn,
+    ]
+  );
+
+  const startGameFromFen = useCallback(
+    (fen: string, chosenSide: 'w' | 'b', selectedBotId: BotLevelId = botId) => {
+      didResumeBotRef.current = true;
+      gameSessionRef.current += 1;
+      cancelBotMove();
+      clearBotDelayTimer();
+      clearAnalysisQueue();
+      cancelReview();
+      setIsBotThinking(false);
+      setWinDismissedForFen(null);
+      setResignedSide(null);
+      setHintState(null);
+      setIsHintLoading(false);
+      setIsReviewAnalyzing(false);
+      setReviewReport(null);
+      setReviewProgress(0);
+      clearPendingPremoves();
+      setVariation(null);
+      lastMoveAtRef.current = Date.now();
+
+      const botPreset = BOT_PRESETS.find((b) => b.id === selectedBotId) ?? BOT_PRESETS[2];
+      setVariant('standard');
+      setBackRank(undefined);
+      setTimeControlId('none');
+      setFlaggedSide(null);
+      clock.reset();
+      startFenRef.current = fen;
+
+      const freshGame = new VariantChess(fen);
+      gameRef.current = freshGame;
+      const currentFen = freshGame.fen();
+
+      latestRef.current.playerColor = chosenSide;
+      latestRef.current.currentBot = botPreset;
+      latestRef.current.isViewingHistory = false;
+      latestRef.current.resignedSide = null;
+      latestRef.current.variant = 'standard';
+
+      setBotId(botPreset.id);
+      setPlayerColor(chosenSide);
+      setBoardOrientation(chosenSide === 'w' ? 'white' : 'black');
+      setHistoryState({
+        snapshots: [
+          {
+            fen: currentFen,
+            san: null,
+            from: null,
+            to: null,
+            classification: null,
+            classificationReason: null,
+            bestMoveSan: null,
+            openingName: null,
+          },
+        ],
+        viewIndex: 0,
+      });
+      setHasActiveGame(true);
+      onGameStarted();
+      playSound('game-start', latestRef.current.soundEnabled);
+
+      if (!freshGame.isGameOver() && freshGame.turn() !== chosenSide) {
+        triggerBotTurn(currentFen, botPreset);
+      }
+    },
+    [
+      botId,
+      cancelBotMove,
+      cancelReview,
+      clearAnalysisQueue,
+      clearPendingPremoves,
+      clearBotDelayTimer,
+      clock,
       onGameStarted,
       triggerBotTurn,
     ]
@@ -875,6 +1261,7 @@ export function useBotGame({
   const handleUndo = useCallback(() => {
     gameSessionRef.current += 1;
     cancelBotMove();
+    clearBotDelayTimer();
     clearAnalysisQueue();
     cancelReview();
     setIsBotThinking(false);
@@ -889,7 +1276,8 @@ export function useBotGame({
     lastMoveAtRef.current = Date.now();
 
     const game = gameRef.current;
-    const moveCount = game.history().length;
+    if (latestRef.current.flaggedSide !== null || game.isGameOver()) return;
+    const moveCount = game.historySan().length;
     if (moveCount === 0) return;
 
     const undoSteps = game.turn() === playerColor && moveCount >= 2 ? 2 : 1;
@@ -897,6 +1285,8 @@ export function useBotGame({
     for (let i = 0; i < undoSteps; i++) {
       game.undo();
     }
+
+    clock.undo(game.turn());
 
     setHistoryState((prev) => {
       const nextSnapshots = prev.snapshots.slice(0, Math.max(1, prev.snapshots.length - undoSteps));
@@ -915,63 +1305,100 @@ export function useBotGame({
     cancelReview,
     clearAnalysisQueue,
     clearPendingPremoves,
+    clearBotDelayTimer,
+    clock,
     playerColor,
     triggerBotTurn,
   ]);
 
   const handleResign = useCallback(() => {
-    if (gameRef.current.isGameOver() || resignedSide !== null) return;
+    if (gameRef.current.isGameOver() || resignedSide !== null || latestRef.current.flaggedSide !== null)
+      return;
     gameSessionRef.current += 1;
     cancelBotMove();
+    clearBotDelayTimer();
     clearAnalysisQueue();
     setIsBotThinking(false);
     clearPendingPremoves();
     setHintState(null);
     setIsHintLoading(false);
     setResignedSide(latestRef.current.playerColor);
+    clock.stop();
     playSound('loss', latestRef.current.soundEnabled);
-  }, [cancelBotMove, clearAnalysisQueue, clearPendingPremoves, resignedSide]);
+  }, [cancelBotMove, clearAnalysisQueue, clearBotDelayTimer, clearPendingPremoves, clock.stop, resignedSide]);
 
-  const runReview = useCallback(async () => {
-    if (reviewReport || isReviewAnalyzing) return;
+  const runReview = useCallback(
+    async (force = false) => {
+      if ((reviewReport && !force) || isReviewAnalyzing) return false;
 
-    const sessionId = gameSessionRef.current;
-    const snapshotsCopy = historyState.snapshots;
+      const sessionId = ++reviewSessionRef.current;
+      const snapshotsCopy = historyState.snapshots;
 
-    setIsReviewAnalyzing(true);
-    setReviewProgress(0);
-    setReviewCurrentPly(0);
-    setReviewTotalPlies(Math.max(0, snapshotsCopy.length - 1));
+      setIsReviewAnalyzing(true);
+      setReviewProgress(0);
+      setReviewCurrentPly(0);
+      setReviewTotalPlies(Math.max(0, snapshotsCopy.length - 1));
+      if (force) {
+        setReviewReport(null);
+        setPartialEvalTimeline([]);
+      }
 
-    const result = await reviewGame(
-      snapshotsCopy,
-      (percent, currentPly, totalPlies) => {
-        if (gameSessionRef.current !== sessionId) return;
-        setReviewProgress(percent);
-        setReviewCurrentPly(currentPly);
-        setReviewTotalPlies(totalPlies);
-      },
-      resignedSide
-    );
+      const result = await reviewGame(
+        snapshotsCopy,
+        (percent, currentPly, totalPlies) => {
+          if (reviewSessionRef.current !== sessionId) return;
+          setReviewProgress(percent);
+          setReviewCurrentPly(currentPly);
+          setReviewTotalPlies(totalPlies);
+        },
+        resignedSide,
+        {
+          depth: settings.reviewDepth,
+          chess960: variant === 'chess960',
+          flaggedSide,
+          onPartial: (updates: PartialMoveUpdate[]) => {
+            if (reviewSessionRef.current !== sessionId) return;
+            setHistoryState((prev) => {
+              const next = [...prev.snapshots];
+              for (const update of updates) {
+                const snap = next[update.ply];
+                if (snap) next[update.ply] = withMoveEvaluation(snap, update.result);
+              }
+              return { ...prev, snapshots: next };
+            });
+            setPartialEvalTimeline((prev) => {
+              const next = [...prev];
+              for (const update of updates) next[update.ply] = update.evalAfter.evalInfo;
+              return next;
+            });
+          },
+        }
+      );
 
-    if (gameSessionRef.current !== sessionId) return;
-    setIsReviewAnalyzing(false);
+      if (reviewSessionRef.current !== sessionId) return false;
+      setIsReviewAnalyzing(false);
 
-    if (!result) return;
+      if (!result) return false;
 
-    setReviewReport(result);
-    setHistoryState((prev) => ({
-      ...prev,
-      snapshots: prev.snapshots.map((snap, idx) => ({
-        ...snap,
-        classification: result.classifications[idx] ?? snap.classification,
-        classificationReason: result.reasons[idx] ?? snap.classificationReason,
-        bestMoveSan: result.bestMovesSan[idx] ?? snap.bestMoveSan,
-      })),
-    }));
-  }, [historyState.snapshots, isReviewAnalyzing, resignedSide, reviewGame, reviewReport]);
+      setReviewReport(result);
+      setHistoryState((prev) => ({
+        ...prev,
+        snapshots: applyReviewReportToSnapshots(prev.snapshots, result),
+      }));
+      return true;
+    },
+    [historyState.snapshots, isReviewAnalyzing, resignedSide, reviewGame, reviewReport, settings.reviewDepth, variant, flaggedSide]
+  );
+
+  const openVariationLine = useCallback((baseIndex: number, line: PositionSnapshot[]) => {
+    if (line.length < 2) return;
+    setHintState(null);
+    setIsHintLoading(false);
+    setVariation({ baseIndex, snapshots: line, viewIndex: line.length - 1 });
+  }, []);
 
   const cancelActiveReview = useCallback(() => {
+    reviewSessionRef.current += 1;
     if (isReviewAnalyzing) {
       cancelReview();
       setIsReviewAnalyzing(false);
@@ -1007,6 +1434,7 @@ export function useBotGame({
     playerLost,
     gameOverReason,
     resignedSide,
+    flaggedSide,
     winDismissedForFen,
     dismissGameOver,
     hintState,
@@ -1019,8 +1447,13 @@ export function useBotGame({
     reviewCurrentPly,
     reviewTotalPlies,
     reviewReport,
+    variant,
+    backRank,
+    timeControlId,
+    clock,
     startNewGame,
     startGameFromMoves,
+    startGameFromFen,
     handlePlayerMove,
     handleAnalysisMove,
     handleHint,
@@ -1033,5 +1466,6 @@ export function useBotGame({
     handleResumeMainline,
     runReview,
     cancelActiveReview,
+    openVariationLine,
   };
 }

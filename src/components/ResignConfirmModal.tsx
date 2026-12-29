@@ -5,7 +5,9 @@ import { Modal } from './Modal';
 
 interface ResignConfirmModalProps {
   open: boolean;
-  bot: BotPreset;
+  bot?: BotPreset;
+  title?: string;
+  subtitle?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -13,10 +15,18 @@ interface ResignConfirmModalProps {
 export function ResignConfirmModal({
   open,
   bot,
+  title,
+  subtitle,
   onConfirm,
   onCancel,
 }: ResignConfirmModalProps) {
   const { t } = useI18n();
+  const resolvedTitle = title ?? (bot ? t('Resign game?') : t('Confirm resignation'));
+  const resolvedSubtitle =
+    subtitle ??
+    (bot
+      ? t('This will count as a loss against {name} ({elo}).', { name: bot.name, elo: bot.eloLabel })
+      : t('This will count as a win for {winner}.', { winner: t('You') }));
 
   return (
     <Modal open={open} onClose={onCancel} label={t('Confirm resignation')} variant="compact">
@@ -25,13 +35,8 @@ export function ResignConfirmModal({
           <Flag className="h-6 w-6" />
         </div>
 
-        <h2 className="lm-win-title">{t('Resign game?')}</h2>
-        <p className="lm-win-sub">
-          {t('This will count as a loss against {name} ({elo}).', {
-            name: bot.name,
-            elo: bot.eloLabel,
-          })}
-        </p>
+        <h2 className="lm-win-title">{resolvedTitle}</h2>
+        <p className="lm-win-sub">{resolvedSubtitle}</p>
 
         <div className="lm-win-row mt-5">
           <button type="button" onClick={onCancel} className="lm-btn lm-btn-secondary">

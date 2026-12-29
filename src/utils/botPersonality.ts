@@ -1,4 +1,7 @@
 import { Chess, type Move, type Square } from 'chess.js';
+import { createVariantPosition, type PromotionPiece, VariantChess } from './chess960';
+import { makeSquare, parseSquare } from 'chessops/util';
+import type { Chess as ChessOps } from 'chessops/chess';
 import type { BestMove, BotPreset, BotStyle, EvalInfo } from '../types/chess';
 
 export interface CandidateMove {
@@ -30,6 +33,41 @@ function findKingSquare(chess: Chess, color: 'w' | 'b'): string | null {
     }
   }
   return null;
+}
+
+function findKingSquareVariant(pos: ChessOps, color: 'white' | 'black'): string | null {
+  const files = 'abcdefgh';
+  for (let f = 0; f < 8; f++) {
+    for (let r = 1; r <= 8; r++) {
+      const sq = parseSquare(files[f] + String(r));
+      if (sq === undefined) continue;
+      const p = pos.board.get(sq);
+      if (p && p.role === 'king' && p.color === color) return makeSquare(sq);
+    }
+  }
+  return null;
+}
+
+function variantGameContext(fen: string): {
+  turn: 'w' | 'b';
+  ownKingSq: string | null;
+  enemyKingSq: string | null;
+  legalCount: number;
+  moveNumber: number;
+} | null {
+  try {
+    const pos = createVariantPosition(fen);
+    const turn = pos.turn === 'white' ? 'w' : 'b';
+    const opp: 'w' | 'b' = turn === 'w' ? 'b' : 'w';
+    const ownKingSq = findKingSquareVariant(pos, turn === 'w' ? 'white' : 'black');
+    const enemyKingSq = findKingSquareVariant(pos, opp === 'w' ? 'white' : 'black');
+    let legalCount = 0;
+    for (const [, targets] of pos.allDests()) legalCount += targets.size();
+    const moveNumber = parseInt(fen.split(' ')[5] ?? '1', 10) || 1;
+    return { turn, ownKingSq, enemyKingSq, legalCount, moveNumber };
+  } catch {
+    return null;
+  }
 }
 
 function evalToBotCp(evalInfo: EvalInfo): number {
@@ -125,6 +163,95 @@ function scoreMoveByStyle(
   return score;
 }
 
+function scoreMoveByStyleVariant(
+  fen: string,
+  from: string,
+  to: string,
+  promotion: string | undefined,
+  style: BotStyle,
+  ownKingSq: string | null,
+  enemyKingSq: string | null,
+  moveNumber: number
+): number {
+  try {
+    const before = new VariantChess(fen);
+    const color = before.turn();
+    const forwardSign = color === 'w' ? 1 : -1;
+    const after = new VariantChess(fen);
+    const mv = after.move({ from, to, promotion: promotion as PromotionPiece | undefined });
+    const fromCoords = sqToCoords(from);
+    const toCoords = sqToCoords(to);
+    const rankAdvance = (toCoords.rank - fromCoords.rank) * forwardSign;
+
+    const isCheck = after.inCheck();
+    const isCapture = Boolean(mv.captured);
+    const isPromotion = Boolean(mv.promotion);
+    const isCastling = mv.isCastle;
+    const isQueenTrade = mv.piece === 'q' && mv.captured === 'q';
+    const backRank = color === 'w' ? 0 : 7;
+    const developsMinor =
+      (mv.piece === 'n' || mv.piece === 'b') &&
+      fromCoords.rank === backRank &&
+      toCoords.rank !== backRank &&
+      moveNumber <= 12;
+
+    let closerToEnemyKing = false;
+    let nearEnemyKing = false;
+    if (enemyKingSq) {
+      const ek = sqToCoords(enemyKingSq);
+      const distBefore = Math.max(Math.abs(fromCoords.file - ek.file), Math.abs(fromCoords.rank - ek.rank));
+      const distAfter = Math.max(Math.abs(toCoords.file - ek.file), Math.abs(toCoords.rank - ek.rank));
+      closerToEnemyKing = distAfter < distBefore;
+      nearEnemyKing = Math.abs(toCoords.file - ek.file) <= 2 && distAfter <= 3;
+    }
+
+    let weakensOwnKingShield = false;
+    if (ownKingSq && mv.piece === 'p') {
+      const ok = sqToCoords(ownKingSq);
+      const kingCastled = ok.file <= 2 || ok.file >= 5;
+      if (kingCastled && Math.abs(fromCoords.file - ok.file) <= 1 && Math.abs(fromCoords.rank - ok.rank) <= 2) {
+        weakensOwnKingShield = true;
+      }
+    }
+
+    let score = 0;
+    if (style === 'aggressive') {
+      if (isCheck) score += 0.55;
+      if (isCapture) score += 0.35;
+      if (closerToEnemyKing) score += 0.3;
+      if (mv.piece === 'p' && nearEnemyKing && rankAdvance > 0) score += 0.4;
+      if (rankAdvance > 0) score += 0.2;
+      if (isQueenTrade) score -= 0.4;
+    } else if (style === 'defensive') {
+      if (isCastling) score += 0.65;
+      if (isQueenTrade) score += 0.4;
+      if (isCapture) score += 0.2;
+      if (weakensOwnKingShield) score -= 0.45;
+      if (rankAdvance < 0 && mv.piece !== 'k') score += 0.15;
+    } else if (style === 'tactical') {
+      if (isCheck) score += 0.6;
+      if (isCapture) score += 0.45;
+      if (isPromotion) score += 0.4;
+      if (developsMinor) score += 0.25;
+      if (closerToEnemyKing) score += 0.15;
+    } else if (style === 'positional') {
+      if (isCastling) score += 0.5;
+      if (developsMinor) score += 0.45;
+      if (INNER_CENTER.has(to)) score += 0.38;
+      else if (EXTENDED_CENTER.has(to)) score += 0.18;
+      if (weakensOwnKingShield) score -= 0.3;
+    } else {
+      if (isCastling) score += 0.25;
+      if (developsMinor) score += 0.25;
+      if (INNER_CENTER.has(to)) score += 0.2;
+      if (isCheck) score += 0.15;
+    }
+    return score;
+  } catch {
+    return 0;
+  }
+}
+
 function pickSoftmax<T>(items: Array<{ item: T; utility: number }>, temperature: number): T {
   const maxUtility = Math.max(...items.map((s) => s.utility));
   const weights = items.map((s) => Math.exp((s.utility - maxUtility) / Math.max(1, temperature)));
@@ -142,19 +269,13 @@ export function selectPersonalityMove(
   fen: string,
   candidates: CandidateMove[],
   preset: BotPreset,
-  fallbackMove: BestMove | null
+  fallbackMove: BestMove | null,
+  chess960 = false
 ): BestMove | null {
   if (candidates.length === 0) return fallbackMove;
   if (preset.temperature <= 0 || candidates.length === 1) {
     return candidates[0].move ?? fallbackMove;
   }
-
-  const chess = new Chess(fen);
-  const turn = chess.turn();
-  const opp: 'w' | 'b' = turn === 'w' ? 'b' : 'w';
-  const ownKingSq = findKingSquare(chess, turn);
-  const enemyKingSq = findKingSquare(chess, opp);
-  const legalMoves = chess.moves({ verbose: true });
 
   const sorted = [...candidates].sort((a, b) => evalToBotCp(b.evalInfo) - evalToBotCp(a.evalInfo));
   const best = sorted[0];
@@ -169,7 +290,35 @@ export function selectPersonalityMove(
   }
 
   const bestCp = evalToBotCp(best.evalInfo);
-  const isOpening = chess.moveNumber() <= 6;
+
+  let turn: 'w' | 'b' = 'w';
+  let ownKingSq: string | null = null;
+  let enemyKingSq: string | null = null;
+  let legalCount = 0;
+  let moveNumber = 1;
+  let chess: Chess | null = null;
+  let legalMoves: Move[] = [];
+
+  if (chess960) {
+    const ctx = variantGameContext(fen);
+    if (!ctx) return fallbackMove;
+    turn = ctx.turn;
+    ownKingSq = ctx.ownKingSq;
+    enemyKingSq = ctx.enemyKingSq;
+    legalCount = ctx.legalCount;
+    moveNumber = ctx.moveNumber;
+  } else {
+    chess = new Chess(fen);
+    turn = chess.turn();
+    const opp: 'w' | 'b' = turn === 'w' ? 'b' : 'w';
+    ownKingSq = findKingSquare(chess, turn);
+    enemyKingSq = findKingSquare(chess, opp);
+    legalMoves = chess.moves({ verbose: true });
+    moveNumber = chess.moveNumber();
+    legalCount = legalMoves.length;
+  }
+
+  const isOpening = moveNumber <= 6;
 
   const roll = Math.random();
   let mode: 'mistake' | 'inaccuracy' | 'normal' = 'normal';
@@ -179,11 +328,15 @@ export function selectPersonalityMove(
     mode = 'inaccuracy';
   }
 
-  if (mode === 'mistake' && preset.tier === 1 && legalMoves.length > 6 && Math.random() < 0.45) {
+  if (mode === 'mistake' && preset.tier === 1 && legalCount > 6 && Math.random() < 0.45) {
+    if (chess960) {
+      const random = candidates[Math.floor(Math.random() * candidates.length)];
+      return random.move ?? fallbackMove;
+    }
     const scoredLegal = legalMoves.map((m) => ({
       item: { from: m.from, to: m.to, promotion: m.promotion } as BestMove,
       utility:
-        scoreMoveByStyle(chess, m, preset.style, ownKingSq, enemyKingSq) * 40 +
+        scoreMoveByStyle(chess!, m, preset.style, ownKingSq, enemyKingSq) * 40 +
         (Math.random() - 0.5) * 45,
     }));
     return pickSoftmax(scoredLegal, 45);
@@ -226,16 +379,30 @@ export function selectPersonalityMove(
 
   const scored = pool.map((cand) => {
     const baseCp = evalToBotCp(cand.evalInfo);
-    const matchedMove = legalMoves.find(
-      (m) =>
-        m.from === cand.move.from &&
-        m.to === cand.move.to &&
-        (m.promotion ?? undefined) === cand.move.promotion
-    );
-
-    const styleBonus = matchedMove
-      ? scoreMoveByStyle(chess, matchedMove, preset.style, ownKingSq, enemyKingSq) * preset.styleWeight
-      : 0;
+    let styleBonus = 0;
+    if (chess960) {
+      styleBonus =
+        scoreMoveByStyleVariant(
+          fen,
+          cand.move.from,
+          cand.move.to,
+          cand.move.promotion,
+          preset.style,
+          ownKingSq,
+          enemyKingSq,
+          moveNumber
+        ) * preset.styleWeight;
+    } else {
+      const matchedMove = legalMoves.find(
+        (m) =>
+          m.from === cand.move.from &&
+          m.to === cand.move.to &&
+          (m.promotion ?? undefined) === cand.move.promotion
+      );
+      styleBonus = matchedMove
+        ? scoreMoveByStyle(chess!, matchedMove, preset.style, ownKingSq, enemyKingSq) * preset.styleWeight
+        : 0;
+    }
 
     const evalWeight = mode === 'mistake' ? 0.35 : mode === 'inaccuracy' ? 0.65 : 1;
     const openingNoise = isOpening && bestCp - baseCp <= 65 ? (Math.random() - 0.5) * 26 : 0;

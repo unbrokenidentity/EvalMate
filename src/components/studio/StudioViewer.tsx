@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { Chess } from 'chess.js';
 import {
   ArrowLeft,
   ArrowRight,
@@ -28,9 +29,11 @@ import type { useStudioSession } from '../../hooks/useStudioSession';
 import { useI18n } from '../../i18n/locales';
 import { BOARD_THEMES } from '../../types/chess';
 import { getLichessStudyUrl } from '../../utils/lichessApi';
+import { playSanMoveSound } from '../../utils/sound';
 import { ChessBoardPanel } from '../ChessBoardPanel';
 import { EvalBar } from '../EvalBar';
 import { MarkdownComment } from '../MarkdownComment';
+import { PlayerBanner } from '../PlayerBanner';
 import { StudyMoveTree } from '../StudyMoveTree';
 import { StudioViewerModals } from './StudioViewerModals';
 
@@ -118,6 +121,16 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
     formatNagSymbol,
   } = session;
 
+  const selectAdhocIndex = useCallback(
+    (idx: number) => {
+      if (idx === adhocIndex) return;
+      const snap = adhocSnaps[idx];
+      playSanMoveSound(snap?.san ?? null, settings.soundEnabled);
+      setAdhocIndex(idx);
+    },
+    [adhocIndex, adhocSnaps, settings.soundEnabled, setAdhocIndex]
+  );
+
   useEffect(() => {
     const container = mobileMovesScrollRef.current;
     const active = activeMobileMoveRef.current;
@@ -128,13 +141,33 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
     container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
   }, [activeNode?.id, adhocBaseId, adhocIndex, chapterIndex, mode]);
 
+  const hasPlayers = Boolean(
+    currentChapter?.white && currentChapter?.black && !currentChapter?.isTextOnly
+  );
+
+  const displayedChess = useMemo(() => {
+    try {
+      return new Chess(displayedFen);
+    } catch {
+      return new Chess();
+    }
+  }, [displayedFen]);
+
   if (!studio || !currentChapter || !activeNode) return null;
 
   const boardTheme = BOARD_THEMES.find((b) => b.id === settings.boardThemeId) ?? BOARD_THEMES[0];
+  const topSide: 'w' | 'b' = boardOrientation === 'white' ? 'b' : 'w';
+  const bottomSide: 'w' | 'b' = boardOrientation === 'white' ? 'w' : 'b';
+  const liveTurn = displayedChess.turn();
+  const isGameOver = displayedChess.isGameOver();
 
   return (
     <>
-      <div className={`lm-game lm-game--studio ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+      <div
+        className={`lm-game lm-game--studio ${
+          hasPlayers ? 'lm-game--studio-players' : ''
+        } ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}
+      >
         <div className="lm-game-main">
           <div className="lm-player">
             <div className="lm-player-left">
@@ -305,7 +338,7 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
                           key={`adhoc-${idx}`}
                           ref={adhocIndex === idx ? activeMobileMoveRef : null}
                           type="button"
-                          onClick={() => setAdhocIndex(idx)}
+                          onClick={() => selectAdhocIndex(idx)}
                           className={`lm-var-move lm-var-move--branch ${adhocIndex === idx ? 'active' : ''}`}
                         >
                           {snap.san}
@@ -364,7 +397,7 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
                                 key={`adhoc-${idx}`}
                                 ref={adhocIndex === idx ? activeMobileMoveRef : null}
                                 type="button"
-                                onClick={() => setAdhocIndex(idx)}
+                                onClick={() => selectAdhocIndex(idx)}
                                 className={`lm-var-move lm-var-move--branch ${adhocIndex === idx ? 'active' : ''}`}
                               >
                                 {snap.san}
@@ -409,6 +442,24 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
               </div>
             )}
 
+          {hasPlayers && (
+            <PlayerBanner
+              side={topSide}
+              isBot={false}
+              fen={displayedFen}
+              isTurn={liveTurn === topSide}
+              isThinking={false}
+              isGameOver={isGameOver}
+              showSideDot
+              playerName={topSide === 'w' ? currentChapter.white! : currentChapter.black!}
+              playerElo={
+                topSide === 'w'
+                  ? currentChapter.whiteElo || undefined
+                  : currentChapter.blackElo || undefined
+              }
+            />
+          )}
+
           <div className="lm-board-row">
             {showEval && settings.showEvalBar && (
               <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
@@ -436,6 +487,25 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
               />
             </div>
           </div>
+
+          {hasPlayers && (
+            <PlayerBanner
+              side={bottomSide}
+              isBot={false}
+              fen={displayedFen}
+              isTurn={liveTurn === bottomSide}
+              isThinking={false}
+              isGameOver={isGameOver}
+              compact
+              showSideDot
+              playerName={bottomSide === 'w' ? currentChapter.white! : currentChapter.black!}
+              playerElo={
+                bottomSide === 'w'
+                  ? currentChapter.whiteElo || undefined
+                  : currentChapter.blackElo || undefined
+              }
+            />
+          )}
 
           <div className="lm-panel lm-toolbar">
             <div className="lm-toolbar-actions lm-toolbar-actions--studio">

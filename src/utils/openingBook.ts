@@ -1,4 +1,5 @@
 import { Chess } from 'chess.js';
+import { getBookMoves } from 'polyglot-book-js';
 
 interface OpeningLine {
   name: string;
@@ -96,11 +97,20 @@ const FALLBACK_LINES: OpeningLine[] = [
 ];
 
 export function normalizeFen(fen: string): string {
-  return fen.split(' ').slice(0, 4).join(' ');
+  return fen.split(' ').slice(0, 3).join(' ');
 }
 
 let cachedBookMap: Map<string, string> | null = null;
+let cachedTheorySet: Set<string> | null = null;
 let loadPromise: Promise<void> | null = null;
+let polyglotBuffers: ArrayBuffer[] = [];
+
+const CASTLE_MAP: Record<string, string> = {
+  e1h1: 'e1g1',
+  e1a1: 'e1c1',
+  e8h8: 'e8g8',
+  e8a8: 'e8c8',
+};
 
 function registerFallbackLine(map: Map<string, string>, line: OpeningLine) {
   try {
@@ -157,9 +167,12 @@ function insertTrieLine(root: TrieNode, moves: string[], name: string) {
 
 async function populateMapFromTrie(root: TrieNode, target: Map<string, string>) {
   const chess = new Chess();
-  const stack: Array<{ node: TrieNode; san: string | null; entered: boolean }> = [
-    { node: root, san: null, entered: false },
-  ];
+  const stack: Array<{
+    node: TrieNode;
+    san: string | null;
+    entered: boolean;
+    inheritedName?: string;
+  }> = [{ node: root, san: null, entered: false, inheritedName: undefined }];
   let processed = 0;
 
   while (stack.length > 0) {
@@ -176,20 +189,26 @@ async function populateMapFromTrie(root: TrieNode, target: Map<string, string>) 
       }
       top.entered = true;
 
-      if (top.node.name) {
+      const resolvedName = top.node.name ?? top.inheritedName;
+      if (top.san !== null && resolvedName) {
         const key = normalizeFen(chess.fen());
         if (!target.has(key)) {
-          target.set(key, top.node.name);
+          target.set(key, resolvedName);
         }
       }
 
       const entries = Array.from(top.node.children.entries());
       for (let i = entries.length - 1; i >= 0; i--) {
-        stack.push({ node: entries[i][1], san: entries[i][0], entered: false });
+        stack.push({
+          node: entries[i][1],
+          san: entries[i][0],
+          entered: false,
+          inheritedName: resolvedName,
+        });
       }
 
       processed += 1;
-      if (processed % 35 === 0) {
+      if (processed % 400 === 0) {
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
     } else {
@@ -201,20 +220,62 @@ async function populateMapFromTrie(root: TrieNode, target: Map<string, string>) 
   }
 }
 
+async function loadTheorySet(): Promise<Set<string>> {
+  if (cachedTheorySet) return cachedTheorySet;
+  const set = new Set<string>();
+  try {
+    const res = await fetch('/openings/theory-fens.txt');
+    if (res.ok) {
+      const text = await res.text();
+      if (!text.trimStart().startsWith('<')) {
+        for (const line of text.split(/\r?\n/)) {
+          const value = line.trim();
+          if (value) set.add(value);
+        }
+      }
+    }
+  } catch {
+  }
+  cachedTheorySet = set;
+  return set;
+}
+
+async function loadPolyglotBooks(): Promise<ArrayBuffer[]> {
+  if (polyglotBuffers.length > 0) return polyglotBuffers;
+  const urls = ['/openings/komodo.bin'];
+  const loaded: ArrayBuffer[] = [];
+  await Promise.all(
+    urls.map(async (url) => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        loaded.push(await res.arrayBuffer());
+      } catch {
+      }
+    })
+  );
+  polyglotBuffers = loaded;
+  return polyglotBuffers;
+}
+
 export function loadOpeningBook(): Promise<void> {
   if (loadPromise) return loadPromise;
 
   loadPromise = (async () => {
     const baseMap = getBaseBookMap();
-    const responses = await Promise.allSettled(
-      BOOK_FILES.map(async (url) => {
-        const res = await fetch(url);
-        if (!res.ok) return '';
-        const text = await res.text();
-        if (text.trimStart().startsWith('<')) return '';
-        return text;
-      })
-    );
+    const [responses, theory] = await Promise.all([
+      Promise.allSettled(
+        BOOK_FILES.map(async (url) => {
+          const res = await fetch(url);
+          if (!res.ok) return '';
+          const text = await res.text();
+          if (text.trimStart().startsWith('<')) return '';
+          return text;
+        })
+      ),
+      loadTheorySet(),
+      loadPolyglotBooks(),
+    ]);
 
     const root: TrieNode = { children: new Map() };
     let lineCount = 0;
@@ -236,7 +297,10 @@ export function loadOpeningBook(): Promise<void> {
       }
     }
 
-    if (lineCount === 0) return;
+    if (lineCount === 0) {
+      cachedTheorySet = theory;
+      return;
+    }
 
     const expandedMap = new Map<string, string>();
     await populateMapFromTrie(root, expandedMap);
@@ -248,12 +312,51 @@ export function loadOpeningBook(): Promise<void> {
     }
 
     cachedBookMap = expandedMap;
+    cachedTheorySet = theory;
   })();
 
   return loadPromise;
 }
 
+export function isTheoryPosition(fen: string): boolean {
+  if (!cachedTheorySet) return false;
+  return cachedTheorySet.has(normalizeFen(fen));
+}
+
+export function isBookMove(fenBefore: string, playedUci: string): boolean {
+  if (!playedUci || polyglotBuffers.length === 0) return false;
+  for (const buf of polyglotBuffers) {
+    try {
+      const moves = getBookMoves(fenBefore, buf) as Array<{ uci: string; weight: number }>;
+      for (const mv of moves) {
+        const normalized = CASTLE_MAP[mv.uci] ?? mv.uci;
+        if (normalized === playedUci && mv.weight > 0) {
+          return true;
+        }
+      }
+    } catch {
+    }
+  }
+  return false;
+}
+
+export function isBookPosition(fen: string): boolean {
+  const map = getBaseBookMap();
+  const normalized = normalizeFen(fen);
+  if (map.has(normalized) || isTheoryPosition(fen)) return true;
+  if (polyglotBuffers.length === 0) return false;
+  try {
+    for (const buf of polyglotBuffers) {
+      const moves = getBookMoves(fen, buf) as Array<{ weight: number }>;
+      if (moves.some((m) => m.weight > 0)) return true;
+    }
+  } catch {
+  }
+  return false;
+}
+
 export function lookupOpening(fen: string): string | null {
   const map = getBaseBookMap();
-  return map.get(normalizeFen(fen)) ?? null;
+  const normalized = normalizeFen(fen);
+  return map.get(normalized) ?? (isTheoryPosition(fen) ? 'Theory' : null);
 }

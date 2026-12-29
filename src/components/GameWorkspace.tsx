@@ -3,6 +3,11 @@ import { useI18n } from '../i18n/locales';
 import type { GameSettings } from '../hooks/useGameSettings';
 import type { useBotGame } from '../hooks/useBotGame';
 import { BOARD_THEMES } from '../types/chess';
+import {
+  buildReviewShapes,
+  snapshotsFromBestMove,
+  snapshotsFromUci,
+} from '../utils/reviewShapes';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { EvaluationNote } from './EvaluationNote';
@@ -14,6 +19,7 @@ import { MobileMoveStrip } from './MobileMoveStrip';
 import { MoveHistory } from './MoveHistory';
 import { PlayerBanner } from './PlayerBanner';
 import { ResignConfirmModal } from './ResignConfirmModal';
+import { ReviewProgressBanner } from './ReviewProgressBanner';
 
 interface GameWorkspaceProps {
   game: ReturnType<typeof useBotGame>;
@@ -75,6 +81,10 @@ export function GameWorkspace({
     handleResumeMainline,
     runReview,
     cancelActiveReview,
+    openVariationLine,
+    variant,
+    flaggedSide,
+    clock,
   } = game;
 
   useEffect(() => {
@@ -107,19 +117,57 @@ export function GameWorkspace({
 
   const handleStartReview = useCallback(() => {
     dismissGameOver();
-    setIsReviewOpen(true);
-    void runReview();
-  }, [dismissGameOver, runReview]);
+    if (reviewReport) {
+      setIsReviewOpen(true);
+      return;
+    }
+    void runReview().then((done) => {
+      if (done) setIsReviewOpen(true);
+    });
+  }, [dismissGameOver, reviewReport, runReview]);
 
   const handleCloseReview = useCallback(() => {
     cancelActiveReview();
     setIsReviewOpen(false);
   }, [cancelActiveReview]);
 
+  const handleCancelReview = useCallback(() => {
+    cancelActiveReview();
+  }, [cancelActiveReview]);
+
   const handleConfirmResign = useCallback(() => {
     setIsResignConfirmOpen(false);
     handleResign();
   }, [handleResign]);
+
+  const showBestMoveAtPly = useCallback(
+    (ply: number) => {
+      if (ply < 1) return;
+      const prevSnap = historyState.snapshots[ply - 1];
+      const bestMove = reviewReport?.bestMoves[ply] ?? historyState.snapshots[ply]?.bestMove ?? null;
+      if (!prevSnap || !bestMove) return;
+      const nextSnap = snapshotsFromBestMove(prevSnap.fen, bestMove);
+      if (!nextSnap) return;
+      openVariationLine(ply - 1, [prevSnap, nextSnap]);
+    },
+    [historyState.snapshots, openVariationLine, reviewReport]
+  );
+
+  const playRefutationAtPly = useCallback(
+    (ply: number) => {
+      const baseSnap = historyState.snapshots[ply];
+      const pv = reviewReport?.refutationPvs[ply] ?? historyState.snapshots[ply]?.refutationPv ?? [];
+      if (!baseSnap || pv.length === 0) return;
+      const added = snapshotsFromUci(baseSnap.fen, pv);
+      if (added.length === 0) return;
+      openVariationLine(ply, [baseSnap, ...added]);
+    },
+    [historyState.snapshots, openVariationLine, reviewReport]
+  );
+
+  const handleReanalyze = useCallback(() => {
+    void runReview(true);
+  }, [runReview]);
 
   const handlePlayAgain = useCallback(() => {
     if (
@@ -154,6 +202,14 @@ export function GameWorkspace({
     [currentSnapshot.from, currentSnapshot.to]
   );
 
+  const boardShapes = useMemo(
+    () =>
+      showBoardMoveBadges
+        ? buildReviewShapes(currentSnapshot, settings.showBestMoveArrow)
+        : [],
+    [currentSnapshot, settings.showBestMoveArrow, showBoardMoveBadges]
+  );
+
   const boardTheme = BOARD_THEMES.find((b) => b.id === settings.boardThemeId) ?? BOARD_THEMES[0];
   const liveTurn = liveChess.turn();
   const canHint =
@@ -184,6 +240,9 @@ export function GameWorkspace({
             : currentBot.name,
         classification: currentSnapshot.classification,
         reason: currentSnapshot.classificationReason ?? null,
+        bestMoveSan: currentSnapshot.bestMoveSan ?? null,
+        refutationPv: currentSnapshot.refutationPv ?? [],
+        ply: displayedPly,
       };
     }
   }
@@ -198,6 +257,9 @@ export function GameWorkspace({
           actorLabel: 'You',
           classification: snap.classification,
           reason: snap.classificationReason ?? null,
+          bestMoveSan: snap.bestMoveSan ?? null,
+          refutationPv: snap.refutationPv ?? [],
+          ply: i,
         };
         break;
       }
@@ -208,6 +270,28 @@ export function GameWorkspace({
     settings.moveAnalysisEnabled || reviewReport !== null || variation !== null
       ? displayedEvaluation
       : null;
+
+  const noteInteractions: { onShowBestMove?: () => void; onFixMistake?: () => void } = variation
+    ? {}
+    : {
+        onShowBestMove:
+          currentSnapshot.bestMove && displayedPly > 0
+            ? () => showBestMoveAtPly(displayedPly)
+            : undefined,
+        onFixMistake: displayedPly > 0 ? () => stepBackward() : undefined,
+      };
+  const onPlayVariation =
+    !variation && currentSnapshot.refutationPv && currentSnapshot.refutationPv.length > 0
+      ? () => {
+          const added = snapshotsFromUci(
+            currentSnapshot.fen,
+            currentSnapshot.refutationPv ?? []
+          );
+          if (added.length > 0) {
+            openVariationLine(displayedPly, [currentSnapshot, ...added]);
+          }
+        }
+      : undefined;
 
   const topSide: 'w' | 'b' = boardOrientation === 'white' ? 'b' : 'w';
   const bottomSide: 'w' | 'b' = boardOrientation === 'white' ? 'w' : 'b';
@@ -238,6 +322,15 @@ export function GameWorkspace({
             onExportPgn={() => setIsExportOpen(true)}
           />
 
+          {isReviewAnalyzing && (
+            <ReviewProgressBanner
+              currentPly={reviewCurrentPly}
+              totalPlies={reviewTotalPlies}
+              progress={reviewProgress}
+              onCancel={handleCancelReview}
+            />
+          )}
+
           <PlayerBanner
             side={topSide}
             isBot={topSide !== playerColor}
@@ -246,6 +339,10 @@ export function GameWorkspace({
             isTurn={liveTurn === topSide && !isViewingHistory}
             isThinking={isBotThinking && topSide !== playerColor}
             isGameOver={liveGameOver}
+            showClock={clock.enabled}
+            clockMs={topSide === 'w' ? clock.whiteMs : clock.blackMs}
+            clockActive={clock.active === topSide}
+            clockFlagged={clock.flaggedSide === topSide}
           />
 
           <div className="lm-board-row">
@@ -264,12 +361,14 @@ export function GameWorkspace({
                   showBoardMoveBadges ? currentSnapshot.classification : null
                 }
                 hint={hintState}
+                boardShapes={boardShapes}
                 onMove={liveGameOver ? handleAnalysisMove : handlePlayerMove}
                 boardTheme={boardTheme}
                 premovesEnabled={settings.premovesEnabled}
                 pendingPremoves={pendingPremoves}
                 onCancelPremoves={clearPendingPremoves}
                 analysisMode={liveGameOver}
+                variant={variant}
                 showCoordinates={settings.showCoordinates}
                 pieceAnimation={settings.pieceAnimation}
                 highlightLastMove={settings.highlightLastMove}
@@ -288,6 +387,10 @@ export function GameWorkspace({
             isThinking={isBotThinking && bottomSide !== playerColor}
             isGameOver={liveGameOver}
             compact
+            showClock={clock.enabled}
+            clockMs={bottomSide === 'w' ? clock.whiteMs : clock.blackMs}
+            clockActive={clock.active === bottomSide}
+            clockFlagged={clock.flaggedSide === bottomSide}
           />
 
           <GameControls
@@ -329,6 +432,9 @@ export function GameWorkspace({
               <EvaluationNote
                 evaluation={noteEvaluation}
                 figurineNotation={settings.figurineNotation}
+                onShowBestMove={noteInteractions.onShowBestMove}
+                onPlayVariation={onPlayVariation}
+                onFixMistake={noteInteractions.onFixMistake}
               />
             </section>
           )}
@@ -384,6 +490,12 @@ export function GameWorkspace({
         whiteElo={whiteElo}
         blackName={blackName}
         blackElo={blackElo}
+        snapshots={historyState.snapshots}
+        currentViewPly={displayedPly}
+        onSelectPly={selectPly}
+        onShowBestMove={showBestMoveAtPly}
+        onPlayRefutation={playRefutationAtPly}
+        onReanalyze={handleReanalyze}
         onClose={handleCloseReview}
         onPlayAgain={handlePlayAgain}
       />
@@ -403,6 +515,8 @@ export function GameWorkspace({
         whiteElo={whiteElo}
         blackElo={blackElo}
         resignedSide={resignedSide}
+        flaggedSide={flaggedSide}
+        variant={variant}
         onClose={() => setIsExportOpen(false)}
       />
     </>
