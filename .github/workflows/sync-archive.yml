@@ -23,7 +23,7 @@ jobs:
           node scripts/sync-broadcasts.mjs \
             --pull-url=https://evalmate-archive.nyclwas1.workers.dev \
             --dir=./dist-archive \
-            --top-pages=0
+            --top-pages=1
 
       - name: Write wrangler.toml
         if: steps.sync.outputs.changed == 'true'
