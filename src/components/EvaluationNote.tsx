@@ -39,6 +39,12 @@ export function EvaluationNote({
   onFixMistake,
 }: EvaluationNoteProps) {
   const { t } = useI18n();
+  const actorLabel =
+    evaluation.actorLabel === 'You' ||
+    evaluation.actorLabel === 'White' ||
+    evaluation.actorLabel === 'Black'
+      ? t(evaluation.actorLabel)
+      : evaluation.actorLabel;
   const meta = getClassificationMeta(evaluation.classification);
   const isError = ERROR_MOVES.has(evaluation.classification);
   const canShowBest = Boolean(onShowBestMove && evaluation.bestMoveSan);
@@ -51,7 +57,7 @@ export function EvaluationNote({
         <MoveBadge classification={evaluation.classification} />
         <span className="lm-san">{formatSan(evaluation.san, figurineNotation)}</span>
         <span className="lm-muted">· {t(meta.label)}</span>
-        <span className="lm-eval-actor">{t(evaluation.actorLabel)}</span>
+        <span className="lm-eval-actor">{actorLabel}</span>
       </div>
       {evaluation.reason && <div className="lm-eval-reason">{evaluation.reason}</div>}
       {isError && (canShowBest || canPlayVariation || canFix) && (

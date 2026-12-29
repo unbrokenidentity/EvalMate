@@ -12,6 +12,7 @@ export interface AppRoute {
   learnLevelId: string | null;
   openingCourseId: string | null;
   openingSectionId: string | null;
+  archiveTournamentId: string | null;
   archivePlayerId: string | null;
   archiveGameId: string | null;
   profileGameUid: string | null;
@@ -63,6 +64,7 @@ function buildRouteFromRaw(
       learnLevelId: null,
       openingCourseId: null,
       openingSectionId: null,
+      archiveTournamentId: null,
       archivePlayerId: null,
       archiveGameId: null,
       profileGameUid: null,
@@ -85,6 +87,7 @@ function buildRouteFromRaw(
         learnLevelId: null,
         openingCourseId: null,
         openingSectionId: null,
+        archiveTournamentId: null,
         archivePlayerId: null,
         archiveGameId: null,
         profileGameUid: null,
@@ -95,11 +98,29 @@ function buildRouteFromRaw(
   }
 
   if (head === 'archive') {
-    const archivePlayerId = segments[1] || null;
-    const archiveGameId = archivePlayerId ? segments[2] || null : null;
+    let archiveTournamentId: string | null = null;
+    let archivePlayerId: string | null = null;
+    let archiveGameId: string | null = null;
+
+    if (segments[1] === 'tournament') {
+      archiveTournamentId = segments[2] || null;
+      archivePlayerId = archiveTournamentId ? segments[3] || null : null;
+      archiveGameId = archivePlayerId ? segments[4] || null : null;
+    } else {
+      archivePlayerId = segments[1] || null;
+      archiveGameId = archivePlayerId ? segments[2] || null : null;
+    }
+
     const parts = ['archive'];
-    if (archivePlayerId) parts.push(encodeURIComponent(archivePlayerId));
-    if (archiveGameId) parts.push(encodeURIComponent(archiveGameId));
+    if (archiveTournamentId) {
+      parts.push('tournament', encodeURIComponent(archiveTournamentId));
+      if (archivePlayerId) parts.push(encodeURIComponent(archivePlayerId));
+      if (archiveGameId) parts.push(encodeURIComponent(archiveGameId));
+    } else {
+      if (archivePlayerId) parts.push(encodeURIComponent(archivePlayerId));
+      if (archiveGameId) parts.push(encodeURIComponent(archiveGameId));
+    }
+
     return {
       view: 'archive',
       rawPath: parts.join('/'),
@@ -111,6 +132,7 @@ function buildRouteFromRaw(
       learnLevelId: null,
       openingCourseId: null,
       openingSectionId: null,
+      archiveTournamentId,
       archivePlayerId,
       archiveGameId,
       profileGameUid: null,
@@ -139,6 +161,7 @@ function buildRouteFromRaw(
       learnLevelId: null,
       openingCourseId: null,
       openingSectionId: null,
+      archiveTournamentId: null,
       archivePlayerId: null,
       archiveGameId: null,
       profileGameUid: null,
@@ -167,6 +190,7 @@ function buildRouteFromRaw(
         learnLevelId,
         openingCourseId: null,
         openingSectionId: null,
+        archiveTournamentId: null,
         archivePlayerId: null,
         archiveGameId: null,
         profileGameUid: null,
@@ -193,6 +217,7 @@ function buildRouteFromRaw(
         learnLevelId: null,
         openingCourseId,
         openingSectionId,
+        archiveTournamentId: null,
         archivePlayerId: null,
         archiveGameId: null,
         profileGameUid: null,
@@ -215,6 +240,7 @@ function buildRouteFromRaw(
         learnLevelId: null,
         openingCourseId: null,
         openingSectionId: null,
+        archiveTournamentId: null,
         archivePlayerId: null,
         archiveGameId: null,
         profileGameUid,
@@ -241,6 +267,7 @@ function buildRouteFromRaw(
       learnLevelId: null,
       openingCourseId: null,
       openingSectionId: null,
+      archiveTournamentId: null,
       archivePlayerId: null,
       archiveGameId: null,
       profileGameUid: null,
@@ -279,6 +306,7 @@ function buildRouteFromRaw(
     learnLevelId: null,
     openingCourseId: null,
     openingSectionId: null,
+    archiveTournamentId: null,
     archivePlayerId: null,
     archiveGameId: null,
     profileGameUid: null,

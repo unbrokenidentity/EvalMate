@@ -1,18 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameSettings } from '../../hooks/useGameSettings';
 import type { useStockfish } from '../../hooks/useStockfish';
-import type { ArchiveCacheStatus, ArchiveGameEntry, ArchivePlayerMeta } from '../../types/archive';
+import type {
+  ArchiveCacheStatus,
+  ArchiveGameEntry,
+  ArchivePlayerMeta,
+  ArchiveTournamentMeta,
+} from '../../types/archive';
 import { BOARD_THEMES } from '../../types/chess';
 import {
   downloadPlayerOffline,
   getArchiveCacheStatus,
   loadArchiveIndex,
   loadPlayerGames,
+  loadTournamentsIndex,
+  matchesTournamentGame,
   removePlayerOffline,
 } from '../../utils/archiveDb';
 import { ArchiveGameViewer } from './ArchiveGameViewer';
 import { ArchivePlayerGames, type ArchiveGamesFilterState } from './ArchivePlayerGames';
 import { ArchivePlayersLobby } from './ArchivePlayersLobby';
+import { ArchiveTournamentView } from './ArchiveTournamentView';
 
 type Engine = ReturnType<typeof useStockfish>;
 
@@ -20,9 +28,14 @@ interface ArchiveWorkspaceProps {
   settings: GameSettings;
   engine: Engine;
   isEngineReady: boolean;
+  routeTournamentId?: string | null;
   routePlayerId?: string | null;
   routeGameId?: string | null;
-  onArchiveRouteChange?: (playerId: string | null, gameId?: string | null) => void;
+  onArchiveRouteChange?: (
+    playerId: string | null,
+    gameId?: string | null,
+    tournamentId?: string | null
+  ) => void;
   onGoBack?: (fallbackPath: string) => void;
   onGameActiveChange?: (active: boolean) => void;
   onPlayVsBot?: (
@@ -44,6 +57,7 @@ export function ArchiveWorkspace({
   settings,
   engine,
   isEngineReady,
+  routeTournamentId = null,
   routePlayerId = null,
   routeGameId = null,
   onArchiveRouteChange,
@@ -53,6 +67,7 @@ export function ArchiveWorkspace({
   onOpenInAnalysis,
 }: ArchiveWorkspaceProps) {
   const [players, setPlayers] = useState<ArchivePlayerMeta[]>([]);
+  const [tournaments, setTournaments] = useState<ArchiveTournamentMeta[]>([]);
   const [isLoadingIndex, setIsLoadingIndex] = useState(true);
   const [indexError, setIndexError] = useState<string | null>(null);
 
@@ -80,8 +95,13 @@ export function ArchiveWorkspace({
     setIsLoadingIndex(true);
     setIndexError(null);
     try {
-      const [list, status] = await Promise.all([loadArchiveIndex(), getArchiveCacheStatus()]);
+      const [list, tourList, status] = await Promise.all([
+        loadArchiveIndex(),
+        loadTournamentsIndex(),
+        getArchiveCacheStatus(),
+      ]);
       setPlayers(list);
+      setTournaments(tourList);
       setCacheStatus(status);
     } catch (err) {
       setIndexError(err instanceof Error ? err.message : 'Failed to load archive index.');
@@ -97,6 +117,19 @@ export function ArchiveWorkspace({
   const selectedPlayer = useMemo(
     () => (routePlayerId ? (players.find((p) => p.id === routePlayerId) ?? null) : null),
     [players, routePlayerId]
+  );
+
+  const playersById = useMemo(
+    () => new Map(players.map((p) => [p.id, p])),
+    [players]
+  );
+
+  const selectedTournament = useMemo(
+    () =>
+      routeTournamentId
+        ? (tournaments.find((t) => t.id === routeTournamentId) ?? null)
+        : null,
+    [routeTournamentId, tournaments]
   );
 
   const fetchPlayerGames = useCallback(
@@ -143,6 +176,7 @@ export function ArchiveWorkspace({
   const filteredGames = useMemo(() => {
     const q = filters.search.trim().toLowerCase();
     const list = playerGames.filter((g) => {
+      if (selectedTournament && !matchesTournamentGame(g, selectedTournament)) return false;
       if (filters.side !== 'all' && g.playerSide !== filters.side) return false;
       if (filters.outcome !== 'all' && g.playerOutcome !== filters.outcome) return false;
       if (filters.opening !== 'all' && g.opening !== filters.opening) return false;
@@ -165,7 +199,7 @@ export function ArchiveWorkspace({
       sorted.sort((a, b) => b.plyCount - a.plyCount);
     }
     return sorted;
-  }, [filters, playerGames]);
+  }, [filters, playerGames, selectedTournament]);
 
   const selectedGameIndex = useMemo(() => {
     if (!routeGameId) return -1;
@@ -209,7 +243,7 @@ export function ArchiveWorkspace({
 
   const goToArchiveLobby = useCallback(() => {
     if (onArchiveRouteChange) {
-      onArchiveRouteChange(null, null);
+      onArchiveRouteChange(null, null, null);
     } else {
       onGoBack?.('archive');
     }
@@ -227,16 +261,32 @@ export function ArchiveWorkspace({
         isEngineReady={isEngineReady}
         onPrevGame={() => {
           if (selectedGameIndex > 0) {
-            onArchiveRouteChange?.(selectedPlayer.id, filteredGames[selectedGameIndex - 1].id);
+            onArchiveRouteChange?.(
+              selectedPlayer.id,
+              filteredGames[selectedGameIndex - 1].id,
+              selectedTournament?.id ?? null
+            );
           }
         }}
         onNextGame={() => {
           if (selectedGameIndex >= 0 && selectedGameIndex < filteredGames.length - 1) {
-            onArchiveRouteChange?.(selectedPlayer.id, filteredGames[selectedGameIndex + 1].id);
+            onArchiveRouteChange?.(
+              selectedPlayer.id,
+              filteredGames[selectedGameIndex + 1].id,
+              selectedTournament?.id ?? null
+            );
           }
         }}
-        onBackToGames={goToArchiveLobby}
-        onBackToPlayerGames={() => onArchiveRouteChange?.(selectedPlayer.id, null)}
+        onBackToGames={() => {
+          if (selectedTournament) {
+            onArchiveRouteChange?.(null, null, selectedTournament.id);
+          } else {
+            goToArchiveLobby();
+          }
+        }}
+        onBackToPlayerGames={() =>
+          onArchiveRouteChange?.(selectedPlayer.id, null, selectedTournament?.id ?? null)
+        }
         onPlayVsBot={onPlayVsBot}
         onOpenInAnalysis={onOpenInAnalysis}
       />
@@ -255,8 +305,16 @@ export function ArchiveWorkspace({
         error={gamesError}
         isPinnedOffline={cacheStatus.pinnedIds.has(selectedPlayer.id)}
         isDownloading={downloadingPlayerId === selectedPlayer.id}
-        onBack={goToArchiveLobby}
-        onSelectGame={(gameId) => onArchiveRouteChange?.(selectedPlayer.id, gameId)}
+        activeTournament={selectedTournament}
+        onClearTournament={() => onArchiveRouteChange?.(selectedPlayer.id, null, null)}
+        onBack={() =>
+          selectedTournament
+            ? onArchiveRouteChange?.(null, null, selectedTournament.id)
+            : goToArchiveLobby()
+        }
+        onSelectGame={(gameId) =>
+          onArchiveRouteChange?.(selectedPlayer.id, gameId, selectedTournament?.id ?? null)
+        }
         onDownloadOffline={() => void handleDownloadOffline(selectedPlayer)}
         onRemoveOffline={() => void handleRemoveOffline(selectedPlayer.id)}
         onRetry={() => void fetchPlayerGames(selectedPlayer)}
@@ -266,14 +324,32 @@ export function ArchiveWorkspace({
     );
   }
 
+  if (selectedTournament) {
+    return (
+      <ArchiveTournamentView
+        tournament={selectedTournament}
+        playersById={playersById}
+        onBack={goToArchiveLobby}
+        onSelectPlayer={(playerId) =>
+          onArchiveRouteChange?.(playerId, null, selectedTournament.id)
+        }
+      />
+    );
+  }
+
   return (
     <ArchivePlayersLobby
       players={players}
+      tournaments={tournaments}
+      playersById={playersById}
       isLoading={isLoadingIndex}
       error={indexError}
       cacheStatus={cacheStatus}
       downloadingPlayerId={downloadingPlayerId}
-      onSelectPlayer={(playerId) => onArchiveRouteChange?.(playerId, null)}
+      onSelectPlayer={(playerId) => onArchiveRouteChange?.(playerId, null, null)}
+      onSelectTournament={(tournamentId) =>
+        onArchiveRouteChange?.(null, null, tournamentId)
+      }
       onDownloadOffline={(p) => void handleDownloadOffline(p)}
       onRemoveOffline={(id) => void handleRemoveOffline(id)}
       onRetry={() => void fetchIndex()}

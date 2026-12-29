@@ -101,6 +101,47 @@
   gap: 14px;
 }
 
+.lm-dialog:has(.lm-review) {
+  display: flex;
+  flex-direction: column;
+  max-height: min(90dvh, 840px);
+  overflow: hidden;
+}
+
+.lm-review.lm-review-dialog {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lm-review .lm-dialog-header {
+  flex-shrink: 0;
+}
+
+.lm-review-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.lm-review-body::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+
+.lm-review-body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
 .lm-review-live {
   display: flex;
   flex-direction: column;
@@ -428,9 +469,7 @@
     padding-top: 14px;
   }
 
-  .lm-review > .flex.flex-col {
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  .lm-review-body {
     padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
   }
 
@@ -883,6 +922,10 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+.lm-review-actions-row--single {
+  grid-template-columns: 1fr;
 }
 
 @media (max-width: 640px) {

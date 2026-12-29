@@ -32,6 +32,7 @@ import type { BotLevelId } from './types/chess';
 import { applyPieceSetStyles } from './utils/pieceSets';
 import { prefetchStudiesCatalog } from './utils/studioApi';
 import { hasPersistedBotGame } from './utils/botGameStorage';
+import { hasPersistedLocalGame } from './utils/localGameStorage';
 import { useTimeControlSetting } from './utils/timeControlStore';
 import { useVariantSetting } from './utils/gameVariantStore';
 
@@ -40,13 +41,12 @@ export function App() {
   const { settings, setBoardThemeId, setPieceSetId, updateSetting } = useGameSettings();
   const engine = useStockfish(settings.reviewDepth);
   const maia = useMaiaEngine();
-  const profile = useUserProfile();
   const { timeControlId, setTimeControlId } = useTimeControlSetting();
   const { variant, setVariant } = useVariantSetting();
   const { showSplash, splashClosing, splashProgress } = useBootSplash();
 
   const [hasActiveGameFlag, setHasActiveGameFlag] = useState(() => hasPersistedBotGame());
-  const [hasActiveLocalGame, setHasActiveLocalGame] = useState(false);
+  const [hasActiveLocalGame, setHasActiveLocalGame] = useState(() => hasPersistedLocalGame());
   const [isLearnLessonOpen, setIsLearnLessonOpen] = useState(false);
   const [isStudioOpen, setIsStudioOpen] = useState(false);
   const [isPlayersOpen, setIsPlayersOpen] = useState(false);
@@ -60,6 +60,7 @@ export function App() {
   const [editorInitialFen, setEditorInitialFen] = useState<string | null>(null);
   const { activeView, route, navDir, navigateTo, navigateToPath, goBack } =
     useHashRoute(hasActiveGameFlag, hasActiveLocalGame);
+  const profile = useUserProfile(activeView === 'profile');
   const localGame = useLocalGame({
     settings,
     engine,
@@ -101,6 +102,17 @@ export function App() {
       goBack(`players/${route.playerPlatform}/${route.playerUsername}`);
     } else if (activeView === 'players' && route.playerUsername) {
       goBack('players');
+    } else if (
+      activeView === 'archive' &&
+      route.archiveTournamentId &&
+      route.archiveGameId &&
+      route.archivePlayerId
+    ) {
+      goBack(`archive/tournament/${route.archiveTournamentId}/${route.archivePlayerId}`);
+    } else if (activeView === 'archive' && route.archiveTournamentId && route.archivePlayerId) {
+      goBack(`archive/tournament/${route.archiveTournamentId}`);
+    } else if (activeView === 'archive' && route.archiveTournamentId) {
+      goBack('archive');
     } else if (activeView === 'archive' && route.archiveGameId && route.archivePlayerId) {
       goBack(`archive/${route.archivePlayerId}`);
     } else if (activeView === 'archive' && route.archivePlayerId) {
@@ -116,7 +128,7 @@ export function App() {
     } else if (activeView === 'openings' && route.openingCourseId) {
       goBack('openings');
     } else goBack('');
-  }, [activeView, goBack, route.archiveGameId, route.archivePlayerId, route.learnCategoryId, route.learnLessonId, route.learnLevelId, route.openingCourseId, route.openingSectionId, route.profileGameUid, route.studioId, route.playerGameId, route.playerPlatform, route.playerUsername, route.puzzleMode]);
+  }, [activeView, goBack, route.archiveGameId, route.archivePlayerId, route.archiveTournamentId, route.learnCategoryId, route.learnLessonId, route.learnLevelId, route.openingCourseId, route.openingSectionId, route.profileGameUid, route.studioId, route.playerGameId, route.playerPlatform, route.playerUsername, route.puzzleMode]);
 
   const handleGameStarted = useCallback(() => {
     setHasActiveGameFlag(true);
@@ -340,12 +352,19 @@ export function App() {
               settings={settings}
               engine={engine}
               isEngineReady={engine.isEngineReady}
+              routeTournamentId={route.archiveTournamentId}
               routePlayerId={route.archivePlayerId}
               routeGameId={route.archiveGameId}
-              onArchiveRouteChange={(playerId, gameId) => {
+              onArchiveRouteChange={(playerId, gameId, tournamentId) => {
                 const parts = ['archive'];
-                if (playerId) parts.push(encodeURIComponent(playerId));
-                if (gameId) parts.push(encodeURIComponent(gameId));
+                if (tournamentId) {
+                  parts.push('tournament', encodeURIComponent(tournamentId));
+                  if (playerId) parts.push(encodeURIComponent(playerId));
+                  if (gameId) parts.push(encodeURIComponent(gameId));
+                } else {
+                  if (playerId) parts.push(encodeURIComponent(playerId));
+                  if (gameId) parts.push(encodeURIComponent(gameId));
+                }
                 navigateToPath(parts.join('/'));
               }}
               onGoBack={goBack}

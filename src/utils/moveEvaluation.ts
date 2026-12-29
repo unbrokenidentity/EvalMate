@@ -114,6 +114,7 @@ interface EvaluateMoveParams {
   openingName: string | null;
   bestAfter?: EngineEvalSnapshot | null;
   prevMoveTo?: string | null;
+  forceInaccuracyDrift?: boolean;
 }
 
 export interface AccuracyEntry {
@@ -352,49 +353,48 @@ export function getGamePhase(ply: number, fenBefore: string): GamePhase {
   return 'middlegame';
 }
 
-function getStaticCaptureLoss(
-  chessAfter: Chess,
-  targetSq: Square,
-  targetPieceVal: number
-): number {
-  let minAttackerVal = Infinity;
-  let cheapestCapture: Move | null = null;
-
-  for (const [from, piece] of chessAfter.board) {
-    if (piece.color !== chessAfter.turn) continue;
-    if (!chessAfter.dests(from).has(targetSq)) continue;
-    const move = findLegalMove(chessAfter, from, targetSq, 'q');
-    if (!move) continue;
-    const val = piece.role === 'king' ? 100 : pieceValue(piece.role);
-    if (val < minAttackerVal) {
-      minAttackerVal = val;
-      cheapestCapture = move;
-    }
-  }
-
-  if (!cheapestCapture) return 0;
-
+function getStaticExchangeLoss(chessAfter: Chess, targetSq: Square): number {
+  const target = chessAfter.board.get(targetSq);
+  if (!target) return 0;
+  const ownerColor = target.color;
   const sim = chessAfter.clone();
-  sim.play(cheapestCapture);
+  const swapValues: number[] = [];
+  let targetValue = target.role === 'king' ? 100 : pieceValue(target.role);
 
-  let canRecapture = false;
-  for (const [from, piece] of sim.board) {
-    if (piece.color !== sim.turn) continue;
-    if (sim.dests(from).has(targetSq)) {
-      canRecapture = true;
-      break;
+  for (let step = 0; step < 16; step++) {
+    let minAttackerVal = Infinity;
+    let cheapestCapture: Move | null = null;
+
+    for (const [from, piece] of sim.board) {
+      if (piece.color !== sim.turn) continue;
+      if (!sim.dests(from).has(targetSq)) continue;
+      const move = findLegalMove(sim, from, targetSq, 'q');
+      if (!move) continue;
+      const val = piece.role === 'king' ? 100 : pieceValue(piece.role);
+      if (val < minAttackerVal) {
+        minAttackerVal = val;
+        cheapestCapture = move;
+      }
     }
+
+    if (!cheapestCapture) break;
+    swapValues.push(targetValue);
+    sim.play(cheapestCapture);
+    const nextTarget = sim.board.get(targetSq);
+    targetValue = nextTarget
+      ? nextTarget.role === 'king'
+        ? 100
+        : pieceValue(nextTarget.role)
+      : 0;
   }
 
-  if (!canRecapture) {
-    return targetPieceVal;
+  if (swapValues.length === 0) return 0;
+  const gain = new Array<number>(swapValues.length);
+  gain[swapValues.length - 1] = swapValues[swapValues.length - 1];
+  for (let i = swapValues.length - 2; i >= 0; i--) {
+    gain[i] = swapValues[i] - Math.max(0, gain[i + 1]);
   }
-
-  if (minAttackerVal >= 100) {
-    return 0;
-  }
-
-  return Math.max(0, targetPieceVal - minAttackerVal);
+  return chessAfter.turn === ownerColor ? 0 : Math.max(0, gain[0]);
 }
 
 function withTurn(fen: string, color: 'w' | 'b'): Chess | null {
@@ -438,9 +438,9 @@ export function isGenuineSacrifice(
   const movingVal = pieceValue(moving.role);
 
   if (moving.role !== 'pawn' && moving.role !== 'king' && capturedVal < movingVal) {
-    const directLoss = getStaticCaptureLoss(after, toSq, movingVal) - capturedVal;
-    const priorLoss = beforeOpp ? getStaticCaptureLoss(beforeOpp, fromSq, movingVal) : 0;
-    if (directLoss >= 1 && directLoss > priorLoss) {
+    const directLoss = getStaticExchangeLoss(after, toSq) - capturedVal;
+    const priorLoss = beforeOpp ? getStaticExchangeLoss(beforeOpp, fromSq) : 0;
+    if (directLoss >= 1 && (directLoss > priorLoss || capturedVal === 0 || directLoss >= 2)) {
       return true;
     }
   }
@@ -448,11 +448,9 @@ export function isGenuineSacrifice(
   for (const [sq, p] of after.board) {
     if (p.color !== player || sq === toSq) continue;
     if (p.role === 'pawn' || p.role === 'king') continue;
-    const val = pieceValue(p.role);
-    const netLoss = getStaticCaptureLoss(after, sq, val) - capturedVal;
-    if (netLoss < 2) continue;
-    const priorLoss = beforeOpp ? getStaticCaptureLoss(beforeOpp, sq, val) : 0;
-    if (netLoss - priorLoss >= 2) {
+    const netLoss = getStaticExchangeLoss(after, sq) - capturedVal;
+    const priorLoss = beforeOpp ? getStaticExchangeLoss(beforeOpp, sq) : 0;
+    if (netLoss - priorLoss >= 1 && (netLoss >= 2 || movingVal >= 3)) {
       return true;
     }
   }
@@ -779,6 +777,7 @@ export function evaluateMove({
   openingName,
   bestAfter = null,
   prevMoveTo = null,
+  forceInaccuracyDrift = false,
 }: EvaluateMoveParams): MoveEvaluationResult {
   const bestMoveSan = getBestMoveSan(fenBefore, before.bestMove, chess960);
 
@@ -858,12 +857,17 @@ export function evaluateMove({
     (!hasMateAfter || mateDistanceAfter >= 8);
   const missedMate = missedFasterMate;
 
+  const signedBeforeCp = evalToSignedCp(before.evalInfo, playerColor);
+  const signedAfterCp = evalToSignedCp(after.evalInfo, playerColor);
+  const cpLoss = isTopMove ? 0 : Math.max(0, signedBeforeCp - signedAfterCp);
+  const notCompletelyDecided = signedBeforeCp < 550 && signedAfterCp < 450;
+
   const brilliantCondition =
     !missedMate &&
     sacrifice &&
-    (isTopMove || epLoss <= 0.02) &&
-    epAfter >= 0.45 &&
-    (epBefore < 0.85 || (epSecondBest !== null && epSecondBest < 0.78));
+    (isTopMove || epLoss <= 0.025) &&
+    epAfter >= 0.40 &&
+    (epBefore < 0.88 || (epSecondBest !== null && epSecondBest < 0.80));
 
   const savesOrTurns =
     (epBefore <= 0.48 && epAfter >= 0.48) ||
@@ -898,22 +902,25 @@ export function evaluateMove({
     classification = 'best';
   } else if (isMiss) {
     classification = 'miss';
-  } else if (epLoss <= 0.02) {
-    classification = 'excellent';
-  } else if (epLoss <= 0.05) {
-    classification = 'good';
-  } else if (epLoss <= 0.065 && Math.abs(evalToSignedCp(before.evalInfo, playerColor)) <= 120 && (Number(fenBefore.split(' ')[5] ?? '99') <= 12 || countFenPieces(fenBefore) >= 26)) {
-    classification = 'good';
   } else if (
     (allowedMateAgainst && !alreadyLostToMate) ||
     epLoss > 0.20 ||
-    walkedIntoFasterMate
+    walkedIntoFasterMate ||
+    (cpLoss >= 230 && signedBeforeCp < 450 && signedAfterCp < 320)
   ) {
     classification = 'blunder';
-  } else if (epLoss > 0.10) {
+  } else if (epLoss > 0.10 || (cpLoss >= 115 && notCompletelyDecided)) {
     classification = 'mistake';
-  } else {
+  } else if (
+    epLoss > 0.05 ||
+    (cpLoss >= 50 && notCompletelyDecided) ||
+    forceInaccuracyDrift
+  ) {
     classification = 'inaccuracy';
+  } else if (epLoss <= 0.02) {
+    classification = 'excellent';
+  } else {
+    classification = 'good';
   }
 
   const altHint =
@@ -966,7 +973,10 @@ export function evaluateMove({
         baseReason = tr('Loses material to {move}', { move: refutation.firstMoveSan });
       }
     } else if (classification === 'inaccuracy') {
-      baseReason = tr('Slightly weakens position');
+      baseReason =
+        forceInaccuracyDrift && epLoss <= 0.05
+          ? tr('Gradually worsens your position')
+          : tr('Slightly weakens position');
     } else if (classification === 'mistake') {
       baseReason = tr('Hurts your position');
     } else {

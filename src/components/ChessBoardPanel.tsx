@@ -387,6 +387,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     premovesEnabled,
     analysisMode,
     playerColor,
+    variant,
   ]);
 
   useEffect(() => {

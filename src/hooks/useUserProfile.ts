@@ -21,6 +21,7 @@ import {
 const STORAGE_KEY = 'evalmate-profile';
 const PAGE_SIZE = 30;
 const AUTO_REFRESH_MS = 60 * 1000;
+const BACKGROUND_REFRESH_MS = 5 * 60 * 1000;
 const PLATFORMS: ChessPlatform[] = ['lichess', 'chesscom'];
 
 interface StoredProfile {
@@ -123,7 +124,7 @@ async function fetchPlatformBundle(
   return { account, fetchedGames: page.games, nextHasMore: Boolean(page.nextArchive) };
 }
 
-export function useUserProfile() {
+export function useUserProfile(isProfileActive = false) {
   const [meta, setMeta] = useState<StoredProfile>(loadStoredProfile);
   const metaRef = useRef(meta);
   metaRef.current = meta;
@@ -467,27 +468,39 @@ export function useUserProfile() {
   useEffect(() => {
     void refreshAll(false);
 
+    let timer = 0;
+    const isForegroundProfile = () =>
+      isProfileActive && document.visibilityState === 'visible';
+    const schedule = () => {
+      if (timer) window.clearTimeout(timer);
+      const delay = isForegroundProfile() ? AUTO_REFRESH_MS : BACKGROUND_REFRESH_MS;
+      timer = window.setTimeout(() => {
+        void refreshAll(false);
+        schedule();
+      }, delay);
+    };
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
+      if (isForegroundProfile()) {
         void refreshAll(false);
       }
+      schedule();
     };
     const handleFocus = () => {
-      void refreshAll(false);
+      if (isForegroundProfile()) {
+        void refreshAll(false);
+      }
     };
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('focus', handleFocus);
-    const timer = window.setInterval(() => {
-      void refreshAll(false);
-    }, AUTO_REFRESH_MS);
+    schedule();
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('focus', handleFocus);
-      window.clearInterval(timer);
+      if (timer) window.clearTimeout(timer);
     };
-  }, [refreshAll]);
+  }, [isProfileActive, refreshAll]);
 
   return {
     accounts: meta.accounts,

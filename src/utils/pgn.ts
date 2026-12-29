@@ -1,4 +1,9 @@
-﻿import { Chess } from 'chess.js';
+﻿import { castlingSide } from 'chessops/chess';
+import { makeFen } from 'chessops/fen';
+import { parsePgn as parseChessopsPgn, startingPosition } from 'chessops/pgn';
+import { makeSanAndPlay, parseSan } from 'chessops/san';
+import { isNormal } from 'chessops/types';
+import { kingCastlesTo, makeSquare } from 'chessops/util';
 import { VariantChess, STANDARD_START_FEN } from './chess960';
 import type { EvalInfo, PositionSnapshot } from '../types/chess';
 import type { GameVariant } from '../types/gameVariants';
@@ -194,7 +199,7 @@ export function parsePgn(input: string): ParsedPgn {
       headers: {},
       movesSan: [],
       snapshots: [],
-      startFen: new Chess().fen(),
+      startFen: STANDARD_START_FEN,
       result: '*',
       whiteName: 'White',
       blackName: 'Black',
@@ -213,9 +218,33 @@ export function parsePgn(input: string): ParsedPgn {
       ? headers.BlackElo
       : undefined;
 
-  const chess = new Chess();
+  let game;
   try {
-    chess.loadPgn(trimmed);
+    game = parseChessopsPgn(trimmed)[0];
+  } catch {
+    game = undefined;
+  }
+  if (!game) {
+    return {
+      ok: false,
+      error: tr('Could not parse PGN. Check the notation and try again.'),
+      headers,
+      movesSan: [],
+      snapshots: [],
+      startFen: STANDARD_START_FEN,
+      result: headers.Result ?? '*',
+      whiteName,
+      blackName,
+      whiteElo,
+      blackElo,
+      event: headers.Event,
+      date: headers.Date,
+    };
+  }
+
+  let pos;
+  try {
+    pos = startingPosition(game.headers).unwrap();
   } catch {
     return {
       ok: false,
@@ -223,7 +252,7 @@ export function parsePgn(input: string): ParsedPgn {
       headers,
       movesSan: [],
       snapshots: [],
-      startFen: new Chess().fen(),
+      startFen: STANDARD_START_FEN,
       result: headers.Result ?? '*',
       whiteName,
       blackName,
@@ -234,15 +263,16 @@ export function parsePgn(input: string): ParsedPgn {
     };
   }
 
-  const verboseMoves = chess.history({ verbose: true });
-  if (verboseMoves.length === 0) {
+  const startFen = makeFen(pos.toSetup());
+  const moveNodes = Array.from(game.moves.mainline());
+  if (moveNodes.length === 0) {
     return {
       ok: false,
       error: tr('No moves found in PGN.'),
       headers,
       movesSan: [],
       snapshots: [],
-      startFen: new Chess().fen(),
+      startFen,
       result: headers.Result ?? '*',
       whiteName,
       blackName,
@@ -253,16 +283,20 @@ export function parsePgn(input: string): ParsedPgn {
     };
   }
 
-  const startFen = verboseMoves[0].before;
-  const replay = new Chess(startFen);
   const snapshots: PositionSnapshot[] = [{ fen: startFen, san: null, from: null, to: null }];
   const movesSan: string[] = [];
 
-  for (const m of verboseMoves) {
+  for (const node of moveNodes) {
     try {
-      const mv = replay.move({ from: m.from, to: m.to, promotion: m.promotion });
-      movesSan.push(mv.san);
-      snapshots.push({ fen: replay.fen(), san: mv.san, from: mv.from, to: mv.to });
+      const move = parseSan(pos, node.san);
+      if (!move || !isNormal(move)) throw new Error('Illegal move');
+      const mover = pos.turn;
+      const castle = castlingSide(pos, move);
+      const from = makeSquare(move.from);
+      const to = makeSquare(castle ? kingCastlesTo(mover, castle) : move.to);
+      const san = makeSanAndPlay(pos, move);
+      movesSan.push(san);
+      snapshots.push({ fen: makeFen(pos.toSetup()), san, from, to });
     } catch {
       return {
         ok: false,

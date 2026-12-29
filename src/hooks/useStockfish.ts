@@ -220,6 +220,7 @@ export function useStockfish(reviewDepth: ReviewDepth = 14) {
     }
     if (reviewActiveRef.current) {
       pendingEvalFenRef.current = fen;
+      pendingEvalChess960Ref.current = chess960;
       return;
     }
 
@@ -496,7 +497,11 @@ export function useStockfish(reviewDepth: ReviewDepth = 14) {
 
           if (canCache && latestEvalScoreRef.current) {
             const existing = evalCacheRef.current.get(currentEvalFenRef.current);
-            if (!existing || (!existing.hasMultiPv && latestEvalDepthRef.current >= existing.depth)) {
+            if (
+              !existing ||
+              !existing.hasMultiPv ||
+              latestEvalDepthRef.current >= existing.depth
+            ) {
               evalCacheRef.current.set(currentEvalFenRef.current, {
                 evalInfo: latestEvalScoreRef.current,
                 bestMove,
@@ -1220,6 +1225,7 @@ export function useStockfish(reviewDepth: ReviewDepth = 14) {
           snapshots,
           resignedSide,
           chess960: Boolean(options?.chess960),
+          baseDepth,
           flaggedSide: options?.flaggedSide ?? null,
           evaluateFens,
           isCancelled,

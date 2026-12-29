@@ -5,6 +5,12 @@ import { useChessClock } from './useChessClock';
 import { playSanMoveSound, playSound } from '../utils/sound';
 import { applyReviewReportToSnapshots } from '../utils/reviewShapes';
 import {
+  buildChessFromPersistedLocal,
+  clearPersistedLocalGame,
+  loadPersistedLocalGame,
+  savePersistedLocalGame,
+} from '../utils/localGameStorage';
+import {
   STANDARD_START_FEN,
   VariantChess,
   chess960Fen,
@@ -76,21 +82,36 @@ function opposite(side: 'w' | 'b'): 'w' | 'b' {
 
 export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGameParams) {
   const { requestBotMove, cancelBotMove } = engine;
-  const gameRef = useRef<VariantChess>(new VariantChess(STANDARD_START_FEN));
+  const [restoredGame] = useState(loadPersistedLocalGame);
+  const startFenRef = useRef(restoredGame?.startFen ?? STANDARD_START_FEN);
+  const gameRef = useRef<VariantChess>(buildChessFromPersistedLocal(restoredGame));
   const sessionRef = useRef(0);
-  const lastMoveAtRef = useRef(0);
-  const configRef = useRef<LocalGameConfig | null>(null);
-  const [config, setConfig] = useState<LocalGameConfig | null>(null);
-  const [hasActiveGame, setHasActiveGame] = useState(false);
-  const [historyState, setHistoryState] = useState<LocalGameHistoryState>(() => ({
-    snapshots: [createSnapshot(gameRef.current.fen(), null)],
-    viewIndex: 0,
-  }));
-  const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>('white');
-  const [autoFlip, setAutoFlip] = useState(true);
+  const lastMoveAtRef = useRef(restoredGame ? Date.now() : 0);
+  const configRef = useRef<LocalGameConfig | null>(restoredGame?.config ?? null);
+  const [config, setConfig] = useState<LocalGameConfig | null>(restoredGame?.config ?? null);
+  const [hasActiveGame, setHasActiveGame] = useState(() => Boolean(restoredGame));
+  const [historyState, setHistoryState] = useState<LocalGameHistoryState>(() =>
+    restoredGame
+      ? {
+          snapshots: restoredGame.snapshots,
+          viewIndex: restoredGame.snapshots.length - 1,
+        }
+      : {
+          snapshots: [createSnapshot(gameRef.current.fen(), null)],
+          viewIndex: 0,
+        }
+  );
+  const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>(
+    () => restoredGame?.boardOrientation ?? 'white'
+  );
+  const [autoFlip, setAutoFlip] = useState(() => restoredGame?.autoFlip ?? true);
   const [isBotThinking, setIsBotThinking] = useState(false);
-  const [resignedSide, setResignedSide] = useState<'w' | 'b' | null>(null);
-  const [flaggedSide, setFlaggedSide] = useState<'w' | 'b' | null>(null);
+  const [resignedSide, setResignedSide] = useState<'w' | 'b' | null>(
+    () => restoredGame?.resignedSide ?? null
+  );
+  const [flaggedSide, setFlaggedSide] = useState<'w' | 'b' | null>(
+    () => restoredGame?.flaggedSide ?? null
+  );
   const [winDismissedForFen, setWinDismissedForFen] = useState<string | null>(null);
 
   const latestRef = useRef({
@@ -252,6 +273,15 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
     [pressClock, requestBotMove, takeMoveTime]
   );
 
+  const restoreClock = clock.restore;
+  const getPersistedClock = clock.getPersisted;
+
+  useEffect(() => {
+    if (restoredGame?.clock) {
+      restoreClock(restoredGame.clock);
+    }
+  }, [restoreClock, restoredGame]);
+
   useEffect(() => {
     if (liveGameOver) stopClock();
   }, [liveGameOver, stopClock]);
@@ -261,10 +291,67 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
     setBoardOrientation(liveTurn === 'w' ? 'white' : 'black');
   }, [autoFlip, config, isViewingHistory, liveGameOver, liveTurn]);
 
+  useEffect(() => {
+    if (!hasActiveGame || !config || config.mode !== 'pass') return;
+    savePersistedLocalGame({
+      moves: gameRef.current.historyMoves(),
+      snapshots: historyState.snapshots,
+      config,
+      boardOrientation,
+      autoFlip,
+      resignedSide,
+      flaggedSide,
+      startFen: startFenRef.current,
+      clock: getPersistedClock(),
+    });
+  }, [
+    autoFlip,
+    boardOrientation,
+    config,
+    flaggedSide,
+    getPersistedClock,
+    hasActiveGame,
+    historyState.snapshots,
+    resignedSide,
+  ]);
+
+  useEffect(() => {
+    const persist = () => {
+      if (!hasActiveGame || !config || config.mode !== 'pass') return;
+      savePersistedLocalGame({
+        moves: gameRef.current.historyMoves(),
+        snapshots: historyState.snapshots,
+        config,
+        boardOrientation,
+        autoFlip,
+        resignedSide,
+        flaggedSide,
+        startFen: startFenRef.current,
+        clock: getPersistedClock(),
+      });
+    };
+    window.addEventListener('beforeunload', persist);
+    window.addEventListener('visibilitychange', persist);
+    return () => {
+      window.removeEventListener('beforeunload', persist);
+      window.removeEventListener('visibilitychange', persist);
+    };
+  }, [
+    autoFlip,
+    boardOrientation,
+    config,
+    flaggedSide,
+    getPersistedClock,
+    hasActiveGame,
+    historyState.snapshots,
+    resignedSide,
+  ]);
+
   const startGame = useCallback(
     (setup: LocalGameSetup) => {
       sessionRef.current += 1;
       cancelBotMove();
+      clearPersistedLocalGame();
       const backRank =
         setup.variant === 'chess960'
           ? setup.backRank ?? generateChess960BackRank()
@@ -272,6 +359,7 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
       const fen = backRank ? chess960Fen(backRank) : STANDARD_START_FEN;
       const fresh = new VariantChess(fen);
       gameRef.current = fresh;
+      startFenRef.current = fen;
 
       const resolvedColor: 'w' | 'b' =
         setup.mode === 'bot'

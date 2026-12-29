@@ -48,6 +48,7 @@ export interface UserGameEntry {
   pgn: string;
   plyCount: number;
   platformAccuracy?: { white?: number; black?: number };
+  accuracySource?: 'platform' | 'evalmate';
 }
 
 export interface ProfileState {

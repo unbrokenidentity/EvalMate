@@ -101,7 +101,7 @@ export function useChessClock(onFlag: (side: 'w' | 'b') => void) {
   );
 
   const start = useCallback(
-    (timeControlId: TimeControlId, firstSide: 'w' | 'b') => {
+    (timeControlId: TimeControlId, firstSide: 'w' | 'b', runClock = true) => {
       const now = Date.now();
       if (timeControlId === 'none') {
         clockRef.current = idleClock('none');
@@ -114,8 +114,8 @@ export function useChessClock(onFlag: (side: 'w' | 'b') => void) {
         incrementMs: preset.incrementMs,
         whiteMs: preset.initialMs,
         blackMs: preset.initialMs,
-        active: firstSide,
-        lastTickAt: now,
+        active: runClock ? firstSide : null,
+        lastTickAt: runClock ? now : null,
         flaggedSide: null,
       };
       syncDisplay(now);

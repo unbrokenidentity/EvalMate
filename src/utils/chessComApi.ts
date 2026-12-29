@@ -458,6 +458,8 @@ function normalizeChessComGame(
       whiteAccuracy !== undefined || blackAccuracy !== undefined
         ? { white: whiteAccuracy, black: blackAccuracy }
         : undefined,
+    accuracySource:
+      whiteAccuracy !== undefined || blackAccuracy !== undefined ? 'platform' : undefined,
   };
 }
 

@@ -51,3 +51,34 @@ export interface ArchiveCacheStatus {
   cachedIds: Set<string>;
   pinnedIds: Set<string>;
 }
+
+export interface ArchiveTournamentPlayer {
+  id: string;
+  gamesCount: number;
+  w: number;
+  d: number;
+  l: number;
+}
+
+export interface ArchiveTournamentMeta {
+  id: string;
+  name: string;
+  year: number | null;
+  dateFrom?: string;
+  dateTo?: string;
+  location?: string;
+  tc?: string;
+  cover?: string;
+  tier: number;
+  source: 'broadcast' | 'curated' | 'archive';
+  roundIds?: string[];
+  eventNames: string[];
+  gamesCount: number;
+  players: ArchiveTournamentPlayer[];
+}
+
+export interface ArchiveTournamentsIndexPayload {
+  version: number;
+  generatedAt: string;
+  tournaments: ArchiveTournamentMeta[];
+}

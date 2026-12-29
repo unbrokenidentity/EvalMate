@@ -1,7 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Download, Loader2, RotateCcw, Search, Trash2 } from 'lucide-react';
 import { useI18n } from '../../i18n/locales';
-import type { ArchiveGameEntry, ArchiveOutcome, ArchivePlayerMeta } from '../../types/archive';
+import type {
+  ArchiveGameEntry,
+  ArchiveOutcome,
+  ArchivePlayerMeta,
+  ArchiveTournamentMeta,
+} from '../../types/archive';
 import type { BoardTheme, PieceSetId } from '../../types/chess';
 import { GameListCard } from '../GameListCard';
 import { ArchivePlayerAvatar } from './ArchivePlayersLobby';
@@ -24,6 +29,8 @@ interface ArchivePlayerGamesProps {
   error: string | null;
   isPinnedOffline: boolean;
   isDownloading: boolean;
+  activeTournament?: ArchiveTournamentMeta | null;
+  onClearTournament?: () => void;
   onBack: () => void;
   onSelectGame: (gameId: string) => void;
   onDownloadOffline: () => void;
@@ -50,6 +57,8 @@ export function ArchivePlayerGames({
   error,
   isPinnedOffline,
   isDownloading,
+  activeTournament,
+  onClearTournament,
   onBack,
   onSelectGame,
   onDownloadOffline,
@@ -60,6 +69,10 @@ export function ArchivePlayerGames({
 }: ArchivePlayerGamesProps) {
   const { lang, t } = useI18n();
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleLimit(PAGE_SIZE);
+  }, [player.id]);
 
   const topOpenings = useMemo(() => {
     const counts = new Map<string, number>();
@@ -101,7 +114,7 @@ export function ArchivePlayerGames({
         <div className="lm-panel-header">
           <button type="button" onClick={onBack} className="lm-btn lm-btn-sm">
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{t('All players')}</span>
+            <span>{activeTournament ? activeTournament.name : t('All players')}</span>
           </button>
 
           <div className="lm-panel-header-actions">
@@ -277,6 +290,23 @@ export function ArchivePlayerGames({
             )}
           </div>
         </div>
+
+        {activeTournament && (
+          <div className="lm-tour-active-bar">
+            <span className="truncate text-xs font-semibold">
+              {activeTournament.name}
+            </span>
+            {onClearTournament && (
+              <button
+                type="button"
+                onClick={onClearTournament}
+                className="lm-link-btn shrink-0"
+              >
+                {t('All games')}
+              </button>
+            )}
+          </div>
+        )}
 
         {isLoading ? (
           <div className="lm-empty gap-2">

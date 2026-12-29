@@ -290,7 +290,12 @@ export function computePlayerInsights(games: UserGameEntry[]): PlayerInsights {
       else losses += 1;
     }
 
-    const rawAcc = g.playerSide === 'w' ? g.platformAccuracy?.white : g.platformAccuracy?.black;
+    const rawAcc =
+      g.accuracySource === 'evalmate'
+        ? g.playerSide === 'w'
+          ? g.platformAccuracy?.white
+          : g.platformAccuracy?.black
+        : undefined;
     const playerAcc = typeof rawAcc === 'number' && Number.isFinite(rawAcc) ? rawAcc : null;
     if (playerAcc !== null) {
       accSum += playerAcc;

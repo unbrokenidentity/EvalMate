@@ -694,7 +694,14 @@ studiesRouter.all(
         pTry < 8 && candidateIds.length < limit && Date.now() < deadline - 7000;
         pTry++
       ) {
-        const scraped = await scrapeLichessCatalogPage(sort, currentPage);
+        let scraped: { ids: string[]; blockedByCloudflare: boolean };
+        try {
+          scraped = await scrapeLichessCatalogPage(sort, currentPage);
+        } catch {
+          usedSource = 'authors-api';
+          break;
+        }
+
         if (scraped.blockedByCloudflare) {
           usedSource = 'authors-api';
           break;

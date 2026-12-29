@@ -17,11 +17,30 @@ const MAX_ROUNDS = Math.max(
   parseInt(process.argv.find((a) => a.startsWith('--max-rounds='))?.slice(13) ?? '0', 10) || 0
 );
 
-const LICHESS_TOKEN = (
+let LICHESS_TOKEN = (
+  process.argv.find((a) => a.startsWith('--token='))?.slice(8) ||
   process.env.LICHESS_TOKEN ||
   process.env.LICHESS_API_TOKEN ||
   ''
 ).trim();
+
+async function resolveLichessToken() {
+  if (LICHESS_TOKEN) return LICHESS_TOKEN;
+  for (const rel of ['.env', 'server/.env']) {
+    try {
+      const raw = await fs.readFile(path.join(process.cwd(), rel), 'utf8');
+      for (const line of raw.split(/\r?\n/)) {
+        const match = line.trim().match(/^(?:LICHESS_TOKEN|LICHESS_API_TOKEN)\s*=\s*(.+)$/);
+        if (match) {
+          const val = match[1].trim().replace(/^["']|["']$/g, '');
+          if (val) return val;
+        }
+      }
+    } catch {
+    }
+  }
+  return '';
+}
 
 const USER_AGENT = 'EvalMate-ArchiveSync/1.0 (https://evalmate.app)';
 const MIN_GAP_MS = 1400;
@@ -89,35 +108,108 @@ async function readTextLocalOrPull(relPath) {
   return await res.text();
 }
 
+async function readBundledFallbackTsv(playerId) {
+  const bundledPath = path.join(process.cwd(), 'public', 'archive', 'players', `${playerId}.tsv`);
+  try {
+    return await fs.readFile(bundledPath, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
 async function writeLocalText(relPath, content) {
   const full = path.join(LOCAL_DIR, relPath);
   await fs.mkdir(path.dirname(full), { recursive: true });
   await fs.writeFile(full, content, 'utf8');
 }
 
-async function pullAllMissingTsvs(players, alreadyLoadedIds) {
+async function writeLocalBuffer(relPath, buffer) {
+  const full = path.join(LOCAL_DIR, relPath);
+  await fs.mkdir(path.dirname(full), { recursive: true });
+  await fs.writeFile(full, buffer);
+}
+
+async function fileExistsLocal(relPath) {
+  try {
+    await fs.access(path.join(LOCAL_DIR, relPath));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function inferImageExtension(contentType, imageUrl) {
+  const ct = String(contentType || '').toLowerCase();
+  if (ct.includes('webp')) return 'webp';
+  if (ct.includes('png')) return 'png';
+  if (ct.includes('jpeg') || ct.includes('jpg')) return 'jpg';
+  const match = String(imageUrl || '').match(/\.(webp|png|jpe?g)(?:[?#]|$)/i);
+  if (match) {
+    const ext = match[1].toLowerCase();
+    return ext === 'jpeg' ? 'jpg' : ext;
+  }
+  return 'webp';
+}
+
+async function downloadCoverImage(imageUrl, tourId) {
+  if (!imageUrl || !/^https?:\/\//i.test(imageUrl)) return null;
+  try {
+    const res = await fetch(imageUrl, {
+      headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) return null;
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType && !contentType.toLowerCase().startsWith('image/')) return null;
+    const ext = inferImageExtension(contentType, imageUrl);
+    const relPath = `tournaments/covers/${tourId}.${ext}`;
+    const arrBuf = await res.arrayBuffer();
+    if (arrBuf.byteLength < 256) return null;
+    await writeLocalBuffer(relPath, Buffer.from(arrBuf));
+    return relPath;
+  } catch {
+    return null;
+  }
+}
+
+async function pullAllMissingAssets(players, tournaments, alreadyLoadedIds) {
   if (!PULL_URL) return;
-  const queue = players.filter((p) => !p.bundled && !alreadyLoadedIds.has(p.id));
+  const tasks = [];
+
+  for (const p of players) {
+    if (!p.bundled && !alreadyLoadedIds.has(p.id)) {
+      tasks.push({ relPath: `players/${p.id}.tsv`, binary: false, optional: false });
+    }
+  }
+
+  for (const t of tournaments) {
+    if (t.cover && !t.cover.startsWith('http')) {
+      tasks.push({ relPath: t.cover.replace(/^\/+/, ''), binary: true, optional: true });
+    }
+  }
+
   const CONCURRENCY = 12;
 
   async function worker() {
-    while (queue.length > 0) {
-      const p = queue.shift();
-      const relPath = `players/${p.id}.tsv`;
-      const full = path.join(LOCAL_DIR, relPath);
-      try {
-        await fs.access(full);
-        continue;
-      } catch {
-      }
-      const res = await fetch(`${PULL_URL}/${relPath}`, {
+    while (tasks.length > 0) {
+      const task = tasks.shift();
+      if (await fileExistsLocal(task.relPath)) continue;
+
+      const res = await fetch(`${PULL_URL}/${task.relPath}`, {
         signal: AbortSignal.timeout(30_000),
       });
+      if (res.status === 404 && task.optional) continue;
       if (!res.ok) {
-        throw new Error(`Failed to download ${relPath} (${res.status})`);
+        throw new Error(`Failed to download ${task.relPath} (${res.status})`);
       }
-      const text = await res.text();
-      await writeLocalText(relPath, text);
+
+      if (task.binary) {
+        const arrBuf = await res.arrayBuffer();
+        await writeLocalBuffer(task.relPath, Buffer.from(arrBuf));
+      } else {
+        const text = await res.text();
+        await writeLocalText(task.relPath, text);
+      }
     }
   }
 
@@ -343,6 +435,73 @@ function parseTsvStats(rawTsv, player) {
   return { lines, dedupSet, w, d, l, yearFrom, yearTo };
 }
 
+function formatMsToPgnDate(ms) {
+  if (!ms || !Number.isFinite(ms)) return undefined;
+  const dt = new Date(ms);
+  if (Number.isNaN(dt.getTime())) return undefined;
+  return dt.toISOString().slice(0, 10).replace(/-/g, '.');
+}
+
+function parsePgnDateMs(dateStr) {
+  if (!dateStr) return null;
+  const m = String(dateStr).match(/^(\d{4})\.(\d{2})\.(\d{2})$/);
+  if (!m) return null;
+  const y = parseInt(m[1], 10);
+  const mo = Math.max(1, Math.min(12, parseInt(m[2], 10) || 1));
+  const d = Math.max(1, Math.min(31, parseInt(m[3], 10) || 1));
+  return Date.UTC(y, mo - 1, d);
+}
+
+function computeTournamentScore(t, nowMs = Date.now()) {
+  const DAY = 86_400_000;
+  const startMs = parsePgnDateMs(t.dateFrom);
+  const endMs = parsePgnDateMs(t.dateTo) ?? startMs;
+  const fallbackMs = t.year ? Date.UTC(t.year, 5, 15) : Date.UTC(1950, 0, 1);
+
+  let ageDays;
+  if (startMs !== null && startMs > nowMs + 3 * DAY) {
+    ageDays = 180;
+  } else if (
+    endMs !== null &&
+    endMs >= nowMs - 2 * DAY &&
+    (startMs === null || startMs <= nowMs + 2 * DAY)
+  ) {
+    ageDays = 0;
+  } else {
+    const refMs = Math.min(nowMs, endMs ?? startMs ?? fallbackMs);
+    ageDays = Math.max(0, (nowMs - refMs) / DAY);
+  }
+
+  let recencyScore;
+  if (ageDays <= 14) {
+    recencyScore = 130 - ageDays * 1.5;
+  } else if (ageDays <= 60) {
+    recencyScore = 109 - (ageDays - 14) * 0.65;
+  } else if (ageDays <= 365) {
+    recencyScore = 79 - (ageDays - 60) * 0.14;
+  } else {
+    recencyScore = 36 / (1 + (ageDays - 365) / 1825);
+  }
+
+  const tier = Number(t.tier || 1);
+  const playersCount = Array.isArray(t.players) ? t.players.length : 0;
+  const gamesCount = Number(t.gamesCount || 0);
+
+  const popularityScore =
+    tier * 14 +
+    Math.min(48, playersCount * 4.5) +
+    Math.min(28, Math.log2(1 + gamesCount) * 4) +
+    (t.cover ? 6 : 0) +
+    (t.source === 'broadcast' ? 8 : 0);
+
+  return recencyScore + popularityScore;
+}
+
+function sortTournamentsList(list) {
+  const nowMs = Date.now();
+  return [...list].sort((a, b) => computeTournamentScore(b, nowMs) - computeTournamentScore(a, nowMs));
+}
+
 async function fetchCandidateBroadcasts() {
   const toursMap = new Map();
 
@@ -369,7 +528,10 @@ async function fetchCandidateBroadcasts() {
     let json = null;
     try {
       const topRes = await lichessFetch(`https://lichess.org/api/broadcast/top?page=${p}`);
-      if (!topRes.ok) break;
+      if (!topRes.ok) {
+        console.warn(`broadcast/top?page=${p} returned HTTP ${topRes.status}`);
+        break;
+      }
       json = await topRes.json();
     } catch (err) {
       console.warn(`Failed to fetch broadcast/top?page=${p}: ${err.message}`);
@@ -394,6 +556,9 @@ async function fetchCandidateBroadcasts() {
         const tourRes = await lichessFetch(
           `https://lichess.org/api/broadcast/${encodeURIComponent(tourId)}`
         );
+        if (!tourRes.ok) {
+          console.warn(`broadcast/${tourId} returned HTTP ${tourRes.status}`);
+        }
         if (tourRes.ok) {
           const full = await tourRes.json();
           if (full?.tour?.id && Array.isArray(full.rounds)) {
@@ -410,6 +575,8 @@ async function fetchCandidateBroadcasts() {
 }
 
 async function main() {
+  LICHESS_TOKEN = await resolveLichessToken();
+  console.log(`Lichess token: ${LICHESS_TOKEN ? 'loaded' : 'MISSING'}`);
   const rawIndex = await readTextLocalOrPull('players-index.json');
   if (!rawIndex) throw new Error('players-index.json not found');
   const indexData = JSON.parse(rawIndex);
@@ -417,6 +584,18 @@ async function main() {
   const rawState = await readTextLocalOrPull('sync-state.json');
   const syncState = rawState ? JSON.parse(rawState) : { processedRounds: {} };
   if (!syncState.processedRounds) syncState.processedRounds = {};
+  if (!syncState.roundToTour) syncState.roundToTour = {};
+
+  const rawTournaments = await readTextLocalOrPull('tournaments-index.json');
+  const tournamentsData = rawTournaments
+    ? JSON.parse(rawTournaments)
+    : { version: 1, generatedAt: new Date().toISOString(), tournaments: [] };
+  if (!Array.isArray(tournamentsData.tournaments)) tournamentsData.tournaments = [];
+
+  const tournamentsById = new Map();
+  for (const t of tournamentsData.tournaments) {
+    if (t?.id) tournamentsById.set(t.id, t);
+  }
 
   const matchPlayer = buildPlayerMatchers(indexData.players);
   const broadcasts = await fetchCandidateBroadcasts();
@@ -451,23 +630,111 @@ async function main() {
   const playerCache = new Map();
   const dirtyPlayers = new Set();
   const flushedDirtyPlayers = new Set();
+  const fetchedTourInfoIds = new Set();
   let stateChanged = false;
+  let tournamentsDirty = false;
   let totalAddedGames = 0;
+  let roundsOk = 0;
+  let roundsHttpFail = 0;
+  let gamesWithResult = 0;
+  let gamesMatchedPlayer = 0;
+  let gamesDuped = 0;
 
   async function getPlayerState(player) {
     if (playerCache.has(player.id)) return playerCache.get(player.id);
     const relPath = `players/${player.id}.tsv`;
-    const rawTsv = (await readTextLocalOrPull(relPath)) || '';
-    const parsed = parseTsvStats(rawTsv, player);
+    let rawTsv = await readTextLocalOrPull(relPath);
+    if (rawTsv === null && player.bundled) {
+      rawTsv = await readBundledFallbackTsv(player.id);
+    }
+    const parsed = parseTsvStats(rawTsv || '', player);
     const state = { player, relPath, ...parsed };
     playerCache.set(player.id, state);
     return state;
   }
 
+  async function ensureBroadcastTournamentEntry(tour, roundId, eventName, gameDate) {
+    let entry = tournamentsById.get(tour.id);
+    const dateFrom = formatMsToPgnDate(tour.dates?.[0]) || gameDate;
+    const dateTo = formatMsToPgnDate(tour.dates?.[1]);
+    const yearMatch = dateFrom?.match(/^(\d{4})/);
+    const year = yearMatch ? parseInt(yearMatch[1], 10) : null;
+
+    if (!entry) {
+      entry = {
+        id: tour.id,
+        name: tour.name || eventName,
+        year,
+        dateFrom,
+        dateTo,
+        location: tour.info?.location || undefined,
+        tc: tour.info?.tc || tour.info?.fideTC || undefined,
+        tier: typeof tour.tier === 'number' ? tour.tier : 3,
+        source: 'broadcast',
+        roundIds: [roundId],
+        eventNames: eventName ? [eventName] : [],
+        gamesCount: 0,
+        players: [],
+      };
+      tournamentsById.set(tour.id, entry);
+    } else {
+      if (!Array.isArray(entry.roundIds)) entry.roundIds = [];
+      if (!entry.roundIds.includes(roundId)) entry.roundIds.push(roundId);
+      if (!Array.isArray(entry.eventNames)) entry.eventNames = [];
+      if (eventName && !entry.eventNames.includes(eventName)) entry.eventNames.push(eventName);
+      if (!entry.dateFrom && dateFrom) entry.dateFrom = dateFrom;
+      if (!entry.dateTo && dateTo) entry.dateTo = dateTo;
+      if (!entry.location && tour.info?.location) entry.location = tour.info.location;
+      if (!entry.tc && (tour.info?.tc || tour.info?.fideTC)) {
+        entry.tc = tour.info.tc || tour.info.fideTC;
+      }
+    }
+
+    if (!entry.cover && !fetchedTourInfoIds.has(tour.id)) {
+      fetchedTourInfoIds.add(tour.id);
+      let imageUrl = tour.image || tour.info?.image || null;
+      if (!imageUrl) {
+        try {
+          const fullRes = await lichessFetch(
+            `https://lichess.org/api/broadcast/${encodeURIComponent(tour.id)}`
+          );
+          if (fullRes.ok) {
+            const fullJson = await fullRes.json();
+            imageUrl = fullJson?.tour?.image || fullJson?.tour?.info?.image || null;
+            if (!entry.location && fullJson?.tour?.info?.location) {
+              entry.location = fullJson.tour.info.location;
+            }
+            if (!entry.tc && (fullJson?.tour?.info?.tc || fullJson?.tour?.info?.fideTC)) {
+              entry.tc = fullJson.tour.info.tc || fullJson.tour.info.fideTC;
+            }
+            if (!entry.dateFrom && fullJson?.tour?.dates?.[0]) {
+              entry.dateFrom = formatMsToPgnDate(fullJson.tour.dates[0]);
+            }
+            if (!entry.dateTo && fullJson?.tour?.dates?.[1]) {
+              entry.dateTo = formatMsToPgnDate(fullJson.tour.dates[1]);
+            }
+          }
+        } catch {
+        }
+      }
+      if (imageUrl) {
+        const savedCover = await downloadCoverImage(imageUrl, tour.id);
+        if (savedCover) {
+          entry.cover = savedCover;
+        }
+      }
+    }
+
+    tournamentsDirty = true;
+    return entry;
+  }
+
   async function flushProgress({ pullMissing = false } = {}) {
     const anyDirty = dirtyPlayers.size > 0;
-    if (pullMissing && (anyDirty || stateChanged)) {
-      await pullAllMissingTsvs(indexData.players, dirtyPlayers);
+    const listToSave = sortTournamentsList(Array.from(tournamentsById.values()));
+
+    if (pullMissing && (anyDirty || tournamentsDirty || stateChanged)) {
+      await pullAllMissingAssets(indexData.players, listToSave, dirtyPlayers);
     }
 
     if (anyDirty) {
@@ -489,18 +756,24 @@ async function main() {
 
       indexData.generatedAt = new Date().toISOString();
       await writeLocalText('players-index.json', JSON.stringify(indexData));
-    } else if (pullMissing && stateChanged) {
+    } else if (pullMissing && (tournamentsDirty || stateChanged)) {
       await writeLocalText('players-index.json', JSON.stringify(indexData));
     }
 
-    if (anyDirty || stateChanged || !PULL_URL) {
+    if (tournamentsDirty || (pullMissing && (anyDirty || stateChanged))) {
+      tournamentsData.generatedAt = new Date().toISOString();
+      tournamentsData.tournaments = listToSave;
+      await writeLocalText('tournaments-index.json', JSON.stringify(tournamentsData));
+    }
+
+    if (anyDirty || tournamentsDirty || stateChanged || !PULL_URL) {
       await writeLocalText('sync-state.json', JSON.stringify(syncState, null, 2));
     }
 
-    if (anyDirty || (pullMissing && stateChanged)) {
+    if (anyDirty || tournamentsDirty || (pullMissing && stateChanged)) {
       await writeLocalText(
         '_headers',
-        '/*\n  Access-Control-Allow-Origin: *\n\n/players-index.json\n  Cache-Control: public, max-age=120\n\n/sync-state.json\n  Cache-Control: no-store\n'
+        '/*\n  Access-Control-Allow-Origin: *\n\n/players-index.json\n  Cache-Control: public, max-age=120\n\n/tournaments-index.json\n  Cache-Control: public, max-age=120\n\n/sync-state.json\n  Cache-Control: no-store\n'
       );
     }
   }
@@ -522,7 +795,14 @@ async function main() {
       let rawPgn = '';
       try {
         const res = await lichessFetch(pgnUrl, 'application/x-chess-pgn');
-        if (!res.ok) continue;
+        if (!res.ok) {
+          roundsHttpFail += 1;
+          if (roundsHttpFail <= 3) {
+            console.warn(`Round ${round.id} returned HTTP ${res.status}`);
+          }
+          continue;
+        }
+        roundsOk += 1;
         rawPgn = await res.text();
       } catch (err) {
         console.warn(`Skipping round ${round.id}: ${err.message}`);
@@ -539,6 +819,7 @@ async function main() {
 
         const result = (headers.Result || '*').trim();
         if (result !== '1-0' && result !== '0-1' && result !== '1/2-1/2') continue;
+        gamesWithResult += 1;
 
         const { moves, plyCount } = cleanMovetext(movetext);
         if (plyCount < 4 || !moves) continue;
@@ -548,6 +829,7 @@ async function main() {
         const whitePlayer = matchPlayer(white, headers.WhiteFideId);
         const blackPlayer = matchPlayer(black, headers.BlackFideId);
         if (!whitePlayer && !blackPlayer) continue;
+        gamesMatchedPlayer += 1;
 
         const date =
           headers.Date && headers.Date !== '????.??.??'
@@ -582,15 +864,23 @@ async function main() {
         if (whitePlayer) targets.set(whitePlayer.id, { player: whitePlayer, side: 'w' });
         if (blackPlayer) targets.set(blackPlayer.id, { player: blackPlayer, side: 'b' });
 
+        let addedToAnyPlayer = false;
+        const addedSides = [];
+
         for (const { player, side } of targets.values()) {
           const pState = await getPlayerState(player);
-          if (pState.dedupSet.has(dedupKey)) continue;
+          if (pState.dedupSet.has(dedupKey)) {
+            gamesDuped += 1;
+            continue;
+          }
 
           pState.dedupSet.add(dedupKey);
           pState.lines.push(row);
           dirtyPlayers.add(player.id);
           roundMatched += 1;
           totalAddedGames += 1;
+          addedToAnyPlayer = true;
+          addedSides.push({ playerId: player.id, side });
 
           const yMatch = date.match(/^(\d{4})/);
           if (yMatch) {
@@ -602,6 +892,26 @@ async function main() {
           if (result === '1/2-1/2') pState.d += 1;
           else if ((side === 'w' && result === '1-0') || (side === 'b' && result === '0-1')) pState.w += 1;
           else pState.l += 1;
+        }
+
+        if (addedToAnyPlayer) {
+          const tEntry = await ensureBroadcastTournamentEntry(tour, round.id, event, date);
+          tEntry.gamesCount += 1;
+          for (const item of addedSides) {
+            let tp = tEntry.players.find((p) => p.id === item.playerId);
+            if (!tp) {
+              tp = { id: item.playerId, gamesCount: 0, w: 0, d: 0, l: 0 };
+              tEntry.players.push(tp);
+            }
+            tp.gamesCount += 1;
+            if (result === '1/2-1/2') tp.d += 1;
+            else if ((item.side === 'w' && result === '1-0') || (item.side === 'b' && result === '0-1')) {
+              tp.w += 1;
+            } else {
+              tp.l += 1;
+            }
+          }
+          tEntry.players.sort((a, b) => b.gamesCount - a.gamesCount);
         }
       }
 
@@ -616,6 +926,7 @@ async function main() {
         syncedAt: Date.now(),
         gamesInRound: games.length,
       };
+      syncState.roundToTour[round.id] = tour.id;
 
       if (roundMatched > 0) {
         console.log(`+ ${tour.name} / ${round.name}: added player entries -> ${roundMatched}`);
@@ -632,7 +943,8 @@ async function main() {
     process.off('SIGINT', onSigint);
   }
 
-  const hasChanges = flushedDirtyPlayers.size > 0 || dirtyPlayers.size > 0 || stateChanged;
+  const hasChanges =
+    flushedDirtyPlayers.size > 0 || dirtyPlayers.size > 0 || tournamentsDirty || stateChanged;
   await flushProgress({ pullMissing: Boolean(PULL_URL) && hasChanges });
 
   if (process.env.GITHUB_OUTPUT) {
@@ -644,6 +956,9 @@ async function main() {
 
   console.log(
     `\nDone. Updated players: ${flushedDirtyPlayers.size}, added games: ${totalAddedGames}`
+  );
+  console.log(
+    `Rounds ok: ${roundsOk}, httpFail: ${roundsHttpFail}, finishedGames: ${gamesWithResult}, matchedPlayerGames: ${gamesMatchedPlayer}, dupes: ${gamesDuped}`
   );
   if (interrupted) {
     process.exit(130);

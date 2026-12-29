@@ -554,3 +554,259 @@
     font-size: 11px;
   }
 }
+
+.lm-tour-rail {
+  padding-top: 2px;
+}
+
+.lm-tour-rail-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (max-width: 640px) {
+  .lm-tour-rail-arrows {
+    display: none;
+  }
+}
+
+.lm-tour-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 12px;
+}
+
+.lm-tour-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 264px;
+  scroll-snap-align: start;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 100ms ease;
+}
+
+.lm-tour-grid .lm-tour-card {
+  flex: initial;
+  width: 100%;
+}
+
+.lm-tour-card:hover {
+  background: var(--panel-alt);
+  border-color: var(--border-strong);
+}
+
+.lm-tour-card:active {
+  transform: scale(0.985);
+}
+
+.lm-tour-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+
+.lm-tour-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lm-tour-cover--hero {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.lm-tour-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  min-width: 0;
+}
+
+.lm-tour-card-title {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lm-tour-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.lm-tour-poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+  color: #ffffff;
+}
+
+.lm-tour-cover--hero.lm-tour-poster {
+  padding: 16px 18px;
+}
+
+.lm-tour-poster-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: repeating-conic-gradient(#ffffff 0% 25%, transparent 0% 50%);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.lm-tour-poster-top,
+.lm-tour-poster-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lm-tour-poster-bottom {
+  align-items: flex-end;
+}
+
+.lm-tour-poster-badge,
+.lm-tour-poster-tc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.lm-tour-poster-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lm-tour-cover--hero .lm-tour-poster-title {
+  font-size: 18px;
+}
+
+.lm-tour-poster-avatars {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lm-tour-poster-avatars img {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.lm-tour-poster-avatars img + img {
+  margin-left: -8px;
+}
+
+.lm-tour-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+}
+
+.lm-tour-hero-media {
+  width: 280px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.lm-tour-hero-info {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.lm-tour-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lm-tour-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.lm-tour-active-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+@media (max-width: 640px) {
+  .lm-tour-card {
+    flex: 0 0 228px;
+  }
+
+  .lm-tour-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lm-tour-hero {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .lm-tour-hero-media {
+    width: 100%;
+  }
+}

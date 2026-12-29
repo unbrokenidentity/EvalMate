@@ -148,9 +148,10 @@ export function ProfileWorkspace({
     const hasAccuracies = Object.keys(reviewAccuracies).length > 0;
     if (!hasAccuracies) return filteredGames;
     return filteredGames.map((game) => {
-      if (game.platformAccuracy) return game;
       const accuracy = reviewAccuracies[game.uid];
-      return accuracy ? { ...game, platformAccuracy: accuracy } : game;
+      return accuracy
+        ? { ...game, platformAccuracy: accuracy, accuracySource: 'evalmate' as const }
+        : game;
     });
   }, [filteredGames, reviewAccuracies]);
 
@@ -158,9 +159,10 @@ export function ProfileWorkspace({
     const hasAccuracies = Object.keys(reviewAccuracies).length > 0;
     if (!hasAccuracies) return profile.games;
     return profile.games.map((game) => {
-      if (game.platformAccuracy) return game;
       const accuracy = reviewAccuracies[game.uid];
-      return accuracy ? { ...game, platformAccuracy: accuracy } : game;
+      return accuracy
+        ? { ...game, platformAccuracy: accuracy, accuracySource: 'evalmate' as const }
+        : game;
     });
   }, [profile.games, reviewAccuracies]);
 

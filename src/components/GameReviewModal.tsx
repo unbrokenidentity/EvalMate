@@ -231,6 +231,8 @@ export function GameReviewModal({
   onPlayAgain,
 }: GameReviewModalProps) {
   const { t } = useI18n();
+  const localizeActor = (name: string) =>
+    name === 'You' || name === 'White' || name === 'Black' ? t(name) : name;
 
   const [mistakeState, setMistakeState] = useState<{
     open: boolean;
@@ -299,8 +301,8 @@ export function GameReviewModal({
     const leadBy = Math.abs(whiteAcc - blackAcc);
     const totalMistakes = report.white.counts.mistake + report.white.counts.blunder + report.white.counts.miss + report.black.counts.mistake + report.black.counts.blunder + report.black.counts.miss;
     if (totalMistakes === 0) return t('Clean game. Both sides kept the position under control.');
-    if (lead && leadBy >= 8) return t('{player} played the more accurate game and converted the key moments.', { player: t(lead) });
-    if (lead && leadBy >= 3) return t('{player} was slightly more accurate in the critical moments.', { player: t(lead) });
+    if (lead && leadBy >= 8) return t('{player} played the more accurate game and converted the key moments.', { player: localizeActor(lead) });
+    if (lead && leadBy >= 3) return t('{player} was slightly more accurate in the critical moments.', { player: localizeActor(lead) });
     return t('A close game. The result was decided by a few key mistakes.');
   }, [blackName, report, t, whiteName]);
 
@@ -373,7 +375,7 @@ export function GameReviewModal({
             </div>
           </div>
 
-          <div className="flex flex-col gap-3.5 px-4 pb-4">
+          <div className="lm-review-body flex flex-col gap-3.5 px-4 pb-4">
             {isMistakeReview ? (
               <div className="lm-review-mistake">
                 {currentMistake ? (
@@ -423,7 +425,7 @@ export function GameReviewModal({
                     return (
                       <div className="lm-review-err-side" key={side}>
                         <div className="lm-review-err-head">
-                          <span className="lm-review-err-name">{t(name)}</span>
+                          <span className="lm-review-err-name">{localizeActor(name)}</span>
                           <span className="lm-review-err-acc">{formatAcc(acc)}</span>
                         </div>
                         <div className="lm-review-err-badges">
@@ -464,12 +466,12 @@ export function GameReviewModal({
                 <div className="lm-review-sheet">
                   <div className="lm-review-players">
                     <div className="lm-review-player">
-                      <div className="lm-review-player-name">{t(whiteName)}</div>
+                      <div className="lm-review-player-name">{localizeActor(whiteName)}</div>
                       <div className="lm-review-player-meta">{t('White')}{whiteElo ? ' · ' + whiteElo : ''}</div>
                     </div>
                     <div className="lm-review-players-mid">{t('Accuracy')}</div>
                     <div className="lm-review-player lm-review-player--right">
-                      <div className="lm-review-player-name">{t(blackName)}</div>
+                      <div className="lm-review-player-name">{localizeActor(blackName)}</div>
                       <div className="lm-review-player-meta">{t('Black')}{blackElo ? ' · ' + blackElo : ''}</div>
                     </div>
                   </div>
@@ -519,14 +521,17 @@ export function GameReviewModal({
                 </div>
 
                 <div className="lm-review-actions">
-                  {mistakes.length > 0 && (
-                    <button type="button" className="lm-btn lm-btn-primary lm-review-actions-main" onClick={() => updateMistake({ active: true, index: 0 })}>
-                      <List className="h-4 w-4" />
-                      <span>{t('Review mistakes')} ({mistakes.length})</span>
-                    </button>
-                  )}
-                  <div className="lm-review-actions-row">
-                    <button type="button" className="lm-btn lm-btn-secondary" onClick={onClose}>{t('Inspect moves')}</button>
+                  <button type="button" className="lm-btn lm-btn-primary lm-review-actions-main" onClick={onClose}>
+                    <Eye className="h-4 w-4" />
+                    <span>{t('Inspect moves')}</span>
+                  </button>
+                  <div className={'lm-review-actions-row' + (mistakes.length === 0 ? ' lm-review-actions-row--single' : '')}>
+                    {mistakes.length > 0 && (
+                      <button type="button" className="lm-btn lm-btn-secondary" onClick={() => updateMistake({ active: true, index: 0 })}>
+                        <List className="h-4 w-4" />
+                        <span>{t('Review mistakes')} ({mistakes.length})</span>
+                      </button>
+                    )}
                     <button type="button" className="lm-btn lm-btn-secondary" onClick={onPlayAgain}>
                       <RotateCcw className="h-4 w-4" />
                       <span>{t(secondaryActionLabel)}</span>

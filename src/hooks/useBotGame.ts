@@ -4,7 +4,7 @@ import type { GameSettings } from './useGameSettings';
 import type { useStockfish } from './useStockfish';
 import { useChessClock } from './useChessClock';
 import { playSanMoveSound, playSound } from '../utils/sound';
-import { isMaiaBot, predictMaiaBotMove } from '../engine/maiaEngine';
+import { getMaiaStatus, isMaiaBot, predictMaiaBotMove } from '../engine/maiaEngine';
 import { applyReviewReportToSnapshots, withMoveEvaluation } from '../utils/reviewShapes';
 import type { PartialMoveUpdate } from '../engine/gameReviewer';
 import { loadPersistedBotGame, savePersistedBotGame, buildChessFromPersisted } from '../utils/botGameStorage';
@@ -209,6 +209,7 @@ export function useBotGame({
 
   const clock = useChessClock(handleClockFlag);
   const restoreClock = clock.restore;
+  const stopClock = clock.stop;
 
   const liveGame = gameRef.current;
   const liveGameOver = liveGame.isGameOver() || resignedSide !== null || flaggedSide !== null;
@@ -595,6 +596,10 @@ export function useBotGame({
         applyBotMoveResult(targetFen, activePreset, sessionId, from, to, promotion);
 
       if (isMaiaBot(activePreset) && variantRef.current === 'standard') {
+        const maiaStatus = getMaiaStatus().status;
+        if (maiaStatus === 'idle' || maiaStatus === 'loading') {
+          stopClock();
+        }
         const snapshots = historyStateRef.current.snapshots;
         const priorFens = snapshots.slice(Math.max(0, snapshots.length - 8), -1).map((s) => s.fen);
         const startedAt = performance.now();
@@ -632,7 +637,7 @@ export function useBotGame({
         chess960: variantRef.current === 'chess960',
       });
     },
-    [applyBotMoveResult, clearBotDelayTimer, requestBotMove, timeControlId, variantRef]
+    [applyBotMoveResult, clearBotDelayTimer, requestBotMove, stopClock, timeControlId, variantRef]
   );
 
   useEffect(() => {
@@ -1057,7 +1062,7 @@ export function useBotGame({
       onGameStarted();
       playSound('game-start', latestRef.current.soundEnabled);
 
-      clock.start(nextTimeControlId, 'w');
+      clock.start(nextTimeControlId, 'w', false);
 
       if (resolvedSide === 'b') {
         triggerBotTurn(startFen, botPreset);

@@ -598,13 +598,17 @@ export async function scrapeLichessCatalogPage(
       'User-Agent': 'Mozilla/5.0 (compatible; EvalMate-Bot/1.0)',
     });
 
-    if (!res.ok) {
-      throw new Error(`Lichess catalog HTTP ${res.status}`);
+    const html = await res.text();
+    if (
+      res.status === 403 ||
+      html.includes('Just a moment...') ||
+      html.includes('cf-browser-verification')
+    ) {
+      return { ids: [], blockedByCloudflare: true };
     }
 
-    const html = await res.text();
-    if (html.includes('Just a moment...') || html.includes('cf-browser-verification')) {
-      return { ids: [], blockedByCloudflare: true };
+    if (!res.ok) {
+      throw new Error(`Lichess catalog HTTP ${res.status}`);
     }
 
     const ids: string[] = [];

@@ -300,6 +300,16 @@ export function AnalysisWorkspace({
 
       if (cancelled) return;
 
+      if (tbResult) {
+        const tbLines = tablebaseToPvLines(displayedFen, tbResult);
+        if (tbLines.length > 0) {
+          setCloudLines(tbLines);
+          setCloudDepth(99);
+          setCloudReady(true);
+          return;
+        }
+      }
+
       if (cloudResult && cloudResult.length >= pvCount) {
         const maxDepth = Math.max(...cloudResult.map((l) => l.depth ?? 0));
         if (maxDepth >= 22) {
@@ -319,16 +329,6 @@ export function AnalysisWorkspace({
       setCloudLines([]);
       setCloudDepth(0);
       setCloudReady(false);
-
-      if (tbResult) {
-        const tbLines = tablebaseToPvLines(displayedFen, tbResult);
-        if (tbLines.length > 0) {
-          setCloudLines(tbLines);
-          setCloudDepth(99);
-          setCloudReady(true);
-          return;
-        }
-      }
 
       // Local Stockfish refinement only makes sense once the engine is ready;
       // Cloud Eval / Tablebase above do not depend on it.

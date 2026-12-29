@@ -16,6 +16,7 @@ import {
   evalToSignedCp,
   evaluateMove,
   getGamePhase,
+  isGenuineSacrifice,
   type AccuracyEntry,
   type GamePhase,
 } from '../utils/moveEvaluation';
@@ -43,6 +44,7 @@ export interface BuildGameReviewParams {
   resignedSide: 'w' | 'b' | null;
   flaggedSide?: 'w' | 'b' | null;
   chess960?: boolean;
+  baseDepth?: number;
   evaluateFens?: (
     fens: string[],
     options: ReviewFenEvalOptions
@@ -169,6 +171,7 @@ export async function buildGameReviewReport({
   resignedSide,
   flaggedSide,
   chess960 = false,
+  baseDepth = 14,
   evaluateFens,
   evaluateFen,
   isCancelled,
@@ -205,8 +208,6 @@ export async function buildGameReviewReport({
 
   const pass1Results: Array<CachedEval | null> = new Array(snapshots.length).fill(null);
   let nextPartialPly = 1;
-  let partialInBookPrefix = true;
-  let partialLastOpeningName: string | null = null;
   const partialUpdates: PartialMoveUpdate[] = [];
   const flushPartialMoves = () => {
     while (
@@ -232,17 +233,14 @@ export async function buildGameReviewReport({
       const epAfter = evalToExpectedPoints(after.evalInfo, moverColor);
       const epLoss = isTopMove ? 0 : Math.max(0, epBefore - epAfter);
       const signedAfterCp = evalToSignedCp(after.evalInfo, moverColor);
-      const notBlunder =
-        epLoss <= 0.16 &&
-        signedAfterCp > -220 &&
+      const lowBookLoss =
+        epLoss <= 0.035 &&
+        signedAfterCp > -110 &&
         !(after.evalInfo.type === 'mate' && signedAfterCp < 0);
       const inPolyglotBook = isBookMove(prev.fen, playedUci);
-      const contiguousEarlyBook = partialInBookPrefix && i <= 16 && epLoss <= 0.045 && signedAfterCp > -120;
-      const bookApplies = Boolean(i <= 40 && notBlunder && (inPolyglotBook || Boolean(openingAtPly) || contiguousEarlyBook));
-      const openingName = bookApplies ? (openingAtPly ?? partialLastOpeningName ?? 'Opening theory') : null;
-      if (bookApplies && openingAtPly) partialLastOpeningName = openingAtPly;
-      if (!bookApplies && i > 40) partialInBookPrefix = false;
-      if (!bookApplies && !notBlunder) partialInBookPrefix = false;
+      const hasTheoryMatch = inPolyglotBook || Boolean(openingAtPly);
+      const bookApplies = Boolean(i <= 24 && lowBookLoss && hasTheoryMatch);
+      const openingName = bookApplies ? (openingAtPly ?? 'Opening theory') : null;
       const result = evaluateMove({
         fenBefore: prev.fen,
         fenAfter: snap.fen,
@@ -291,7 +289,6 @@ export async function buildGameReviewReport({
   ).fill(null);
   const pass2FenToSnapshotIndices = new Map<string, number[]>();
   let lastOpeningName: string | null = null;
-  let inBookPrefix = true;
 
   for (let i = 1; i < snapshots.length; i++) {
     const snap = snapshots[i];
@@ -315,36 +312,50 @@ export async function buildGameReviewReport({
     const epAfterRaw = evalToExpectedPoints(after.evalInfo, moverColor);
     const epLossRaw = isTopMove ? 0 : Math.max(0, epBeforeRaw - epAfterRaw);
     const signedAfterCp = evalToSignedCp(after.evalInfo, moverColor);
-    const notBlunder =
-      epLossRaw <= 0.16 &&
-      signedAfterCp > -220 &&
+    const lowBookLoss =
+      epLossRaw <= 0.035 &&
+      signedAfterCp > -110 &&
       !(after.evalInfo.type === 'mate' && signedAfterCp < 0);
     const inPolyglotBook = isBookMove(prev.fen, playedUci);
-    const contiguousEarlyBook = inBookPrefix && i <= 16 && epLossRaw <= 0.045 && signedAfterCp > -120;
-    const bookApplies = Boolean(i <= 40 && notBlunder && (inPolyglotBook || Boolean(openingAtPly) || contiguousEarlyBook));
+    const hasTheoryMatch = inPolyglotBook || Boolean(openingAtPly);
+    const bookApplies = Boolean(i <= 24 && lowBookLoss && hasTheoryMatch);
     if (bookApplies) {
       if (openingAtPly) lastOpeningName = openingAtPly;
       bookOpeningNames[i] = openingAtPly ?? lastOpeningName ?? 'Opening theory';
-    } else {
-      if (i > 40 || !notBlunder) inBookPrefix = false;
-      if (i <= 40 && !openingAtPly && !inPolyglotBook) inBookPrefix = false;
     }
 
+    const isCandidateSacrifice =
+      !bookApplies &&
+      epAfterRaw >= 0.38 &&
+      epLossRaw <= 0.04 &&
+      Boolean(snap.from && snap.to) &&
+      isGenuineSacrifice(prev.fen, snap.fen, snap.from!, snap.to!, moverColor, chess960);
     const isTrivialRecap = Boolean(prev.to && snap.to && prev.to === snap.to);
     const criticalEvalBand = epBeforeRaw >= 0.18 && epBeforeRaw <= 0.88 && epAfterRaw >= 0.40;
-    if (!bookApplies && !isTrivialRecap && (isTopMove || epLossRaw <= 0.008) && criticalEvalBand) {
+    const needsPass2 =
+      isCandidateSacrifice ||
+      (!bookApplies && !isTrivialRecap && (isTopMove || epLossRaw <= 0.008) && criticalEvalBand);
+    if (needsPass2) {
       let legalCount = 0;
       const posInfo = getVariantPositionInfo(prev.fen);
       if (posInfo) {
         for (const targets of posInfo.dests.values()) legalCount += targets.length;
       }
-      if (legalCount >= 4) {
+      if (legalCount >= 4 || isCandidateSacrifice) {
         const snapshotIndex = i - 1;
         const existing = pass2FenToSnapshotIndices.get(prev.fen);
         if (existing) {
           if (!existing.includes(snapshotIndex)) existing.push(snapshotIndex);
         } else {
           pass2FenToSnapshotIndices.set(prev.fen, [snapshotIndex]);
+        }
+        if (isCandidateSacrifice && !terminalAfter) {
+          const afterExisting = pass2FenToSnapshotIndices.get(snap.fen);
+          if (afterExisting) {
+            if (!afterExisting.includes(i)) afterExisting.push(i);
+          } else {
+            pass2FenToSnapshotIndices.set(snap.fen, [i]);
+          }
         }
       }
     }
@@ -354,7 +365,7 @@ export async function buildGameReviewReport({
     const pass2Fens = Array.from(pass2FenToSnapshotIndices.keys());
     const pass2Results = await evaluateBatch(pass2Fens, {
       multiPv: 2,
-      depth: 12,
+      depth: Math.max(15, baseDepth + 1),
       isCancelled,
       onProgress: (completed, total) => {
         const pct = total > 0 ? 85 + Math.round((completed / total) * 15) : 100;
@@ -389,6 +400,7 @@ export async function buildGameReviewReport({
   const refutationPvs: string[][] = [[]];
   let whiteHasAnyMove = false;
   let blackHasAnyMove = false;
+  const driftTracker = { w: 0, b: 0 };
 
   for (let i = 1; i < snapshots.length; i++) {
     if (isCancelled()) return null;
@@ -411,6 +423,20 @@ export async function buildGameReviewReport({
     const epBeforeRaw = evalToExpectedPoints(before.evalInfo, moverColor);
     const epAfterRaw = evalToExpectedPoints(after.evalInfo, moverColor);
 
+    let forceInaccuracyDrift = false;
+    const rawEpLossForDrift = isTopMove ? 0 : Math.max(0, epBeforeRaw - epAfterRaw);
+    if (bookOpeningNames[i] || rawEpLossForDrift >= 0.05) {
+      driftTracker[moverColor] = 0;
+    } else if (rawEpLossForDrift >= 0.015) {
+      driftTracker[moverColor] += rawEpLossForDrift;
+      if (driftTracker[moverColor] >= 0.07) {
+        forceInaccuracyDrift = true;
+        driftTracker[moverColor] = 0;
+      }
+    } else if (epAfterRaw >= epBeforeRaw) {
+      driftTracker[moverColor] = Math.max(0, driftTracker[moverColor] - 0.02);
+    }
+
     const result = evaluateMove({
       fenBefore: prev.fen,
       fenAfter: snap.fen,
@@ -424,6 +450,7 @@ export async function buildGameReviewReport({
       after,
       openingName: bookOpeningNames[i],
       prevMoveTo: prev.to ?? null,
+      forceInaccuracyDrift,
     });
 
     classifications.push(result.classification);

@@ -4,6 +4,8 @@ import type {
   ArchiveIndexPayload,
   ArchiveOutcome,
   ArchivePlayerMeta,
+  ArchiveTournamentMeta,
+  ArchiveTournamentsIndexPayload,
 } from '../types/archive';
 
 const ARCHIVE_BASE_URL =
@@ -26,6 +28,7 @@ interface StoredPlayerArchive {
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 let indexCache: ArchivePlayerMeta[] | null = null;
+let tournamentsIndexCache: ArchiveTournamentMeta[] | null = null;
 const parsedGamesMemoryCache = new Map<string, ArchiveGameEntry[]>();
 
 function openDb(): Promise<IDBDatabase> {
@@ -159,6 +162,73 @@ export async function loadArchiveIndex(): Promise<ArchivePlayerMeta[]> {
   const data = (await res.json()) as ArchiveIndexPayload;
   indexCache = Array.isArray(data.players) ? data.players : [];
   return indexCache;
+}
+
+export async function loadTournamentsIndex(): Promise<ArchiveTournamentMeta[]> {
+  if (tournamentsIndexCache) return tournamentsIndexCache;
+
+  try {
+    const remoteRes = await fetch(`${ARCHIVE_BASE_URL}/tournaments-index.json`, {
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (remoteRes.ok) {
+      const data = (await remoteRes.json()) as ArchiveTournamentsIndexPayload;
+      if (Array.isArray(data.tournaments) && data.tournaments.length > 0) {
+        tournamentsIndexCache = data.tournaments;
+        return tournamentsIndexCache;
+      }
+    }
+  } catch {
+  }
+
+  try {
+    const localRes = await fetch('/archive/tournaments-index.json');
+    if (localRes.ok) {
+      const data = (await localRes.json()) as ArchiveTournamentsIndexPayload;
+      if (Array.isArray(data.tournaments) && data.tournaments.length > 0) {
+        tournamentsIndexCache = data.tournaments;
+        return tournamentsIndexCache;
+      }
+    }
+  } catch {
+  }
+
+  return [];
+}
+
+export function getTournamentCoverUrl(cover?: string): string | null {
+  if (!cover) return null;
+  if (/^https?:\/\//i.test(cover)) return cover;
+  return `${ARCHIVE_BASE_URL}/${cover.replace(/^\/+/, '')}`;
+}
+
+export function matchesTournamentGame(
+  game: ArchiveGameEntry,
+  tournament: ArchiveTournamentMeta
+): boolean {
+  if (tournament.roundIds && tournament.roundIds.length > 0) {
+    for (const roundId of tournament.roundIds) {
+      if (game.id.startsWith(`lb_${roundId}_`)) {
+        return true;
+      }
+    }
+  }
+
+  const gameEvent = game.event.trim().toLowerCase();
+  if (!gameEvent) return false;
+  const matchesName = tournament.eventNames.some(
+    (name) => name.trim().toLowerCase() === gameEvent
+  );
+  if (!matchesName) return false;
+
+  if (tournament.year !== null && game.year !== null) {
+    const fromYear = tournament.dateFrom?.match(/^(\d{4})/)?.[1];
+    const toYear = tournament.dateTo?.match(/^(\d{4})/)?.[1];
+    const minY = fromYear ? Math.min(tournament.year, parseInt(fromYear, 10)) : tournament.year;
+    const maxY = toYear ? Math.max(tournament.year, parseInt(toYear, 10)) : tournament.year;
+    return game.year >= minY && game.year <= maxY;
+  }
+  return true;
 }
 
 const CYRILLIC_TO_LATIN: Record<string, string> = {
