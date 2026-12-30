@@ -1,7 +1,7 @@
 .lm-board-row {
   display: flex;
   align-items: stretch;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
   min-width: 0;
 }
@@ -17,7 +17,7 @@
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--panel);
   box-shadow: var(--board-shadow);
   touch-action: none;
@@ -205,7 +205,7 @@
   padding: 3px 0;
   margin-left: -2px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 999px;
   background: var(--panel);
   color: var(--text);
   font-size: 10px;
@@ -259,12 +259,12 @@
 
   .lm-board-frame {
     border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    border-radius: 14px;
     box-shadow: var(--card-shadow);
   }
 
   .lm-eval {
-    width: 8px;
+    width: 10px;
     gap: 0;
   }
 
@@ -273,13 +273,14 @@
   }
 
   .lm-eval-track {
-    width: 8px;
+    width: 10px;
     border-radius: 999px;
   }
 }
 
 .lm-eval-card {
   flex-shrink: 0;
+  border-radius: 18px;
 }
 
 .lm-eval-card .lm-eval-note {
@@ -306,4 +307,26 @@
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
+}
+
+.lm-board-tabletop--black cg-board piece.black,
+.lm-board-tabletop--white cg-board piece.white {
+  background-image: none !important;
+}
+
+.lm-board-tabletop--black cg-board piece.black::after,
+.lm-board-tabletop--white cg-board piece.white::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--lm-piece-img);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+.lm-promo-overlay--flipped {
+  transform: rotate(180deg);
 }

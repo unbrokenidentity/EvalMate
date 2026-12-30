@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { ArrowLeft, Cpu, Gamepad2, Grid, Moon, Palette, Sun } from 'lucide-react';
+import { ArrowLeft, Check, Cpu, Gamepad2, Grid, Moon, Palette, RotateCcw, Sun } from 'lucide-react';
 import { LANGUAGES, useI18n } from '../i18n/locales';
 import type { GameSettings } from '../hooks/useGameSettings';
 import type { Theme } from '../hooks/useTheme';
@@ -15,6 +15,8 @@ type SettingsTab = 'theme' | 'board' | 'gameplay' | 'analysis';
 interface SettingsPageProps {
   theme: Theme;
   onSetTheme: (theme: Theme) => void;
+  accentColor: string | null;
+  onSetAccentColor: (color: string | null) => void;
   settings: GameSettings;
   onSetBoardThemeId: (id: BoardThemeId) => void;
   onSetPieceSetId: (id: PieceSetId) => void;
@@ -28,6 +30,18 @@ const TABS: Array<{ id: SettingsTab; label: string; icon: typeof Palette }> = [
   { id: 'board', label: 'Board & Pieces', icon: Grid },
   { id: 'gameplay', label: 'Gameplay', icon: Gamepad2 },
   { id: 'analysis', label: 'Engine & Eval', icon: Cpu },
+];
+
+const ACCENT_PRESETS: Array<{ id: string; hex: string | null; preview: string; label: string }> = [
+  { id: 'default', hex: null, preview: '#22c55e', label: 'Default' },
+  { id: 'emerald', hex: '#10b981', preview: '#10b981', label: 'Emerald' },
+  { id: 'teal', hex: '#14b8a6', preview: '#14b8a6', label: 'Teal' },
+  { id: 'blue', hex: '#3b82f6', preview: '#3b82f6', label: 'Blue' },
+  { id: 'indigo', hex: '#6366f1', preview: '#6366f1', label: 'Indigo' },
+  { id: 'violet', hex: '#8b5cf6', preview: '#8b5cf6', label: 'Violet' },
+  { id: 'rose', hex: '#f43f5e', preview: '#f43f5e', label: 'Rose' },
+  { id: 'orange', hex: '#f97316', preview: '#f97316', label: 'Orange' },
+  { id: 'amber', hex: '#eab308', preview: '#eab308', label: 'Amber' },
 ];
 
 const PREVIEW_GRID: Array<Array<string | null>> = [
@@ -70,6 +84,8 @@ function SettingSwitch({
 export function SettingsPage({
   theme,
   onSetTheme,
+  accentColor,
+  onSetAccentColor,
   settings,
   onSetBoardThemeId,
   onSetPieceSetId,
@@ -83,6 +99,8 @@ export function SettingsPage({
     BOARD_THEMES.find((b) => b.id === settings.boardThemeId) ?? BOARD_THEMES[0];
   const activePieceSet =
     PIECE_SETS.find((p) => p.id === settings.pieceSetId) ?? PIECE_SETS[0];
+  const defaultAccentHex = theme === 'light' ? '#15803d' : '#22c55e';
+  const pickerHex = accentColor ?? defaultAccentHex;
 
   return (
     <div className="lm-settings-page">
@@ -139,21 +157,94 @@ export function SettingsPage({
 
                 <section>
                   <h2 className="lm-section-title">{t('Theme')}</h2>
-                  <div className="lm-seg">
-                    {(['light', 'dark'] as const).map((item) => {
-                      const Icon = item === 'light' ? Sun : Moon;
-                      return (
+                  <div className="lm-seg lm-seg--wrap">
+                    <button
+                      type="button"
+                      onClick={() => onSetTheme('light')}
+                      className={theme === 'light' ? 'active' : ''}
+                    >
+                      <Sun className="h-3.5 w-3.5" />
+                      <span>{t('Light')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSetTheme('dark')}
+                      className={theme === 'dark' ? 'active' : ''}
+                    >
+                      <Moon className="h-3.5 w-3.5" />
+                      <span>{t('Dark')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSetTheme('black')}
+                      className={theme === 'black' ? 'active' : ''}
+                    >
+                      <span className="lm-theme-dot lm-theme-dot--black" aria-hidden="true" />
+                      <span>{t('Pure black')}</span>
+                    </button>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="lm-section-title">{t('Accent color')}</h2>
+                  <div className="lm-accent-controls">
+                    <div className="lm-accent-swatches">
+                      {ACCENT_PRESETS.map((preset) => {
+                        const isSelected =
+                          preset.hex === null
+                            ? accentColor === null
+                            : accentColor === preset.hex;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => onSetAccentColor(preset.hex)}
+                            className={`lm-accent-swatch ${isSelected ? 'active' : ''}`}
+                            aria-label={t(preset.label)}
+                            title={t(preset.label)}
+                          >
+                            <span
+                              className="lm-accent-swatch-fill"
+                              style={{ backgroundColor: preset.preview }}
+                            >
+                              {isSelected && <Check className="h-3.5 w-3.5" />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="lm-accent-picker-row">
+                      <label className="lm-accent-picker">
+                        <input
+                          type="color"
+                          value={pickerHex}
+                          onChange={(e) => onSetAccentColor(e.target.value)}
+                          className="lm-accent-native"
+                          aria-label={t('Accent color')}
+                        />
+                        <span
+                          className="lm-accent-picker-dot"
+                          style={{ backgroundColor: pickerHex }}
+                          aria-hidden="true"
+                        />
+                        <span>{t('Custom')}</span>
+                        <span className="lm-mono lm-accent-hex">
+                          {pickerHex.toUpperCase()}
+                        </span>
+                      </label>
+
+                      {accentColor !== null && (
                         <button
-                          key={item}
                           type="button"
-                          onClick={() => onSetTheme(item)}
-                          className={theme === item ? 'active' : ''}
+                          onClick={() => onSetAccentColor(null)}
+                          className="lm-btn lm-btn-sm"
                         >
-                          <Icon className="h-3.5 w-3.5" />
-                          <span>{item === 'light' ? t('Light') : t('Dark')}</span>
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          <span>{t('Reset')}</span>
                         </button>
-                      );
-                    })}
+                      )}
+                    </div>
                   </div>
                 </section>
               </>

@@ -5,7 +5,7 @@ import {
   type PersistedClockState,
   type TimeControlId,
 } from '../types/timeControl';
-import type { LocalGameConfig } from '../hooks/useLocalGame';
+import type { LocalGameConfig, PassViewMode } from '../hooks/useLocalGame';
 import { STANDARD_START_FEN, VariantChess, type PromotionPiece } from './chess960';
 
 const STORAGE_KEY = 'evalmate-local-game-v1';
@@ -23,6 +23,7 @@ export interface PersistedLocalGame {
   config: LocalGameConfig;
   boardOrientation: 'white' | 'black';
   autoFlip: boolean;
+  passViewMode?: PassViewMode;
   resignedSide: 'w' | 'b' | null;
   flaggedSide: 'w' | 'b' | null;
   startFen: string;
@@ -39,6 +40,11 @@ function isMove(value: unknown): value is PersistedLocalMove {
   if (!value || typeof value !== 'object') return false;
   const move = value as Partial<PersistedLocalMove>;
   return typeof move.from === 'string' && typeof move.to === 'string';
+}
+
+function normalizePassViewMode(value: unknown, autoFlip: boolean): PassViewMode {
+  if (value === 'auto' || value === 'tabletop' || value === 'fixed') return value;
+  return autoFlip ? 'auto' : 'fixed';
 }
 
 export function buildChessFromPersistedLocal(game: PersistedLocalGame | null): VariantChess {
@@ -80,11 +86,17 @@ export function loadPersistedLocalGame(): PersistedLocalGame | null {
     const timeControlId: TimeControlId = isTimeControlId(rawConfig.timeControlId)
       ? rawConfig.timeControlId
       : 'none';
+    const autoFlip = typeof parsed.autoFlip === 'boolean' ? parsed.autoFlip : true;
+    const passViewMode = normalizePassViewMode(
+      parsed.passViewMode ?? rawConfig.passViewMode,
+      autoFlip
+    );
     const config: LocalGameConfig = {
       mode: 'pass',
       variant,
       timeControlId,
       backRank: typeof rawConfig.backRank === 'string' ? rawConfig.backRank : undefined,
+      passViewMode,
     };
     const startFen =
       typeof parsed.startFen === 'string' && parsed.startFen
@@ -92,7 +104,6 @@ export function loadPersistedLocalGame(): PersistedLocalGame | null {
         : parsed.snapshots[0].fen;
     const boardOrientation: 'white' | 'black' =
       parsed.boardOrientation === 'black' ? 'black' : 'white';
-    const autoFlip = typeof parsed.autoFlip === 'boolean' ? parsed.autoFlip : true;
     const resignedSide =
       parsed.resignedSide === 'w' || parsed.resignedSide === 'b' ? parsed.resignedSide : null;
     const flaggedSide =
@@ -103,7 +114,8 @@ export function loadPersistedLocalGame(): PersistedLocalGame | null {
       snapshots: parsed.snapshots,
       config,
       boardOrientation,
-      autoFlip,
+      autoFlip: passViewMode === 'auto',
+      passViewMode,
       resignedSide,
       flaggedSide,
       startFen,

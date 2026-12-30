@@ -28,6 +28,7 @@ import {
 } from '../types/chess';
 
 export type LocalGameMode = 'pass' | 'bot';
+export type PassViewMode = 'auto' | 'tabletop' | 'fixed';
 
 export interface LocalGameConfig {
   mode: LocalGameMode;
@@ -36,6 +37,7 @@ export interface LocalGameConfig {
   playerColor?: 'w' | 'b';
   botId?: BotLevelId;
   backRank?: string;
+  passViewMode?: PassViewMode;
 }
 
 export interface LocalGameSetup {
@@ -45,6 +47,7 @@ export interface LocalGameSetup {
   playerColor?: 'w' | 'b' | 'random';
   botId?: BotLevelId;
   backRank?: string;
+  passViewMode?: PassViewMode;
 }
 
 interface LocalGameHistoryState {
@@ -104,7 +107,12 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
   const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>(
     () => restoredGame?.boardOrientation ?? 'white'
   );
-  const [autoFlip, setAutoFlip] = useState(() => restoredGame?.autoFlip ?? true);
+  const [passViewMode, setPassViewModeState] = useState<PassViewMode>(
+    () => restoredGame?.passViewMode ?? (restoredGame?.autoFlip === false ? 'fixed' : 'auto')
+  );
+  const passViewModeRef = useRef<PassViewMode>(passViewMode);
+  passViewModeRef.current = passViewMode;
+
   const [isBotThinking, setIsBotThinking] = useState(false);
   const [resignedSide, setResignedSide] = useState<'w' | 'b' | null>(
     () => restoredGame?.resignedSide ?? null
@@ -287,31 +295,40 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
   }, [liveGameOver, stopClock]);
 
   useEffect(() => {
-    if (!config || config.mode !== 'pass' || !autoFlip || isViewingHistory || liveGameOver) return;
+    if (
+      !config ||
+      config.mode !== 'pass' ||
+      passViewMode !== 'auto' ||
+      isViewingHistory ||
+      liveGameOver
+    ) {
+      return;
+    }
     setBoardOrientation(liveTurn === 'w' ? 'white' : 'black');
-  }, [autoFlip, config, isViewingHistory, liveGameOver, liveTurn]);
+  }, [config, isViewingHistory, liveGameOver, liveTurn, passViewMode]);
 
   useEffect(() => {
     if (!hasActiveGame || !config || config.mode !== 'pass') return;
     savePersistedLocalGame({
       moves: gameRef.current.historyMoves(),
       snapshots: historyState.snapshots,
-      config,
+      config: { ...config, passViewMode },
       boardOrientation,
-      autoFlip,
+      autoFlip: passViewMode === 'auto',
+      passViewMode,
       resignedSide,
       flaggedSide,
       startFen: startFenRef.current,
       clock: getPersistedClock(),
     });
   }, [
-    autoFlip,
     boardOrientation,
     config,
     flaggedSide,
     getPersistedClock,
     hasActiveGame,
     historyState.snapshots,
+    passViewMode,
     resignedSide,
   ]);
 
@@ -321,9 +338,10 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
       savePersistedLocalGame({
         moves: gameRef.current.historyMoves(),
         snapshots: historyState.snapshots,
-        config,
+        config: { ...config, passViewMode: passViewModeRef.current },
         boardOrientation,
-        autoFlip,
+        autoFlip: passViewModeRef.current === 'auto',
+        passViewMode: passViewModeRef.current,
         resignedSide,
         flaggedSide,
         startFen: startFenRef.current,
@@ -337,7 +355,6 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
       window.removeEventListener('visibilitychange', persist);
     };
   }, [
-    autoFlip,
     boardOrientation,
     config,
     flaggedSide,
@@ -369,6 +386,8 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
               ? 'w'
               : 'b'
           : 'w';
+      const resolvedPassMode: PassViewMode =
+        setup.mode === 'pass' ? (setup.passViewMode ?? passViewModeRef.current) : 'fixed';
       const nextConfig: LocalGameConfig = {
         mode: setup.mode,
         variant: setup.variant,
@@ -376,6 +395,7 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
         playerColor: setup.mode === 'bot' ? resolvedColor : undefined,
         botId: setup.mode === 'bot' ? setup.botId ?? 'tal' : undefined,
         backRank: backRank ?? undefined,
+        passViewMode: resolvedPassMode,
       };
       configRef.current = nextConfig;
       latestRef.current.resignedSide = null;
@@ -393,7 +413,7 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
       setBoardOrientation(
         nextConfig.mode === 'bot' && resolvedColor === 'b' ? 'black' : 'white'
       );
-      setAutoFlip(nextConfig.mode === 'pass');
+      setPassViewModeState(resolvedPassMode);
       setHasActiveGame(true);
       lastMoveAtRef.current = Date.now();
       startClock(setup.timeControlId, 'w');
@@ -534,13 +554,20 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
     setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'));
   }, []);
 
-  const setAutoFlipEnabled = useCallback((enabled: boolean) => {
-    setAutoFlip(enabled);
-    if (enabled) {
+  const setPassViewMode = useCallback((mode: PassViewMode) => {
+    setPassViewModeState(mode);
+    if (mode === 'auto') {
       const game = gameRef.current;
       setBoardOrientation(game.turn() === 'w' ? 'white' : 'black');
     }
   }, []);
+
+  const setAutoFlipEnabled = useCallback(
+    (enabled: boolean) => {
+      setPassViewMode(enabled ? 'auto' : 'fixed');
+    },
+    [setPassViewMode]
+  );
 
   const stepBackward = useCallback(() => {
     setHistoryState((prev) => ({
@@ -585,7 +612,9 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
     isViewingHistory,
     boardOrientation,
     flipBoard,
-    autoFlip,
+    passViewMode,
+    setPassViewMode,
+    autoFlip: passViewMode === 'auto',
     setAutoFlip: setAutoFlipEnabled,
     isBotThinking,
     liveGameOver,

@@ -6,6 +6,7 @@ import type { BotEra, BotLevelId, ColorChoice } from '../types/chess';
 import type { GameVariant } from '../types/gameVariants';
 import { TIME_CONTROL_PRESETS, type TimeControlId } from '../types/timeControl';
 import type { MaiaStatus } from '../engine/maiaEngine';
+import type { PassViewMode } from '../hooks/useLocalGame';
 import { BotIcon } from './BotIcon';
 import { Modal } from './Modal';
 import { TimeControlPicker } from './TimeControlPicker';
@@ -29,6 +30,8 @@ interface BotLobbyProps {
   onChangeVariant: (variant: GameVariant) => void;
   initialMode?: BotLobbyMode;
   onModeChange?: (mode: BotLobbyMode) => void;
+  passViewMode?: PassViewMode;
+  onChangePassViewMode?: (mode: PassViewMode) => void;
   hasActiveLocalGame?: boolean;
   onStartPassAndPlay: () => void;
   onResumePassAndPlay?: () => void;
@@ -65,6 +68,8 @@ export function BotLobby({
   onChangeVariant,
   initialMode = 'masters',
   onModeChange,
+  passViewMode = 'auto',
+  onChangePassViewMode,
   hasActiveLocalGame = false,
   onStartPassAndPlay,
   onResumePassAndPlay,
@@ -252,6 +257,30 @@ export function BotLobby({
 
         {mode === 'pass' ? (
           <section className="lm-panel lm-pass-card">
+            {onChangePassViewMode && (
+              <div className="lm-lobby-side">
+                <span className="lm-field-label">{t('Board mode')}</span>
+                <div className="lm-seg lm-seg--wrap">
+                  {(
+                    [
+                      { id: 'auto', label: 'Auto-flip' },
+                      { id: 'tabletop', label: 'Face-to-face' },
+                      { id: 'fixed', label: 'Fixed' },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => onChangePassViewMode(opt.id)}
+                      className={passViewMode === opt.id ? 'active' : ''}
+                      aria-pressed={passViewMode === opt.id}
+                    >
+                      {t(opt.label)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="lm-pass-actions">
               {hasActiveLocalGame && onResumePassAndPlay && (
                 <button

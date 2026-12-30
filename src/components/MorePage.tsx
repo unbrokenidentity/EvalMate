@@ -209,7 +209,7 @@ export function MorePage({
                 <button
                   type="button"
                   onClick={() => onSetTheme('dark')}
-                  className={theme === 'dark' ? 'active' : ''}
+                  className={theme !== 'light' ? 'active' : ''}
                   aria-label={t('Dark')}
                 >
                   <Moon className="h-3.5 w-3.5" />

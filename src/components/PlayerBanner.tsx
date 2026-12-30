@@ -16,6 +16,7 @@ interface PlayerBannerProps {
   isThinking: boolean;
   isGameOver: boolean;
   compact?: boolean;
+  flipped?: boolean;
   showSideDot?: boolean;
   playerName?: string;
   playerElo?: string;
@@ -109,6 +110,7 @@ export function PlayerBanner({
   isThinking,
   isGameOver,
   compact = false,
+  flipped = false,
   showSideDot = false,
   playerName,
   playerElo,
@@ -129,13 +131,12 @@ export function PlayerBanner({
       : sideLabel;
   const { groups, advantage } = getMaterialImbalance(fen, side);
   const active = isTurn && !isGameOver;
-  const showActiveHighlight = active && isBot;
 
   return (
     <div
       className={`lm-player ${compact ? 'lm-player--compact' : ''} ${
-        showActiveHighlight ? 'lm-player--active' : ''
-      }`}
+        active ? 'lm-player--active' : ''
+      } ${flipped ? 'lm-player--flipped' : ''}`.trim()}
     >
       <div className="lm-player-left">
         <div className={`lm-player-avatar ${compact ? 'lm-player-avatar--compact' : ''}`}>
@@ -205,7 +206,7 @@ export function PlayerBanner({
                 {t('thinking…')}
               </span>
             ) : !showClock && active ? (
-              <span className="lm-player-status">
+              <span className="lm-player-status lm-player-status--turn">
                 <span className="lm-dot" />
                 {t('to move')}
               </span>

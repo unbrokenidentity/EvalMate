@@ -28,6 +28,7 @@ interface ChessBoardPanelProps {
   fen: string;
   playerColor: 'w' | 'b';
   boardOrientation: 'white' | 'black';
+  flippedPiecesSide?: 'w' | 'b' | null;
   disabled: boolean;
   lastMove: { from: string; to: string } | null;
   lastMoveClassification?: MoveClassification | null;
@@ -136,6 +137,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   fen,
   playerColor,
   boardOrientation,
+  flippedPiecesSide = null,
   disabled,
   lastMove,
   lastMoveClassification = null,
@@ -492,9 +494,18 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     '--board-selected': boardTheme.selected ?? 'rgba(20, 85, 30, 0.45)',
   } as CSSProperties;
 
+  const boardFlipClass =
+    flippedPiecesSide === 'w'
+      ? 'lm-board-tabletop--white'
+      : flippedPiecesSide === 'b'
+        ? 'lm-board-tabletop--black'
+        : '';
+
+  const isFlippedPromotion = Boolean(flippedPiecesSide && movableColor === flippedPiecesSide);
+
   return (
     <div
-      className="lm-board-frame"
+      className={`lm-board-frame ${boardFlipClass}`.trim()}
       style={frameStyle}
       onPointerDownCapture={clearBoardBounds}
       onTouchStartCapture={clearBoardBounds}
@@ -515,7 +526,11 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       )}
 
       {activePromotion && (
-        <div className="lm-promo-overlay">
+        <div
+          className={`lm-promo-overlay ${
+            isFlippedPromotion ? 'lm-promo-overlay--flipped' : ''
+          }`.trim()}
+        >
           <div className="lm-promo">
             <span className="lm-promo-title">{t('Promote to')}</span>
             <div className="lm-promo-pieces">

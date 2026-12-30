@@ -27,13 +27,11 @@ export function applyPieceSetStyles(pieceSetId: PieceSetId): void {
     document.head.appendChild(styleEl);
   }
 
-  if (pieceSetId === 'cburnett') {
-    styleEl.textContent = '';
-    return;
-  }
-
-  styleEl.textContent = PIECE_MAP.map(
-    ([selector, file]) =>
-      `html .cg-wrap piece.${selector} { background-image: url('/pieces/${pieceSetId}/${file}.svg'); }`
-  ).join('\n');
+  styleEl.textContent = PIECE_MAP.map(([selector, file]) => {
+    const url = `url('/pieces/${pieceSetId}/${file}.svg')`;
+    if (pieceSetId === 'cburnett') {
+      return `html .cg-wrap piece.${selector} { --lm-piece-img: ${url}; }`;
+    }
+    return `html .cg-wrap piece.${selector} { --lm-piece-img: ${url}; background-image: ${url}; }`;
+  }).join('\n');
 }

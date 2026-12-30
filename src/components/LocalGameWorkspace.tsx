@@ -7,14 +7,16 @@ import {
   Download,
   Flag,
   LayoutGrid,
+  Lock,
   Menu,
   RefreshCw,
   RotateCcw,
   Undo2,
+  Users,
   X,
 } from 'lucide-react';
 import type { GameSettings } from '../hooks/useGameSettings';
-import type { useLocalGame } from '../hooks/useLocalGame';
+import type { PassViewMode, useLocalGame } from '../hooks/useLocalGame';
 import type { useStockfish } from '../hooks/useStockfish';
 import { useI18n } from '../i18n/locales';
 import {
@@ -71,8 +73,8 @@ export function LocalGameWorkspace({
     isViewingHistory,
     boardOrientation,
     flipBoard,
-    autoFlip,
-    setAutoFlip,
+    passViewMode,
+    setPassViewMode,
     liveGameOver,
     gameOverReason,
     winner,
@@ -251,13 +253,28 @@ export function LocalGameWorkspace({
       mode: 'pass',
       variant,
       timeControlId: config?.timeControlId ?? '5+0',
+      passViewMode,
     });
-  }, [config?.timeControlId, historyState.snapshots.length, liveGameOver, startGame, t, variant]);
+  }, [
+    config?.timeControlId,
+    historyState.snapshots.length,
+    liveGameOver,
+    passViewMode,
+    startGame,
+    t,
+    variant,
+  ]);
 
   const handleConfirmResign = useCallback(() => {
     setIsResignConfirmOpen(false);
     handleResign();
   }, [handleResign]);
+
+  const cyclePassViewMode = useCallback(() => {
+    const next: PassViewMode =
+      passViewMode === 'auto' ? 'tabletop' : passViewMode === 'tabletop' ? 'fixed' : 'auto';
+    setPassViewMode(next);
+  }, [passViewMode, setPassViewMode]);
 
   const effectiveEvalInfo = useMemo<EvalInfo | null>(() => {
     if (!liveGameOver || !settings.showEvalBar) return null;
@@ -267,6 +284,7 @@ export function LocalGameWorkspace({
   const boardTheme = BOARD_THEMES.find((b) => b.id === settings.boardThemeId) ?? BOARD_THEMES[0];
   const topSide: 'w' | 'b' = boardOrientation === 'white' ? 'b' : 'w';
   const bottomSide: 'w' | 'b' = boardOrientation === 'white' ? 'w' : 'b';
+  const isTabletop = passViewMode === 'tabletop';
   const posInfo = useMemo(() => getVariantPositionInfo(displayedFen), [displayedFen]);
   const isCheckmate = posInfo ? posInfo.isGameOver && posInfo.inCheck : false;
   const displayedTurn = posInfo?.turn ?? liveTurn;
@@ -305,6 +323,13 @@ export function LocalGameWorkspace({
   const resigningName = liveTurn === 'w' ? t('White') : t('Black');
   const resignWinnerName = liveTurn === 'w' ? t('Black') : t('White');
 
+  const modeButtonLabel =
+    passViewMode === 'tabletop'
+      ? t('Face-to-face')
+      : passViewMode === 'fixed'
+        ? t('Fixed')
+        : t('Auto-flip');
+
   return (
     <>
       <div className={`lm-game ${showEvalCol ? '' : 'lm-game--no-eval'}`.trim()}>
@@ -321,7 +346,7 @@ export function LocalGameWorkspace({
                 className="lm-icon-btn"
                 aria-label={t('Game actions')}
               >
-                <Menu className="h-4 w-4" />
+                <Menu className="h-5 w-5" />
               </button>
             }
           />
@@ -363,6 +388,7 @@ export function LocalGameWorkspace({
               isTurn={displayedTurn === topSide && !isViewingHistory}
               isThinking={false}
               isGameOver={liveGameOver}
+              flipped={isTabletop}
               showSideDot
               playerName={topSide === 'w' ? t('White') : t('Black')}
               showClock={clock.enabled}
@@ -389,6 +415,7 @@ export function LocalGameWorkspace({
                   variant={variant}
                   playerColor={liveTurn}
                   boardOrientation={boardOrientation}
+                  flippedPiecesSide={isTabletop ? topSide : null}
                   disabled={liveGameOver || isViewingHistory}
                   lastMove={lastMove}
                   lastMoveClassification={
@@ -442,14 +469,21 @@ export function LocalGameWorkspace({
 
               <button
                 type="button"
-                onClick={() => setAutoFlip(!autoFlip)}
-                title={t('Auto-flip board')}
-                aria-label={t('Auto-flip board')}
-                aria-pressed={autoFlip}
-                className={`lm-btn lm-btn-sm ${autoFlip ? 'lm-btn-hint-active' : ''}`}
+                onClick={cyclePassViewMode}
+                title={modeButtonLabel}
+                aria-label={modeButtonLabel}
+                className={`lm-btn lm-btn-sm ${
+                  passViewMode !== 'fixed' ? 'lm-btn-hint-active' : ''
+                }`}
               >
-                <RefreshCw className="h-4 w-4" />
-                <span>{t('Auto-flip')}</span>
+                {passViewMode === 'tabletop' ? (
+                  <Users className="h-4 w-4" />
+                ) : passViewMode === 'fixed' ? (
+                  <Lock className="h-4 w-4" />
+                ) : (
+                  <RefreshCw className="h-4 w-4" />
+                )}
+                <span>{modeButtonLabel}</span>
               </button>
 
               <button
@@ -598,6 +632,29 @@ export function LocalGameWorkspace({
         </div>
 
         <div className="lm-dialog-body lm-opening-menu-list">
+          <div className="lm-lobby-side">
+            <span className="lm-field-label">{t('Board mode')}</span>
+            <div className="lm-seg lm-seg--wrap">
+              {(
+                [
+                  { id: 'auto', label: 'Auto-flip' },
+                  { id: 'tabletop', label: 'Face-to-face' },
+                  { id: 'fixed', label: 'Fixed' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setPassViewMode(opt.id)}
+                  className={passViewMode === opt.id ? 'active' : ''}
+                  aria-pressed={passViewMode === opt.id}
+                >
+                  {t(opt.label)}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="lm-action-grid">
             <button
               type="button"

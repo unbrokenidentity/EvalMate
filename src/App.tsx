@@ -37,7 +37,7 @@ import { useTimeControlSetting } from './utils/timeControlStore';
 import { useVariantSetting } from './utils/gameVariantStore';
 
 export function App() {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, accentColor, setAccentColor } = useTheme();
   const { settings, setBoardThemeId, setPieceSetId, updateSetting } = useGameSettings();
   const engine = useStockfish(settings.reviewDepth);
   const maia = useMaiaEngine();
@@ -156,7 +156,12 @@ export function App() {
       navigateTo('local');
       return;
     }
-    localGame.startGame({ mode: 'pass', variant, timeControlId });
+    localGame.startGame({
+      mode: 'pass',
+      variant,
+      timeControlId,
+      passViewMode: localGame.passViewMode,
+    });
   }, [localGame, navigateTo, timeControlId, variant]);
 
   const game = useBotGame({
@@ -313,6 +318,8 @@ export function App() {
             <SettingsPage
               theme={theme}
               onSetTheme={setTheme}
+              accentColor={accentColor}
+              onSetAccentColor={setAccentColor}
               settings={settings}
               onSetBoardThemeId={setBoardThemeId}
               onSetPieceSetId={setPieceSetId}
@@ -498,6 +505,8 @@ export function App() {
               onModeChange={(nextMode) => {
                 navigateToPath(nextMode === 'masters' ? 'bots' : `bots/${nextMode}`);
               }}
+              passViewMode={localGame.passViewMode}
+              onChangePassViewMode={localGame.setPassViewMode}
               hasActiveLocalGame={localGame.hasActiveGame}
               onStartPassAndPlay={openPassAndPlay}
               onResumePassAndPlay={() => navigateTo('local')}
