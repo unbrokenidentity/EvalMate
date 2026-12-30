@@ -54,7 +54,9 @@ export function SideComparisonCards({
       </div>
 
       <div className="lm-insights-side-metrics">
-        <span className="lm-insights-side-pct lm-mono">{data.winRate}% {t('Win')}</span>
+        <span className="lm-insights-side-pct lm-mono">
+          {t('{pct}% Win', { pct: data.winRate })}
+        </span>
         {data.avgAccuracy !== null && (
           <span className="lm-rating">
             {t('Acc {acc}%', { acc: data.avgAccuracy.toFixed(1) })}
@@ -65,11 +67,17 @@ export function SideComparisonCards({
       <WdlStackedBar wins={data.wins} draws={data.draws} losses={data.losses} compact />
 
       <div className="lm-insights-side-legend lm-mono">
-        <span className="text-[var(--success)]">{data.wins}W</span>
+        <span className="text-[var(--success)]">
+          {t('{wins}W', { wins: data.wins })}
+        </span>
         <span className="text-[var(--text-faint)]">·</span>
-        <span className="text-[var(--text-muted)]">{data.draws}D</span>
+        <span className="text-[var(--text-muted)]">
+          {t('{draws}D', { draws: data.draws })}
+        </span>
         <span className="text-[var(--text-faint)]">·</span>
-        <span className="text-[var(--red)]">{data.losses}L</span>
+        <span className="text-[var(--red)]">
+          {t('{losses}L', { losses: data.losses })}
+        </span>
       </div>
     </div>
   );
@@ -228,7 +236,7 @@ export function RatingTrendChart({
                 onMouseEnter={() => setHoverIdx(idx)}
                 onClick={() => {
                   setHoverIdx(idx);
-                  onSelectGame?.(c.point.uid);
+                  if (c.point.playedAt && !c.point.uid.startsWith('rh-')) onSelectGame?.(c.point.uid);
                 }}
               />
             );
@@ -237,7 +245,8 @@ export function RatingTrendChart({
 
         <div className="lm-insights-chart-meta">
           <span className="truncate">
-            <strong className="lm-mono">{focused.elo}</strong> · vs {focused.opponent}
+            <strong className="lm-mono">{focused.elo}</strong> ·{' '}
+            {t('vs {name}', { name: focused.opponent })}
           </span>
           <span className="shrink-0 text-[var(--text-faint)]">
             {formatGameDate(focused.playedAt, lang)}
@@ -268,7 +277,7 @@ export function GameLengthBars({ items }: { items: GameLengthInsight[] }) {
             <span className="lm-insights-len-label">{labelFor(item.id)}</span>
             <WdlStackedBar wins={item.wins} draws={item.draws} losses={item.losses} compact />
             <span className="lm-insights-len-val lm-mono">
-              {item.games > 0 ? `${item.winRate}% W` : '—'}
+              {item.games > 0 ? t('{pct}% W', { pct: item.winRate }) : '—'}
               <small> ({item.games})</small>
             </span>
           </div>

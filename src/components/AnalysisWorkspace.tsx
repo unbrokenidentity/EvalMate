@@ -3,6 +3,7 @@ import {
   ArrowUpDown,
   ArrowUpRight,
   BookOpen,
+  Check,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -12,6 +13,7 @@ import {
   Grid,
   ListTree,
   Loader2,
+  Menu,
   Scale,
   Upload,
   X,
@@ -39,6 +41,7 @@ import {
   type VariantMoveResult,
 } from '../utils/chess960';
 import { fetchTablebaseData, tablebaseToPvLines } from '../utils/tablebaseApi';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { Modal } from './Modal';
@@ -82,6 +85,7 @@ interface AnalysisWorkspaceProps {
   initialSeed?: { id: number; fen?: string; pgn?: string } | null;
   defaultPlayerName?: string;
   onOpenEditor?: (fen: string) => void;
+  onBack?: () => void;
 }
 
 function createInitialTree(startFen = STANDARD_START_FEN): TreeState {
@@ -235,6 +239,7 @@ export function AnalysisWorkspace({
   initialSeed,
   defaultPlayerName,
   onOpenEditor,
+  onBack,
 }: AnalysisWorkspaceProps) {
   const { t } = useI18n();
   const {
@@ -256,6 +261,7 @@ export function AnalysisWorkspace({
   const [cloudReady, setCloudReady] = useState(false);
 
   const [isImportOpen, setIsImportOpen] = useState(false);
+  const [isActionsOpen, setIsActionsOpen] = useState(false);
   const [importText, setImportText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
 
@@ -306,6 +312,7 @@ export function AnalysisWorkspace({
           setCloudLines(tbLines);
           setCloudDepth(99);
           setCloudReady(true);
+          stopBoardMultiPv();
           return;
         }
       }
@@ -322,6 +329,7 @@ export function AnalysisWorkspace({
           setCloudLines(lines);
           setCloudDepth(maxDepth);
           setCloudReady(true);
+          stopBoardMultiPv();
           return;
         }
       }
@@ -545,7 +553,7 @@ export function AnalysisWorkspace({
   }, [settings.soundEnabled]);
 
   useEffect(() => {
-    if (isImportOpen) return;
+    if (isImportOpen || isActionsOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
@@ -565,7 +573,7 @@ export function AnalysisWorkspace({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isImportOpen, stepBack, stepForward]);
+  }, [isActionsOpen, isImportOpen, stepBack, stepForward]);
 
   const applyPgnToTree = useCallback((pgn: ParsedPgn) => {
     const next = createInitialTree(pgn.startFen);
@@ -835,15 +843,42 @@ onClick={() => selectNodeId(row.black!.id)}
 
   return (
     <>
-      <div className={`lm-game ${engineEnabled && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+      <div className={`lm-game lm-game--sheet ${engineEnabled && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
         <div className="lm-game-main">
-          <div className="lm-panel lm-an-topstrip">
-            <div className="lm-an-topstrip-left">
+          <BoardTopBar
+            className="lm-mobile-only"
+            title={t('Analysis board')}
+            subtitle={openingLabel || (engineEnabled && effectiveDepth > 0 ? t('d{depth}', { depth: effectiveDepth }) : undefined)}
+            onBack={() => onBack?.()}
+            right={
+              <>
+                <span className="lm-mono text-xs font-bold mr-1">
+                  {effectiveEvalInfo ? formatEvalBadge(effectiveEvalInfo) : '—'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setEngineEnabled((p) => !p)}
+                  className={`lm-icon-btn ${engineEnabled ? 'lm-icon-btn--active' : ''}`}
+                  title={t('Stockfish')}
+                  aria-label={t('Stockfish')}
+                >
+                  <Cpu className="h-4 w-4" />
+                </button>
+              </>
+            }
+          />
+
+          <div
+            className={`lm-panel lm-an-topstrip ${
+              topSummaryLines.length === 0 ? 'lm-desktop-only' : ''
+            }`.trim()}
+          >
+            <div className="lm-an-topstrip-left lm-desktop-only">
               <button
                 type="button"
                 onClick={() => setEngineEnabled((p) => !p)}
                 className={`lm-icon-btn ${engineEnabled ? 'lm-icon-btn--active' : ''}`}
-                title="Stockfish"
+                title={t('Stockfish')}
               >
                 <Cpu className="h-3.5 w-3.5" />
               </button>
@@ -852,7 +887,8 @@ onClick={() => selectNodeId(row.black!.id)}
               </span>
               {engineEnabled && effectiveDepth > 0 && (
                 <span className="lm-rating">
-                  d{effectiveDepth}{cloudReady ? ' · Cloud' : ''}
+                  {t('d{depth}', { depth: effectiveDepth })}
+                  {cloudReady ? ` · ${t('Cloud')}` : ''}
                 </span>
               )}
             </div>
@@ -946,41 +982,15 @@ onClick={() => selectNodeId(row.black!.id)}
           </div>
 
           <div className="lm-panel lm-toolbar">
-            <div className="lm-toolbar-actions lm-toolbar-actions--game lm-toolbar-actions--analysis">
+            <div className="lm-toolbar-actions lm-toolbar-actions--analysis lm-toolbar-actions--labeled">
               <button
                 type="button"
-                onClick={() => setIsImportOpen(true)}
+                onClick={() => setIsActionsOpen(true)}
                 className="lm-btn lm-btn-sm"
-                title={t('Import FEN / PGN')}
+                title={t('Game actions')}
               >
-                <Upload className="h-4 w-4" />
-              </button>
-              {onOpenEditor && (
-                <button
-                  type="button"
-                  onClick={() => onOpenEditor(displayedFen)}
-                  className="lm-btn lm-btn-sm"
-                  title={t('Board editor')}
-                  aria-label={t('Board editor')}
-                >
-                  <Grid className="h-4 w-4" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setShowArrows((p) => !p)}
-                className={`lm-btn lm-btn-sm ${showArrows ? 'lm-btn-hint-active' : ''}`}
-                title={t('Engine arrows')}
-              >
-                <ArrowUpRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setTree(createInitialTree())}
-                className="lm-btn lm-btn-sm"
-                title={t('Reset')}
-              >
-                <Eraser className="h-4 w-4" />
+                <Menu className="h-4 w-4" />
+                <span>{t('More')}</span>
               </button>
               <button
                 type="button"
@@ -989,6 +999,7 @@ onClick={() => selectNodeId(row.black!.id)}
                 title={t('Flip board')}
               >
                 <ArrowUpDown className="h-4 w-4" />
+                <span>{t('Flip')}</span>
               </button>
               <button
                 type="button"
@@ -998,6 +1009,7 @@ onClick={() => selectNodeId(row.black!.id)}
                 title={t('Previous move')}
               >
                 <ChevronLeft className="h-4 w-4" />
+                <span>{t('Prev')}</span>
               </button>
               <button
                 type="button"
@@ -1007,7 +1019,29 @@ onClick={() => selectNodeId(row.black!.id)}
                 title={t('Next move')}
               >
                 <ChevronRight className="h-4 w-4" />
+                <span>{t('Next')}</span>
               </button>
+              {onOpenEditor ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenEditor(displayedFen)}
+                  className="lm-btn lm-btn-sm"
+                  title={t('Board editor')}
+                >
+                  <Grid className="h-4 w-4" />
+                  <span>{t('Editor')}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsImportOpen(true)}
+                  className="lm-btn lm-btn-sm"
+                  title={t('Import FEN / PGN')}
+                >
+                  <Upload className="h-4 w-4" />
+                  <span>{t('Import')}</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -1117,7 +1151,7 @@ onClick={() => selectNodeId(row.black!.id)}
 
       <Modal open={isImportOpen} onClose={() => setIsImportOpen(false)} label={t('Import FEN / PGN')}>
         <div className="lm-dialog-header">
-          <h2 className="lm-dialog-title">FEN / PGN</h2>
+          <h2 className="lm-dialog-title">{t('FEN / PGN')}</h2>
           <button type="button" onClick={() => setIsImportOpen(false)} className="lm-icon-btn">
             <X className="h-4 w-4" />
           </button>
@@ -1130,7 +1164,7 @@ onClick={() => selectNodeId(row.black!.id)}
                 setImportText(e.target.value);
                 if (importError) setImportError(null);
               }}
-              placeholder="FEN / PGN"
+              placeholder={t('FEN / PGN')}
               className="lm-import-textarea"
               spellCheck={false}
             />
@@ -1149,6 +1183,77 @@ onClick={() => selectNodeId(row.black!.id)}
             </button>
           </div>
         </form>
+      </Modal>
+
+      <Modal
+        open={isActionsOpen}
+        onClose={() => setIsActionsOpen(false)}
+        label={t('Game actions')}
+        variant="sheet"
+      >
+        <div className="lm-dialog-header">
+          <h2 className="lm-dialog-title">{t('Game actions')}</h2>
+          <button
+            type="button"
+            onClick={() => setIsActionsOpen(false)}
+            className="lm-icon-btn"
+            aria-label={t('Close')}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="lm-dialog-body lm-opening-menu-list">
+          <button
+            type="button"
+            onClick={() => {
+              setIsActionsOpen(false);
+              setIsImportOpen(true);
+            }}
+            className="lm-opening-menu-item"
+          >
+            <Upload className="h-4 w-4" />
+            <span>{t('Import FEN / PGN')}</span>
+          </button>
+
+          {onOpenEditor && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsActionsOpen(false);
+                onOpenEditor(displayedFen);
+              }}
+              className="lm-opening-menu-item"
+            >
+              <Grid className="h-4 w-4" />
+              <span>{t('Board editor')}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsActionsOpen(false);
+              setShowArrows((p) => !p);
+            }}
+            className="lm-opening-menu-item"
+          >
+            {showArrows ? <Check className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+            <span>{t('Engine arrows')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsActionsOpen(false);
+              setTree(createInitialTree());
+            }}
+            className="lm-opening-menu-item"
+          >
+            <Eraser className="h-4 w-4" />
+            <span>{t('Reset')}</span>
+          </button>
+        </div>
       </Modal>
     </>
   );

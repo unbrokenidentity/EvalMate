@@ -19,7 +19,7 @@ import {
 } from '../utils/profileNormalize';
 
 const STORAGE_KEY = 'evalmate-profile';
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 15;
 const AUTO_REFRESH_MS = 60 * 1000;
 const BACKGROUND_REFRESH_MS = 5 * 60 * 1000;
 const PLATFORMS: ChessPlatform[] = ['lichess', 'chesscom'];
@@ -59,6 +59,7 @@ function normalizeStoredAccount(value: unknown): LinkedAccount | null {
     displayName,
     avatarUrl: typeof raw.avatarUrl === 'string' && raw.avatarUrl ? raw.avatarUrl : undefined,
     title: typeof raw.title === 'string' && raw.title ? raw.title : undefined,
+    bio: typeof raw.bio === 'string' && raw.bio ? raw.bio : undefined,
     profileUrl:
       typeof raw.profileUrl === 'string' && raw.profileUrl
         ? raw.profileUrl
@@ -66,6 +67,10 @@ function normalizeStoredAccount(value: unknown): LinkedAccount | null {
           ? `https://lichess.org/@/${encodeURIComponent(username)}`
           : `https://www.chess.com/member/${encodeURIComponent(username)}`,
     ratings: normalizeRatings(raw.ratings),
+    totalGames:
+      typeof raw.totalGames === 'number' && Number.isFinite(raw.totalGames) && raw.totalGames >= 0
+        ? Math.round(raw.totalGames)
+        : undefined,
     linkedAt: typeof raw.linkedAt === 'number' ? raw.linkedAt : Date.now(),
     lastSyncedAt: typeof raw.lastSyncedAt === 'number' ? raw.lastSyncedAt : 0,
   };
@@ -107,21 +112,40 @@ function mergeGameLists(
 async function fetchPlatformBundle(
   platform: ChessPlatform,
   username: string,
-  forceRefresh = false
-): Promise<{ account: LinkedAccount; fetchedGames: UserGameEntry[]; nextHasMore: boolean }> {
+  forceRefresh = false,
+  since?: number
+): Promise<{
+  account: LinkedAccount;
+  fetchedGames: UserGameEntry[];
+  nextHasMore: boolean;
+  nextArchive: { year: number; month: number } | null;
+  nextOffset: number;
+}> {
   if (platform === 'lichess') {
     const [account, fetchedGames] = await Promise.all([
       fetchLichessUserProfile(username),
-      fetchLichessUserGames(username, { max: PAGE_SIZE }),
+      fetchLichessUserGames(username, { max: PAGE_SIZE, since }),
     ]);
-    return { account, fetchedGames, nextHasMore: fetchedGames.length >= PAGE_SIZE };
+    return {
+      account,
+      fetchedGames,
+      nextHasMore: fetchedGames.length >= PAGE_SIZE,
+      nextArchive: null,
+      nextOffset: 0,
+    };
   }
 
   const [account, page] = await Promise.all([
     fetchChessComProfile(username, undefined, forceRefresh),
     fetchChessComGamesPage(username, { limit: PAGE_SIZE, forceRefresh }),
   ]);
-  return { account, fetchedGames: page.games, nextHasMore: Boolean(page.nextArchive) };
+  return {
+    account,
+    fetchedGames: page.games,
+    nextHasMore: Boolean(page.nextArchive),
+    nextArchive: page.nextArchive ?? null,
+    nextOffset: page.nextOffset ?? 0,
+  };
 }
 
 export function useUserProfile(isProfileActive = false) {
@@ -137,6 +161,10 @@ export function useUserProfile(isProfileActive = false) {
   const hasMoreRef = useRef(hasMore);
   hasMoreRef.current = hasMore;
 
+  const chessComCursorRef = useRef<
+    Partial<Record<ChessPlatform, { archive: { year: number; month: number }; offset: number } | null>>
+  >({});
+
   const [isLoadingCache, setIsLoadingCache] = useState(() => meta.accounts.length > 0);
   const [syncing, setSyncing] = useState<Partial<Record<ChessPlatform, boolean>>>({});
   const syncingRef = useRef(syncing);
@@ -144,6 +172,7 @@ export function useUserProfile(isProfileActive = false) {
   const loadingMoreRef = useRef(false);
   const [errors, setErrors] = useState<Partial<Record<ChessPlatform, string | null>>>({});
   const [feedError, setFeedError] = useState<string | null>(null);
+  const cacheLoadPromiseRef = useRef<Promise<void> | null>(null);
 
   const applyAccounts = useCallback((accounts: LinkedAccount[]) => {
     metaRef.current = { ...metaRef.current, accounts };
@@ -195,7 +224,14 @@ export function useUserProfile(isProfileActive = false) {
       if (!silent) setPlatformError(platform, null);
 
       try {
-        const bundle = await fetchPlatformBundle(platform, account.username, forceRefresh);
+        const existingPlatform = gamesRef.current.filter((game) => game.platform === platform);
+        const newestPlayedAt = existingPlatform.reduce(
+          (max, g) => Math.max(max, g.playedAt),
+          0
+        );
+        const since =
+          platform === 'lichess' && newestPlayedAt > 0 ? newestPlayedAt + 1 : undefined;
+        const bundle = await fetchPlatformBundle(platform, account.username, forceRefresh, since);
         const accountKey = makeAccountKey(platform, account.username);
         const now = Date.now();
         const freshGames: StoredProfileGame[] = bundle.fetchedGames.map((game) => ({
@@ -204,11 +240,18 @@ export function useUserProfile(isProfileActive = false) {
           cachedAt: now,
         }));
 
-        const existingPlatform = gamesRef.current.filter((game) => game.platform === platform);
         const otherGames = gamesRef.current.filter((game) => game.platform !== platform);
         const mergedPlatform = mergeGameLists(freshGames, existingPlatform);
         applyGames(mergeGameLists(mergedPlatform, otherGames));
-        applyHasMore({ ...hasMoreRef.current, [platform]: bundle.nextHasMore });
+        const resolvedHasMore = since
+          ? (hasMoreRef.current[platform] ?? existingPlatform.length >= PAGE_SIZE)
+          : bundle.nextHasMore;
+        applyHasMore({ ...hasMoreRef.current, [platform]: resolvedHasMore });
+        if (platform === 'chesscom') {
+          chessComCursorRef.current[platform] = bundle.nextArchive
+            ? { archive: bundle.nextArchive, offset: bundle.nextOffset ?? 0 }
+            : null;
+        }
 
         const nextAccount: LinkedAccount = {
           ...bundle.account,
@@ -363,16 +406,23 @@ export function useUserProfile(isProfileActive = false) {
           if (platform === 'lichess') {
             fetchedGames = await fetchLichessUserGames(account.username, {
               max: PAGE_SIZE,
-              until: oldest.playedAt,
+              until: oldest.playedAt - 1,
             });
             nextHasMore = fetchedGames.length >= PAGE_SIZE;
           } else {
+            const cursor = chessComCursorRef.current[platform];
+            const startArchive = cursor?.archive ?? previousUtcMonth(oldest.playedAt);
+            const startOffset = cursor?.archive ? cursor.offset : 0;
             const page = await fetchChessComGamesPage(account.username, {
               limit: PAGE_SIZE,
-              startArchive: previousUtcMonth(oldest.playedAt),
+              startArchive,
+              startOffset,
             });
             fetchedGames = page.games;
             nextHasMore = Boolean(page.nextArchive);
+            chessComCursorRef.current[platform] = page.nextArchive
+              ? { archive: page.nextArchive, offset: page.nextOffset ?? 0 }
+              : null;
           }
 
           const existingIds = new Set(gamesRef.current.map((game) => game.uid));
@@ -431,11 +481,12 @@ export function useUserProfile(isProfileActive = false) {
     const currentAccounts = metaRef.current.accounts;
     if (currentAccounts.length === 0) {
       setIsLoadingCache(false);
+      cacheLoadPromiseRef.current = Promise.resolve();
       return;
     }
     let cancelled = false;
 
-    void (async () => {
+    cacheLoadPromiseRef.current = (async () => {
       const keys = currentAccounts.map((account) =>
         makeAccountKey(account.platform, account.username)
       );
@@ -466,7 +517,19 @@ export function useUserProfile(isProfileActive = false) {
   }, [applyGames, applyHasMore]);
 
   useEffect(() => {
-    void refreshAll(false);
+    let disposed = false;
+
+    const triggerRefresh = () => {
+      void (async () => {
+        if (cacheLoadPromiseRef.current) {
+          await cacheLoadPromiseRef.current;
+        }
+        if (disposed) return;
+        await refreshAll(false);
+      })();
+    };
+
+    triggerRefresh();
 
     let timer = 0;
     const isForegroundProfile = () =>
@@ -475,19 +538,19 @@ export function useUserProfile(isProfileActive = false) {
       if (timer) window.clearTimeout(timer);
       const delay = isForegroundProfile() ? AUTO_REFRESH_MS : BACKGROUND_REFRESH_MS;
       timer = window.setTimeout(() => {
-        void refreshAll(false);
+        triggerRefresh();
         schedule();
       }, delay);
     };
     const handleVisibilityChange = () => {
       if (isForegroundProfile()) {
-        void refreshAll(false);
+        triggerRefresh();
       }
       schedule();
     };
     const handleFocus = () => {
       if (isForegroundProfile()) {
-        void refreshAll(false);
+        triggerRefresh();
       }
     };
 
@@ -496,6 +559,7 @@ export function useUserProfile(isProfileActive = false) {
     schedule();
 
     return () => {
+      disposed = true;
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('focus', handleFocus);
       if (timer) window.clearTimeout(timer);

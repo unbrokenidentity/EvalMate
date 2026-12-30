@@ -1,5 +1,4 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Chess, type Move } from 'chess.js';
 import {
   ArrowUpDown,
   BarChart3,
@@ -26,12 +25,20 @@ import {
   snapshotsFromUci,
   withMoveEvaluation,
 } from '../utils/reviewShapes';
-import { playChessMoveSound, playSanMoveSound } from '../utils/sound';
+import { playSanMoveSound } from '../utils/sound';
+import {
+  STANDARD_START_FEN,
+  VariantChess,
+  safeVariantChess,
+  type VariantMoveResult,
+} from '../utils/chess960';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { EvaluationNote, type EvaluatedMoveSummary } from './EvaluationNote';
 import { ExportPgnModal } from './ExportPgnModal';
 import { GameReviewModal } from './GameReviewModal';
+import { MobileEvalLine } from './MobileEvalLine';
 import { MobileMoveStrip } from './MobileMoveStrip';
 import { MoveHistory } from './MoveHistory';
 import { PlayerBanner } from './PlayerBanner';
@@ -45,6 +52,7 @@ interface ImportPgnWorkspaceProps {
   engine: Engine;
   isEngineReady: boolean;
   onGameLoadedChange?: (loaded: boolean) => void;
+  onBack?: () => void;
 }
 
 export function ImportPgnWorkspace({
@@ -52,6 +60,7 @@ export function ImportPgnWorkspace({
   engine,
   isEngineReady,
   onGameLoadedChange,
+  onBack,
 }: ImportPgnWorkspaceProps) {
   const { t } = useI18n();
   const {
@@ -104,8 +113,8 @@ export function ImportPgnWorkspace({
     return snapshots[viewIndex] ?? snapshots[0];
   }, [hasLoadedGame, snapshots, variation, viewIndex]);
 
-  const displayedFen = currentSnapshot?.fen ?? new Chess().fen();
-  const displayedChess = useMemo(() => new Chess(displayedFen), [displayedFen]);
+  const displayedFen = currentSnapshot?.fen ?? STANDARD_START_FEN;
+  const displayedChess = useMemo(() => safeVariantChess(displayedFen), [displayedFen]);
 
   useEffect(() => {
     if (isEngineReady && hasLoadedGame && !isReviewAnalyzing) {
@@ -131,7 +140,7 @@ export function ImportPgnWorkspace({
     if (!parsed?.ok) return null;
     const lastFen = snapshots[snapshots.length - 1]?.fen;
     if (lastFen) {
-      const endChess = new Chess(lastFen);
+      const endChess = safeVariantChess(lastFen);
       if (endChess.isGameOver()) return null;
     }
     const termination = parsed.headers.Termination?.toLowerCase() ?? '';
@@ -229,7 +238,7 @@ export function ImportPgnWorkspace({
     setIsReviewOpen(false);
 
     const lastFen = result.snapshots[result.snapshots.length - 1]?.fen;
-    const endChess = lastFen ? new Chess(lastFen) : null;
+    const endChess = lastFen ? safeVariantChess(lastFen) : null;
     const termination = result.headers.Termination?.toLowerCase() ?? '';
     let resigned: 'w' | 'b' | null = null;
     if (endChess && !endChess.isGameOver() && termination.includes('resign')) {
@@ -394,10 +403,10 @@ export function ImportPgnWorkspace({
     (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
       if (!currentSnapshot) return false;
       const baseFen = currentSnapshot.fen;
-      const chess = new Chess(baseFen);
+      const chess = new VariantChess(baseFen);
       const mover = chess.turn();
 
-      let mv: Move;
+      let mv: VariantMoveResult;
       try {
         mv = chess.move({ from, to, promotion });
       } catch {
@@ -421,7 +430,7 @@ export function ImportPgnWorkspace({
         timeMs: null,
       };
 
-      playChessMoveSound(chess, mv, settings.soundEnabled);
+      playSanMoveSound(mv.san, settings.soundEnabled);
 
       if (!variation) {
         const mainNext = snapshots[viewIndex + 1];
@@ -607,6 +616,13 @@ export function ImportPgnWorkspace({
     <>
       <div className={`lm-game ${settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
         <div className="lm-game-main">
+          <BoardTopBar
+            className="lm-mobile-only"
+            title={`${parsed.whiteName} – ${parsed.blackName}`}
+            subtitle={isReviewAnalyzing ? t('Analyzing ({progress}%)…', { progress: reviewProgress }) : t('Import PGN')}
+            onBack={() => (onBack ? onBack() : handleResetToInput())}
+          />
+
           <MobileMoveStrip
             snapshots={snapshots}
             mainViewIndex={viewIndex}
@@ -619,6 +635,8 @@ export function ImportPgnWorkspace({
             onResumeMainline={handleResumeMainline}
             onExportPgn={() => setIsExportOpen(true)}
           />
+
+          <MobileEvalLine evaluation={displayedEvaluation} reserveSpace />
 
           {isReviewAnalyzing && (
             <ReviewProgressBanner
@@ -633,60 +651,62 @@ export function ImportPgnWorkspace({
             />
           )}
 
-          <PlayerBanner
-            side={topSide}
-            isBot={false}
-            fen={displayedFen}
-            isTurn={liveTurn === topSide}
-            isThinking={false}
-            isGameOver={isGameOver}
-            playerName={topSide === 'w' ? parsed.whiteName : parsed.blackName}
-            playerElo={topSide === 'w' ? parsed.whiteElo : parsed.blackElo}
-          />
+          <div className="lm-board-stage">
+            <PlayerBanner
+              side={topSide}
+              isBot={false}
+              fen={displayedFen}
+              isTurn={liveTurn === topSide}
+              isThinking={false}
+              isGameOver={isGameOver}
+              playerName={topSide === 'w' ? parsed.whiteName : parsed.blackName}
+              playerElo={topSide === 'w' ? parsed.whiteElo : parsed.blackElo}
+            />
 
-          <div className="lm-board-row">
-            {settings.showEvalBar && (
-              <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
-            )}
+            <div className="lm-board-row">
+              {settings.showEvalBar && (
+                <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
+              )}
 
-            <div className="lm-board-holder">
-              <ChessBoardPanel
-                fen={displayedFen}
-                playerColor="w"
-                boardOrientation={boardOrientation}
-                disabled={!isEngineReady}
-                lastMove={
-                  currentSnapshot.from && currentSnapshot.to
-                    ? { from: currentSnapshot.from, to: currentSnapshot.to }
-                    : null
-                }
-                lastMoveClassification={currentSnapshot.classification ?? null}
-                hint={null}
-                boardShapes={boardShapes}
-                onMove={handleMove}
-                boardTheme={boardTheme}
-                premovesEnabled={false}
-                analysisMode
-                showCoordinates={settings.showCoordinates}
-                pieceAnimation={settings.pieceAnimation}
-                highlightLastMove={settings.highlightLastMove}
-                autoQueen={settings.autoQueen}
-                soundEnabled={settings.soundEnabled}
-              />
+              <div className="lm-board-holder">
+                <ChessBoardPanel
+                  fen={displayedFen}
+                  playerColor="w"
+                  boardOrientation={boardOrientation}
+                  disabled={!isEngineReady}
+                  lastMove={
+                    currentSnapshot.from && currentSnapshot.to
+                      ? { from: currentSnapshot.from, to: currentSnapshot.to }
+                      : null
+                  }
+                  lastMoveClassification={currentSnapshot.classification ?? null}
+                  hint={null}
+                  boardShapes={boardShapes}
+                  onMove={handleMove}
+                  boardTheme={boardTheme}
+                  premovesEnabled={false}
+                  analysisMode
+                  showCoordinates={settings.showCoordinates}
+                  pieceAnimation={settings.pieceAnimation}
+                  highlightLastMove={settings.highlightLastMove}
+                  autoQueen={settings.autoQueen}
+                  soundEnabled={settings.soundEnabled}
+                />
+              </div>
             </div>
-          </div>
 
-          <PlayerBanner
-            side={bottomSide}
-            isBot={false}
-            fen={displayedFen}
-            isTurn={liveTurn === bottomSide}
-            isThinking={false}
-            isGameOver={isGameOver}
-            compact
-            playerName={bottomSide === 'w' ? parsed.whiteName : parsed.blackName}
-            playerElo={bottomSide === 'w' ? parsed.whiteElo : parsed.blackElo}
-          />
+            <PlayerBanner
+              side={bottomSide}
+              isBot={false}
+              fen={displayedFen}
+              isTurn={liveTurn === bottomSide}
+              isThinking={false}
+              isGameOver={isGameOver}
+              compact
+              playerName={bottomSide === 'w' ? parsed.whiteName : parsed.blackName}
+              playerElo={bottomSide === 'w' ? parsed.whiteElo : parsed.blackElo}
+            />
+          </div>
 
           <div className="lm-panel lm-toolbar">
             <div className="lm-toolbar-actions lm-toolbar-actions--import">
@@ -747,17 +767,6 @@ export function ImportPgnWorkspace({
                 <Upload className="h-4 w-4" />
               </button>
             </div>
-
-            {displayedEvaluation && (
-              <EvaluationNote
-                evaluation={displayedEvaluation}
-                className="lm-eval-note--toolbar"
-                figurineNotation={settings.figurineNotation}
-                onShowBestMove={noteInteractions.onShowBestMove}
-                onPlayVariation={onPlayVariation}
-                onFixMistake={noteInteractions.onFixMistake}
-              />
-            )}
           </div>
         </div>
 

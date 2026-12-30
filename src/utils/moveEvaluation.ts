@@ -490,9 +490,9 @@ function getMaterialSum(chess: Chess, side: 'w' | 'b'): number {
 
 interface RefutationInfo {
   firstMoveSan: string | null;
+  firstMoveIsCapture: boolean;
   gaveCheck: boolean;
   materialLoss: number;
-  capturedTypes: string[];
 }
 
 function inspectRefutationPv(
@@ -502,7 +502,7 @@ function inspectRefutationPv(
   _chess960 = false
 ): RefutationInfo {
   if (pvAfter.length === 0) {
-    return { firstMoveSan: null, gaveCheck: false, materialLoss: 0, capturedTypes: [] };
+    return { firstMoveSan: null, firstMoveIsCapture: false, gaveCheck: false, materialLoss: 0 };
   }
 
   try {
@@ -511,10 +511,14 @@ function inspectRefutationPv(
     const balanceBefore = getMaterialSum(sim, playerColor) - getMaterialSum(sim, oppColor);
 
     let firstMoveSan: string | null = null;
+    let firstMoveIsCapture = false;
     let gaveCheck = false;
-    const capturedTypes: string[] = [];
+    let balanceAfterEven = balanceBefore;
+    let playedPlies = 0;
 
     const maxPlies = Math.min(6, pvAfter.length);
+    const evenMaxPlies = Math.min(4, pvAfter.length - (pvAfter.length % 2));
+
     for (let i = 0; i < maxPlies; i++) {
       const uci = pvAfter[i];
       const match = uci.match(/^([a-h][1-8])([a-h][1-8])([qrbn])?/);
@@ -536,24 +540,28 @@ function inspectRefutationPv(
       }
 
       const san = makeSanAndPlay(sim, mv);
+      playedPlies += 1;
       if (i === 0) {
         firstMoveSan = san;
+        firstMoveIsCapture = Boolean(captured);
         gaveCheck = sim.isCheck();
       }
-      if (captured && i % 2 === 0) {
-        capturedTypes.push(ROLE_CHARS[captured.role]);
+      if (playedPlies % 2 === 0 && playedPlies <= evenMaxPlies) {
+        balanceAfterEven = getMaterialSum(sim, playerColor) - getMaterialSum(sim, oppColor);
       }
     }
 
-    const balanceAfter = getMaterialSum(sim, playerColor) - getMaterialSum(sim, oppColor);
+    const usableEvenPlies = Math.min(evenMaxPlies, playedPlies - (playedPlies % 2));
+    const materialLoss = usableEvenPlies >= 2 ? Math.max(0, balanceBefore - balanceAfterEven) : 0;
+
     return {
       firstMoveSan,
+      firstMoveIsCapture,
       gaveCheck,
-      materialLoss: Math.max(0, balanceBefore - balanceAfter),
-      capturedTypes,
+      materialLoss,
     };
   } catch {
-    return { firstMoveSan: null, gaveCheck: false, materialLoss: 0, capturedTypes: [] };
+    return { firstMoveSan: null, firstMoveIsCapture: false, gaveCheck: false, materialLoss: 0 };
   }
 }
 
@@ -644,7 +652,8 @@ function detectMoveMotifs(
   from: string,
   to: string,
   playerColor: 'w' | 'b',
-  _chess960 = false
+  _chess960 = false,
+  prevMoveTo: string | null = null
 ): MoveMotifs {
   const result: MoveMotifs = {
     isFork: false,
@@ -668,16 +677,39 @@ function detectMoveMotifs(
     const player = colorFromSide(playerColor);
     const oppColor = opposite(player);
 
-    if (movingAfter.role !== 'king') {
+    const isDefendedByOpp = (sq: Square): boolean => {
+      for (const [fromSq2, piece2] of after.board) {
+        if (piece2.color !== oppColor || fromSq2 === sq) continue;
+        if (pieceAttacksSquare(after, fromSq2, piece2.role, oppColor, sq)) return true;
+      }
+      return false;
+    };
+
+    if (movingAfter.role !== 'king' && getStaticExchangeLoss(after, toSq) === 0) {
       let targets = 0;
+      let undefendedTargets = 0;
+      let kingTarget = false;
       for (const [sq, p] of after.board) {
         if (p.color !== oppColor) continue;
-        if (p.role !== 'king' && pieceValue(p.role) < 3) continue;
-        if (pieceAttacksSquare(after, toSq, movingAfter.role, player, sq)) {
+        if (!pieceAttacksSquare(after, toSq, movingAfter.role, player, sq)) continue;
+        if (p.role === 'king') {
           targets += 1;
+          kingTarget = true;
+          continue;
+        }
+        if (pieceValue(p.role) < 3) continue;
+        const defended = isDefendedByOpp(sq);
+        const worthMore = pieceValue(p.role) > pieceValue(movingAfter.role);
+        if (!defended || worthMore) {
+          targets += 1;
+          if (!defended) undefendedTargets += 1;
         }
       }
-      if (targets >= 2) result.isFork = true;
+      if (movingAfter.role === 'queen') {
+        result.isFork = (kingTarget && undefendedTargets >= 1) || undefendedTargets >= 2;
+      } else {
+        result.isFork = targets >= 2;
+      }
     }
 
     if (
@@ -706,27 +738,40 @@ function detectMoveMotifs(
           let r = aR + stepR;
           let blockers = 0;
           let blockerColor: Color | null = null;
+          let blockerRole: Role | null = null;
           while (f !== kF || r !== kR) {
             const sq = squareFromCoords(f, r);
             const p = sq === undefined ? undefined : after.board.get(sq);
             if (p) {
               blockers += 1;
               blockerColor = p.color;
+              blockerRole = p.role;
             }
             f += stepF;
             r += stepR;
           }
-          if (blockers === 1 && blockerColor === oppColor) result.isPin = true;
+          if (
+            blockers === 1 &&
+            blockerColor === oppColor &&
+            blockerRole !== 'pawn' &&
+            getStaticExchangeLoss(after, toSq) === 0
+          ) {
+            result.isPin = true;
+          }
         }
       }
     }
 
-    if (movingBefore?.role === 'pawn' || movingAfter.role === 'pawn') {
-      if (isPawnPassed(after, toSq, player)) result.createsPassedPawn = true;
+    if (
+      (movingBefore?.role === 'pawn' || movingAfter.role === 'pawn') &&
+      isPawnPassed(after, toSq, player) &&
+      !(movingBefore?.role === 'pawn' && isPawnPassed(before, fromSq, player))
+    ) {
+      result.createsPassedPawn = true;
     }
 
     const captured = before.board.get(toSq);
-    if (captured && captured.color === oppColor) {
+    if (captured && captured.color === oppColor && !(prevMoveTo && prevMoveTo === to)) {
       let canRecapture = false;
       for (const [sq, p] of after.board) {
         if (p.color !== after.turn) continue;
@@ -941,7 +986,8 @@ export function evaluateMove({
       playedFrom,
       playedTo,
       playerColor,
-      chess960
+      chess960,
+      prevMoveTo
     );
     const motifReason = positiveMotifReason(motifs);
     if (motifReason) {
@@ -961,17 +1007,32 @@ export function evaluateMove({
     reason = tr('Allows checkmate in {n}', { n: Math.abs(after.evalInfo.value) }) + altHint;
   } else {
     const refutation = inspectRefutationPv(fenAfter, after.pv, playerColor, chess960);
+    const playedToSq = parseSquare(playedTo);
+    const afterPos = tryPosition(fenAfter);
+    const directHangLoss =
+      afterPos && playedToSq !== undefined ? getStaticExchangeLoss(afterPos, playedToSq) : 0;
+
+    const verifiedLoss =
+      directHangLoss >= 1 && cpLoss >= directHangLoss * 75
+        ? directHangLoss
+        : refutation.firstMoveIsCapture && refutation.materialLoss >= 1
+          ? refutation.materialLoss
+          : 0;
+
     let baseReason = '';
-    if (refutation.materialLoss >= 1 && refutation.firstMoveSan) {
-      if (refutation.materialLoss <= 1.5) {
-        baseReason = tr('Loses a pawn to {move}', { move: refutation.firstMoveSan });
-      } else if (refutation.materialLoss <= 2.5) {
-        baseReason = tr('Loses the exchange to {move}', { move: refutation.firstMoveSan });
-      } else if (refutation.materialLoss <= 4.5) {
-        baseReason = tr('Loses a piece to {move}', { move: refutation.firstMoveSan });
-      } else {
-        baseReason = tr('Loses material to {move}', { move: refutation.firstMoveSan });
-      }
+    if (verifiedLoss >= 3 && cpLoss >= 210 && refutation.firstMoveSan) {
+      baseReason = tr('Loses a piece to {move}', { move: refutation.firstMoveSan });
+    } else if (verifiedLoss >= 2 && cpLoss >= 130 && refutation.firstMoveSan) {
+      baseReason = tr('Loses the exchange to {move}', { move: refutation.firstMoveSan });
+    } else if (verifiedLoss >= 1 && cpLoss >= 70 && refutation.firstMoveSan) {
+      baseReason = tr('Loses a pawn to {move}', { move: refutation.firstMoveSan });
+    } else if (
+      refutation.materialLoss >= 1 &&
+      cpLoss >= 140 &&
+      refutation.firstMoveSan &&
+      (refutation.firstMoveIsCapture || refutation.gaveCheck)
+    ) {
+      baseReason = tr('Loses material to {move}', { move: refutation.firstMoveSan });
     } else if (classification === 'inaccuracy') {
       baseReason =
         forceInaccuracyDrift && epLoss <= 0.05
@@ -982,8 +1043,15 @@ export function evaluateMove({
     } else {
       baseReason = tr('Severe error losing the advantage');
     }
+
+    const showRefutationMove =
+      (classification === 'mistake' || classification === 'blunder') &&
+      refutation.firstMoveSan &&
+      verifiedLoss === 0 &&
+      (refutation.firstMoveIsCapture || refutation.gaveCheck);
+
     const refutationHint =
-      refutation.firstMoveSan && refutation.materialLoss < 1
+      showRefutationMove && refutation.firstMoveSan
         ? tr(' · Refutation: {move}', { move: refutation.firstMoveSan })
         : '';
     reason = `${baseReason}${refutationHint}${altHint}`;

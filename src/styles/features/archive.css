@@ -124,6 +124,7 @@
 
 .lm-archive-dot--w {
   background: #ffffff;
+  border: 1px solid var(--border-strong);
 }
 
 .lm-archive-dot--b {
@@ -494,28 +495,6 @@
 
   .lm-gcard-check {
     margin-left: 8px;
-  }
-
-  .lm-profile-hero--compact {
-    padding: 16px 14px 12px;
-  }
-
-  .lm-profile-progress-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .lm-profile-progress-tile {
-    padding: 10px 12px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .lm-profile-progress-tile:nth-child(odd) {
-    border-right: 1px solid var(--border);
-  }
-
-  .lm-profile-progress-tile:nth-last-child(-n + 2) {
-    border-bottom: 0;
   }
 
   .lm-player-profile-body .lm-profile-hero {

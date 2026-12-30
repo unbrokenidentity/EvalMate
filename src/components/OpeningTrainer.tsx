@@ -34,6 +34,7 @@ import { normalizeFenKey } from '../utils/openingTree';
 import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
 import { safeChess } from '../utils/safeChess';
 import { evaluateMove } from '../utils/moveEvaluation';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { ChessCommentText } from './ChessCommentText';
@@ -100,7 +101,8 @@ interface OpeningTrainerProps {
   onExit: () => void;
   onPlayVsBot?: (
     moves: Array<{ from: string; to: string; promotion?: string }>,
-    side: OpeningSide
+    side: OpeningSide,
+    startFen?: string
   ) => void;
   knownCourseFens?: Set<string>;
   sessionScope?: 'full' | 'main' | 'subset';
@@ -263,7 +265,7 @@ export function OpeningTrainer({
           Boolean(s.from && s.to)
       )
       .map((s) => ({ from: s.from, to: s.to, promotion: s.promotion }));
-    onPlayVsBot(moves, currentItem.side);
+    onPlayVsBot(moves, currentItem.side, snapshots[0]?.fen);
   }, [currentItem, onPlayVsBot, snapshots, viewIndex]);
 
   const startCourseIntroRun = useCallback(
@@ -1110,6 +1112,10 @@ export function OpeningTrainer({
   const displayedChess = useMemo(() => safeChess(displayedFen), [displayedFen]);
 
   useEffect(() => {
+    setCommentHighlight([]);
+  }, [displayedFen, phase, stepIndex, ideaIndex, queueIndex]);
+
+  useEffect(() => {
     if (isEngineReady && showEval) {
       evaluatePosition(displayedFen, true);
     }
@@ -1259,12 +1265,62 @@ export function OpeningTrainer({
 
   return (
     <div
-      className={`lm-game lm-game--opening ${
+      className={`lm-game lm-game--opening lm-game--sheet ${
         showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'
       }`.trim()}
     >
       <div className="lm-game-main">
-        <div className="lm-player">
+        <BoardTopBar
+          className="lm-mobile-only"
+          title={
+            phase === 'course-ideas' && courseIntro
+              ? t(courseIntro.courseTitle)
+              : currentItem
+                ? t(currentItem.courseTitle)
+                : sessionTitle
+          }
+          subtitle={headerSubtitle}
+          badge={
+            <span className="lm-rating">
+              {phase === 'course-ideas' && courseIntro
+                ? `${ideaIndex + 1}/${courseIntro.slides.length}`
+                : `${lineNumberLabel}/${queue.length}`}
+            </span>
+          }
+          onBack={onExit}
+          right={
+            <>
+              <span className="lm-learn-focus-pill">
+                {phase === 'course-ideas'
+                  ? t('Overview')
+                  : phase === 'guided' || phase === 'guided-done'
+                    ? t('Guided')
+                    : t('Memory drill')}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowEval((prev) => !prev)}
+                className={`lm-icon-btn ${showEval ? 'lm-icon-btn--active' : ''}`}
+                title={t('Toggle eval bar')}
+                aria-label={t('Toggle eval bar')}
+              >
+                <Cpu className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))
+                }
+                className="lm-icon-btn"
+                title={t('Flip board')}
+                aria-label={t('Flip board')}
+              >
+                <ArrowUpDown className="h-4 w-4" />
+              </button>
+            </>
+          }
+        />
+        <div className="lm-player lm-desktop-only">
           <div className="lm-player-left">
             <div className="lm-player-avatar">
               {phase === 'course-ideas' || phase === 'guided' || phase === 'guided-done' ? (
@@ -1323,7 +1379,7 @@ export function OpeningTrainer({
             <button
               type="button"
               onClick={onExit}
-              className="lm-btn lm-btn-sm lm-opening-mobile-hide"
+              className="lm-btn lm-btn-sm"
               title={t('Back to course')}
             >
               <ArrowLeft className="h-3.5 w-3.5" />

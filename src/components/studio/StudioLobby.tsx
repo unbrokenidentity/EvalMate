@@ -18,6 +18,8 @@ import { STUDIO_CATEGORIES } from '../../studio/catalog';
 import type { CuratedStudyMeta, RecentStudioEntry, StudioDefaultMode } from '../../types/studio';
 import { parseLichessStudyInput } from '../../utils/lichessApi';
 import { hasCachedStudy } from '../../utils/studioCache';
+import { SelectPicker } from '../SelectPicker';
+import { SkeletonList } from '../SkeletonList';
 import { StudioAdminModal } from './StudioAdminModal';
 
 type CatalogState = ReturnType<typeof useStudioCatalog>;
@@ -177,16 +179,17 @@ export function StudioLobby({
                 <Download className="h-3.5 w-3.5" />
                 <span>{t('Offline ({count})', { count: offlineRecords.length })}</span>
               </button>
-              <select
+              <SelectPicker
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as 'popular' | 'recent' | 'title')}
-                className="lm-select !mt-0 !h-8 !w-auto"
-                aria-label={t('Sort studies')}
-              >
-                <option value="popular">{t('Popular')}</option>
-                <option value="recent">{t('Newest')}</option>
-                <option value="title">{t('A–Z')}</option>
-              </select>
+                options={[
+                  { value: 'popular', label: t('Popular') },
+                  { value: 'recent', label: t('Newest') },
+                  { value: 'title', label: t('A–Z') },
+                ]}
+                onChange={(v) => setSortBy(v as 'popular' | 'recent' | 'title')}
+                ariaLabel={t('Sort studies')}
+                className="!mt-0 !h-8 !w-auto"
+              />
             </div>
           </div>
 
@@ -212,10 +215,7 @@ export function StudioLobby({
           )}
 
           {isCatalogLoading && catalogItems.length === 0 ? (
-            <div className="lm-empty gap-2">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              <span>{t('Loading studies…')}</span>
-            </div>
+            <SkeletonList rows={6} />
           ) : catalogItems.length === 0 ? (
             <div className="lm-empty flex-col gap-2 py-8">
               <span>

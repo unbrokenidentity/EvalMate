@@ -1,4 +1,4 @@
-import type { AppLanguage } from '../i18n/locales';
+import { tr, type AppLanguage } from '../i18n/locales';
 
 const STORAGE_KEY = 'evalmate-studio-tr-v1';
 const MAX_CACHE_ENTRIES = 200;
@@ -112,11 +112,11 @@ async function translateViaBackend(
     signal,
   });
   if (!res.ok) {
-    throw new Error(`Translation failed (${res.status})`);
+    throw new Error(tr('Translation failed ({status})', { status: res.status }));
   }
   const data = (await res.json()) as { translatedText?: string };
   if (!data.translatedText?.trim()) {
-    throw new Error('Empty translation response');
+    throw new Error(tr('Empty translation response'));
   }
   return data.translatedText;
 }
@@ -142,7 +142,7 @@ async function translateViaMyMemory(
     )}&langpair=${encodeURIComponent(`${sourceLang}|${targetLang}`)}`;
     const res = await fetch(url, { signal });
     if (!res.ok) {
-      throw new Error(`Translation failed (${res.status})`);
+      throw new Error(tr('Translation failed ({status})', { status: res.status }));
     }
     const data = (await res.json()) as {
       responseStatus?: number;
@@ -150,7 +150,7 @@ async function translateViaMyMemory(
       responseData?: { translatedText?: string };
     };
     if (data.responseStatus !== 200 || !data.responseData?.translatedText) {
-      throw new Error(data.responseDetails || 'Empty translation response');
+      throw new Error(data.responseDetails || tr('Empty translation response'));
     }
     translatedChunks.push(data.responseData.translatedText);
   }
@@ -190,7 +190,7 @@ export async function translateChessComment(
   }
 
   if (!translatedMasked.trim()) {
-    throw new Error('Empty translation response');
+    throw new Error(tr('Empty translation response'));
   }
 
   const finalResult = unmaskChessTokens(translatedMasked, tokens);

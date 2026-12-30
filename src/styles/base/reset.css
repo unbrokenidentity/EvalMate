@@ -1,5 +1,3 @@
-/* Base reset, document defaults and scrollbars */
-
 html,
 body {
   margin: 0;
@@ -7,11 +5,31 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+select,
+input,
+label {
+  touch-action: manipulation;
+}
+
+button,
+.lm-nav,
+.lm-bottom-nav,
+.lm-seg,
+.lm-tab {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

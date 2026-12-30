@@ -28,6 +28,7 @@ interface ProfileAccountsProps {
   onConnect: (platform: ChessPlatform) => void;
   onRefresh: (platform: ChessPlatform) => void;
   onUnlink: (platform: ChessPlatform) => void;
+  showHeading?: boolean;
 }
 
 const PLATFORMS: ChessPlatform[] = ['lichess', 'chesscom'];
@@ -51,32 +52,36 @@ export function ProfileAccounts({
   onConnect,
   onRefresh,
   onUnlink,
+  showHeading = true,
 }: ProfileAccountsProps) {
   const { lang, t } = useI18n();
   const [isOpen, setIsOpen] = useState(true);
+  const expanded = showHeading ? isOpen : true;
 
   return (
     <section className="lm-profile-accounts">
-      <h2 className="lm-profile-section-title lm-profile-accounts-heading">
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-expanded={isOpen}
-          aria-controls="profile-linked-accounts"
-          className="lm-profile-accounts-toggle"
-        >
-          <span>{t('Linked accounts')}</span>
-          <ChevronDown
-            className={`lm-profile-accounts-chevron ${isOpen ? 'is-open' : ''}`}
-            aria-hidden="true"
-          />
-        </button>
-      </h2>
+      {showHeading && (
+        <h2 className="lm-profile-section-title lm-profile-accounts-heading">
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={expanded}
+            aria-controls="profile-linked-accounts"
+            className="lm-profile-accounts-toggle"
+          >
+            <span>{t('Linked accounts')}</span>
+            <ChevronDown
+              className={`lm-profile-accounts-chevron ${expanded ? 'is-open' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+        </h2>
+      )}
       <div
         id="profile-linked-accounts"
-        className={`lm-profile-accounts-collapse ${isOpen ? 'is-open' : ''}`}
-        aria-hidden={!isOpen}
-        inert={!isOpen}
+        className={`lm-profile-accounts-collapse ${expanded ? 'is-open' : ''}`}
+        aria-hidden={!expanded}
+        inert={!expanded}
       >
         <div className="lm-profile-accounts-collapse-inner">
           <div className="lm-profile-accounts-grid">

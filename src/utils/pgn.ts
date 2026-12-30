@@ -289,7 +289,7 @@ export function parsePgn(input: string): ParsedPgn {
   for (const node of moveNodes) {
     try {
       const move = parseSan(pos, node.san);
-      if (!move || !isNormal(move)) throw new Error('Illegal move');
+      if (!move || !isNormal(move)) throw new Error(tr('Illegal move'));
       const mover = pos.turn;
       const castle = castlingSide(pos, move);
       const from = makeSquare(move.from);

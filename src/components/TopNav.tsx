@@ -1,6 +1,17 @@
-﻿import { ArrowLeft, GraduationCap, Home, Layers, Menu, Puzzle, Settings, User } from 'lucide-react';
+﻿import {
+  ArrowLeft,
+  Gamepad2,
+  GraduationCap,
+  Home,
+  Menu,
+  Puzzle,
+  Settings,
+  User,
+} from 'lucide-react';
 import { useI18n } from '../i18n/locales';
+import type { LinkedAccount } from '../types/profile';
 import { BrandMark } from './BrandMark';
+import { ProfileAvatar } from './profile/PlatformBadge';
 
 export type AppView =
   | 'home'
@@ -28,7 +39,9 @@ interface TopNavProps {
   isEngineReady: boolean;
   currentBotName: string;
   hideBottomNav?: boolean;
+  hideMobileHeader?: boolean;
   onBack?: () => void;
+  profileAccount?: LinkedAccount | null;
 }
 
 export function TopNav({
@@ -39,18 +52,33 @@ export function TopNav({
   isEngineReady,
   currentBotName,
   hideBottomNav = false,
+  hideMobileHeader = false,
   onBack,
+  profileAccount = null,
 }: TopNavProps) {
   const { t } = useI18n();
-  const isHomeTab = activeView === 'home' || activeView === 'bots' || activeView === 'game' || activeView === 'local';
+  const isHomeTab = activeView === 'home';
+  const isPlayTab = activeView === 'bots' || activeView === 'game' || activeView === 'local';
   const isPuzzlesTab = activeView === 'puzzles';
-  const isLearnTab = activeView === 'learn';
-  const isStudioTab = activeView === 'studio';
-  const isMoreTab = activeView === 'more' || activeView === 'settings' || activeView === 'import' || activeView === 'analysis' || activeView === 'editor' || activeView === 'archive' || activeView === 'players' || activeView === 'profile';
+  const isLearnTab =
+    activeView === 'learn' || activeView === 'openings' || activeView === 'studio';
+  const isMoreTab =
+    activeView === 'more' ||
+    activeView === 'settings' ||
+    activeView === 'import' ||
+    activeView === 'analysis' ||
+    activeView === 'editor' ||
+    activeView === 'archive' ||
+    activeView === 'players' ||
+    activeView === 'profile';
 
   return (
     <>
-      <header className="lm-header">
+      <header
+        className={`lm-header ${hideMobileHeader ? 'lm-header--mobile-hidden' : ''} ${
+          hideBottomNav ? 'lm-header--board' : ''
+        }`.trim()}
+      >
         <div className="lm-header-inner">
           <div className="flex min-w-0 items-center">
             {hideBottomNav && onBack && (
@@ -67,7 +95,7 @@ export function TopNav({
             <button
               type="button"
               onClick={() => onSelectView('home')}
-              className="lm-logo"
+              className={`lm-logo ${hideBottomNav ? 'lm-logo--board' : ''}`}
               aria-label={t('EvalMate home')}
             >
               <BrandMark size={22} className="lm-brand-nav" />
@@ -172,11 +200,21 @@ export function TopNav({
             <button
               type="button"
               onClick={() => onSelectView('profile')}
-              title={t('Profile')}
+              title={profileAccount ? `@${profileAccount.username}` : t('Profile')}
               aria-label={t('Profile')}
               className={`lm-profile-btn ${activeView === 'profile' ? 'active' : ''}`}
             >
-              <User className="h-4 w-4" />
+              {profileAccount ? (
+                <ProfileAvatar
+                  platform={profileAccount.platform}
+                  name={profileAccount.displayName}
+                  username={profileAccount.username}
+                  avatarUrl={profileAccount.avatarUrl}
+                  className="lm-profile-btn-avatar"
+                />
+              ) : (
+                <User className="h-4 w-4" />
+              )}
             </button>
           </div>
         </div>
@@ -194,6 +232,18 @@ export function TopNav({
               <Home className="h-5 w-5" />
             </span>
             <span>{t('Home')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectView('bots')}
+            className={`lm-bottom-link ${isPlayTab ? 'active' : ''}`}
+            aria-current={isPlayTab ? 'page' : undefined}
+          >
+            <span className="lm-bottom-pill">
+              <Gamepad2 className="h-5 w-5" />
+            </span>
+            <span>{t('Play')}</span>
           </button>
 
           <button
@@ -218,18 +268,6 @@ export function TopNav({
               <GraduationCap className="h-5 w-5" />
             </span>
             <span>{t('Learn')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSelectView('studio')}
-            className={`lm-bottom-link ${isStudioTab ? 'active' : ''}`}
-            aria-current={isStudioTab ? 'page' : undefined}
-          >
-            <span className="lm-bottom-pill">
-              <Layers className="h-5 w-5" />
-            </span>
-            <span>{t('Studio')}</span>
           </button>
 
           <button

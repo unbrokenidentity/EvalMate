@@ -254,3 +254,12 @@
     opacity: 0;
   }
 }
+
+@keyframes lm-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

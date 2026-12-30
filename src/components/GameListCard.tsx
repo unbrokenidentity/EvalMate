@@ -24,6 +24,7 @@ export interface GameListCardData {
   dateText?: string;
   platform?: ChessPlatform;
   accuracy?: { white?: number; black?: number };
+  finalFen?: string;
 }
 
 interface GameListCardProps {
@@ -104,17 +105,17 @@ export const GameListCard = memo(function GameListCard({
   const { t } = useI18n();
 
   const finalFen = useMemo(
-    () => getGameFinalFen(game.uid, game.pgnOrMoves),
-    [game.pgnOrMoves, game.uid]
+    () => game.finalFen || getGameFinalFen(game.uid, game.pgnOrMoves),
+    [game.finalFen, game.pgnOrMoves, game.uid]
   );
 
   const outcomeCode =
     game.outcome === 'win'
-      ? 'W'
+      ? t('W')
       : game.outcome === 'loss'
-        ? 'L'
+        ? t('L')
         : game.outcome === 'draw'
-          ? 'D'
+          ? t('D')
           : game.result === '1/2-1/2'
             ? '½'
             : game.result;

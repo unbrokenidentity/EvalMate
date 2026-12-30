@@ -623,7 +623,7 @@ export function useStudioSession({
     }
     if (adhocIndex === 0) {
       const targetIdx = adhocIndex - 1;
-      playSanMoveSound(adhocSnaps[targetIdx]?.san ?? null, settings.soundEnabled);
+      playSanMoveSound(activeNode.san ?? null, settings.soundEnabled);
       setAdhocBaseId(null);
       setAdhocSnaps([]);
       setAdhocIndex(targetIdx);

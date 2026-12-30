@@ -1,14 +1,16 @@
-﻿import { createElement } from 'react';
-import { User } from 'lucide-react';
+﻿import { User } from 'lucide-react';
 import { useI18n } from '../i18n/locales';
 import type { BotPreset } from '../types/chess';
+import type { LinkedAccount } from '../types/profile';
 import { BotIcon } from './BotIcon';
 import { PlayerClock } from './PlayerClock';
+import { ProfileAvatar } from './profile/PlatformBadge';
 
 interface PlayerBannerProps {
   side: 'w' | 'b';
   isBot: boolean;
   bot?: BotPreset;
+  profileAccount?: LinkedAccount | null;
   fen: string;
   isTurn: boolean;
   isThinking: boolean;
@@ -81,11 +83,19 @@ function getMaterialImbalance(fen: string, side: 'w' | 'b'): MaterialImbalance {
   };
 }
 
-function CapturedPiece({ name, color }: { name: PieceName; color: 'w' | 'b' }) {
+const CAPTURED_PATHS: Record<PieceName, string> = {
+  pawn: 'M12 4.5a3 3 0 0 0-3 3c0 1.1.6 2.05 1.5 2.57-.8 1.4-1.5 3.1-1.9 4.93H7.5a1 1 0 0 0-.9 1.45L7.6 18.5h8.8l1-2.05a1 1 0 0 0-.9-1.45h-1.1c-.4-1.83-1.1-3.53-1.9-4.93A2.99 2.99 0 0 0 15 7.5a3 3 0 0 0-3-3Zm-5 15a1 1 0 0 0 0 2h10a1 1 0 1 0 0-2H7Z',
+  knight: 'M16.5 4.5c-1.8 0-3.4.9-4.6 2.1L9.6 5.4l-.8 2.4c-1.7 1.1-3 3-3.3 5.2l2.4.7 1.9-1.2.4 1.3c-1.8 1.2-3 3-3.3 5.2h11.6c-.2-3.4-.6-6.9-1.9-9.8-.5-1.2.4-2.5.4-3.7 0-.6-.2-1-.5-1Z',
+  bishop: 'M12 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0 4c-2.6 1.5-4.2 4.1-4.2 6.8 0 1.6.7 3 1.8 4h4.8c1.1-1 1.8-2.4 1.8-4 0-2.7-1.6-5.3-4.2-6.8Zm-5 12a1 1 0 0 0 0 2h10a1 1 0 1 0 0-2H7Z',
+  rook: 'M6 4v4l2 1.5V16l-1.5 2v2h11v-2L16 16V9.5L18 8V4h-2.5v2h-2V4h-3v2h-2V4H6Z',
+  queen: 'M4 7l3 8h10l3-8-4.5 3.5L12 5l-3.5 5.5L4 7Zm2.5 10a1 1 0 0 0 0 2h11a1 1 0 1 0 0-2h-11Z',
+};
+
+function CapturedPiece({ name }: { name: PieceName }) {
   return (
-    <span className="cg-wrap lm-cap">
-      {createElement('piece', { className: `${name} ${color === 'w' ? 'white' : 'black'}` })}
-    </span>
+    <svg viewBox="0 0 24 24" className="lm-cap-svg" aria-hidden="true">
+      <path d={CAPTURED_PATHS[name]} />
+    </svg>
   );
 }
 
@@ -93,6 +103,7 @@ export function PlayerBanner({
   side,
   isBot,
   bot,
+  profileAccount = null,
   fen,
   isTurn,
   isThinking,
@@ -107,14 +118,15 @@ export function PlayerBanner({
   clockFlagged = false,
 }: PlayerBannerProps) {
   const { t } = useI18n();
-  const name = playerName ?? (isBot ? (bot?.name ?? t('Bot')) : t('You'));
+  const name =
+    playerName ??
+    (isBot ? (bot?.name ?? t('Bot')) : (profileAccount?.username ?? t('You')));
   const sideLabel = side === 'w' ? t('White') : t('Black');
   const subtitle = isBot
     ? `${t(bot?.styleLabel ?? 'Engine')} · ${t(bot?.title ?? 'BOT')}`
     : playerElo
       ? `${sideLabel} · ${playerElo}`
       : sideLabel;
-  const capturedColor: 'w' | 'b' = side === 'w' ? 'b' : 'w';
   const { groups, advantage } = getMaterialImbalance(fen, side);
   const active = isTurn && !isGameOver;
   const showActiveHighlight = active && isBot;
@@ -126,15 +138,27 @@ export function PlayerBanner({
       }`}
     >
       <div className="lm-player-left">
-        {!compact && (
-          <div className="lm-player-avatar">
-            {isBot && bot ? (
-              <BotIcon botId={bot.id} className="h-full w-full" />
-            ) : (
-              <User className="h-4 w-4 text-[var(--text-muted)]" />
-            )}
-          </div>
-        )}
+        <div className={`lm-player-avatar ${compact ? 'lm-player-avatar--compact' : ''}`}>
+          {isBot && bot ? (
+            <BotIcon botId={bot.id} avatarUrl={bot.avatarUrl} className="h-full w-full" />
+          ) : profileAccount ? (
+            <ProfileAvatar
+              platform={profileAccount.platform}
+              name={profileAccount.displayName}
+              username={profileAccount.username}
+              avatarUrl={profileAccount.avatarUrl}
+              size="sm"
+            />
+          ) : (
+            <User
+              className={
+                compact
+                  ? 'h-3.5 w-3.5 text-[var(--text-muted)]'
+                  : 'h-4 w-4 text-[var(--text-muted)]'
+              }
+            />
+          )}
+        </div>
 
         <div className="lm-player-info">
           <div className="lm-player-name-row">
@@ -158,7 +182,7 @@ export function PlayerBanner({
             {groups.map((group) => (
               <span key={group.name} className="lm-captured-group">
                 {Array.from({ length: group.count }, (_, i) => (
-                  <CapturedPiece key={i} name={group.name} color={capturedColor} />
+                  <CapturedPiece key={i} name={group.name} />
                 ))}
               </span>
             ))}
@@ -171,7 +195,7 @@ export function PlayerBanner({
             ms={clockMs}
             active={Boolean(clockActive)}
             flagged={Boolean(clockFlagged)}
-            label={`${name} clock`}
+            label={t('{name} clock', { name })}
           />
         ) : (
           <>

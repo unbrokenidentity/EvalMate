@@ -37,6 +37,36 @@ const PREVIEW_GRID: Array<Array<string | null>> = [
   ['wR', 'wN', 'wB', 'wQ'],
 ];
 
+function SettingSwitch({
+  checked,
+  onChange,
+  title,
+  description,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  title: string;
+  description: string;
+}) {
+  return (
+    <label className="lm-check-row lm-check-row--switch">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="lm-sr-only"
+      />
+      <span className="lm-check-copy">
+        <strong>{title}</strong>
+        <small>{description}</small>
+      </span>
+      <span className={`lm-switch ${checked ? 'is-on' : ''}`} aria-hidden="true">
+        <span className="lm-switch-thumb" />
+      </span>
+    </label>
+  );
+}
+
 export function SettingsPage({
   theme,
   onSetTheme,
@@ -223,144 +253,81 @@ export function SettingsPage({
 
                 <section>
                   <h2 className="lm-section-title">{t('Display')}</h2>
-                  <label className="lm-check-row">
-                    <input
-                      type="checkbox"
-                      checked={settings.showCoordinates}
-                      onChange={(e) => onUpdateSetting('showCoordinates', e.target.checked)}
-                    />
-                    <span>
-                      <strong>{t('Board coordinates')}</strong>
-                      <small>{t('Show rank and file labels (a–h, 1–8).')}</small>
-                    </span>
-                  </label>
-
-                  <label className="lm-check-row">
-                    <input
-                      type="checkbox"
-                      checked={settings.highlightLastMove}
-                      onChange={(e) => onUpdateSetting('highlightLastMove', e.target.checked)}
-                    />
-                    <span>
-                      <strong>{t('Highlight last move')}</strong>
-                      <small>{t('Mark the origin and destination squares of the previous move.')}</small>
-                    </span>
-                  </label>
-
-                  <label className="lm-check-row">
-                    <input
-                      type="checkbox"
-                      checked={settings.pieceAnimation}
-                      onChange={(e) => onUpdateSetting('pieceAnimation', e.target.checked)}
-                    />
-                    <span>
-                      <strong>{t('Piece animations')}</strong>
-                      <small>{t('Smoothly slide pieces when moving on the board.')}</small>
-                    </span>
-                  </label>
-
-                  <label className="lm-check-row">
-                    <input
-                      type="checkbox"
-                      checked={settings.figurineNotation}
-                      onChange={(e) => onUpdateSetting('figurineNotation', e.target.checked)}
-                    />
-                    <span>
-                      <strong>{t('Figurine notation')}</strong>
-                      <small>{t('Show piece icons instead of letters in move lists (♘f3).')}</small>
-                    </span>
-                  </label>
+                  <SettingSwitch
+                    checked={settings.showCoordinates}
+                    onChange={(v) => onUpdateSetting('showCoordinates', v)}
+                    title={t('Board coordinates')}
+                    description={t('Show rank and file labels (a–h, 1–8).')}
+                  />
+                  <SettingSwitch
+                    checked={settings.highlightLastMove}
+                    onChange={(v) => onUpdateSetting('highlightLastMove', v)}
+                    title={t('Highlight last move')}
+                    description={t('Mark the origin and destination squares of the previous move.')}
+                  />
+                  <SettingSwitch
+                    checked={settings.pieceAnimation}
+                    onChange={(v) => onUpdateSetting('pieceAnimation', v)}
+                    title={t('Piece animations')}
+                    description={t('Smoothly slide pieces when moving on the board.')}
+                  />
+                  <SettingSwitch
+                    checked={settings.figurineNotation}
+                    onChange={(v) => onUpdateSetting('figurineNotation', v)}
+                    title={t('Figurine notation')}
+                    description={t('Show piece icons instead of letters in move lists (♘f3).')}
+                  />
                 </section>
               </>
             )}
 
             {tab === 'gameplay' && (
               <section>
-                <label className="lm-check-row">
-                  <input
-                    type="checkbox"
-                    checked={settings.soundEnabled}
-                    onChange={(e) => onUpdateSetting('soundEnabled', e.target.checked)}
-                  />
-                  <span>
-                    <strong>{t('Move sounds')}</strong>
-                    <small>{t('Play sound effects for moves, captures, checks, and game end.')}</small>
-                  </span>
-                </label>
-
-                <label className="lm-check-row">
-                  <input
-                    type="checkbox"
-                    checked={settings.premovesEnabled}
-                    onChange={(e) => onUpdateSetting('premovesEnabled', e.target.checked)}
-                  />
-                  <span>
-                    <strong>{t('Premoves')}</strong>
-                    <small>{t('Queue a move while the bot is thinking.')}</small>
-                  </span>
-                </label>
-
-                <label className="lm-check-row">
-                  <input
-                    type="checkbox"
-                    checked={settings.autoQueen}
-                    onChange={(e) => onUpdateSetting('autoQueen', e.target.checked)}
-                  />
-                  <span>
-                    <strong>{t('Always promote to Queen')}</strong>
-                    <small>
-                      {t('Skip the promotion picker and automatically promote pawns to a queen.')}
-                    </small>
-                  </span>
-                </label>
+                <SettingSwitch
+                  checked={settings.soundEnabled}
+                  onChange={(v) => onUpdateSetting('soundEnabled', v)}
+                  title={t('Move sounds')}
+                  description={t('Play sound effects for moves, captures, checks, and game end.')}
+                />
+                <SettingSwitch
+                  checked={settings.premovesEnabled}
+                  onChange={(v) => onUpdateSetting('premovesEnabled', v)}
+                  title={t('Premoves')}
+                  description={t('Queue a move while the bot is thinking.')}
+                />
+                <SettingSwitch
+                  checked={settings.autoQueen}
+                  onChange={(v) => onUpdateSetting('autoQueen', v)}
+                  title={t('Always promote to Queen')}
+                  description={t('Skip the promotion picker and automatically promote pawns to a queen.')}
+                />
               </section>
             )}
 
             {tab === 'analysis' && (
               <section>
-                <label className="lm-check-row">
-                  <input
-                    type="checkbox"
-                    checked={settings.showEvalBar}
-                    onChange={(e) => onUpdateSetting('showEvalBar', e.target.checked)}
-                  />
-                  <span>
-                    <strong>{t('Evaluation bar')}</strong>
-                    <small>{t('Show real-time Stockfish advantage bar beside the board.')}</small>
-                  </span>
-                </label>
+                <SettingSwitch
+                  checked={settings.showEvalBar}
+                  onChange={(v) => onUpdateSetting('showEvalBar', v)}
+                  title={t('Evaluation bar')}
+                  description={t('Show real-time Stockfish advantage bar beside the board.')}
+                />
+                <SettingSwitch
+                  checked={settings.moveAnalysisEnabled}
+                  onChange={(v) => onUpdateSetting('moveAnalysisEnabled', v)}
+                  title={t('Live move evaluation')}
+                  description={t('Rate your moves with badges and short explanations while you play.')}
+                />
+                <SettingSwitch
+                  checked={settings.showBestMoveArrow}
+                  onChange={(v) => onUpdateSetting('showBestMoveArrow', v)}
+                  title={t('Best move arrow on mistakes')}
+                  description={t('Show the best move arrow when you make an inaccuracy, mistake, or miss.')}
+                />
 
-                <label className="lm-check-row">
-                  <input
-                    type="checkbox"
-                    checked={settings.moveAnalysisEnabled}
-                    onChange={(e) => onUpdateSetting('moveAnalysisEnabled', e.target.checked)}
-                  />
-                  <span>
-                    <strong>{t('Live move evaluation')}</strong>
-                    <small>
-                      {t('Rate your moves with badges and short explanations while you play.')}
-                    </small>
-                  </span>
-                </label>
-
-                <label className="lm-check-row">
-                  <input
-                    type="checkbox"
-                    checked={settings.showBestMoveArrow}
-                    onChange={(e) => onUpdateSetting('showBestMoveArrow', e.target.checked)}
-                  />
-                  <span>
-                    <strong>{t('Best move arrow on mistakes')}</strong>
-                    <small>
-                      {t('Show the best move arrow when you make an inaccuracy, mistake, or miss.')}
-                    </small>
-                  </span>
-                </label>
-
-                <section>
+                <section className="mt-4">
                   <h2 className="lm-section-title">{t('Review depth')}</h2>
-                  <div className="lm-seg">
+                  <div className="lm-seg lm-seg--wrap">
                     {([12, 14, 16] as const).map((depth) => (
                       <button
                         key={depth}

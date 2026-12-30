@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { tr } from '../../i18n/locales';
 import type { GameSettings } from '../../hooks/useGameSettings';
 import type { useStockfish } from '../../hooks/useStockfish';
 import type {
@@ -40,7 +41,8 @@ interface ArchiveWorkspaceProps {
   onGameActiveChange?: (active: boolean) => void;
   onPlayVsBot?: (
     moves: Array<{ from: string; to: string; promotion?: string }>,
-    side: 'w' | 'b'
+    side: 'w' | 'b',
+    startFen?: string
   ) => void;
   onOpenInAnalysis?: (pgn: string) => void;
 }
@@ -104,7 +106,9 @@ export function ArchiveWorkspace({
       setTournaments(tourList);
       setCacheStatus(status);
     } catch (err) {
-      setIndexError(err instanceof Error ? err.message : 'Failed to load archive index.');
+      setIndexError(
+        err instanceof Error ? err.message : tr('Failed to load archive index.')
+      );
     } finally {
       setIsLoadingIndex(false);
     }
@@ -149,7 +153,9 @@ export function ArchiveWorkspace({
         void refreshCacheStatus();
       } catch (err) {
         if (signal?.aborted) return;
-        setGamesError(err instanceof Error ? err.message : 'Failed to load player games.');
+        setGamesError(
+          err instanceof Error ? err.message : tr('Failed to load player games.')
+        );
         setIsLoadingGames(false);
       }
     },

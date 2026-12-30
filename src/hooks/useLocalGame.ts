@@ -195,7 +195,7 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
   const botPlayerColor = config?.mode === 'bot' ? config.playerColor : undefined;
   const playerWon = botPlayerColor !== undefined && winner === botPlayerColor;
   const playerLost = botPlayerColor !== undefined && winner !== null && winner !== botPlayerColor;
-  const botPreset = BOT_PRESETS.find((bot) => bot.id === (config?.botId ?? 'oliver')) ?? BOT_PRESETS[2];
+  const botPreset = BOT_PRESETS.find((bot) => bot.id === (config?.botId ?? 'tal')) ?? BOT_PRESETS[0];
 
   const takeMoveTime = useCallback((): number => {
     const now = Date.now();
@@ -215,7 +215,7 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
       if (game.isGameOver() || game.turn() !== botColor) return;
 
       const session = sessionRef.current;
-      const preset = BOT_PRESETS.find((bot) => bot.id === (cfg.botId ?? 'oliver')) ?? BOT_PRESETS[2];
+      const preset = BOT_PRESETS.find((bot) => bot.id === (cfg.botId ?? 'tal')) ?? BOT_PRESETS[0];
       setIsBotThinking(true);
       requestBotMove(
         targetFen,
@@ -255,8 +255,8 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
             if (live.isGameOver()) {
               const kind = live.isCheckmate()
                 ? live.turn() === cfg.playerColor
-                  ? 'win'
-                  : 'loss'
+                  ? 'loss'
+                  : 'win'
                 : 'draw';
               const soundEnabled = latestRef.current.soundEnabled;
               window.setTimeout(() => playSound(kind, soundEnabled), 180);
@@ -374,7 +374,7 @@ export function useLocalGame({ settings, engine, onGameStarted }: UseLocalGamePa
         variant: setup.variant,
         timeControlId: setup.timeControlId,
         playerColor: setup.mode === 'bot' ? resolvedColor : undefined,
-        botId: setup.mode === 'bot' ? setup.botId ?? 'oliver' : undefined,
+        botId: setup.mode === 'bot' ? setup.botId ?? 'tal' : undefined,
         backRank: backRank ?? undefined,
       };
       configRef.current = nextConfig;

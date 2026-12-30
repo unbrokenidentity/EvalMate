@@ -24,6 +24,7 @@ import {
 import { pickNextPuzzle } from '../utils/puzzleBank';
 import { safeChess } from '../utils/safeChess';
 import { playChessMoveSound, playSound } from '../utils/sound';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 
@@ -317,7 +318,32 @@ export function PuzzleStreakWorkspace({
   return (
     <div className={`lm-game ${analysisActive && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
       <div className="lm-game-main">
-        <div className="lm-player">
+        <BoardTopBar
+          className="lm-mobile-only"
+          title={t('Puzzle Streak')}
+          subtitle={
+            status === 'failed'
+              ? t('Streak ended at {streak}', { streak })
+              : playerColor === 'w'
+                ? t('White to move')
+                : t('Black to move')
+          }
+          badge={puzzle ? <span className="lm-rating">{puzzle.rating}</span> : undefined}
+          onBack={onBackToLobby}
+          right={
+            <>
+              <span className="lm-puzzle-mobile-streak">
+                <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
+                {streak}
+              </span>
+              <span className="lm-puzzle-mobile-streak">
+                <Trophy className="h-3.5 w-3.5 text-[var(--success)]" />
+                {Math.max(streak, progress.survivalBestStreak ?? 0)}
+              </span>
+            </>
+          }
+        />
+        <div className="lm-player lm-desktop-only">
           <div className="lm-player-left">
             <div className="lm-player-avatar">
               <ShieldCheck className="h-4 w-4 text-[var(--success)]" />
@@ -345,29 +371,31 @@ export function PuzzleStreakWorkspace({
           </div>
         </div>
 
-        <div className="lm-board-row">
-          {analysisActive && settings.showEvalBar && (
-            <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
-          )}
+        <div className="lm-board-stage">
+          <div className="lm-board-row">
+            {analysisActive && settings.showEvalBar && (
+              <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
+            )}
 
-          <div className="lm-board-holder">
-            <ChessBoardPanel
-              fen={fen}
-              playerColor={playerColor}
-              boardOrientation={boardOrientation}
-              disabled={status !== 'playing' && !analysisActive}
-              lastMove={lastMove}
-              lastMoveClassification={lastMoveClassification}
-              onMove={analysisActive ? handleAnalysisMove : handleMove}
-              boardTheme={boardTheme}
-              premovesEnabled={false}
-              analysisMode={analysisActive}
-              showCoordinates={settings.showCoordinates}
-              pieceAnimation={settings.pieceAnimation}
-              highlightLastMove={settings.highlightLastMove}
-              autoQueen={settings.autoQueen}
-              soundEnabled={settings.soundEnabled}
-            />
+            <div className="lm-board-holder">
+              <ChessBoardPanel
+                fen={fen}
+                playerColor={playerColor}
+                boardOrientation={boardOrientation}
+                disabled={status !== 'playing' && !analysisActive}
+                lastMove={lastMove}
+                lastMoveClassification={lastMoveClassification}
+                onMove={analysisActive ? handleAnalysisMove : handleMove}
+                boardTheme={boardTheme}
+                premovesEnabled={false}
+                analysisMode={analysisActive}
+                showCoordinates={settings.showCoordinates}
+                pieceAnimation={settings.pieceAnimation}
+                highlightLastMove={settings.highlightLastMove}
+                autoQueen={settings.autoQueen}
+                soundEnabled={settings.soundEnabled}
+              />
+            </div>
           </div>
         </div>
 

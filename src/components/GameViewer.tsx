@@ -6,7 +6,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Chess, type Move } from 'chess.js';
 import {
   ArrowLeft,
   ArrowUpDown,
@@ -32,7 +31,12 @@ import {
 } from '../types/chess';
 import type { GameResult } from '../types/profile';
 import { parsePgn } from '../utils/pgn';
-import { safeChess } from '../utils/safeChess';
+import {
+  STANDARD_START_FEN,
+  VariantChess,
+  safeVariantChess,
+  type VariantMoveResult,
+} from '../utils/chess960';
 import {
   applyReviewReportToSnapshots,
   buildReviewShapes,
@@ -40,13 +44,15 @@ import {
   snapshotsFromUci,
   withMoveEvaluation,
 } from '../utils/reviewShapes';
-import { playChessMoveSound, playSanMoveSound } from '../utils/sound';
+import { playSanMoveSound } from '../utils/sound';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { EvaluationNote, type EvaluatedMoveSummary } from './EvaluationNote';
 import { ExportPgnModal } from './ExportPgnModal';
 import { GameReviewModal } from './GameReviewModal';
 import { Modal } from './Modal';
+import { MobileEvalLine } from './MobileEvalLine';
 import { MobileMoveStrip } from './MobileMoveStrip';
 import { MoveHistory } from './MoveHistory';
 import { PlayerBanner } from './PlayerBanner';
@@ -88,13 +94,14 @@ interface GameViewerProps {
   onReviewComputed?: (report: GameReviewReport, snapshots: PositionSnapshot[]) => void;
   onPlayVsBot?: (
     moves: Array<{ from: string; to: string; promotion?: string }>,
-    side: 'w' | 'b'
+    side: 'w' | 'b',
+    startFen?: string
   ) => void;
   onOpenInAnalysis?: (pgn: string) => void;
 }
 
 function fallbackSnapshots(): PositionSnapshot[] {
-  return [{ fen: new Chess().fen(), san: null, from: null, to: null }];
+  return [{ fen: STANDARD_START_FEN, san: null, from: null, to: null }];
 }
 
 export function GameViewer({
@@ -208,8 +215,8 @@ export function GameViewer({
     [currentSnapshot?.from, currentSnapshot?.to]
   );
 
-  const displayedFen = currentSnapshot?.fen ?? new Chess().fen();
-  const displayedChess = useMemo(() => safeChess(displayedFen), [displayedFen]);
+  const displayedFen = currentSnapshot?.fen ?? STANDARD_START_FEN;
+  const displayedChess = useMemo(() => safeVariantChess(displayedFen), [displayedFen]);
 
   useEffect(() => {
     if (isEngineReady && parsed.ok && settings.showEvalBar && !isReviewAnalyzing) {
@@ -235,7 +242,7 @@ export function GameViewer({
     if (!parsed.ok) return null;
     const lastFen = snapshots[snapshots.length - 1]?.fen;
     if (lastFen) {
-      const endChess = safeChess(lastFen);
+      const endChess = safeVariantChess(lastFen);
       if (endChess.isGameOver()) return null;
     }
     if (game.result === '1-0') return 'b';
@@ -445,10 +452,10 @@ export function GameViewer({
     (from: string, to: string, promotion: 'q' | 'r' | 'b' | 'n' = 'q'): boolean => {
       if (!currentSnapshot) return false;
       const baseFen = currentSnapshot.fen;
-      const chess = safeChess(baseFen);
+      const chess = new VariantChess(baseFen);
       const mover = chess.turn();
 
-      let mv: Move;
+      let mv: VariantMoveResult;
       try {
         mv = chess.move({ from, to, promotion });
       } catch {
@@ -472,7 +479,7 @@ export function GameViewer({
         timeMs: null,
       };
 
-      playChessMoveSound(chess, mv, settings.soundEnabled);
+      playSanMoveSound(mv.san, settings.soundEnabled);
 
       if (!variation) {
         const mainNext = snapshots[viewIndex + 1];
@@ -549,8 +556,16 @@ export function GameViewer({
 
     const chosenSide: 'w' | 'b' =
       game.playerSide ?? (boardOrientation === 'white' ? 'w' : 'b');
-    onPlayVsBot(moves, chosenSide);
-  }, [boardOrientation, game.playerSide, onPlayVsBot, snapshots, variation, viewIndex]);
+    onPlayVsBot(moves, chosenSide, parsed.ok ? parsed.startFen : undefined);
+  }, [
+    boardOrientation,
+    game.playerSide,
+    onPlayVsBot,
+    parsed,
+    snapshots,
+    variation,
+    viewIndex,
+  ]);
 
   const handleCopyGameLink = async () => {
     if (!game.url) return;
@@ -670,7 +685,36 @@ export function GameViewer({
         }`.trim()}
       >
         <div className="lm-game-main">
-          <div className="lm-panel lm-archive-viewer-bar">
+          <BoardTopBar
+            className="lm-mobile-only"
+            title={backLabel}
+            subtitle={statusLabel}
+            onBack={onBack}
+            backLabel={backTitle ?? t('Back to games')}
+            right={
+              <>
+                <button
+                  type="button"
+                  onClick={onPrevGame}
+                  disabled={!hasPrevGame}
+                  className="lm-icon-btn"
+                  aria-label={t('Previous game')}
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onNextGame}
+                  disabled={!hasNextGame}
+                  className="lm-icon-btn"
+                  aria-label={t('Next game')}
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </>
+            }
+          />
+          <div className="lm-panel lm-archive-viewer-bar lm-desktop-only">
             <button
               type="button"
               onClick={onBack}
@@ -726,6 +770,11 @@ export function GameViewer({
             onExportPgn={() => setIsExportOpen(true)}
           />
 
+          <MobileEvalLine
+            evaluation={displayedEvaluation}
+            reserveSpace={reviewReport !== null || isReviewAnalyzing || variation !== null}
+          />
+
           {isReviewAnalyzing && (
             <ReviewProgressBanner
               currentPly={reviewCurrentPly}
@@ -739,58 +788,60 @@ export function GameViewer({
             />
           )}
 
-          <PlayerBanner
-            side={topSide}
-            isBot={false}
-            fen={displayedFen}
-            isTurn={liveTurn === topSide}
-            isThinking={false}
-            isGameOver={isGameOver}
-            playerName={topSide === 'w' ? game.white : game.black}
-            playerElo={topSide === 'w' ? game.whiteElo || undefined : game.blackElo || undefined}
-          />
+          <div className="lm-board-stage">
+            <PlayerBanner
+              side={topSide}
+              isBot={false}
+              fen={displayedFen}
+              isTurn={liveTurn === topSide}
+              isThinking={false}
+              isGameOver={isGameOver}
+              playerName={topSide === 'w' ? game.white : game.black}
+              playerElo={topSide === 'w' ? game.whiteElo || undefined : game.blackElo || undefined}
+            />
 
-          <div className="lm-board-row">
-            {settings.showEvalBar && (
-              <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
-            )}
+            <div className="lm-board-row">
+              {settings.showEvalBar && (
+                <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
+              )}
 
-            <div className="lm-board-holder">
-              <ChessBoardPanel
-                fen={displayedFen}
-                playerColor="w"
-                boardOrientation={boardOrientation}
-                disabled={false}
-                lastMove={lastMove}
-                lastMoveClassification={currentSnapshot?.classification ?? null}
-                hint={null}
-                boardShapes={boardShapes}
-                onMove={handleMove}
-                boardTheme={boardTheme}
-                premovesEnabled={false}
-                analysisMode
-                showCoordinates={settings.showCoordinates}
-                pieceAnimation={settings.pieceAnimation}
-                highlightLastMove={settings.highlightLastMove}
-                autoQueen={settings.autoQueen}
-                soundEnabled={settings.soundEnabled}
-              />
+              <div className="lm-board-holder">
+                <ChessBoardPanel
+                  fen={displayedFen}
+                  playerColor="w"
+                  boardOrientation={boardOrientation}
+                  disabled={false}
+                  lastMove={lastMove}
+                  lastMoveClassification={currentSnapshot?.classification ?? null}
+                  hint={null}
+                  boardShapes={boardShapes}
+                  onMove={handleMove}
+                  boardTheme={boardTheme}
+                  premovesEnabled={false}
+                  analysisMode
+                  showCoordinates={settings.showCoordinates}
+                  pieceAnimation={settings.pieceAnimation}
+                  highlightLastMove={settings.highlightLastMove}
+                  autoQueen={settings.autoQueen}
+                  soundEnabled={settings.soundEnabled}
+                />
+              </div>
             </div>
-          </div>
 
-          <PlayerBanner
-            side={bottomSide}
-            isBot={false}
-            fen={displayedFen}
-            isTurn={liveTurn === bottomSide}
-            isThinking={false}
-            isGameOver={isGameOver}
-            compact
-            playerName={bottomSide === 'w' ? game.white : game.black}
-            playerElo={
-              bottomSide === 'w' ? game.whiteElo || undefined : game.blackElo || undefined
-            }
-          />
+            <PlayerBanner
+              side={bottomSide}
+              isBot={false}
+              fen={displayedFen}
+              isTurn={liveTurn === bottomSide}
+              isThinking={false}
+              isGameOver={isGameOver}
+              compact
+              playerName={bottomSide === 'w' ? game.white : game.black}
+              playerElo={
+                bottomSide === 'w' ? game.whiteElo || undefined : game.blackElo || undefined
+              }
+            />
+          </div>
 
           <div className="lm-panel lm-toolbar">
             <div className="lm-toolbar-actions lm-toolbar-actions--archive">
@@ -802,6 +853,17 @@ export function GameViewer({
                 aria-label={t('Game actions')}
               >
                 <Menu className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                className="lm-btn lm-btn-sm"
+                onClick={handleOpenReview}
+                disabled={!isEngineReady}
+                title={t('Review game')}
+                aria-label={t('Review game')}
+              >
+                <BarChart3 className="h-4 w-4" />
               </button>
 
               <button
@@ -830,17 +892,6 @@ export function GameViewer({
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-
-            {displayedEvaluation && (
-              <EvaluationNote
-                evaluation={displayedEvaluation}
-                className="lm-eval-note--toolbar"
-                figurineNotation={settings.figurineNotation}
-                onShowBestMove={noteInteractions.onShowBestMove}
-                onPlayVariation={onPlayVariation}
-                onFixMistake={noteInteractions.onFixMistake}
-              />
-            )}
           </div>
         </div>
 
@@ -928,7 +979,7 @@ export function GameViewer({
         open={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
         label={t('Game actions')}
-        variant="compact"
+        variant="sheet"
       >
         <div className="lm-dialog-header">
           <h2 className="lm-dialog-title">{t('Game actions')}</h2>
@@ -943,59 +994,60 @@ export function GameViewer({
         </div>
 
         <div className="lm-dialog-body lm-opening-menu-list">
-          <button
-            type="button"
-            disabled={!isEngineReady}
-            onClick={() => {
-              setIsMenuOpen(false);
-              handleOpenReview();
-            }}
-            className="lm-opening-menu-item"
-          >
-            <BarChart3 className="h-4 w-4" />
-            <span>{t('Open game review')}</span>
-          </button>
+          <div className="lm-action-grid">
+            {onPlayVsBot && (
+              <button
+                type="button"
+                disabled={!isEngineReady}
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  handlePlayVsBot();
+                }}
+                className="lm-action-tile"
+              >
+                <Swords className="h-5 w-5" />
+                <span>{t('Play vs Bot from here')}</span>
+              </button>
+            )}
 
-          {onPlayVsBot && (
+            {onOpenInAnalysis && (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  onOpenInAnalysis(game.pgn);
+                }}
+                className="lm-action-tile"
+              >
+                <BarChart3 className="h-5 w-5" />
+                <span>{t('Open in Analysis Board')}</span>
+              </button>
+            )}
+
             <button
               type="button"
-              disabled={!isEngineReady}
               onClick={() => {
                 setIsMenuOpen(false);
-                handlePlayVsBot();
+                setIsExportOpen(true);
               }}
-              className="lm-opening-menu-item"
+              className="lm-action-tile"
             >
-              <Swords className="h-4 w-4" />
-              <span>{t('Play vs Bot from here')}</span>
+              <Download className="h-5 w-5" />
+              <span>{t('Export PGN')}</span>
             </button>
-          )}
 
-          {onOpenInAnalysis && (
             <button
               type="button"
               onClick={() => {
                 setIsMenuOpen(false);
-                onOpenInAnalysis(game.pgn);
+                setBoardOrientation((o) => (o === 'white' ? 'black' : 'white'));
               }}
-              className="lm-opening-menu-item"
+              className="lm-action-tile"
             >
-              <BarChart3 className="h-4 w-4" />
-              <span>{t('Open in Analysis Board')}</span>
+              <ArrowUpDown className="h-5 w-5" />
+              <span>{t('Flip board')}</span>
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => {
-              setIsMenuOpen(false);
-              setBoardOrientation((o) => (o === 'white' ? 'black' : 'white'));
-            }}
-            className="lm-opening-menu-item"
-          >
-            <ArrowUpDown className="h-4 w-4" />
-            <span>{t('Flip board')}</span>
-          </button>
+          </div>
 
           {game.url && (
             <button
@@ -1005,26 +1057,10 @@ export function GameViewer({
               }}
               className={`lm-opening-menu-item ${isLinkCopied ? 'is-success' : ''}`}
             >
-              {isLinkCopied ? (
-                <Check className="h-4 w-4" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
+              {isLinkCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               <span>{isLinkCopied ? t('Link copied') : t('Copy game link')}</span>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={() => {
-              setIsMenuOpen(false);
-              setIsExportOpen(true);
-            }}
-            className="lm-opening-menu-item"
-          >
-            <Download className="h-4 w-4" />
-            <span>{t('Export PGN')}</span>
-          </button>
         </div>
       </Modal>
     </>

@@ -24,6 +24,10 @@ const API_BASE =
 const PROXY_BASE = `${API_BASE}/api/chesscom`;
 const DIRECT_BASE = 'https://api.chess.com/pub';
 
+let proxyDisabledUntil = 0;
+const PROXY_COOLDOWN_MS = 5 * 60_000;
+const PROXY_TIMEOUT_MS = 2500;
+
 export interface ChessComProfileResponse {
   avatar?: string;
   player_id?: number;
@@ -34,10 +38,10 @@ export interface ChessComProfileResponse {
 }
 
 export interface ChessComStatsResponse {
-  chess_bullet?: { last?: { rating?: number } };
-  chess_blitz?: { last?: { rating?: number } };
-  chess_rapid?: { last?: { rating?: number } };
-  chess_daily?: { last?: { rating?: number } };
+  chess_bullet?: { last?: { rating?: number }; record?: { win?: number; loss?: number; draw?: number } };
+  chess_blitz?: { last?: { rating?: number }; record?: { win?: number; loss?: number; draw?: number } };
+  chess_rapid?: { last?: { rating?: number }; record?: { win?: number; loss?: number; draw?: number } };
+  chess_daily?: { last?: { rating?: number }; record?: { win?: number; loss?: number; draw?: number } };
 }
 
 export interface ChessComMonthlyArchiveResponse {
@@ -52,6 +56,7 @@ export interface ChessComGameJson {
   url?: string;
   uuid?: string;
   pgn?: string;
+  fen?: string;
   time_control?: string;
   end_time?: number;
   rated?: boolean;
@@ -81,6 +86,7 @@ export interface ChessComArchiveMonth {
 export interface ChessComGamesPage {
   games: UserGameEntry[];
   nextArchive: ChessComArchiveMonth | null;
+  nextOffset?: number;
 }
 
 function parseErrorCode(payload: unknown): string | undefined {
@@ -108,14 +114,24 @@ async function fetchChessComJson(
     ? `${PROXY_BASE}${path}${path.includes('?') ? '&' : '?'}refresh=1`
     : `${PROXY_BASE}${path}`;
 
-  try {
-    proxyResponse = await fetch(proxyUrl, {
-      signal,
-      headers: { Accept: 'application/json' },
-    });
-  } catch (err) {
-    if (signal?.aborted) throw err;
-    proxyResponse = null;
+  if (Date.now() >= proxyDisabledUntil) {
+    try {
+      const proxySignal = signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(PROXY_TIMEOUT_MS)])
+        : AbortSignal.timeout(PROXY_TIMEOUT_MS);
+      proxyResponse = await fetch(proxyUrl, {
+        signal: proxySignal,
+        headers: { Accept: 'application/json' },
+      });
+      if (proxyResponse.status >= 500) {
+        proxyDisabledUntil = Date.now() + PROXY_COOLDOWN_MS;
+        proxyResponse = null;
+      }
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      proxyDisabledUntil = Date.now() + PROXY_COOLDOWN_MS;
+      proxyResponse = null;
+    }
   }
 
   if (proxyResponse) {
@@ -218,6 +234,13 @@ export async function fetchChessComProfile(
     rapid: ratingFromStats(stats, 'chess_rapid'),
     daily: ratingFromStats(stats, 'chess_daily'),
   };
+  let totalGames = 0;
+  for (const key of ['chess_bullet', 'chess_blitz', 'chess_rapid', 'chess_daily'] as const) {
+    const rec = stats[key]?.record;
+    if (rec) {
+      totalGames += (rec.win ?? 0) + (rec.loss ?? 0) + (rec.draw ?? 0);
+    }
+  }
 
   return {
     platform: 'chesscom',
@@ -227,6 +250,7 @@ export async function fetchChessComProfile(
     title: profile.title?.trim() || undefined,
     profileUrl: profile.url?.trim() || `https://www.chess.com/member/${encodeURIComponent(resolvedName)}`,
     ratings,
+    totalGames: totalGames > 0 ? totalGames : undefined,
     linkedAt: now,
     lastSyncedAt: now,
   };
@@ -264,7 +288,8 @@ interface ChessComStatsWithRecord extends ChessComStatsResponse {
 export async function fetchChessComPublicProfile(
   rawUsername: string,
   signal?: AbortSignal,
-  forceRefresh = false
+  forceRefresh = false,
+  throwOnError = false
 ): Promise<ChessComPublicProfile | null> {
   try {
     const username = chessComUsername(rawUsername);
@@ -341,7 +366,8 @@ export async function fetchChessComPublicProfile(
       record,
       url: profile.url ?? `https://www.chess.com/member/${encodeURIComponent(username)}`,
     };
-  } catch {
+  } catch (err) {
+    if (throwOnError) throw err;
     return null;
   }
 }
@@ -460,6 +486,7 @@ function normalizeChessComGame(
         : undefined,
     accuracySource:
       whiteAccuracy !== undefined || blackAccuracy !== undefined ? 'platform' : undefined,
+    finalFen: raw.fen?.trim() || undefined,
   };
 }
 
@@ -491,9 +518,12 @@ function findStartArchiveIndex(
 export interface ChessComGamesPageOptions {
   limit?: number;
   startArchive?: ChessComArchiveMonth;
+  startOffset?: number;
   signal?: AbortSignal;
   forceRefresh?: boolean;
 }
+
+const monthlyRawCache = new Map<string, ChessComGameJson[]>();
 
 export async function fetchChessComGamesPage(
   rawUsername: string,
@@ -513,35 +543,55 @@ export async function fetchChessComGamesPage(
   const archives = (Array.isArray(archivesPayload.archives) ? archivesPayload.archives : [])
     .map(parseArchiveMonth)
     .filter((item): item is ChessComArchiveMonth => item !== null);
-  if (archives.length === 0) return { games: [], nextArchive: null };
+  if (archives.length === 0) return { games: [], nextArchive: null, nextOffset: 0 };
 
   const startIndex = findStartArchiveIndex(archives, startArchive);
-  if (startIndex < 0) return { games: [], nextArchive: null };
+  if (startIndex < 0) return { games: [], nextArchive: null, nextOffset: 0 };
 
   const games: UserGameEntry[] = [];
-  let loadedIndex = startIndex;
+  let nextArchive: ChessComArchiveMonth | null = null;
+  let nextOffset = 0;
+  let offset = Math.max(0, options.startOffset ?? 0);
 
-  for (let i = startIndex; i >= 0; i -= 1) {
+  for (let i = startIndex; i >= 0 && games.length < limit; i -= 1) {
     const month = archives[i];
     const monthKey = `${month.year}/${String(month.month).padStart(2, '0')}`;
-    const payload = (await fetchChessComJson(
-      `/player/${encoded}/games/${monthKey}`,
-      username,
-      signal,
-      forceRefresh
-    )) as ChessComMonthlyArchiveResponse;
-    const rawGames = Array.isArray(payload.games) ? payload.games : [];
-    const normalized = rawGames
-      .map((raw) => normalizeChessComGame(raw, username))
-      .filter((item): item is UserGameEntry => item !== null)
-      .sort((a, b) => b.playedAt - a.playedAt);
-    games.push(...normalized);
-    loadedIndex = i;
-    if (games.length >= limit) break;
+    const cacheKey = `${username.toLowerCase()}:${monthKey}`;
+
+    let rawGames = !forceRefresh ? monthlyRawCache.get(cacheKey) : undefined;
+    if (!rawGames) {
+      const payload = (await fetchChessComJson(
+        `/player/${encoded}/games/${monthKey}`,
+        username,
+        signal,
+        forceRefresh
+      )) as ChessComMonthlyArchiveResponse;
+      rawGames = (Array.isArray(payload.games) ? payload.games : [])
+        .slice()
+        .sort((a, b) => (b.end_time ?? 0) - (a.end_time ?? 0));
+      if (monthlyRawCache.size > 40) monthlyRawCache.clear();
+      monthlyRawCache.set(cacheKey, rawGames);
+    }
+
+    let cursor = offset;
+    while (cursor < rawGames.length && games.length < limit) {
+      const entry = normalizeChessComGame(rawGames[cursor], username);
+      cursor += 1;
+      if (entry) games.push(entry);
+    }
+
+    if (cursor < rawGames.length) {
+      nextArchive = month;
+      nextOffset = cursor;
+      break;
+    }
+
+    offset = 0;
+    nextArchive = i > 0 ? archives[i - 1] : null;
+    nextOffset = 0;
   }
 
-  const nextArchive = loadedIndex > 0 ? archives[loadedIndex - 1] : null;
-  return { games, nextArchive };
+  return { games, nextArchive, nextOffset };
 }
 
 export interface ChessComHeadToHeadPage {

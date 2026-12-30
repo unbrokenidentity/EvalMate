@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Trophy } from 'lucide-react';
+import { useI18n } from '../../i18n/locales';
 import type { ArchivePlayerMeta, ArchiveTournamentMeta } from '../../types/archive';
 import { getTournamentCoverUrl } from '../../utils/archiveDb';
 
@@ -33,6 +34,7 @@ export function TournamentCover({
   variant = 'card',
   className = '',
 }: TournamentCoverProps) {
+  const { t } = useI18n();
   const coverUrl = getTournamentCoverUrl(tournament.cover);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const showImage = Boolean(coverUrl) && failedUrl !== coverUrl;
@@ -68,7 +70,7 @@ export function TournamentCover({
       <div className="lm-tour-poster-top">
         <span className="lm-tour-poster-badge">
           <Trophy className="h-3 w-3" />
-          <span>{tournament.year ?? 'Archive'}</span>
+          <span>{tournament.year ?? t('Archive')}</span>
         </span>
         {tournament.tc && <span className="lm-tour-poster-tc">{tournament.tc}</span>}
       </div>

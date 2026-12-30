@@ -16,6 +16,8 @@ import type {
   ArchivePlayerMeta,
   ArchiveTournamentMeta,
 } from '../../types/archive';
+import { SelectPicker } from '../SelectPicker';
+import { SkeletonList } from '../SkeletonList';
 import { TournamentCover } from './TournamentCover';
 
 type EraFilter = 'all' | ArchiveEra | 'offline';
@@ -320,24 +322,21 @@ export function ArchivePlayersLobby({
               />
             </div>
 
-            <select
+            <SelectPicker
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortMode)}
-              className="lm-select !mt-0 !h-8 !w-auto"
-              aria-label={t('Sort players')}
-            >
-              <option value="popular">{t('Legends')}</option>
-              <option value="games">{t('Most games')}</option>
-              <option value="alpha">{t('A–Z')}</option>
-            </select>
+              options={[
+                { value: 'popular', label: t('Legends') },
+                { value: 'games', label: t('Most games') },
+                { value: 'alpha', label: t('A–Z') },
+              ]}
+              onChange={(v) => setSortBy(v as SortMode)}
+              ariaLabel={t('Sort players')}
+            />
           </div>
         </div>
 
         {isLoading ? (
-          <div className="lm-empty gap-2">
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <span>{t('Loading players…')}</span>
-          </div>
+          <SkeletonList rows={7} />
         ) : error ? (
           <div className="lm-empty flex-col gap-3 py-8">
             <span>{error}</span>

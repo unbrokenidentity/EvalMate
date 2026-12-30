@@ -1,4 +1,5 @@
 import type { CuratedStudyMeta } from '../types/studio';
+import { tr } from '../i18n/locales';
 
 export interface OfflineStudyRecord {
   id: string;
@@ -16,7 +17,7 @@ let dbPromise: Promise<IDBDatabase> | null = null;
 
 function openDb(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {
-    return Promise.reject(new Error('IndexedDB is not available'));
+    return Promise.reject(new Error(tr('IndexedDB is not available')));
   }
   if (dbPromise) return dbPromise;
 
@@ -40,7 +41,7 @@ function openDb(): Promise<IDBDatabase> {
 
     request.onerror = () => {
       dbPromise = null;
-      reject(request.error ?? new Error('Failed to open IndexedDB'));
+      reject(request.error ?? new Error(tr('Failed to open IndexedDB')));
     };
   });
 
@@ -102,7 +103,7 @@ export async function saveOfflineStudy(params: {
     store.put(record);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error ?? new Error('Transaction aborted'));
+    tx.onabort = () => reject(tx.error ?? new Error(tr('Transaction aborted')));
   });
 
   return record;

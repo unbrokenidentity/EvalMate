@@ -4,9 +4,9 @@
   ChevronRight,
   Compass,
   Grid,
+  Layers,
   Link2,
   Moon,
-  Play,
   Settings,
   Sun,
   Upload,
@@ -26,15 +26,13 @@ interface MorePageProps {
   onOpenSettings: () => void;
   onOpenImport: () => void;
   onOpenOpenings: () => void;
+  onOpenStudio?: () => void;
   onOpenAnalysis: () => void;
   onOpenEditor: () => void;
   onOpenArchive: () => void;
   onOpenPlayers: () => void;
   onOpenProfile: () => void;
-  onOpenBots?: () => void;
   onOpenPassAndPlay?: () => void;
-  hasActiveLocalGame?: boolean;
-  onResumeLocalGame?: () => void;
   accounts?: LinkedAccount[];
   theme?: Theme;
   onSetTheme?: (theme: Theme) => void;
@@ -57,12 +55,12 @@ export function MorePage({
   onOpenSettings,
   onOpenImport,
   onOpenOpenings,
+  onOpenStudio,
   onOpenAnalysis,
   onOpenEditor,
   onOpenArchive,
   onOpenPlayers,
   onOpenProfile,
-  onOpenBots,
   onOpenPassAndPlay,
   accounts = [],
   theme,
@@ -88,6 +86,7 @@ export function MorePage({
       label: 'Board editor',
       sub: 'Set up any position',
       icon: Grid,
+      accent: true,
       action: onOpenEditor,
     },
     {
@@ -107,6 +106,18 @@ export function MorePage({
       badge: dueOpeningsCount > 0 ? t('{count} due', { count: dueOpeningsCount }) : undefined,
       action: onOpenOpenings,
     },
+    ...(onOpenStudio
+      ? [
+          {
+            id: 'studio',
+            label: 'Studio',
+            sub: 'Lichess studies & game reviews',
+            icon: Layers,
+            accent: true,
+            action: onOpenStudio,
+          },
+        ]
+      : []),
     {
       id: 'archive',
       label: 'Games Archive',
@@ -120,26 +131,17 @@ export function MorePage({
       label: 'Players',
       sub: 'Chess.com & Lichess',
       icon: Users,
+      accent: true,
       action: onOpenPlayers,
     },
-    ...(onOpenBots
-      ? [
-          {
-            id: 'bots',
-            label: 'Play vs Computer',
-            sub: 'Choose an opponent',
-            icon: Play,
-            action: onOpenBots,
-          },
-        ]
-      : []),
     ...(onOpenPassAndPlay
       ? [
           {
             id: 'pass-and-play',
             label: 'Pass & Play',
-            sub: t('Switch turns on one screen'),
+            sub: 'Switch turns on one screen',
             icon: Users,
+            accent: true,
             action: onOpenPassAndPlay,
           },
         ]
@@ -246,6 +248,16 @@ export function MorePage({
                 )}
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className="lm-icon-btn lm-more-sound-btn"
+              title={t('Settings')}
+              aria-label={t('Settings')}
+            >
+              <Settings className="h-4 w-4" />
+            </button>
           </div>
         </section>
       )}

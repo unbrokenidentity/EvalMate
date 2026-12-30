@@ -1139,6 +1139,7 @@ export const esMessages: Record<string, string> = {
   '{mastered} mastered · {due} to review': '{mastered} dominadas · {due} por repasar',
   'Chapters completed': 'Capítulos completados',
   'Linked accounts': 'Cuentas vinculadas',
+  'Nothing connected yet. Connect your account.': 'Aún no hay nada conectado. Conecta tu cuenta.',
   'Connect {platform}': 'Conectar {platform}',
   'Import your games and review them with Stockfish 19.': 'Importa tus partidas y repásalas con Stockfish 19.',
   'No rated games yet.': 'Aún no hay partidas puntuadas.',
@@ -1157,6 +1158,9 @@ export const esMessages: Record<string, string> = {
   'No public games found yet.': 'Aún no se encontraron partidas públicas.',
   'Loading games…': 'Cargando partidas…',
   'Load more games': 'Cargar más partidas',
+  'Based on {count} loaded games': 'Basado en {count} partidas cargadas',
+  'Load +200 games': 'Cargar +200 partidas',
+  '{loaded} of {total} games loaded': '{loaded} de {total} partidas cargadas',
   Game: 'Partida',
   'Connect Chess.com or Lichess to import your games and review them with Stockfish 19.': 'Conecta Chess.com o Lichess para importar tus partidas y repasarlas con Stockfish 19.',
   'Open profile': 'Abrir perfil',
@@ -1367,6 +1371,7 @@ export const esMessages: Record<string, string> = {
   'Streak ended at {streak}': 'Racha terminada en {streak}',
   'Streak ended at {streak}!': '¡Racha terminada en {streak}!',
   'New streak': 'Nueva racha',
+  'New game': 'Nueva partida',
   'Player insights': 'Estadísticas del jugador',
   'Win rate': 'Porcentaje de victorias',
   '{count} analyzed': '{count} analizadas',
@@ -1398,4 +1403,217 @@ export const esMessages: Record<string, string> = {
   'Weakest as Black': 'Más difícil con negras',
   'Maia-3 Neural': 'Red neuronal Maia-3',
   'Loading Maia-3… {progress}%': 'Cargando Maia-3… {progress}%',
+  'King': 'Rey',
+  'Anonymous': 'Anónimo',
+  'Calculating…': 'Calculando…',
+  'Challenge world champions and grandmasters powered by Rodent IV personalities and opening books.':
+    'Desafía a campeones del mundo y grandes maestros con las personalidades y libros de aperturas de Rodent IV.',
+  'Chess legends & Maia-3 AI': 'Leyendas del ajedrez e IA Maia-3',
+  'Choose a legend': 'Elige una leyenda',
+  'Cloud': 'Nube',
+  'Continue: {title}': 'Continuar: {title}',
+  'Could not load Lichess games ({status}).':
+    'No se pudieron cargar las partidas de Lichess ({status}).',
+  'Could not load Lichess profile ({status}).':
+    'No se pudo cargar el perfil de Lichess ({status}).',
+  'Could not load game PGN ({status}).':
+    'No se pudo cargar el PGN de la partida ({status}).',
+  'Could not load game PGN.': 'No se pudo cargar el PGN de la partida.',
+  'Could not reach Opening Explorer server. Check your connection or add a Lichess token.':
+    'No se pudo conectar con el servidor de Opening Explorer. Comprueba tu conexión o añade un token de Lichess.',
+  'D': 'E',
+  'Engine arrows': 'Flechas del motor',
+  'Engine is off': 'El motor está desactivado',
+  'Explore & Library': 'Explorar y biblioteca',
+  'Explorer error ({status}).': 'Error de Explorer ({status}).',
+  'Failed to fetch player games ({status}).':
+    'No se pudieron obtener las partidas del jugador ({status}).',
+  'Failed to load archive index ({status}).':
+    'No se pudo cargar el índice del archivo ({status}).',
+  'Failed to load archive index.': 'No se pudo cargar el índice del archivo.',
+  'Failed to load bundled archive ({status}).':
+    'No se pudo cargar el archivo integrado ({status}).',
+  'Failed to load opening data.':
+    'No se pudieron cargar los datos de aperturas.',
+  'Failed to load player games.':
+    'No se pudieron cargar las partidas del jugador.',
+  'Failed to open Archive IndexedDB':
+    'No se pudo abrir IndexedDB del archivo',
+  'Good move!': '¡Buen movimiento!',
+  'Gradually worsens your position':
+    'Empeora gradualmente tu posición',
+  'Human-like neural chess engine trained on millions of real games. Pick any rating from 600 to 2600.':
+    'Motor de ajedrez neuronal entrenado con millones de partidas reales. Elige cualquier nivel de 600 a 2600.',
+  'Import FEN / PGN': 'Importar FEN / PGN',
+  'IndexedDB is not available': 'IndexedDB no está disponible',
+  'Invalid FEN or PGN': 'FEN o PGN no válido',
+  'Invalid archive file': 'Archivo no válido',
+  'Invalid or expired Lichess API token.':
+    'Token de API de Lichess no válido o caducado.',
+  'Invalid remote archive response':
+    'Respuesta no válida del archivo remoto',
+  'Invalid response from Opening Explorer.':
+    'Respuesta no válida de Opening Explorer.',
+  'L': 'D',
+  'Lichess Opening Explorer requires a personal Lichess API token.':
+    'Lichess Opening Explorer requiere un token personal de API de Lichess.',
+  'Line idea: {idea}': 'Idea de la línea: {idea}',
+  'Lines': 'Líneas',
+  'Local game': 'Partida local',
+  'Maia rating': 'Elo de Maia',
+  'Maia-3 Rating': 'Nivel de Maia-3',
+  'Make any move on the board': 'Haz cualquier movimiento en el tablero',
+  'Most moves': 'Más movimientos',
+  'Next (Space)': 'Siguiente (Espacio)',
+  'No opening data found for this query.':
+    'No se encontraron datos de aperturas para esta consulta.',
+  'No opponents found.': 'No se encontraron rivales.',
+  'No tournaments found.': 'No se encontraron torneos.',
+  'Offline / Retry on play': 'Sin conexión / Reintentar al jugar',
+  'Opening theory': 'Teoría de aperturas',
+  'Play variation: {moves}': 'Jugar variante: {moves}',
+  'Play vs Maia ({elo})': 'Jugar contra Maia ({elo})',
+  'Play vs Maia AI': 'Jugar contra la IA Maia',
+  'Player game': 'Partida del jugador',
+  'Previous': 'Anterior',
+  'Ready': 'Listo',
+  'Received invalid data from Lichess.':
+    'Se recibieron datos no válidos de Lichess.',
+  'Save offline': 'Guardar sin conexión',
+  'Search Chess.com & Lichess profiles':
+    'Buscar perfiles de Chess.com y Lichess',
+  'Search opponents': 'Buscar rivales',
+  'Select game': 'Seleccionar partida',
+  'Standard chess': 'Ajedrez estándar',
+  'Stockfish level {level}': 'Stockfish nivel {level}',
+  'Tournaments': 'Torneos',
+  'Training & Play': 'Entrenamiento y juego',
+  'Transaction aborted': 'Transacción cancelada',
+  'W': 'V',
+  'd{depth}': 'p{depth}',
+  '{count} mastered': '{count} dominados',
+  '{count} players': '{count} jugadores',
+  '{draws}D': '{draws}E',
+  '{losses}L': '{losses}D',
+  '{name} clock': 'Reloj: {name}',
+  '{pct}% D': '{pct}% E',
+  '{pct}% L': '{pct}% D',
+  '{pct}% W': '{pct}% V',
+  '{pct}% Win': '{pct}% victorias',
+  '{wins}W': '{wins}V',
+  'Legend': 'Leyenda',
+  '1st World Champion': '1.º campeón del mundo',
+  '2nd World Champion': '2.º campeón del mundo',
+  '4th World Champion': '4.º campeón del mundo',
+  '6th World Champion': '6.º campeón del mundo',
+  '8th World Champion': '8.º campeón del mundo',
+  '9th World Champion': '9.º campeón del mundo',
+  '10th World Champion': '10.º campeón del mundo',
+  '11th World Champion': '11.º campeón del mundo',
+  '12th World Champion': '12.º campeón del mundo',
+  '13th World Champion': '13.º campeón del mundo',
+  '15th World Champion': '15.º campeón del mundo',
+  'International Master': 'Maestro Internacional',
+  'Human AI': 'IA humana',
+  'Coach': 'Entrenador',
+  'Romantic': 'Romántico',
+  'Attacking': 'Ofensivo',
+  'Swindler': 'Tramposo',
+  'Hypermodern': 'Hipermoderno',
+  'Prophylaxis': 'Profilaxis',
+  'Pragmatic': 'Pragmático',
+  'Combinational': 'Combinativo',
+  'Strategic': 'Estratégico',
+  'Creative': 'Creativo',
+  'Sacrificial': 'Sacrificial',
+  'Iron Defense': 'Defensa férrea',
+  'Counterattack': 'Contraataque',
+  'Precision': 'Precisión',
+  'Unorthodox': 'Poco ortodoxo',
+  'Dynamic': 'Dinámico',
+  'Human-like': 'Humano',
+  'Modern': 'Modernos',
+  'Rapid piece development and devastating tactical sacrifices against an uncastled king.':
+    'Desarrollo rápido de piezas y devastadores sacrificios tácticos contra un rey sin enrocar.',
+  'Author of the Immortal Game. Loves gambits, open files, and fearless king hunts.':
+    'Autor de la Inmortal. Ama los gambitos, las columnas abiertas y la caza implacable del rey.',
+  'Inventive tactician famous for tricky gambits and dangerous counterattacks.':
+    'Táctico ingenioso famoso por gambitos astutos y peligrosas contraofensivas.',
+  'Crystal-clear positional play and legendary rook endgame technique.':
+    'Juego posicional cristalino y legendaria técnica en finales de torres.',
+  'Father of positional chess. Accepts material and defends stubbornly to win in the endgame.':
+    'Padre del ajedrez posicional. Acepta ceder material y defiende con terquedad para ganar en el final.',
+  'Deep preparation, iron logic, and relentless grip on key central squares.':
+    'Preparación profunda, lógica férrea y control implacable de las casillas centrales clave.',
+  'Crystal-clear calculation, bishop pair mastery, and relentless conversion of small edges.':
+    'Cálculo cristalino, dominio de la pareja de alfiles y conversión implacable de pequeñas ventajas.',
+  'Squeezes the life out of your pieces until every pawn break is impossible.':
+    'Exprime tus piezas hasta que cualquier ruptura de peones sea imposible.',
+  'Plays by strict classical principles: central control, space, and active pieces.':
+    'Juega según estrictos principios clásicos: control del centro, espacio y piezas activas.',
+  'Controls the center from afar with fianchettoed bishops and flexible flank setups.':
+    'Controla el centro desde lejos con alfiles fianchetteados y flexibles montajes de flanco.',
+  'Razor-sharp calculation, deep opening knowledge, and effortless piece coordination.':
+    'Cálculo afilado, profundo conocimiento de aperturas y coordinación impecable de piezas.',
+  'Equally dangerous in classical positional battles and sharp kingside assaults.':
+    'Igualmente peligroso en batallas posicionales clásicas y en agudos asaltos al flanco rey.',
+  'Explosive initiative, dynamic piece activity, and crushing attacks from any position.':
+    'Iniciativa explosiva, actividad dinámica de piezas y ataques demoledores desde cualquier posición.',
+  'Unpredictable openings, ambitious pawn pushes, and fearless play for a win.':
+    'Aperturas impredecibles, avances ambiciosos de peones y juego sin miedo por la victoria.',
+  'The Magician from Riga. Sacrifices material for initiative, open diagonals, and wild complications.':
+    'El Mago de Riga. Sacrifica material por iniciativa, diagonales abiertas y complicaciones salvajes.',
+  'Relentless tactical pressure, hidden flank strikes, and sharp attacking setups.':
+    'Presión táctica implacable, golpes ocultos por el flanco y afilados dispositivos de ataque.',
+  'Aggressive exchange sacrifices and high-energy play across the entire board.':
+    'Sacrificios agresivos de calidad y juego de alta energía en todo el tablero.',
+  'Master of blockade, overprotection, and restricting every opponent plan.':
+    'Maestro del bloqueo, la sobreprotección y de restringir cualquier plan rival.',
+  'Neutralizes attacks before they begin with exchange sacrifices and fortress building.':
+    'Neutraliza los ataques antes de que empiecen con sacrificios de calidad y construcción de fortalezas.',
+  'Tenacious defender who snatches material and punishes every inaccurate attack.':
+    'Defensor tenaz que atrapa material y castiga cualquier ataque impreciso.',
+  'Resourceful fighter who thrives in messy, practical positions and never panics under pressure.':
+    'Luchador ingenioso que prospera en posiciones enredadas y prácticas y nunca entra en pánico bajo presión.',
+  'Wild tactical imagination and offbeat opening traps designed to catch anyone off guard.':
+    'Desbordante imaginación táctica y trampas de apertura poco convencionales para pillar a cualquiera desprevenido.',
+  'Full-strength Stockfish 19 search.':
+    'Búsqueda de Stockfish 19 a plena potencia.',
+  'Balanced sparring opponent.': 'Rival equilibrado para entrenar.',
+  'Neural chess engine trained on millions of human games at your chosen rating.':
+    'Motor de ajedrez neuronal entrenado con millones de partidas humanas a tu nivel elegido.',
+  'FEN / PGN': 'FEN / PGN',
+  'Failed to load puzzle bucket {bucket}': 'No se pudo cargar el lote de problemas {bucket}',
+  'Invalid puzzle data for bucket {bucket}':
+    'Datos de problemas no válidos para el lote {bucket}',
+  'Could not load daily puzzle.': 'No se pudo cargar el problema del día.',
+  'Failed to open IndexedDB': 'No se pudo abrir IndexedDB',
+  'Failed to open profile IndexedDB': 'No se pudo abrir IndexedDB del perfil',
+  'Maia-3 loading timed out': 'Se agotó el tiempo de carga de Maia-3',
+  'Failed to initialize Maia-3': 'No se pudo inicializar Maia-3',
+  'Maia-3 prediction timed out': 'Se agotó el tiempo de predicción de Maia-3',
+  'Maia-3 prediction failed': 'Error de predicción de Maia-3',
+  'IndexedDB is unavailable': 'IndexedDB no está disponible',
+  'Failed to open Rodent books DB': 'No se pudo abrir la base de libros de Rodent',
+  'Personality "{personalityId}" not found ({status})':
+    'Personalidad "{personalityId}" no encontrada ({status})',
+  'Invalid personality file for "{personalityId}"':
+    'Archivo de personalidad no válido para "{personalityId}"',
+  'Rodent engine response timed out': 'Se agotó el tiempo de respuesta del motor Rodent',
+  'Rodent worker crashed': 'El worker de Rodent falló',
+  'Failed to initialize Rodent IV': 'No se pudo inicializar Rodent IV',
+  'Personality load failed': 'No se pudo cargar la personalidad',
+  'Failed to load Rodent personality': 'No se pudo cargar la personalidad de Rodent',
+  'Translation failed ({status})': 'Error de traducción ({status})',
+  'Empty translation response': 'Respuesta de traducción vacía',
+  'Illegal move': 'Movimiento ilegal',
+  'Stockfish 19 · MultiPV': 'Stockfish 19 · MultiPV',
+  'Set up any position': 'Configurar cualquier posición',
+  'Chess.com & Lichess': 'Chess.com y Lichess',
+  'Stockfish': 'Stockfish',
+  'Rodent IV': 'Rodent IV',
+  'Lichess': 'Lichess',
+  'Chess.com': 'Chess.com',
+  'Filters': 'Filtros',
+  'Match setup': 'Configurar partida',
 };

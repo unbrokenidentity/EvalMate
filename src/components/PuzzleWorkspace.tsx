@@ -36,9 +36,11 @@ import {
   PUZZLE_DIFFICULTIES,
   PUZZLE_THEMES,
 } from '../utils/puzzleBank';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { Modal } from './Modal';
+import { SelectPicker } from './SelectPicker';
 import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
 import { safeChess } from '../utils/safeChess';
 import { fetchDailyPuzzle, getTodayUtcKey } from '../utils/dailyPuzzle';
@@ -156,11 +158,11 @@ export function PuzzleWorkspace({
           setStatus('playing');
         } catch {
           setStatus('error');
-          setErrorMessage('Invalid puzzle data');
+          setErrorMessage(t('Invalid puzzle data'));
         }
       }, 360);
     },
-    [clearTimers, scheduleTimer, settings.soundEnabled]
+    [clearTimers, scheduleTimer, settings.soundEnabled, t]
   );
 
   const loadPuzzle = useCallback(
@@ -190,7 +192,7 @@ export function PuzzleWorkspace({
 
         if (!picked) {
           setStatus('error');
-          setErrorMessage('No puzzles found for the selected filter.');
+          setErrorMessage(t('No puzzles found for the selected filter.'));
           return;
         }
 
@@ -198,10 +200,10 @@ export function PuzzleWorkspace({
       } catch {
         if (sessionRef.current !== sessionId) return;
         setStatus('error');
-        setErrorMessage('Could not load puzzles. Make sure puzzle files exist in public/puzzles.');
+        setErrorMessage(t('Could not load puzzles. Make sure puzzle files exist in public/puzzles.'));
       }
     },
-    [clearTimers, isDaily, progress.difficulty, progress.rating, progress.solvedIds, progress.theme, startPuzzleInstance]
+    [clearTimers, isDaily, progress.difficulty, progress.rating, progress.solvedIds, progress.theme, startPuzzleInstance, t]
   );
 
   useEffect(() => {
@@ -587,7 +589,55 @@ export function PuzzleWorkspace({
     <>
       <div className={`lm-game ${analysisActive && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
         <div className="lm-game-main">
-          <div className="lm-player">
+          <BoardTopBar
+            className="lm-mobile-only"
+            title={
+              isDaily
+                ? t('Daily Puzzle')
+                : puzzle
+                  ? t('Puzzle #{id}', { id: puzzle.id })
+                  : t('Tactical puzzle')
+            }
+            subtitle={
+              status === 'loading'
+                ? t('Loading puzzle…')
+                : status === 'setup'
+                  ? t("Watch the opponent's move…")
+                  : status === 'solved'
+                    ? t('Solved!')
+                    : isPlayingSolution
+                      ? t('Playing solution…')
+                      : status === 'solution'
+                        ? t('Solution shown')
+                        : status === 'error'
+                          ? t('Unavailable')
+                          : isWhiteToMove
+                            ? t('Find the best move for White')
+                            : t('Find the best move for Black')
+            }
+            badge={puzzle ? <span className="lm-rating">{puzzle.rating}</span> : undefined}
+            onBack={() => onBackToLobby?.()}
+            right={
+              <>
+                <span className="lm-puzzle-mobile-streak">
+                  <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
+                  {progress.streak}
+                </span>
+                {!isDaily && (
+                  <button
+                    type="button"
+                    onClick={() => setIsFiltersOpen(true)}
+                    className="lm-icon-btn"
+                    aria-label={t('Puzzle filters')}
+                    title={t('Puzzle filters')}
+                  >
+                    <Settings className="h-4 w-4" />
+                  </button>
+                )}
+              </>
+            }
+          />
+          <div className="lm-player lm-desktop-only">
             <div className="lm-player-left">
               <div className="lm-player-avatar">
                 <Puzzle className="h-4 w-4 text-[var(--text-muted)]" />
@@ -774,30 +824,32 @@ export function PuzzleWorkspace({
             </div>
           </div>
 
-          <div className="lm-board-row">
-            {analysisActive && settings.showEvalBar && (
-              <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
-            )}
+          <div className="lm-board-stage">
+            <div className="lm-board-row">
+              {analysisActive && settings.showEvalBar && (
+                <EvalBar evalInfo={effectiveEvalInfo} orientation={boardOrientation} />
+              )}
 
-            <div className="lm-board-holder">
-              <ChessBoardPanel
-                fen={displayedFen}
-                playerColor={playerColor}
-                boardOrientation={boardOrientation}
-                disabled={boardDisabled}
-                lastMove={lastMove}
-                lastMoveClassification={lastMoveClassification}
-                hint={hintState}
-                onMove={analysisActive ? handleAnalysisMove : handlePuzzleMove}
-                boardTheme={boardTheme}
-                premovesEnabled={false}
-                analysisMode={analysisActive}
-                showCoordinates={settings.showCoordinates}
-                pieceAnimation={settings.pieceAnimation}
-                highlightLastMove={settings.highlightLastMove}
-                autoQueen={settings.autoQueen}
-                soundEnabled={settings.soundEnabled}
-              />
+              <div className="lm-board-holder">
+                <ChessBoardPanel
+                  fen={displayedFen}
+                  playerColor={playerColor}
+                  boardOrientation={boardOrientation}
+                  disabled={boardDisabled}
+                  lastMove={lastMove}
+                  lastMoveClassification={lastMoveClassification}
+                  hint={hintState}
+                  onMove={analysisActive ? handleAnalysisMove : handlePuzzleMove}
+                  boardTheme={boardTheme}
+                  premovesEnabled={false}
+                  analysisMode={analysisActive}
+                  showCoordinates={settings.showCoordinates}
+                  pieceAnimation={settings.pieceAnimation}
+                  highlightLastMove={settings.highlightLastMove}
+                  autoQueen={settings.autoQueen}
+                  soundEnabled={settings.soundEnabled}
+                />
+              </div>
             </div>
           </div>
 
@@ -1145,21 +1197,17 @@ export function PuzzleWorkspace({
           </div>
 
           <div>
-            <label className="lm-field-label" htmlFor="puzzle-theme-select">
-              {t('Theme')}
-            </label>
-            <select
-              id="puzzle-theme-select"
+            <span className="lm-field-label">{t('Theme')}</span>
+            <SelectPicker
               value={progress.theme}
-              onChange={(e) => handleThemeChange(e.target.value)}
-              className="lm-select"
-            >
-              {PUZZLE_THEMES.map((themeItem) => (
-                <option key={themeItem.id} value={themeItem.id}>
-                  {t(themeItem.label)}
-                </option>
-              ))}
-            </select>
+              options={PUZZLE_THEMES.map((themeItem) => ({
+                value: themeItem.id,
+                label: t(themeItem.label),
+              }))}
+              onChange={handleThemeChange}
+              ariaLabel={t('Theme')}
+              className="w-full !mt-2 !h-[38px]"
+            />
           </div>
         </div>
 

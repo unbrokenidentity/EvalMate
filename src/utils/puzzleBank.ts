@@ -98,11 +98,11 @@ export async function loadPuzzleBucket(bucket: PuzzleBucketId): Promise<ChessPuz
   const promise = (async () => {
     const res = await fetch(`/puzzles/${bucket}.tsv`);
     if (!res.ok) {
-      throw new Error(`Failed to load puzzle bucket ${bucket}`);
+      throw new Error(tr('Failed to load puzzle bucket {bucket}', { bucket }));
     }
     const text = await res.text();
     if (text.trimStart().startsWith('<')) {
-      throw new Error(`Invalid puzzle data for bucket ${bucket}`);
+      throw new Error(tr('Invalid puzzle data for bucket {bucket}', { bucket }));
     }
 
     const parsed: ChessPuzzle[] = [];

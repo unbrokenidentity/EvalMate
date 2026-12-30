@@ -22,8 +22,10 @@ export interface LinkedAccount {
   displayName: string;
   avatarUrl?: string;
   title?: string;
+  bio?: string;
   profileUrl: string;
   ratings: AccountRatings;
+  totalGames?: number;
   linkedAt: number;
   lastSyncedAt: number;
 }
@@ -49,6 +51,7 @@ export interface UserGameEntry {
   plyCount: number;
   platformAccuracy?: { white?: number; black?: number };
   accuracySource?: 'platform' | 'evalmate';
+  finalFen?: string;
 }
 
 export interface ProfileState {

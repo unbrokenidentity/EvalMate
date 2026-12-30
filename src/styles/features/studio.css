@@ -44,6 +44,11 @@
   font-size: 12px;
 }
 
+.lm-board-topbar .lm-studio-mode-seg button {
+  height: 26px;
+  padding: 0 9px;
+}
+
 .lm-studio-chapter-bar {
   display: flex;
   align-items: center;
@@ -391,5 +396,11 @@
   .lm-chess-move-chip[title]:hover::after,
   .lm-chess-sequence[title]:hover::after {
     display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lm-game--sheet .lm-studio-comment-box {
+    max-height: none;
   }
 }

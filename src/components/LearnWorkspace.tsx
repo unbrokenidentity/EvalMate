@@ -26,7 +26,6 @@ import type { CachedEval } from '../engine/evalCache';
 import { tr, useI18n } from '../i18n/locales';
 import {
   BOARD_THEMES,
-  BOT_PRESETS,
   type BestMove,
   type BoardShape,
   type EvalInfo,
@@ -38,11 +37,13 @@ import {
   type LearnStep,
   type MoveClassification,
 } from '../types/chess';
+import { INTERNAL_COACH_BOT as TITAN_BOT } from '../types/bots';
 import { LEARN_CATEGORIES } from '../lessons';
 import { getLocalizedLessons } from '../i18n/lessons';
 import { evalToWinPct, evaluateMove } from '../utils/moveEvaluation';
 import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
 import { safeChess } from '../utils/safeChess';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 
@@ -88,8 +89,6 @@ interface LearnWorkspaceProps {
   onGoBack?: (fallbackPath: string) => void;
   onLessonActiveChange?: (active: boolean) => void;
 }
-
-const TITAN_BOT = BOT_PRESETS.find((b) => b.id === 'titan') ?? BOT_PRESETS[BOT_PRESETS.length - 1];
 
 const FOCUS_LABELS: Record<LearnLevelFocus, string> = {
   theory: 'Theory',
@@ -1672,12 +1671,36 @@ export function LearnWorkspace({
 
   return (
     <div
-      className={`lm-game lm-game--learn ${
+      className={`lm-game lm-game--learn lm-game--sheet ${
         showEvalNow && settings.showEvalBar ? '' : 'lm-game--no-eval'
       } ${phase === 'checkpoint' ? 'lm-game--checkpoint' : ''}`.trim()}
     >
       <div className="lm-game-main">
-        <div className="lm-player">
+        <BoardTopBar
+          className="lm-mobile-only"
+          title={selectedLesson.title}
+          subtitle={phaseLabel}
+          badge={
+            <span className="lm-rating">
+              {currentLevelIndex + 1}/{selectedLesson.levels.length}
+            </span>
+          }
+          onBack={backToLevels}
+          backLabel={t('Back to levels')}
+          right={
+            isPracticeLevel ? (
+              <button
+                type="button"
+                onClick={() => setShowPracticeEval((prev) => !prev)}
+                className={`lm-icon-btn ${showPracticeEval ? 'lm-icon-btn--active' : ''}`}
+                aria-label={t('Toggle eval bar')}
+              >
+                <Cpu className="h-4 w-4" />
+              </button>
+            ) : undefined
+          }
+        />
+        <div className="lm-player lm-desktop-only">
           <div className="lm-player-left">
             <div className="lm-player-avatar">
               {selectedLevel.kind === 'theory' ? (
@@ -1718,150 +1741,6 @@ export function LearnWorkspace({
             </button>
           </div>
         </div>
-
-        <div
-          className={`lm-panel lm-learn-mobile-prompt ${
-            wrongMessage || phase === 'failed' || coachMistake !== null
-              ? 'lm-learn-mobile-prompt--error'
-              : phase === 'passed' || checkpointOption?.correct
-                ? 'lm-learn-mobile-prompt--success'
-                : ''
-          }`.trim()}
-        >
-           <div className="lm-learn-mobile-prompt-text">
-            {selectedLevel.kind === 'theory' && phase === 'intro' && (
-              antiExampleActive && selectedLevel.antiExample
-                ? selectedLevel.antiExample.explanation
-                : selectedLevel.introText
-            )}
-            {selectedLevel.kind === 'theory' && phase === 'checkpoint' && checkpoint && (
-              checkpointOption ? checkpointOption.feedback : checkpoint.question
-            )}
-            {selectedLevel.kind === 'theory' &&
-              phase === 'guided' &&
-              (activeMistakeDemo?.message ?? wrongMessage ?? currentStep?.prompt)}
-            {selectedLevel.kind === 'theory' &&
-              phase === 'passed' &&
-              t('Theory complete! Continue to the practice levels.')}
-            {selectedLevel.kind === 'practice' &&
-              phase === 'practice' &&
-              (coachMistake
-                ? `${coachMistake.playedSan}${coachMistake.evalText ? ` (${coachMistake.evalText})` : ''}: ${coachMistake.reason}`
-                : selectedLevel.objectiveText)}
-            {selectedLevel.kind === 'practice' &&
-              phase === 'passed' &&
-              (practiceFeedback ?? selectedLevel.successText)}
-            {selectedLevel.kind === 'practice' &&
-              phase === 'failed' &&
-              (practiceFeedback ?? selectedLevel.failureHint)}
-          </div>
-
-          <div className="lm-learn-mobile-prompt-actions">
-            {activeMistakeDemo && (
-              <button
-                type="button"
-                onClick={handleDismissMistakeDemo}
-                className="lm-mobile-live-btn"
-              >
-                {t('Try again')}
-              </button>
-            )}
-            {coachMistake && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleCoachUndo}
-                  className="lm-mobile-live-btn"
-                  title={t('Undo move and try again')}
-                >
-                  {t('Undo')}
-                </button>
-                {coachMistake.bestMove && (
-                  <button
-                    type="button"
-                    onClick={handleCoachShowBestMove}
-                    className="lm-icon-btn"
-                    title={t('Show best move')}
-                    aria-label={t('Show best move')}
-                  >
-                    <Lightbulb className="h-3.5 w-3.5" />
-                  </button>
-                )}
-                {hasNextRefutationMove && (
-                  <button
-                    type="button"
-                    onClick={handleCoachStepRefutation}
-                    className="lm-icon-btn"
-                    title={t('Show refutation')}
-                    aria-label={t('Show refutation')}
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </>
-            )}
-             {(phase === 'guided' || phase === 'practice') && !activeMistakeDemo && !isAtLatest && (
-              <button
-                type="button"
-                onClick={() => setViewIndex(snapshots.length - 1)}
-                className="lm-mobile-live-btn"
-              >
-                {t('Active')}
-              </button>
-            )}
-            {phase === 'guided' && !activeMistakeDemo && isAtLatest && !showStepHint && (
-              <button
-                type="button"
-                onClick={() => setShowStepHint(true)}
-                className="lm-icon-btn"
-                title={t('Show move arrow')}
-                aria-label={t('Show move arrow')}
-              >
-                <Lightbulb className="h-3.5 w-3.5" />
-              </button>
-            )}
-            {isPracticeLevel && (
-              <button
-                type="button"
-                onClick={() => setShowPracticeEval((prev) => !prev)}
-                className={`lm-icon-btn ${showPracticeEval ? 'lm-icon-btn--active' : ''}`}
-                title={showPracticeEval ? t('Eval bar: On') : t('Show eval bar')}
-                aria-label={t('Toggle eval bar')}
-              >
-                <Cpu className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {selectedLevel.kind === 'theory' && phase === 'checkpoint' && checkpoint && (
-          <div className="lm-panel lm-learn-mobile-checkpoint">
-            <div className="lm-learn-checkpoint-opts">
-              {checkpoint.options.map((opt, idx) => {
-                const selected = checkpointSelected === idx;
-                return (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => {
-                      setCheckpointSelected(idx);
-                      playSound(opt.correct ? 'move' : 'wrong', settings.soundEnabled);
-                    }}
-                    className={`lm-learn-checkpoint-opt ${
-                      selected
-                        ? opt.correct
-                          ? 'lm-learn-checkpoint-opt--correct'
-                          : 'lm-learn-checkpoint-opt--wrong'
-                        : ''
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {snapshots.length > 1 && (
           <div className="lm-panel lm-learn-mobile-moves" aria-label={t('Lesson moves')}>
@@ -2498,7 +2377,7 @@ export function LearnWorkspace({
           </div>
         </section>
 
-        <section className="lm-panel">
+        <section className="lm-panel lm-desktop-only">
           <div className="lm-panel-header">
             <span>{t('Moves')}</span>
             <div className="lm-move-nav">

@@ -240,7 +240,7 @@ export async function buildGameReviewReport({
       const inPolyglotBook = isBookMove(prev.fen, playedUci);
       const hasTheoryMatch = inPolyglotBook || Boolean(openingAtPly);
       const bookApplies = Boolean(i <= 24 && lowBookLoss && hasTheoryMatch);
-      const openingName = bookApplies ? (openingAtPly ?? 'Opening theory') : null;
+      const openingName = bookApplies ? (openingAtPly ?? tr('Opening theory')) : null;
       const result = evaluateMove({
         fenBefore: prev.fen,
         fenAfter: snap.fen,
@@ -321,7 +321,7 @@ export async function buildGameReviewReport({
     const bookApplies = Boolean(i <= 24 && lowBookLoss && hasTheoryMatch);
     if (bookApplies) {
       if (openingAtPly) lastOpeningName = openingAtPly;
-      bookOpeningNames[i] = openingAtPly ?? lastOpeningName ?? 'Opening theory';
+      bookOpeningNames[i] = openingAtPly ?? lastOpeningName ?? tr('Opening theory');
     }
 
     const isCandidateSacrifice =

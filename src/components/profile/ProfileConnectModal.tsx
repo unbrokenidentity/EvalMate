@@ -106,7 +106,6 @@ export function ProfileConnectModal({
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            autoFocus
             disabled={submitting}
           />
         </label>

@@ -1,5 +1,7 @@
 import type { GameResult, LinkedAccount, TimeClass, UserGameEntry } from '../types/profile';
 import { tr } from '../i18n/locales';
+import { getSavedLichessToken } from './explorerApi';
+import type { RatingSeries } from './playerInsights';
 import {
   countPlyFromPgn,
   extractPgnHeader,
@@ -163,6 +165,8 @@ interface LichessUserResponse {
   username?: string;
   title?: string;
   perfs?: Record<string, LichessPerf | undefined>;
+  profile?: { bio?: string };
+  count?: { all?: number };
 }
 
 interface LichessGameUser {
@@ -199,6 +203,7 @@ interface LichessGameJson {
     increment?: number;
     daysPerTurn?: number;
   };
+  lastFen?: string;
 }
 
 function perfRating(perfs: LichessUserResponse['perfs'], key: string): number | undefined {
@@ -208,8 +213,10 @@ function perfRating(perfs: LichessUserResponse['perfs'], key: string): number | 
 
 function lichessPlayerName(player: LichessGamePlayer | undefined): string {
   if (player?.user?.name) return player.user.name;
-  if (typeof player?.aiLevel === 'number') return `Stockfish level ${player.aiLevel}`;
-  return 'Anonymous';
+  if (typeof player?.aiLevel === 'number') {
+    return tr('Stockfish level {level}', { level: player.aiLevel });
+  }
+  return tr('Anonymous');
 }
 
 function lichessEraDate(ms?: number): string {
@@ -327,6 +334,7 @@ function normalizeLichessGame(raw: LichessGameJson, accountUsername: string): Us
     opening,
     pgn,
     plyCount,
+    finalFen: raw.lastFen?.trim() || undefined,
   };
 }
 
@@ -393,45 +401,43 @@ export async function fetchLichessFullProfile(
   signal?: AbortSignal
 ): Promise<LichessFullProfile> {
   const username = normalizeUsername(rawUsername);
-  return enqueueLichessRequest(async () => {
-    const url = `https://lichess.org/api/user/${encodeURIComponent(username)}?profile=true`;
-    const res = await fetch(url, { signal: withRequestTimeout(signal) });
+  const url = `https://lichess.org/api/user/${encodeURIComponent(username)}?profile=true`;
+  const res = await fetch(url, { signal: withRequestTimeout(signal) });
 
-    if (res.status === 404) {
-      throw new Error(tr('User "{user}" not found on Lichess.', { user: username }));
-    }
-    if (res.status === 429) {
-      throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
-    }
-    if (!res.ok) {
-      throw new Error(tr('Could not load Lichess profile ({status}).', { status: res.status }));
-    }
+  if (res.status === 404) {
+    throw new Error(tr('User "{user}" not found on Lichess.', { user: username }));
+  }
+  if (res.status === 429) {
+    throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
+  }
+  if (!res.ok) {
+    throw new Error(tr('Could not load Lichess profile ({status}).', { status: res.status }));
+  }
 
-    const data = (await res.json()) as LichessFullProfile & {
-      profile?: LichessFullProfile;
-    };
+  const data = (await res.json()) as LichessFullProfile & {
+    profile?: LichessFullProfile;
+  };
 
-    const profile = data.profile ?? data;
-    const resolvedName = data.username?.trim() || data.id?.trim() || username;
+  const profile = data.profile ?? data;
+  const resolvedName = data.username?.trim() || data.id?.trim() || username;
 
-    return {
-      username: resolvedName,
-      id: data.id ?? resolvedName,
-      title: data.title?.trim() || undefined,
-      bio: profile.bio?.trim() || undefined,
-      firstName: profile.firstName?.trim() || undefined,
-      lastName: profile.lastName?.trim() || undefined,
-      location: profile.location?.trim() || undefined,
-      country: profile.country?.trim() || undefined,
-      fideRating: typeof profile.fideRating === 'number' ? profile.fideRating : undefined,
-      online: Boolean(data.online),
-      createdAt: typeof data.createdAt === 'number' ? data.createdAt : 0,
-      seenAt: typeof data.seenAt === 'number' ? data.seenAt : 0,
-      perfs: data.perfs ?? {},
-      links: data.links,
-      count: data.count,
-    };
-  });
+  return {
+    username: resolvedName,
+    id: data.id ?? resolvedName,
+    title: data.title?.trim() || undefined,
+    bio: profile.bio?.trim() || undefined,
+    firstName: profile.firstName?.trim() || undefined,
+    lastName: profile.lastName?.trim() || undefined,
+    location: profile.location?.trim() || undefined,
+    country: profile.country?.trim() || undefined,
+    fideRating: typeof profile.fideRating === 'number' ? profile.fideRating : undefined,
+    online: Boolean(data.online),
+    createdAt: typeof data.createdAt === 'number' ? data.createdAt : 0,
+    seenAt: typeof data.seenAt === 'number' ? data.seenAt : 0,
+    perfs: data.perfs ?? {},
+    links: data.links,
+    count: data.count,
+  };
 }
 
 export async function fetchLichessUserProfile(
@@ -439,48 +445,50 @@ export async function fetchLichessUserProfile(
   signal?: AbortSignal
 ): Promise<LinkedAccount> {
   const username = normalizeUsername(rawUsername);
-  return enqueueLichessRequest(async () => {
-    const url = `https://lichess.org/api/user/${encodeURIComponent(username)}`;
-    const res = await fetch(url, { signal: withRequestTimeout(signal) });
+  const url = `https://lichess.org/api/user/${encodeURIComponent(username)}`;
+  const res = await fetch(url, { signal: withRequestTimeout(signal) });
 
-    if (res.status === 404) {
-      throw new Error(tr('User "{user}" not found on Lichess.', { user: username }));
-    }
-    if (res.status === 429) {
-      throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
-    }
-    if (!res.ok) {
-      throw new Error(tr('Could not load Lichess profile ({status}).', { status: res.status }));
-    }
+  if (res.status === 404) {
+    throw new Error(tr('User "{user}" not found on Lichess.', { user: username }));
+  }
+  if (res.status === 429) {
+    throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
+  }
+  if (!res.ok) {
+    throw new Error(tr('Could not load Lichess profile ({status}).', { status: res.status }));
+  }
 
-    const data = (await res.json()) as LichessUserResponse;
-    const resolvedName = data.username?.trim() || data.id?.trim() || username;
-    const now = Date.now();
+  const data = (await res.json()) as LichessUserResponse;
+  const resolvedName = data.username?.trim() || data.id?.trim() || username;
+  const now = Date.now();
 
-    return {
-      platform: 'lichess',
-      username: resolvedName,
-      displayName: resolvedName,
-      title: data.title?.trim() || undefined,
-      profileUrl: `https://lichess.org/@/${encodeURIComponent(resolvedName)}`,
-      ratings: {
-        bullet: perfRating(data.perfs, 'bullet'),
-        blitz: perfRating(data.perfs, 'blitz'),
-        rapid: perfRating(data.perfs, 'rapid'),
-        classical: perfRating(data.perfs, 'classical'),
-        daily: perfRating(data.perfs, 'correspondence'),
-      },
-      linkedAt: now,
-      lastSyncedAt: now,
-    };
-  });
+  return {
+    platform: 'lichess',
+    username: resolvedName,
+    displayName: resolvedName,
+    title: data.title?.trim() || undefined,
+    bio: data.profile?.bio?.trim() || undefined,
+    profileUrl: `https://lichess.org/@/${encodeURIComponent(resolvedName)}`,
+    ratings: {
+      bullet: perfRating(data.perfs, 'bullet'),
+      blitz: perfRating(data.perfs, 'blitz'),
+      rapid: perfRating(data.perfs, 'rapid'),
+      classical: perfRating(data.perfs, 'classical'),
+      daily: perfRating(data.perfs, 'correspondence'),
+    },
+    totalGames: typeof data.count?.all === 'number' ? data.count.all : undefined,
+    linkedAt: now,
+    lastSyncedAt: now,
+  };
 }
 
 export interface LichessGamesOptions {
   max?: number;
   until?: number;
+  since?: number;
   vs?: string;
   signal?: AbortSignal;
+  onBatch?: (games: UserGameEntry[]) => void;
 }
 
 export async function fetchLichessUserGames(
@@ -488,62 +496,179 @@ export async function fetchLichessUserGames(
   options: LichessGamesOptions = {}
 ): Promise<UserGameEntry[]> {
   const username = normalizeUsername(rawUsername);
-  const max = Math.min(100, Math.max(1, Math.floor(options.max ?? 30)));
-  const { until, vs, signal } = options;
+  const max = Math.min(500, Math.max(1, Math.floor(options.max ?? 30)));
+  const { until, since, vs, signal, onBatch } = options;
 
-  return enqueueLichessRequest(async () => {
-    const params = new URLSearchParams({
-      max: String(max),
-      moves: 'true',
-      opening: 'true',
-      clocks: 'true',
-      pgnInJson: 'true',
-    });
-    if (typeof until === 'number' && Number.isFinite(until)) {
-      params.set('until', String(Math.max(0, Math.floor(until))));
-    }
+  const params = new URLSearchParams({
+    max: String(max),
+    moves: 'true',
+    opening: 'true',
+    clocks: 'false',
+    evals: 'false',
+    pgnInJson: 'false',
+    lastFen: 'true',
+  });
+  if (typeof until === 'number' && Number.isFinite(until)) {
+    params.set('until', String(Math.max(0, Math.floor(until))));
+  }
+  if (typeof since === 'number' && Number.isFinite(since)) {
+    params.set('since', String(Math.max(0, Math.floor(since))));
+  }
 
-    const cleanVs = vs?.trim();
-    if (cleanVs) {
-      params.set('vs', normalizeUsername(cleanVs));
-    }
+  const cleanVs = vs?.trim();
+  if (cleanVs) {
+    params.set('vs', normalizeUsername(cleanVs));
+  }
 
-    const url = `https://lichess.org/api/games/user/${encodeURIComponent(
-      username
-    )}?${params.toString()}`;
-    const res = await fetch(url, {
-      signal: withRequestTimeout(signal),
-      headers: { Accept: 'application/x-ndjson' },
-    });
+  const token = getSavedLichessToken();
+  const headers: Record<string, string> = { Accept: 'application/x-ndjson' };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
 
-    if (res.status === 404) {
-      throw new Error(tr('User "{user}" not found on Lichess.', { user: username }));
-    }
-    if (res.status === 429) {
-      throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
-    }
-    if (!res.ok) {
-      throw new Error(tr('Could not load Lichess games ({status}).', { status: res.status }));
-    }
+  const url = `https://lichess.org/api/games/user/${encodeURIComponent(
+    username
+  )}?${params.toString()}`;
+  const res = await fetch(url, {
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(45_000)]) : AbortSignal.timeout(45_000),
+    headers,
+  });
 
-    const text = await res.text();
-    if (text.trimStart().startsWith('<')) {
+  if (res.status === 404) {
+    throw new Error(tr('User "{user}" not found on Lichess.', { user: username }));
+  }
+  if (res.status === 429) {
+    throw new Error(tr('Lichess rate limit reached. Wait a few seconds and try again.'));
+  }
+  if (!res.ok) {
+    throw new Error(tr('Could not load Lichess games ({status}).', { status: res.status }));
+  }
+
+  const games: UserGameEntry[] = [];
+  const parseLine = (line: string): UserGameEntry | null => {
+    const trimmed = line.trim();
+    if (!trimmed) return null;
+    if (trimmed.startsWith('<')) {
       throw new Error(tr('Received invalid data from Lichess.'));
     }
-
-    const games: UserGameEntry[] = [];
-    for (const line of text.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed) continue;
-      try {
-        const raw = JSON.parse(trimmed) as LichessGameJson;
-        const entry = normalizeLichessGame(raw, username);
-        if (entry) games.push(entry);
-      } catch {
-        continue;
-      }
+    try {
+      const raw = JSON.parse(trimmed) as LichessGameJson;
+      return normalizeLichessGame(raw, username);
+    } catch {
+      return null;
     }
+  };
 
+  if (!res.body) {
+    const text = await res.text();
+    for (const line of text.split(/\r?\n/)) {
+      const entry = parseLine(line);
+      if (entry) games.push(entry);
+    }
+    if (games.length > 0) onBatch?.(games);
     return games;
-  });
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let pendingBatch: UserGameEntry[] = [];
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let nlIdx = buffer.indexOf('\n');
+    while (nlIdx !== -1) {
+      const line = buffer.slice(0, nlIdx);
+      buffer = buffer.slice(nlIdx + 1);
+      const entry = parseLine(line);
+      if (entry) {
+        games.push(entry);
+        pendingBatch.push(entry);
+      }
+      nlIdx = buffer.indexOf('\n');
+    }
+    if (pendingBatch.length >= 5) {
+      onBatch?.(pendingBatch);
+      pendingBatch = [];
+    }
+  }
+
+  buffer += decoder.decode();
+  if (buffer.trim()) {
+    const entry = parseLine(buffer);
+    if (entry) {
+      games.push(entry);
+      pendingBatch.push(entry);
+    }
+  }
+  if (pendingBatch.length > 0) {
+    onBatch?.(pendingBatch);
+  }
+
+  return games;
+}
+
+const PERF_NAME_TO_TIMECLASS: Record<string, TimeClass> = {
+  Bullet: 'bullet',
+  Blitz: 'blitz',
+  Rapid: 'rapid',
+  Classical: 'classical',
+  Correspondence: 'daily',
+};
+
+export async function fetchLichessRatingHistory(
+  rawUsername: string,
+  signal?: AbortSignal
+): Promise<Partial<Record<TimeClass, RatingSeries>>> {
+  const username = normalizeUsername(rawUsername);
+  const res = await fetch(
+    `https://lichess.org/api/user/${encodeURIComponent(username)}/rating-history`,
+    { signal: withRequestTimeout(signal) }
+  );
+  if (!res.ok) return {};
+
+  const list = (await res.json()) as Array<{
+    name?: string;
+    points?: Array<[number, number, number, number]>;
+  }>;
+  if (!Array.isArray(list)) return {};
+
+  const out: Partial<Record<TimeClass, RatingSeries>> = {};
+  for (const item of list) {
+    const tc = item.name ? PERF_NAME_TO_TIMECLASS[item.name] : undefined;
+    if (!tc || !Array.isArray(item.points) || item.points.length < 2) continue;
+
+    const rawPoints = item.points;
+    const step = rawPoints.length > 160 ? Math.ceil(rawPoints.length / 160) : 1;
+    const sampled = rawPoints.filter(
+      (_, idx) => idx === 0 || idx === rawPoints.length - 1 || idx % step === 0
+    );
+
+    let min = Infinity;
+    let max = -Infinity;
+    const points = sampled.map(([y, m, d, elo], idx) => {
+      if (elo < min) min = elo;
+      if (elo > max) max = elo;
+      return {
+        uid: `rh-${tc}-${idx}`,
+        elo,
+        playedAt: Date.UTC(y, m, d),
+        outcome: 'draw' as const,
+        opponent: '',
+      };
+    });
+
+    out[tc] = {
+      timeClass: tc,
+      points,
+      current: points[points.length - 1].elo,
+      peak: max,
+      min,
+      max,
+      delta: points[points.length - 1].elo - points[0].elo,
+    };
+  }
+  return out;
 }

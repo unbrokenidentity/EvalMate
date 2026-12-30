@@ -1,3 +1,4 @@
+import { tr } from '../i18n/locales';
 import type {
   ArchiveCacheStatus,
   ArchiveGameEntry,
@@ -33,7 +34,7 @@ const parsedGamesMemoryCache = new Map<string, ArchiveGameEntry[]>();
 
 function openDb(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {
-    return Promise.reject(new Error('IndexedDB is not available'));
+    return Promise.reject(new Error(tr('IndexedDB is not available')));
   }
   if (dbPromise) return dbPromise;
 
@@ -57,7 +58,7 @@ function openDb(): Promise<IDBDatabase> {
 
     req.onerror = () => {
       dbPromise = null;
-      reject(req.error ?? new Error('Failed to open Archive IndexedDB'));
+      reject(req.error ?? new Error(tr('Failed to open Archive IndexedDB')));
     };
   });
 
@@ -100,7 +101,7 @@ async function putStoredPlayer(record: StoredPlayerArchive): Promise<void> {
       tx.objectStore(STORE_NAME).put(record);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
-      tx.onabort = () => reject(tx.error ?? new Error('Transaction aborted'));
+      tx.onabort = () => reject(tx.error ?? new Error(tr('Transaction aborted')));
     });
 
     // Evict oldest unpinned auto-cached entries
@@ -157,7 +158,9 @@ export async function loadArchiveIndex(): Promise<ArchivePlayerMeta[]> {
 
   const res = await fetch('/archive/players-index.json');
   if (!res.ok) {
-    throw new Error(`Failed to load archive index (${res.status})`);
+    throw new Error(
+      tr('Failed to load archive index ({status}).', { status: res.status })
+    );
   }
   const data = (await res.json()) as ArchiveIndexPayload;
   indexCache = Array.isArray(data.players) ? data.players : [];
@@ -445,11 +448,13 @@ async function fetchRawPlayerTsv(
   if (player.bundled) {
     const res = await fetch(`/archive/players/${encodeURIComponent(player.id)}.tsv`, { signal });
     if (!res.ok) {
-      throw new Error(`Failed to load bundled archive (${res.status})`);
+      throw new Error(
+        tr('Failed to load bundled archive ({status}).', { status: res.status })
+      );
     }
     const text = await res.text();
     if (text.trimStart().startsWith('<')) {
-      throw new Error('Invalid archive file');
+      throw new Error(tr('Invalid archive file'));
     }
     return { rawTsv: text, fromRemote: false, preservePinned: false };
   }
@@ -469,11 +474,13 @@ async function fetchRawPlayerTsv(
       { signal }
     );
     if (!res.ok) {
-      throw new Error(`Failed to fetch player games (${res.status})`);
+      throw new Error(
+        tr('Failed to fetch player games ({status}).', { status: res.status })
+      );
     }
     const text = await res.text();
     if (text.trimStart().startsWith('<')) {
-      throw new Error('Invalid remote archive response');
+      throw new Error(tr('Invalid remote archive response'));
     }
     return { rawTsv: text, fromRemote: true, preservePinned: Boolean(stored?.pinned) };
   } catch (err) {

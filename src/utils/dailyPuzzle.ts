@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js';
 import type { ChessPuzzle } from '../types/chess';
+import { tr } from '../i18n/locales';
 import { loadPuzzleBucket } from './puzzleBank';
 
 const DAILY_CACHE_PREFIX = 'evalmate-daily-puzzle:';
@@ -122,7 +123,7 @@ export async function fetchDailyPuzzle(signal?: AbortSignal): Promise<ChessPuzzl
 
   const fallbackPool = await loadPuzzleBucket('1400');
   if (fallbackPool.length === 0) {
-    throw new Error('Could not load daily puzzle.');
+    throw new Error(tr('Could not load daily puzzle.'));
   }
   const idx = hashDateSeed(dateKey) % fallbackPool.length;
   return fallbackPool[idx];

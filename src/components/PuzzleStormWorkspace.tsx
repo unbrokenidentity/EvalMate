@@ -24,6 +24,7 @@ import {
 import type { StormRunItem } from '../types/puzzles';
 import { loadPuzzleBucket, pickNextPuzzle } from '../utils/puzzleBank';
 import { playChessMoveSound, playSound } from '../utils/sound';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 
 interface PuzzleStormWorkspaceProps {
@@ -482,7 +483,33 @@ export function PuzzleStormWorkspace({
   return (
     <div className="lm-game lm-game--no-eval">
       <div className="lm-game-main">
-        <div className="lm-player">
+        <BoardTopBar
+          className="lm-mobile-only"
+          title={t('Puzzle Storm')}
+          subtitle={
+            phase === 'loading'
+              ? t('Preparing sprint…')
+              : playerColor === 'w'
+                ? t('White to move')
+                : t('Black to move')
+          }
+          badge={<span className="lm-rating">{t('Score: {score}', { score })}</span>}
+          onBack={onBackToLobby}
+          right={
+            <>
+              <span className="lm-puzzle-mobile-streak">
+                <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
+                {combo}
+              </span>
+              <span
+                className={`lm-clock lm-clock--active ${lowTime ? 'lm-clock--critical' : ''}`}
+              >
+                {formatTimer(timeLeftMs)}
+              </span>
+            </>
+          }
+        />
+        <div className="lm-player lm-desktop-only">
           <div className="lm-player-left">
             <div className="lm-player-avatar">
               <Timer className="h-4 w-4 text-[var(--amber)]" />
@@ -524,24 +551,26 @@ export function PuzzleStormWorkspace({
           </div>
         </div>
 
-        <div className="lm-board-row">
-          <div className="lm-board-holder">
-            <ChessBoardPanel
-              fen={fen}
-              playerColor={playerColor}
-              boardOrientation={boardOrientation}
-              disabled={phase !== 'running' || isTransitioning}
-              lastMove={lastMove}
-              lastMoveClassification={lastMoveClassification}
-              onMove={handleMove}
-              boardTheme={boardTheme}
-              premovesEnabled={false}
-              showCoordinates={settings.showCoordinates}
-              pieceAnimation={settings.pieceAnimation}
-              highlightLastMove={settings.highlightLastMove}
-              autoQueen={settings.autoQueen}
-              soundEnabled={settings.soundEnabled}
-            />
+        <div className="lm-board-stage">
+          <div className="lm-board-row">
+            <div className="lm-board-holder">
+              <ChessBoardPanel
+                fen={fen}
+                playerColor={playerColor}
+                boardOrientation={boardOrientation}
+                disabled={phase !== 'running' || isTransitioning}
+                lastMove={lastMove}
+                lastMoveClassification={lastMoveClassification}
+                onMove={handleMove}
+                boardTheme={boardTheme}
+                premovesEnabled={false}
+                showCoordinates={settings.showCoordinates}
+                pieceAnimation={settings.pieceAnimation}
+                highlightLastMove={settings.highlightLastMove}
+                autoQueen={settings.autoQueen}
+                soundEnabled={settings.soundEnabled}
+              />
+            </div>
           </div>
         </div>
 

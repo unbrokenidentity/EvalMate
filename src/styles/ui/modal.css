@@ -1,5 +1,3 @@
-/* Overlays, dialogs and menus */
-
 .lm-menu-wrap {
   position: relative;
 }
@@ -53,7 +51,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  animation: lm-fade-in 120ms ease-out both;
+  animation: lm-fade-in 140ms ease-out both;
 }
 
 .lm-overlay--closing {
@@ -64,14 +62,14 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(9, 9, 11, 0.45);
+  background: rgba(9, 9, 11, 0.48);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   cursor: default;
 }
 
 .dark .lm-overlay-backdrop {
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(0, 0, 0, 0.65);
 }
 
 .lm-dialog {
@@ -99,6 +97,10 @@
   position: relative;
   max-width: 420px;
   text-align: center;
+}
+
+.lm-sheet-handle-wrap {
+  display: none;
 }
 
 .lm-dialog-close {
@@ -164,9 +166,72 @@
   border-radius: 0 0 19px 19px;
 }
 
+@keyframes lm-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lm-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
 @media (max-width: 640px) {
   .lm-overlay {
     padding: 8px;
+  }
+
+  .lm-overlay:has(.lm-dialog--sheet) {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .lm-dialog--sheet {
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 22px 22px 0 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-right: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: lm-sheet-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform;
+  }
+
+  .lm-dialog--sheet.lm-dialog--closing {
+    animation: lm-sheet-out 200ms cubic-bezier(0.32, 0, 0.67, 0) both;
+  }
+
+  .lm-dialog--sheet .lm-sheet-handle-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 2px;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .lm-sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+
+  .lm-dialog--sheet .lm-dialog-header {
+    padding: 10px 16px 12px;
+    border-radius: 0;
   }
 
   .lm-dialog {
@@ -174,6 +239,10 @@
   }
 
   .lm-dialog-body {
-    padding: 12px;
+    padding: 14px 16px;
+  }
+
+  .lm-dialog--sheet .lm-dialog-footer {
+    padding: 12px 16px max(14px, env(safe-area-inset-bottom));
   }
 }

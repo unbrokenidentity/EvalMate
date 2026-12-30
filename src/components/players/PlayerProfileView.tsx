@@ -37,6 +37,7 @@ import {
 } from '../../utils/chessComApi';
 import {
   fetchLichessFullProfile,
+  fetchLichessRatingHistory,
   fetchLichessUserGames,
   type LichessFullProfile,
 } from '../../utils/lichessApi';
@@ -48,8 +49,11 @@ import type {
   TimeClass,
   UserGameEntry,
 } from '../../types/profile';
+import type { RatingSeries } from '../../utils/playerInsights';
 import { GameListCard } from '../GameListCard';
 import { Modal } from '../Modal';
+import { SelectPicker } from '../SelectPicker';
+import { SkeletonList } from '../SkeletonList';
 import { PlatformBadge, ProfileAvatar } from '../profile/PlatformBadge';
 import { PlayerInsightsPanel } from '../profile/PlayerInsightsPanel';
 
@@ -90,6 +94,9 @@ const DEFAULT_FILTERS: ProfileFilterState = {
   timeClass: 'all',
 };
 
+const INITIAL_PAGE_SIZE = 15;
+const BACKGROUND_TARGET = 120;
+const DEEP_BATCH_SIZE = 200;
 const PAGE_SIZE = 40;
 const TIME_CLASSES: TimeClass[] = ['bullet', 'blitz', 'rapid', 'classical', 'daily'];
 
@@ -124,8 +131,12 @@ export function PlayerProfileView({
   const [hasMoreGames, setHasMoreGames] = useState(false);
   const [gamesError, setGamesError] = useState<string | null>(null);
   const chessComNextArchiveRef = useRef<ChessComArchiveMonth | null>(null);
+  const chessComNextOffsetRef = useRef(0);
+  const [ratingHistory, setRatingHistory] = useState<Partial<Record<TimeClass, RatingSeries>>>({});
+  const [isDeepLoading, setIsDeepLoading] = useState(false);
 
   const [filters, setFilters] = useState<ProfileFilterState>(DEFAULT_FILTERS);
+  const [sectionTab, setSectionTab] = useState<'games' | 'insights'>('games');
   const [selectedUids, setSelectedUids] = useState<Set<string>>(new Set());
   const [copiedAllPgn, setCopiedAllPgn] = useState(false);
   const copiedPgnTimerRef = useRef<number | null>(null);
@@ -152,6 +163,8 @@ export function PlayerProfileView({
   const [vsHasMore, setVsHasMore] = useState(false);
   const [vsScannedMonths, setVsScannedMonths] = useState(0);
   const vsNextArchiveRef = useRef<ChessComArchiveMonth | null>(null);
+  const loadMoreAbortRef = useRef<AbortController | null>(null);
+  const vsAbortRef = useRef<AbortController | null>(null);
 
   const normalizedProfile = useMemo(() => {
     if (!profile) return null;
@@ -232,11 +245,15 @@ export function PlayerProfileView({
         setIsLoadingProfile(true);
         setProfileError(null);
         if (platform === 'lichess') {
-          const p = await fetchLichessFullProfile(username, signal);
+          const [p, history] = await Promise.all([
+            fetchLichessFullProfile(username, signal),
+            fetchLichessRatingHistory(username, signal).catch(() => ({} as Partial<Record<TimeClass, RatingSeries>>)),
+          ]);
           if (signal?.aborted) return;
           setProfile({ kind: 'lichess', profile: p });
+          setRatingHistory(history);
         } else {
-          const p = await fetchChessComPublicProfile(username, signal, forceRefresh);
+          const p = await fetchChessComPublicProfile(username, signal, forceRefresh, true);
           if (signal?.aborted) return;
           if (!p) throw new Error(t('User "{user}" not found on Chess.com.', { user: username }));
           setProfile({ kind: 'chesscom', profile: p });
@@ -257,22 +274,67 @@ export function PlayerProfileView({
         setIsLoadingGames(true);
         setGamesError(null);
         chessComNextArchiveRef.current = null;
+        chessComNextOffsetRef.current = 0;
 
         if (platform === 'lichess') {
-          const list = await fetchLichessUserGames(username, { max: PAGE_SIZE, signal });
+          let gotFirstBatch = false;
+          const list = await fetchLichessUserGames(username, {
+            max: BACKGROUND_TARGET,
+            signal,
+            onBatch: (batch) => {
+              if (signal?.aborted) return;
+              if (!gotFirstBatch) {
+                gotFirstBatch = true;
+                setIsLoadingGames(false);
+              }
+              setGames((prev) => {
+                const existing = new Set(prev.map((g) => g.uid));
+                const unique = batch.filter((g) => !existing.has(g.uid));
+                return unique.length > 0 ? [...prev, ...unique] : prev;
+              });
+            },
+          });
           if (signal?.aborted) return;
           setGames(list);
-          setHasMoreGames(list.length >= PAGE_SIZE);
+          setHasMoreGames(list.length >= BACKGROUND_TARGET);
         } else {
           const page = await fetchChessComGamesPage(username, {
-            limit: PAGE_SIZE,
+            limit: INITIAL_PAGE_SIZE,
             signal,
             forceRefresh,
           });
           if (signal?.aborted) return;
           setGames(page.games);
           chessComNextArchiveRef.current = page.nextArchive;
+          chessComNextOffsetRef.current = page.nextOffset ?? 0;
           setHasMoreGames(Boolean(page.nextArchive));
+          setIsLoadingGames(false);
+
+          let curArchive = page.nextArchive;
+          let curOffset = page.nextOffset ?? 0;
+          let totalLoaded = page.games.length;
+
+          while (curArchive && totalLoaded < BACKGROUND_TARGET && !signal?.aborted) {
+            const nextPage = await fetchChessComGamesPage(username, {
+              limit: 40,
+              startArchive: curArchive,
+              startOffset: curOffset,
+              signal,
+              forceRefresh,
+            });
+            if (signal?.aborted) return;
+            setGames((prev) => {
+              const existing = new Set(prev.map((g) => g.uid));
+              const unique = nextPage.games.filter((g) => !existing.has(g.uid));
+              return unique.length > 0 ? [...prev, ...unique] : prev;
+            });
+            totalLoaded += nextPage.games.length;
+            curArchive = nextPage.nextArchive;
+            curOffset = nextPage.nextOffset ?? 0;
+            chessComNextArchiveRef.current = curArchive;
+            chessComNextOffsetRef.current = curOffset;
+            setHasMoreGames(Boolean(curArchive));
+          }
         }
       } catch (err) {
         if (signal?.aborted) return;
@@ -285,28 +347,48 @@ export function PlayerProfileView({
   );
 
   const handleRefresh = useCallback(() => {
+    loadMoreAbortRef.current?.abort();
+    vsAbortRef.current?.abort();
+    setIsLoadingMore(false);
+    setIsLoadingVs(false);
     void fetchProfile(undefined, true);
     void fetchInitialGames(undefined, true);
   }, [fetchInitialGames, fetchProfile]);
 
   useEffect(() => {
     const controller = new AbortController();
+    loadMoreAbortRef.current?.abort();
+    vsAbortRef.current?.abort();
+    setIsLoadingMore(false);
+    setIsLoadingVs(false);
+    setIsDeepLoading(false);
     setProfile(null);
     setGames([]);
     setSelectedUids(new Set());
     setFilters(DEFAULT_FILTERS);
+    setSectionTab('games');
     setActiveOpponent(null);
     setVsGames([]);
     setVsError(null);
     setVsScannedMonths(0);
     vsNextArchiveRef.current = null;
+    chessComNextOffsetRef.current = 0;
+    setRatingHistory({});
     void fetchProfile(controller.signal);
     void fetchInitialGames(controller.signal);
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      loadMoreAbortRef.current?.abort();
+      vsAbortRef.current?.abort();
+    };
   }, [fetchInitialGames, fetchProfile]);
 
   const handleLoadMoreGames = useCallback(async () => {
     if (isLoadingMore || !hasMoreGames) return;
+    loadMoreAbortRef.current?.abort();
+    const controller = new AbortController();
+    loadMoreAbortRef.current = controller;
+    const { signal } = controller;
     setIsLoadingMore(true);
     setGamesError(null);
 
@@ -320,7 +402,9 @@ export function PlayerProfileView({
         const more = await fetchLichessUserGames(username, {
           max: PAGE_SIZE,
           until: oldest.playedAt - 1,
+          signal,
         });
+        if (signal.aborted) return;
         const existing = new Set(games.map((g) => g.uid));
         const unique = more.filter((g) => !existing.has(g.uid));
         if (unique.length === 0) {
@@ -337,32 +421,112 @@ export function PlayerProfileView({
         const page = await fetchChessComGamesPage(username, {
           limit: PAGE_SIZE,
           startArchive: chessComNextArchiveRef.current,
+          startOffset: chessComNextOffsetRef.current,
+          signal,
         });
+        if (signal.aborted) return;
         const existing = new Set(games.map((g) => g.uid));
         const unique = page.games.filter((g) => !existing.has(g.uid));
         chessComNextArchiveRef.current = page.nextArchive;
+        chessComNextOffsetRef.current = page.nextOffset ?? 0;
         if (unique.length > 0) {
           setGames((prev) => [...prev, ...unique]);
         }
         setHasMoreGames(Boolean(page.nextArchive));
       }
     } catch (err) {
+      if (signal.aborted) return;
       setGamesError(err instanceof Error ? err.message : t('Could not load more games.'));
     } finally {
-      setIsLoadingMore(false);
+      if (!signal.aborted) setIsLoadingMore(false);
+      if (loadMoreAbortRef.current === controller) {
+        loadMoreAbortRef.current = null;
+      }
     }
   }, [games, hasMoreGames, isLoadingMore, platform, t, username]);
+
+  const handleLoadMoreForInsights = useCallback(async () => {
+    if (isDeepLoading || !hasMoreGames || activeOpponent) return;
+    loadMoreAbortRef.current?.abort();
+    const controller = new AbortController();
+    loadMoreAbortRef.current = controller;
+    const { signal } = controller;
+    setIsDeepLoading(true);
+
+    try {
+      if (platform === 'lichess') {
+        const oldest = games[games.length - 1];
+        if (!oldest) {
+          setHasMoreGames(false);
+          return;
+        }
+        const fetched = await fetchLichessUserGames(username, {
+          max: DEEP_BATCH_SIZE,
+          until: oldest.playedAt - 1,
+          signal,
+          onBatch: (batch) => {
+            if (signal.aborted) return;
+            setGames((prev) => {
+              const existing = new Set(prev.map((g) => g.uid));
+              const unique = batch.filter((g) => !existing.has(g.uid));
+              return unique.length > 0 ? [...prev, ...unique] : prev;
+            });
+          },
+        });
+        if (signal.aborted) return;
+        setHasMoreGames(fetched.length >= DEEP_BATCH_SIZE);
+      } else {
+        let curArchive = chessComNextArchiveRef.current;
+        let curOffset = chessComNextOffsetRef.current;
+        let added = 0;
+
+        while (curArchive && added < DEEP_BATCH_SIZE && !signal.aborted) {
+          const page = await fetchChessComGamesPage(username, {
+            limit: 80,
+            startArchive: curArchive,
+            startOffset: curOffset,
+            signal,
+          });
+          if (signal.aborted) return;
+          setGames((prev) => {
+            const existing = new Set(prev.map((g) => g.uid));
+            const unique = page.games.filter((g) => !existing.has(g.uid));
+            return unique.length > 0 ? [...prev, ...unique] : prev;
+          });
+          added += page.games.length;
+          curArchive = page.nextArchive;
+          curOffset = page.nextOffset ?? 0;
+          chessComNextArchiveRef.current = curArchive;
+          chessComNextOffsetRef.current = curOffset;
+          setHasMoreGames(Boolean(curArchive));
+        }
+      }
+    } catch {
+      return;
+    } finally {
+      if (!signal.aborted) setIsDeepLoading(false);
+      if (loadMoreAbortRef.current === controller) {
+        loadMoreAbortRef.current = null;
+      }
+    }
+  }, [activeOpponent, games, hasMoreGames, isDeepLoading, platform, username]);
 
   const runVsOpponentSearch = useCallback(
     async (opponent: string, append = false) => {
       const cleanOpp = opponent.trim().replace(/^@/, '');
+      vsAbortRef.current?.abort();
       if (!cleanOpp) {
         setActiveOpponent(null);
         setVsGames([]);
         setVsError(null);
+        setVsHasMore(false);
+        setVsScannedMonths(0);
         return;
       }
 
+      const controller = new AbortController();
+      vsAbortRef.current = controller;
+      const { signal } = controller;
       setActiveOpponent(cleanOpp);
       setIsLoadingVs(true);
       setVsError(null);
@@ -374,7 +538,9 @@ export function PlayerProfileView({
             vs: cleanOpp,
             max: 100,
             until: oldest ? oldest.playedAt - 1 : undefined,
+            signal,
           });
+          if (signal.aborted) return;
           if (append) {
             const existing = new Set(vsGames.map((g) => g.uid));
             const unique = fetched.filter((g) => !existing.has(g.uid));
@@ -387,7 +553,9 @@ export function PlayerProfileView({
           const page = await fetchChessComGamesVsOpponent(username, cleanOpp, {
             startArchive: append ? (vsNextArchiveRef.current ?? undefined) : undefined,
             maxArchives: 12,
+            signal,
           });
+          if (signal.aborted) return;
           vsNextArchiveRef.current = page.nextArchive;
           setVsScannedMonths((prev) => (append ? prev + page.scannedArchives : page.scannedArchives));
           if (append) {
@@ -400,9 +568,13 @@ export function PlayerProfileView({
           setVsHasMore(Boolean(page.nextArchive));
         }
       } catch (err) {
+        if (signal.aborted) return;
         setVsError(err instanceof Error ? err.message : t('Could not load games.'));
       } finally {
-        setIsLoadingVs(false);
+        if (!signal.aborted) setIsLoadingVs(false);
+        if (vsAbortRef.current === controller) {
+          vsAbortRef.current = null;
+        }
       }
     },
     [platform, t, username, vsGames]
@@ -446,6 +618,8 @@ export function PlayerProfileView({
   );
 
   const clearOpponentFilter = useCallback(() => {
+    vsAbortRef.current?.abort();
+    setIsLoadingVs(false);
     setActiveOpponent(null);
     setVsGames([]);
     setVsError(null);
@@ -472,6 +646,11 @@ export function PlayerProfileView({
       );
     });
   }, [filters, sourceGames]);
+
+  const totalOnPlatform =
+    !activeOpponent && normalizedProfile?.count?.all
+      ? Math.max(sourceGames.length, normalizedProfile.count.all)
+      : sourceGames.length;
 
   const vsStats = useMemo(() => {
     if (!activeOpponent) return null;
@@ -805,15 +984,15 @@ export function PlayerProfileView({
                         </span>
                         <span className="lm-mono lm-player-wdl-pcts">
                           <span className="text-[var(--success)]">
-                            {wdlPct(wdlCount.win)}% W
+                            {t('{pct}% W', { pct: wdlPct(wdlCount.win) })}
                           </span>{' '}
                           ·{' '}
                           <span className="text-[var(--text-muted)]">
-                            {wdlPct(wdlCount.draw)}% D
+                            {t('{pct}% D', { pct: wdlPct(wdlCount.draw) })}
                           </span>{' '}
                           ·{' '}
                           <span className="text-[var(--red)]">
-                            {wdlPct(wdlCount.loss)}% L
+                            {t('{pct}% L', { pct: wdlPct(wdlCount.loss) })}
                           </span>
                         </span>
                       </div>
@@ -839,21 +1018,51 @@ export function PlayerProfileView({
           ) : null}
         </section>
 
-        <PlayerInsightsPanel
-          games={sourceGames}
-          onSelectGame={(uid) => {
-            const found = sourceGames.find((g) => g.uid === uid);
-            if (found) onSelectGame(found, filteredGames);
-          }}
-          onSelectOpening={(name, side) =>
-            setFilters((prev) => ({ ...prev, search: name, side }))
-          }
-          onSelectTimeClass={(tc) =>
-            setFilters((prev) => ({ ...prev, timeClass: tc }))
-          }
-        />
+        <div className="lm-seg lm-profile-section-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sectionTab === 'games'}
+            className={sectionTab === 'games' ? 'active' : ''}
+            onClick={() => setSectionTab('games')}
+          >
+            {activeOpponent
+              ? t('Head-to-head vs @{user}', { user: activeOpponent })
+              : t('Recent games')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sectionTab === 'insights'}
+            className={sectionTab === 'insights' ? 'active' : ''}
+            onClick={() => setSectionTab('insights')}
+          >
+            {t('Player insights')}
+          </button>
+        </div>
 
-        <section className="lm-panel lm-profile-games">
+        {sectionTab === 'insights' ? (
+          <PlayerInsightsPanel
+            games={sourceGames}
+            externalRatingSeries={activeOpponent ? undefined : ratingHistory}
+            hasMoreGames={!activeOpponent && hasMoreGames}
+            isLoadingMore={isDeepLoading}
+            onLoadMoreGames={handleLoadMoreForInsights}
+            onSelectGame={(uid) => {
+              const found = sourceGames.find((g) => g.uid === uid);
+              if (found) onSelectGame(found, filteredGames);
+            }}
+            onSelectOpening={(name, side) => {
+              setFilters((prev) => ({ ...prev, search: name, side }));
+              setSectionTab('games');
+            }}
+            onSelectTimeClass={(tc) => {
+              setFilters((prev) => ({ ...prev, timeClass: tc }));
+              setSectionTab('games');
+            }}
+          />
+        ) : (
+          <section className="lm-panel lm-profile-games">
           <div className="lm-profile-games-head">
             <div>
               <h2 className="lm-profile-games-title">
@@ -871,7 +1080,12 @@ export function PlayerProfileView({
                     (platform === 'chesscom' && vsScannedMonths > 0
                       ? ` · ${t('Checked last {count} months', { count: vsScannedMonths })}`
                       : '')
-                  : t('{count} games loaded', { count: games.length })}
+                  : totalOnPlatform > games.length
+                    ? t('{loaded} of {total} games loaded', {
+                        loaded: games.length.toLocaleString(),
+                        total: totalOnPlatform.toLocaleString(),
+                      })
+                    : t('{count} games loaded', { count: games.length.toLocaleString() })}
               </span>
             </div>
 
@@ -925,7 +1139,16 @@ export function PlayerProfileView({
               />
             </div>
 
-            <div className="lm-archive-filter-controls">
+            <button
+              type="button"
+              onClick={openFilterModal}
+              className={`lm-filter-chip-btn lm-mobile-only ${hasActiveFilter ? 'active' : ''}`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span>{t('Filters')}</span>
+            </button>
+
+            <div className="lm-archive-filter-controls lm-desktop-only">
               <div className="lm-seg lm-archive-seg">
                 {(['all', 'w', 'b'] as const).map((side) => (
                   <button
@@ -939,41 +1162,42 @@ export function PlayerProfileView({
                 ))}
               </div>
 
-              <select
+              <SelectPicker
                 value={filters.timeClass}
-                onChange={(e) =>
+                options={[
+                  { value: 'all', label: t('All controls') },
+                  ...TIME_CLASSES.map((tc) => ({
+                    value: tc,
+                    label: timeClassLabel(tc),
+                  })),
+                ]}
+                onChange={(v) =>
                   setFilters((prev) => ({
                     ...prev,
-                    timeClass: e.target.value as ProfileFilterState['timeClass'],
+                    timeClass: v as ProfileFilterState['timeClass'],
                   }))
                 }
-                className="lm-select !mt-0 !h-8 !w-auto"
-                aria-label={t('Time control filter')}
-              >
-                <option value="all">{t('All controls')}</option>
-                {TIME_CLASSES.map((tc) => (
-                  <option key={tc} value={tc}>
-                    {timeClassLabel(tc)}
-                  </option>
-                ))}
-              </select>
+                ariaLabel={t('Time control filter')}
+                className="!mt-0 !h-8 !w-auto"
+              />
 
-              <select
+              <SelectPicker
                 value={filters.outcome}
-                onChange={(e) =>
+                options={[
+                  { value: 'all', label: t('All results') },
+                  { value: 'win', label: t('Wins') },
+                  { value: 'draw', label: t('Draws') },
+                  { value: 'loss', label: t('Losses') },
+                ]}
+                onChange={(v) =>
                   setFilters((prev) => ({
                     ...prev,
-                    outcome: e.target.value as ProfileFilterState['outcome'],
+                    outcome: v as ProfileFilterState['outcome'],
                   }))
                 }
-                className="lm-select !mt-0 !h-8 !w-auto"
-                aria-label={t('Result filter')}
-              >
-                <option value="all">{t('All results')}</option>
-                <option value="win">{t('Wins')}</option>
-                <option value="draw">{t('Draws')}</option>
-                <option value="loss">{t('Losses')}</option>
-              </select>
+                ariaLabel={t('Result filter')}
+                className="!mt-0 !h-8 !w-auto"
+              />
 
               {hasActiveFilter && (
                 <button
@@ -1027,10 +1251,7 @@ export function PlayerProfileView({
           )}
 
           {loadingList ? (
-            <div className="lm-empty gap-2 py-8">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              <span>{t('Loading games…')}</span>
-            </div>
+            <SkeletonList rows={6} />
           ) : activeError && sourceGames.length === 0 ? (
             <div className="lm-empty flex-col gap-3 py-8">
               <span>{activeError}</span>
@@ -1059,8 +1280,8 @@ export function PlayerProfileView({
               <div className="lm-archive-count-bar">
                 <span>
                   {t('Showing {shown} of {total} games', {
-                    shown: filteredGames.length,
-                    total: sourceGames.length,
+                    shown: filteredGames.length.toLocaleString(),
+                    total: (hasActiveFilter ? sourceGames.length : totalOnPlatform).toLocaleString(),
                   })}
                 </span>
               </div>
@@ -1094,6 +1315,7 @@ export function PlayerProfileView({
                         dateText: formatGameDate(game.playedAt, lang),
                         platform: game.platform,
                         accuracy: game.platformAccuracy,
+                        finalFen: game.finalFen,
                       }}
                       boardTheme={boardTheme}
                       pieceSetId={pieceSetId}
@@ -1137,14 +1359,16 @@ export function PlayerProfileView({
               </button>
             </div>
           )}
+
         </section>
+        )}
       </div>
 
       <Modal
         open={isFilterModalOpen}
         onClose={() => setIsFilterModalOpen(false)}
         label={t('Head-to-head & filters')}
-        variant="compact"
+        variant="sheet"
       >
         <div className="lm-dialog-header">
           <h2 className="lm-dialog-title">{t('Head-to-head & filters')}</h2>
@@ -1171,7 +1395,6 @@ export function PlayerProfileView({
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              autoFocus
             />
             <span className="lm-profile-connect-hint">
               {t('Leave empty to filter all games')}
@@ -1196,32 +1419,35 @@ export function PlayerProfileView({
 
           <div className="lm-profile-connect-field">
             <span className="lm-field-label">{t('Result')}</span>
-            <select
+            <SelectPicker
               value={modalOutcome}
-              onChange={(e) => setModalOutcome(e.target.value as 'all' | PlayerOutcome)}
-              className="lm-select !mt-0"
-            >
-              <option value="all">{t('All results')}</option>
-              <option value="win">{t('Wins')}</option>
-              <option value="draw">{t('Draws')}</option>
-              <option value="loss">{t('Losses')}</option>
-            </select>
+              options={[
+                { value: 'all', label: t('All results') },
+                { value: 'win', label: t('Wins') },
+                { value: 'draw', label: t('Draws') },
+                { value: 'loss', label: t('Losses') },
+              ]}
+              onChange={(v) => setModalOutcome(v as 'all' | PlayerOutcome)}
+              ariaLabel={t('Result')}
+              className="!mt-0"
+            />
           </div>
 
           <div className="lm-profile-connect-field">
             <span className="lm-field-label">{t('Time control')}</span>
-            <select
+            <SelectPicker
               value={modalTimeClass}
-              onChange={(e) => setModalTimeClass(e.target.value as 'all' | TimeClass)}
-              className="lm-select !mt-0"
-            >
-              <option value="all">{t('All controls')}</option>
-              {TIME_CLASSES.map((tc) => (
-                <option key={tc} value={tc}>
-                  {timeClassLabel(tc)}
-                </option>
-              ))}
-            </select>
+              options={[
+                { value: 'all', label: t('All controls') },
+                ...TIME_CLASSES.map((tc) => ({
+                  value: tc,
+                  label: timeClassLabel(tc),
+                })),
+              ]}
+              onChange={(v) => setModalTimeClass(v as 'all' | TimeClass)}
+              ariaLabel={t('Time control')}
+              className="!mt-0"
+            />
           </div>
 
           <div className="lm-profile-connect-actions">

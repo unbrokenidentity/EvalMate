@@ -4,7 +4,10 @@ import type { GameSettings } from './useGameSettings';
 import type { useStockfish } from './useStockfish';
 import { useChessClock } from './useChessClock';
 import { playSanMoveSound, playSound } from '../utils/sound';
-import { getMaiaStatus, isMaiaBot, predictMaiaBotMove } from '../engine/maiaEngine';
+import { ensureMaiaLoaded, getMaiaStatus, isMaiaBot, predictMaiaBotMove } from '../engine/maiaEngine';
+import { cancelRodentBotMove, predictRodentBotMove } from '../engine/rodentEngine';
+import { createMaiaFallbackPreset, findBotPreset } from '../types/bots';
+import { pickBookMove } from '../utils/openingBook';
 import { applyReviewReportToSnapshots, withMoveEvaluation } from '../utils/reviewShapes';
 import type { PartialMoveUpdate } from '../engine/gameReviewer';
 import { loadPersistedBotGame, savePersistedBotGame, buildChessFromPersisted } from '../utils/botGameStorage';
@@ -26,7 +29,6 @@ import {
   type PendingPremove,
 } from '../utils/premove';
 import {
-  BOT_PRESETS,
   type BotLevelId,
   type BotPreset,
   type ColorChoice,
@@ -133,7 +135,8 @@ export function useBotGame({
   const [boardOrientation, setBoardOrientation] = useState<'white' | 'black'>(
     () => restoredGame?.boardOrientation ?? 'white'
   );
-  const [botId, setBotId] = useState<BotLevelId>(() => restoredGame?.botId ?? 'oliver');
+  const [botId, setBotId] = useState<BotLevelId>(() => restoredGame?.botId ?? 'tal');
+  const [maiaElo, setMaiaElo] = useState<number>(() => restoredGame?.maiaElo ?? 1500);
   const [isBotThinking, setIsBotThinking] = useState(false);
   const [winDismissedForFen, setWinDismissedForFen] = useState<string | null>(null);
   const [resignedSide, setResignedSide] = useState<'w' | 'b' | null>(
@@ -159,7 +162,7 @@ export function useBotGame({
 
   variantRef.current = variant;
 
-  const currentBot = BOT_PRESETS.find((b) => b.id === botId) ?? BOT_PRESETS[2];
+  const currentBot = useMemo(() => findBotPreset(botId, maiaElo), [botId, maiaElo]);
   const mainSnapshot = historyState.snapshots[historyState.viewIndex] ?? historyState.snapshots[0];
   const currentSnapshot = variation
     ? (variation.snapshots[variation.viewIndex] ?? mainSnapshot)
@@ -196,6 +199,7 @@ export function useBotGame({
       if (flaggedSide !== null) return;
       sessionRef.current += 1;
       cancelBotMove();
+      cancelRodentBotMove();
       clearBotDelayTimer();
       clearAnalysisQueue();
       clearPendingPremoves();
@@ -209,7 +213,7 @@ export function useBotGame({
 
   const clock = useChessClock(handleClockFlag);
   const restoreClock = clock.restore;
-  const stopClock = clock.stop;
+
 
   const liveGame = gameRef.current;
   const liveGameOver = liveGame.isGameOver() || resignedSide !== null || flaggedSide !== null;
@@ -294,6 +298,7 @@ export function useBotGame({
       moves: gameRef.current.historyMoves(),
       snapshots: historyState.snapshots,
       botId,
+      maiaElo,
       playerColor,
       boardOrientation,
       colorChoice,
@@ -307,6 +312,7 @@ export function useBotGame({
   }, [
     boardOrientation,
     botId,
+    maiaElo,
     colorChoice,
     hasActiveGame,
     historyState.snapshots,
@@ -324,6 +330,7 @@ export function useBotGame({
         moves: gameRef.current.historyMoves(),
         snapshots: historyState.snapshots,
         botId,
+        maiaElo,
         playerColor,
         boardOrientation,
         colorChoice,
@@ -345,6 +352,7 @@ export function useBotGame({
     hasActiveGame,
     historyState.snapshots,
     botId,
+    maiaElo,
     playerColor,
     boardOrientation,
     colorChoice,
@@ -520,17 +528,20 @@ export function useBotGame({
               activePlayerColor
             );
 
+            const premoveEndedGame = gameRef.current.isGameOver();
+            if (premoveEndedGame) {
+              clock.stop();
+            }
+            const premoveResultKind = gameRef.current.isCheckmate()
+              ? gameRef.current.turn() === activePlayerColor
+                ? 'loss'
+                : 'win'
+              : 'draw';
             window.setTimeout(() => {
-              if (!gameRef.current.isGameOver()) {
+              if (!premoveEndedGame) {
                 playSanMoveSound(pm.san, latestRef.current.soundEnabled);
               } else {
-                clock.stop();
-                const resultKind = gameRef.current.isCheckmate()
-                  ? gameRef.current.turn() === activePlayerColor
-                    ? 'loss'
-                    : 'win'
-                  : 'draw';
-                playSound(resultKind, latestRef.current.soundEnabled);
+                playSound(premoveResultKind, latestRef.current.soundEnabled);
               }
             }, 90);
 
@@ -596,40 +607,108 @@ export function useBotGame({
         applyBotMoveResult(targetFen, activePreset, sessionId, from, to, promotion);
 
       if (isMaiaBot(activePreset) && variantRef.current === 'standard') {
+        const targetElo = parseInt(activePreset.eloLabel, 10) || maiaElo;
         const maiaStatus = getMaiaStatus().status;
-        if (maiaStatus === 'idle' || maiaStatus === 'loading') {
-          stopClock();
-        }
-        const snapshots = historyStateRef.current.snapshots;
-        const priorFens = snapshots.slice(Math.max(0, snapshots.length - 8), -1).map((s) => s.fen);
-        const startedAt = performance.now();
-        void predictMaiaBotMove({
-          fen: targetFen,
-          preset: activePreset,
-          priorFens,
-        }).catch(() => null).then((maiaMove) => {
-          if (gameRef.current.fen() !== targetFen || gameSessionRef.current !== sessionId) {
-            return;
-          }
-          if (maiaMove) {
-            const elapsed = performance.now() - startedAt;
-            const minMs = timeControlId === '1+0' ? 280 : 650;
-            const maxMs = timeControlId === '1+0' ? 650 : 1400;
-            const targetDelay = minMs + Math.random() * (maxMs - minMs);
-            const wait = Math.max(0, targetDelay - elapsed);
-            if (wait > 16) {
-              clearBotDelayTimer();
-              botDelayTimerRef.current = window.setTimeout(() => {
-                botDelayTimerRef.current = null;
-                handleResult(maiaMove.from, maiaMove.to, maiaMove.promotion);
-              }, wait);
-            } else {
-              handleResult(maiaMove.from, maiaMove.to, maiaMove.promotion);
+        const minMs = timeControlId === '1+0' ? 280 : 650;
+        const maxMs = timeControlId === '1+0' ? 650 : 1400;
+
+        if (maiaStatus === 'ready') {
+          const snapshots = historyStateRef.current.snapshots;
+          const priorFens = snapshots.slice(Math.max(0, snapshots.length - 8), -1).map((s) => s.fen);
+          const startedAt = performance.now();
+          void predictMaiaBotMove({
+            fen: targetFen,
+            preset: activePreset,
+            elo: targetElo,
+            priorFens,
+          }).catch(() => null).then((maiaMove) => {
+            if (gameRef.current.fen() !== targetFen || gameSessionRef.current !== sessionId) {
+              return;
             }
-            return;
-          }
-          requestBotMove(targetFen, activePreset, handleResult, { chess960: false });
+            if (maiaMove) {
+              const elapsed = performance.now() - startedAt;
+              const targetDelay = minMs + Math.random() * (maxMs - minMs);
+              const wait = Math.max(0, targetDelay - elapsed);
+              if (wait > 16) {
+                clearBotDelayTimer();
+                botDelayTimerRef.current = window.setTimeout(() => {
+                  botDelayTimerRef.current = null;
+                  handleResult(maiaMove.from, maiaMove.to, maiaMove.promotion);
+                }, wait);
+              } else {
+                handleResult(maiaMove.from, maiaMove.to, maiaMove.promotion);
+              }
+              return;
+            }
+            requestBotMove(targetFen, createMaiaFallbackPreset(targetElo), handleResult, {
+              minDelayMs: minMs,
+              chess960: false,
+            });
+          });
+          return;
+        }
+
+        if (maiaStatus === 'idle') {
+          void ensureMaiaLoaded();
+        }
+
+        const bookMaxMoves = targetElo < 1000 ? 2 : targetElo < 1500 ? 4 : 7;
+        const bookMove = pickBookMove(targetFen, bookMaxMoves);
+        if (bookMove) {
+          const targetDelay = minMs + Math.random() * (maxMs - minMs);
+          clearBotDelayTimer();
+          botDelayTimerRef.current = window.setTimeout(() => {
+            botDelayTimerRef.current = null;
+            handleResult(bookMove.from, bookMove.to, bookMove.promotion);
+          }, targetDelay);
+          return;
+        }
+
+        requestBotMove(targetFen, createMaiaFallbackPreset(targetElo), handleResult, {
+          minDelayMs: minMs,
+          chess960: false,
         });
+        return;
+      }
+
+      if (activePreset.engineType === 'rodent') {
+        const startedAt = performance.now();
+        const historyMoves = gameRef.current.historyMoves();
+        void predictRodentBotMove({
+          fen: targetFen,
+          personalityId: activePreset.personalityId ?? activePreset.id,
+          depth: activePreset.depth,
+          movetimeMs: activePreset.movetimeMs,
+          chess960: variantRef.current === 'chess960',
+          startFen: startFenRef.current,
+          moves: historyMoves,
+        })
+          .catch(() => null)
+          .then((rodentMove) => {
+            if (gameRef.current.fen() !== targetFen || gameSessionRef.current !== sessionId) {
+              return;
+            }
+            if (rodentMove) {
+              const elapsed = performance.now() - startedAt;
+              const minMs = timeControlId === '1+0' ? 220 : 450;
+              const maxMs = timeControlId === '1+0' ? 500 : 950;
+              const targetDelay = minMs + Math.random() * (maxMs - minMs);
+              const wait = Math.max(0, targetDelay - elapsed);
+              if (wait > 16) {
+                clearBotDelayTimer();
+                botDelayTimerRef.current = window.setTimeout(() => {
+                  botDelayTimerRef.current = null;
+                  handleResult(rodentMove.from, rodentMove.to, rodentMove.promotion);
+                }, wait);
+              } else {
+                handleResult(rodentMove.from, rodentMove.to, rodentMove.promotion);
+              }
+              return;
+            }
+            requestBotMove(targetFen, activePreset, handleResult, {
+              chess960: variantRef.current === 'chess960',
+            });
+          });
         return;
       }
 
@@ -637,7 +716,7 @@ export function useBotGame({
         chess960: variantRef.current === 'chess960',
       });
     },
-    [applyBotMoveResult, clearBotDelayTimer, requestBotMove, stopClock, timeControlId, variantRef]
+    [applyBotMoveResult, clearBotDelayTimer, maiaElo, requestBotMove, timeControlId, variantRef]
   );
 
   useEffect(() => {
@@ -716,13 +795,13 @@ export function useBotGame({
         clock.press(activePlayerColor);
 
         if (game.isGameOver()) {
+          clock.stop();
           const resultKind = game.isCheckmate()
             ? latestRef.current.playerColor === game.turn()
               ? 'loss'
               : 'win'
             : 'draw';
           window.setTimeout(() => {
-            clock.stop();
             playSound(resultKind, latestRef.current.soundEnabled);
           }, 180);
         } else {
@@ -1011,11 +1090,12 @@ export function useBotGame({
     (
       selectedBotId: BotLevelId = botId,
       chosenSide: ColorChoice = colorChoice,
-      options?: { timeControlId?: TimeControlId; variant?: GameVariant }
+      options?: { timeControlId?: TimeControlId; variant?: GameVariant; maiaElo?: number }
     ) => {
       didResumeBotRef.current = true;
       gameSessionRef.current += 1;
       cancelBotMove();
+      cancelRodentBotMove();
       clearBotDelayTimer();
       clearAnalysisQueue();
       cancelReview();
@@ -1026,16 +1106,22 @@ export function useBotGame({
       setIsHintLoading(false);
       setIsReviewAnalyzing(false);
       setReviewReport(null);
+      setPartialEvalTimeline([]);
       setReviewProgress(0);
       clearPendingPremoves();
       setVariation(null);
       lastMoveAtRef.current = Date.now();
 
-      const botPreset = BOT_PRESETS.find((b) => b.id === selectedBotId) ?? BOT_PRESETS[2];
+      const resolvedMaiaElo = options?.maiaElo ?? maiaElo;
+      if (options?.maiaElo !== undefined) {
+        setMaiaElo(resolvedMaiaElo);
+      }
+      const botPreset = findBotPreset(selectedBotId, resolvedMaiaElo);
       const resolvedSide: 'w' | 'b' =
         chosenSide === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : chosenSide;
 
-      const nextVariant: GameVariant = options?.variant ?? 'standard';
+      const nextVariant: GameVariant =
+        botPreset.engineType === 'maia' ? 'standard' : (options?.variant ?? 'standard');
       const nextTimeControlId: TimeControlId = options?.timeControlId ?? 'none';
       const nextBackRank = nextVariant === 'chess960' ? generateChess960BackRank() : undefined;
       const startFen = nextBackRank ? chess960Fen(nextBackRank) : STANDARD_START_FEN;
@@ -1077,6 +1163,7 @@ export function useBotGame({
       clearBotDelayTimer,
       colorChoice,
       clock,
+      maiaElo,
       onGameStarted,
       triggerBotTurn,
     ]
@@ -1086,11 +1173,13 @@ export function useBotGame({
     (
       moves: Array<{ from: string; to: string; promotion?: string }>,
       chosenSide: 'w' | 'b',
-      selectedBotId: BotLevelId = botId
+      selectedBotId: BotLevelId = botId,
+      startFen?: string
     ) => {
       didResumeBotRef.current = true;
       gameSessionRef.current += 1;
       cancelBotMove();
+      cancelRodentBotMove();
       clearBotDelayTimer();
       clearAnalysisQueue();
       cancelReview();
@@ -1101,23 +1190,26 @@ export function useBotGame({
       setIsHintLoading(false);
       setIsReviewAnalyzing(false);
       setReviewReport(null);
+      setPartialEvalTimeline([]);
       setReviewProgress(0);
       clearPendingPremoves();
       setVariation(null);
       lastMoveAtRef.current = Date.now();
 
-      const botPreset = BOT_PRESETS.find((b) => b.id === selectedBotId) ?? BOT_PRESETS[2];
+      const botPreset = findBotPreset(selectedBotId, maiaElo);
       setVariant('standard');
       setBackRank(undefined);
       setTimeControlId('none');
       setFlaggedSide(null);
       clock.reset();
-      startFenRef.current = STANDARD_START_FEN;
+      const resolvedStartFen =
+        startFen && startFen.trim() ? startFen.trim() : STANDARD_START_FEN;
+      startFenRef.current = resolvedStartFen;
 
-      const freshGame = new VariantChess();
+      const freshGame = new VariantChess(resolvedStartFen);
       const snapshots: PositionSnapshot[] = [
         {
-          fen: STANDARD_START_FEN,
+          fen: resolvedStartFen,
           san: null,
           from: null,
           to: null,
@@ -1157,6 +1249,7 @@ export function useBotGame({
       latestRef.current.currentBot = botPreset;
       latestRef.current.isViewingHistory = false;
       latestRef.current.resignedSide = null;
+      latestRef.current.variant = 'standard';
 
       setBotId(botPreset.id);
       setPlayerColor(chosenSide);
@@ -1181,6 +1274,7 @@ export function useBotGame({
       clearPendingPremoves,
       clearBotDelayTimer,
       clock,
+      maiaElo,
       onGameStarted,
       triggerBotTurn,
     ]
@@ -1191,6 +1285,7 @@ export function useBotGame({
       didResumeBotRef.current = true;
       gameSessionRef.current += 1;
       cancelBotMove();
+      cancelRodentBotMove();
       clearBotDelayTimer();
       clearAnalysisQueue();
       cancelReview();
@@ -1201,12 +1296,13 @@ export function useBotGame({
       setIsHintLoading(false);
       setIsReviewAnalyzing(false);
       setReviewReport(null);
+      setPartialEvalTimeline([]);
       setReviewProgress(0);
       clearPendingPremoves();
       setVariation(null);
       lastMoveAtRef.current = Date.now();
 
-      const botPreset = BOT_PRESETS.find((b) => b.id === selectedBotId) ?? BOT_PRESETS[2];
+      const botPreset = findBotPreset(selectedBotId, maiaElo);
       setVariant('standard');
       setBackRank(undefined);
       setTimeControlId('none');
@@ -1258,6 +1354,7 @@ export function useBotGame({
       clearPendingPremoves,
       clearBotDelayTimer,
       clock,
+      maiaElo,
       onGameStarted,
       triggerBotTurn,
     ]
@@ -1266,6 +1363,7 @@ export function useBotGame({
   const handleUndo = useCallback(() => {
     gameSessionRef.current += 1;
     cancelBotMove();
+    cancelRodentBotMove();
     clearBotDelayTimer();
     clearAnalysisQueue();
     cancelReview();
@@ -1276,6 +1374,7 @@ export function useBotGame({
     setIsHintLoading(false);
     setIsReviewAnalyzing(false);
     setReviewReport(null);
+    setPartialEvalTimeline([]);
     clearPendingPremoves();
     setVariation(null);
     lastMoveAtRef.current = Date.now();
@@ -1321,6 +1420,7 @@ export function useBotGame({
       return;
     gameSessionRef.current += 1;
     cancelBotMove();
+    cancelRodentBotMove();
     clearBotDelayTimer();
     clearAnalysisQueue();
     setIsBotThinking(false);
@@ -1422,6 +1522,8 @@ export function useBotGame({
     hasActiveGame,
     colorChoice,
     setColorChoice,
+    maiaElo,
+    setMaiaElo,
     playerColor,
     boardOrientation,
     flipBoard,

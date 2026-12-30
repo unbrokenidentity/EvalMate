@@ -1,13 +1,5 @@
-﻿export type BotLevelId =
-  | 'leo'
-  | 'maya'
-  | 'oliver'
-  | 'chloe'
-  | 'marcus'
-  | 'elena'
-  | 'viktor'
-  | 'aria'
-  | 'titan';
+﻿export type BotLevelId = string;
+export type BotEra = 'champion' | 'classic' | 'modern';
 
 export type BotStyle =
   | 'aggressive'
@@ -83,7 +75,12 @@ export interface BotPreset {
   eloLabel: string;
   style: BotStyle;
   styleLabel: string;
-  engineType?: 'maia' | 'stockfish';
+  engineType?: 'rodent' | 'maia' | 'stockfish';
+  personalityId?: string;
+  movetimeMs?: number;
+  avatarUrl?: string;
+  era?: BotEra;
+  years?: string;
   description: string;
   depth: number;
   multiPv: number;
@@ -238,188 +235,7 @@ export const PIECE_SETS: PieceSet[] = [
   { id: 'pixel', name: 'Pixel' },
 ];
 
-export const BOT_PRESETS: BotPreset[] = [
-  {
-    id: 'leo',
-    name: 'Leo',
-    title: 'Novice',
-    eloLabel: '450',
-    engineType: 'maia',
-    style: 'aggressive',
-    styleLabel: 'Aggressive',
-    description: 'Pushes pawns forward and goes for early attacks, often neglecting defense.',
-    depth: 2,
-    multiPv: 20,
-    temperature: 150,
-    maxLossCp: 160,
-    inaccuracyChance: 0.30,
-    mistakeChance: 0.38,
-    blunderMaxLossCp: 950,
-    missMateChance: 0.35,
-    styleWeight: 70,
-    tier: 1,
-  },
-  {
-    id: 'maya',
-    name: 'Maya',
-    title: 'Beginner',
-    eloLabel: '750',
-    engineType: 'maia',
-    style: 'tactical',
-    styleLabel: 'Tactical',
-    description: 'Looks for quick checks and captures, sometimes missing deeper counterplay.',
-    depth: 3,
-    multiPv: 18,
-    temperature: 105,
-    maxLossCp: 110,
-    inaccuracyChance: 0.30,
-    mistakeChance: 0.28,
-    blunderMaxLossCp: 650,
-    missMateChance: 0.18,
-    styleWeight: 55,
-    tier: 1,
-  },
-  {
-    id: 'oliver',
-    name: 'Oliver',
-    title: 'Casual',
-    eloLabel: '1050',
-    engineType: 'maia',
-    style: 'defensive',
-    styleLabel: 'Defensive',
-    description: 'Castles early, keeps the king safe, and prefers solid simplifications.',
-    depth: 3,
-    multiPv: 16,
-    temperature: 70,
-    maxLossCp: 85,
-    inaccuracyChance: 0.28,
-    mistakeChance: 0.20,
-    blunderMaxLossCp: 480,
-    missMateChance: 0.08,
-    styleWeight: 45,
-    tier: 1,
-  },
-  {
-    id: 'chloe',
-    name: 'Chloe',
-    title: 'Intermediate',
-    eloLabel: '1350',
-    engineType: 'maia',
-    style: 'positional',
-    styleLabel: 'Positional',
-    description: 'Fights for central squares and develops pieces cleanly before attacking.',
-    depth: 4,
-    multiPv: 14,
-    temperature: 45,
-    maxLossCp: 55,
-    inaccuracyChance: 0.26,
-    mistakeChance: 0.14,
-    blunderMaxLossCp: 380,
-    missMateChance: 0.03,
-    styleWeight: 38,
-    tier: 2,
-  },
-  {
-    id: 'marcus',
-    name: 'Marcus',
-    title: 'Club',
-    eloLabel: '1600',
-    engineType: 'maia',
-    style: 'tactical',
-    styleLabel: 'Tactical',
-    description: 'Sharp calculator who favors active pieces, forks, and forcing lines.',
-    depth: 5,
-    multiPv: 12,
-    temperature: 30,
-    maxLossCp: 40,
-    inaccuracyChance: 0.22,
-    mistakeChance: 0.09,
-    blunderMaxLossCp: 280,
-    missMateChance: 0,
-    styleWeight: 30,
-    tier: 2,
-  },
-  {
-    id: 'elena',
-    name: 'Elena',
-    title: 'Advanced',
-    eloLabel: '1850',
-    engineType: 'maia',
-    style: 'defensive',
-    styleLabel: 'Solid',
-    description: 'Patiently neutralizes threats and grinds down small endgame edges.',
-    depth: 7,
-    multiPv: 8,
-    temperature: 20,
-    maxLossCp: 30,
-    inaccuracyChance: 0.16,
-    mistakeChance: 0.05,
-    blunderMaxLossCp: 190,
-    missMateChance: 0,
-    styleWeight: 26,
-    tier: 2,
-  },
-  {
-    id: 'viktor',
-    name: 'Viktor',
-    title: 'Expert',
-    eloLabel: '2150',
-    engineType: 'maia',
-    style: 'aggressive',
-    styleLabel: 'Aggressive',
-    description: 'Builds kingside pressure, keeps queens on, and creates complex complications.',
-    depth: 9,
-    multiPv: 5,
-    temperature: 14,
-    maxLossCp: 22,
-    inaccuracyChance: 0.10,
-    mistakeChance: 0.02,
-    blunderMaxLossCp: 125,
-    missMateChance: 0,
-    styleWeight: 20,
-    tier: 3,
-  },
-  {
-    id: 'aria',
-    name: 'Aria',
-    title: 'Master',
-    eloLabel: '2450',
-    engineType: 'maia',
-    style: 'positional',
-    styleLabel: 'Positional',
-    description: 'Strong central control, clean piece coordination, and clinical technique.',
-    depth: 11,
-    multiPv: 3,
-    temperature: 7,
-    maxLossCp: 15,
-    inaccuracyChance: 0.05,
-    mistakeChance: 0,
-    blunderMaxLossCp: 55,
-    missMateChance: 0,
-    styleWeight: 14,
-    tier: 3,
-  },
-  {
-    id: 'titan',
-    name: 'Titan',
-    title: 'Grandmaster',
-    eloLabel: '2850+',
-    engineType: 'stockfish',
-    style: 'universal',
-    styleLabel: 'Universal',
-    description: 'Full-strength Stockfish 19 search with uncompromising precision.',
-    depth: 14,
-    multiPv: 1,
-    temperature: 0,
-    maxLossCp: 0,
-    inaccuracyChance: 0,
-    mistakeChance: 0,
-    blunderMaxLossCp: 0,
-    missMateChance: 0,
-    styleWeight: 0,
-    tier: 3,
-  },
-];
+export { BOT_PRESETS } from './bots';
 
 export type PuzzleDifficultyId = 'adaptive' | '0600' | '1000' | '1400' | '1800' | '2200';
 

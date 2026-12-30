@@ -5,7 +5,7 @@ import type { PuzzleMode } from '../types/puzzles';
 export interface AppRoute {
   view: AppView;
   rawPath: string;
-  botsMode: 'bot' | 'pass' | null;
+  botsMode: 'masters' | 'maia' | 'pass' | null;
   studioId: string | null;
   learnCategoryId: string | null;
   learnLessonId: string | null;
@@ -278,13 +278,15 @@ function buildRouteFromRaw(
   }
 
   let view: AppView = 'home';
-  let botsMode: 'bot' | 'pass' | null = null;
+  let botsMode: 'masters' | 'maia' | 'pass' | null = null;
   let computedRawPath: string | null = null;
   if (head === 'settings') view = 'settings';
   else if (head === 'bots') {
     view = 'bots';
-    botsMode = segments[1] === 'pass' ? 'pass' : 'bot';
-    computedRawPath = botsMode === 'pass' ? 'bots/pass' : 'bots';
+    botsMode =
+      segments[1] === 'pass' ? 'pass' : segments[1] === 'maia' ? 'maia' : 'masters';
+    computedRawPath =
+      botsMode === 'pass' ? 'bots/pass' : botsMode === 'maia' ? 'bots/maia' : 'bots';
   }
   else if (head === 'local') view = allowGame || hasActiveLocalGame ? 'local' : fallbackForGame;
   else if (head === 'more') view = 'more';

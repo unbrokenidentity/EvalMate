@@ -200,3 +200,151 @@
     font-size: 12.5px;
   }
 }
+
+.lm-bot-avatar-img-wrap {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.lm-bot-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.lm-bot-avatar-maia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.lm-bot-years {
+  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.lm-maia-card {
+  overflow: hidden;
+}
+
+.lm-maia-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 28px 28px;
+}
+
+.lm-maia-elo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lm-maia-elo-val {
+  color: var(--text);
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.lm-maia-elo-sub {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.lm-maia-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lm-maia-slider {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.lm-maia-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.lm-maia-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lm-maia-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .lm-maia-body {
+    padding: 18px;
+  }
+
+  .lm-maia-actions .lm-home-play-btn {
+    width: 100%;
+  }
+
+  .lm-bot-years {
+    display: none;
+  }
+}
+
+.lm-lobby-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 18px 14px;
+}
+
+.lm-lobby-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--panel-alt);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.lm-lobby-quick-chip:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 640px) {
+  .lm-lobby {
+    gap: 12px;
+  }
+
+  .lm-lobby-mode-bar {
+    padding: 0 16px 10px;
+  }
+
+  .lm-lobby-top {
+    padding: 4px 16px 12px;
+  }
+}

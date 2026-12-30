@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n/locales';
 import { STUDIO_CATEGORIES } from '../../studio/catalog';
 import type { StudioCategoryId, StudioDefaultMode } from '../../types/studio';
 import { Modal } from '../Modal';
+import { SelectPicker } from '../SelectPicker';
 
 interface StudioAdminModalProps {
   open: boolean;
@@ -116,38 +117,35 @@ export function StudioAdminModal({
 
           <div className="lm-studio-import-grid">
             <div>
-              <label className="lm-field-label" htmlFor="admin-cat">
-                {t('Category')}
-              </label>
-              <select
-                id="admin-cat"
+              <span className="lm-field-label">{t('Category')}</span>
+              <SelectPicker
                 value={adminCategory}
-                onChange={(e) => onChangeAdminCategory(e.target.value as StudioCategoryId | 'auto')}
+                options={[
+                  { value: 'auto', label: t('Auto (detect from PGN)') },
+                  ...STUDIO_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
+                    value: c.id,
+                    label: t(c.label),
+                  })),
+                ]}
+                onChange={(v) => onChangeAdminCategory(v as StudioCategoryId | 'auto')}
+                ariaLabel={t('Category')}
                 className="lm-select"
-              >
-                <option value="auto">{t('Auto (detect from PGN)')}</option>
-                {STUDIO_CATEGORIES.filter((c) => c.id !== 'all').map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {t(c.label)}
-                  </option>
-                ))}
-              </select>
+              />
             </div>
 
             <div>
-              <label className="lm-field-label" htmlFor="admin-mode">
-                {t('Default mode')}
-              </label>
-              <select
-                id="admin-mode"
+              <span className="lm-field-label">{t('Default mode')}</span>
+              <SelectPicker
                 value={adminDefaultMode}
-                onChange={(e) => onChangeAdminDefaultMode(e.target.value as StudioDefaultMode | 'auto')}
+                options={[
+                  { value: 'auto', label: t('Auto (detect from PGN)') },
+                  { value: 'study', label: t('Study (read & step)') },
+                  { value: 'interactive', label: t('Interactive (guess moves)') },
+                ]}
+                onChange={(v) => onChangeAdminDefaultMode(v as StudioDefaultMode | 'auto')}
+                ariaLabel={t('Default mode')}
                 className="lm-select"
-              >
-                <option value="auto">{t('Auto (detect from PGN)')}</option>
-                <option value="study">{t('Study (read & step)')}</option>
-                <option value="interactive">{t('Interactive (guess moves)')}</option>
-              </select>
+              />
             </div>
           </div>
 

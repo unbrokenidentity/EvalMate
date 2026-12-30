@@ -38,6 +38,7 @@ import {
 } from '../utils/openingTree';
 import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
 import { safeChess } from '../utils/safeChess';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { useI18n } from '../i18n/locales';
@@ -77,7 +78,8 @@ interface OpeningTreeTrainerProps {
   onExit: () => void;
   onPlayVsBot?: (
     moves: Array<{ from: string; to: string; promotion?: string }>,
-    side: OpeningSide
+    side: OpeningSide,
+    startFen?: string
   ) => void;
 }
 
@@ -801,7 +803,7 @@ export function OpeningTreeTrainer({
       .slice(1, viewIndex + 1)
       .filter((s): s is TreeSnapshot & { from: string; to: string } => Boolean(s.from && s.to))
       .map((s) => ({ from: s.from, to: s.to, promotion: s.promotion }));
-    onPlayVsBot(moves, course.side);
+    onPlayVsBot(moves, course.side, snapshots[0]?.fen);
   }, [course.side, onPlayVsBot, snapshots, viewIndex]);
 
   useEffect(() => {
@@ -919,9 +921,52 @@ export function OpeningTreeTrainer({
   );
 
   return (
-    <div className={`lm-game lm-game--opening ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+    <div className={`lm-game lm-game--opening lm-game--sheet ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
       <div className="lm-game-main">
-        <div className="lm-player">
+        <BoardTopBar
+          className="lm-mobile-only"
+          title={sessionTitle}
+          subtitle={
+            roundStatus === 'completed' && matchedLineTitle
+              ? matchedLineTitle
+              : t('Random opponent branches weighted by frequency')
+          }
+          badge={
+            <span className="lm-rating">
+              {t('{count} lines', { count: tree.totalBranches })}
+            </span>
+          }
+          onBack={onExit}
+          right={
+            <>
+              <span className="lm-puzzle-mobile-streak">
+                <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
+                {streak}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowEval((prev) => !prev)}
+                className={`lm-icon-btn ${showEval ? 'lm-icon-btn--active' : ''}`}
+                title={t('Toggle eval bar')}
+                aria-label={t('Toggle eval bar')}
+              >
+                <Cpu className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))
+                }
+                className="lm-icon-btn"
+                title={t('Flip board')}
+                aria-label={t('Flip board')}
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+              </button>
+            </>
+          }
+        />
+        <div className="lm-player lm-desktop-only">
           <div className="lm-player-left">
             <div className="lm-player-avatar">
               <GitBranch className="h-4 w-4 text-[var(--green)]" />
@@ -967,7 +1012,7 @@ export function OpeningTreeTrainer({
             <button
               type="button"
               onClick={onExit}
-              className="lm-btn lm-btn-sm lm-opening-mobile-hide"
+              className="lm-btn lm-btn-sm"
               title={t('Back to course')}
             >
               <ArrowLeft className="h-3.5 w-3.5" />

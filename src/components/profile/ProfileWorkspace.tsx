@@ -50,7 +50,8 @@ interface ProfileWorkspaceProps {
   onGameActiveChange?: (active: boolean) => void;
   onPlayVsBot?: (
     moves: Array<{ from: string; to: string; promotion?: string }>,
-    side: 'w' | 'b'
+    side: 'w' | 'b',
+    startFen?: string
   ) => void;
   onOpenInAnalysis?: (pgn: string) => void;
 }

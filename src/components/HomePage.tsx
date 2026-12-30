@@ -52,7 +52,7 @@ interface HomePageProps {
   onDismissBanner: () => void;
 }
 
-const SHOWCASE_BOTS: BotLevelId[] = ['leo', 'oliver', 'aria', 'titan'];
+const SHOWCASE_BOTS: BotLevelId[] = ['morphy', 'tal', 'fischer', 'kasparov'];
 
 export function HomePage({
   hasActiveGame,
@@ -73,7 +73,6 @@ export function HomePage({
   onOpenImport,
   onOpenEditor,
   onOpenPlayers,
-  onOpenPassAndPlay,
   hasActiveLocalGame,
   onResumeLocalGame,
   onDismissBanner,
@@ -134,8 +133,16 @@ export function HomePage({
 
       <section className="lm-panel lm-home-hero lm-home-hero--v2">
         <div className="lm-home-hero-head">
-          <div className="lm-home-hero-mark">
-            <BrandMark size={30} />
+          <div className="lm-home-hero-title-wrap">
+            <div className="lm-home-hero-mark">
+              <BrandMark size={26} />
+            </div>
+            <div>
+              <h1 className="lm-home-title">{t('Play Chess')}</h1>
+              <p className="lm-home-sub">
+                {t('Challenge computer opponents with distinct playstyles or sharpen your tactics with puzzles.')}
+              </p>
+            </div>
           </div>
           <div className="lm-home-hero-status">
             <span className={`lm-home-badge ${isEngineReady ? 'lm-home-badge--ready' : ''}`}>
@@ -145,16 +152,11 @@ export function HomePage({
           </div>
         </div>
 
-        <h1 className="lm-home-title">{t('Play Chess')}</h1>
-        <p className="lm-home-sub">
-          {t('Challenge computer opponents with distinct playstyles or sharpen your tactics with puzzles.')}
-        </p>
-
         <div className="lm-home-cta">
           <button
             type="button"
             onClick={onPlayBots}
-            className="lm-btn lm-btn-primary lm-home-play-btn"
+            className="lm-btn lm-btn-accent lm-home-play-btn"
           >
             <Play className="h-4 w-4 fill-current" />
             <span>{t('Play vs Computer')}</span>
@@ -205,18 +207,6 @@ export function HomePage({
                 <span>{t('Import PGN')}</span>
               </button>
             )}
-            {onOpenPlayers && (
-              <button type="button" onClick={onOpenPlayers} className="lm-home-chip">
-                <Users className="h-3.5 w-3.5" />
-                <span>{t('Players')}</span>
-              </button>
-            )}
-            {onOpenPassAndPlay && (
-              <button type="button" onClick={onOpenPassAndPlay} className="lm-home-chip">
-                <Users className="h-3.5 w-3.5" />
-                <span>{t('Pass & Play')}</span>
-              </button>
-            )}
           </div>
         )}
       </section>
@@ -237,7 +227,7 @@ export function HomePage({
               <ChevronRight className="h-4 w-4 text-[var(--text-faint)]" />
             </div>
             <div className="lm-home-tile-title">{t('Play vs Computer')}</div>
-            <div className="lm-home-tile-sub">{t('Choose from 9 AI personalities')}</div>
+            <div className="lm-home-tile-sub">{t('Chess legends & Maia-3 AI')}</div>
           </button>
 
           <button type="button" onClick={onOpenPuzzles} className="lm-panel lm-home-tile">

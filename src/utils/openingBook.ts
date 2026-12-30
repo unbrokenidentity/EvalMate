@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js';
 import { getBookMoves } from 'polyglot-book-js';
+import { tr } from '../i18n/locales';
 
 interface OpeningLine {
   name: string;
@@ -358,5 +359,73 @@ export function isBookPosition(fen: string): boolean {
 export function lookupOpening(fen: string): string | null {
   const map = getBaseBookMap();
   const normalized = normalizeFen(fen);
-  return map.get(normalized) ?? (isTheoryPosition(fen) ? 'Theory' : null);
+  return map.get(normalized) ?? (isTheoryPosition(fen) ? tr('Theory') : null);
+}
+
+export function pickBookMove(
+  fen: string,
+  maxMoveNumber = 7
+): { from: string; to: string; promotion?: string } | null {
+  if (polyglotBuffers.length === 0) return null;
+
+  let chess: Chess;
+  try {
+    chess = new Chess(fen);
+  } catch {
+    return null;
+  }
+
+  if (chess.moveNumber() > maxMoveNumber) return null;
+
+  const candidates: Array<{ uci: string; weight: number }> = [];
+  for (const buf of polyglotBuffers) {
+    try {
+      const moves = getBookMoves(fen, buf) as Array<{ uci: string; weight: number }>;
+      for (const mv of moves) {
+        if (mv.weight > 0) {
+          candidates.push({
+            uci: CASTLE_MAP[mv.uci] ?? mv.uci,
+            weight: mv.weight,
+          });
+        }
+      }
+    } catch {
+    }
+  }
+
+  if (candidates.length === 0) return null;
+
+  const totalWeight = candidates.reduce((sum, item) => sum + item.weight, 0);
+  let roll = Math.random() * totalWeight;
+  let pickedUci = candidates[0].uci;
+
+  for (const item of candidates) {
+    roll -= item.weight;
+    if (roll <= 0) {
+      pickedUci = item.uci;
+      break;
+    }
+  }
+
+  const order = [pickedUci, ...candidates.map((item) => item.uci)];
+  for (const uci of order) {
+    if (uci.length < 4) continue;
+    try {
+      const mv = chess.move({
+        from: uci.slice(0, 2),
+        to: uci.slice(2, 4),
+        promotion: (uci.length > 4 ? uci[4] : undefined) as 'q' | 'r' | 'b' | 'n' | undefined,
+      });
+      if (mv) {
+        return {
+          from: mv.from,
+          to: mv.to,
+          promotion: mv.promotion,
+        };
+      }
+    } catch {
+    }
+  }
+
+  return null;
 }

@@ -20,7 +20,7 @@ export function useTheme() {
     window.localStorage.setItem(STORAGE_KEY, theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', isDark ? '#09090b' : '#f7f7f8');
+      meta.setAttribute('content', isDark ? '#141519' : '#eef0f4');
     }
   }, [theme]);
 

@@ -727,8 +727,12 @@
     display: none;
   }
 
-  .lm-game.lm-game--opening:not(.lm-game--no-eval) {
-    --board-size: min(calc(100vw - 16px), calc(100dvh - 280px), 520px);
+  .lm-game--opening .lm-opening-mobile-coach {
+    max-height: none;
+    min-height: 0;
+    border-radius: 18px 18px 0 0;
+    border: 0;
+    border-top: 1px solid var(--border);
   }
 }
 
@@ -761,4 +765,48 @@
 .lm-opening-menu-item:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.lm-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lm-action-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  min-height: 68px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-alt);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+
+.lm-action-tile:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.lm-action-tile:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lm-action-tile:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lm-action-tile--primary {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-soft);
+  color: var(--green);
 }

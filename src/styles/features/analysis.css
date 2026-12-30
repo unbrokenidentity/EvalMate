@@ -114,18 +114,24 @@
 }
 
 @media (max-width: 900px) {
-  .lm-an-side {
-    display: flex;
-    margin-top: 8px;
+  .lm-an-topstrip {
+    margin-left: 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 4px 10px;
   }
 
-  .lm-main--game .lm-game-main {
-    flex-shrink: 0;
+  .lm-an-side {
+    display: flex;
+    margin-top: 6px;
   }
 
   .lm-an-panel {
-    min-height: 220px;
-    max-height: 260px;
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 0;
   }
 }
 

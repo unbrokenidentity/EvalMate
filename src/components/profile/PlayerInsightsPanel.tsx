@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react';
-import { BarChart3, ChevronDown, Flame, Sparkles, Target, TrendingUp } from 'lucide-react';
+import { BarChart3, ChevronDown, Flame, Loader2, Sparkles, Target, TrendingUp } from 'lucide-react';
 import { useI18n } from '../../i18n/locales';
 import type { TimeClass, UserGameEntry } from '../../types/profile';
 import {
   computePlayerInsights,
   type OpeningInsight,
   type PhaseAccuracySummary,
+  type RatingSeries,
 } from '../../utils/playerInsights';
 import { timeClassLabel } from '../../utils/profileFormat';
+import { SelectPicker } from '../SelectPicker';
 import {
   GameLengthBars,
   RatingTrendChart,
@@ -18,6 +20,10 @@ import {
 interface PlayerInsightsPanelProps {
   games: UserGameEntry[];
   phaseAccuracy?: PhaseAccuracySummary | null;
+  externalRatingSeries?: Partial<Record<TimeClass, RatingSeries>>;
+  hasMoreGames?: boolean;
+  isLoadingMore?: boolean;
+  onLoadMoreGames?: () => void;
   onSelectGame?: (uid: string) => void;
   onSelectOpening?: (openingName: string, side: 'all' | 'w' | 'b') => void;
   onSelectTimeClass?: (timeClass: TimeClass) => void;
@@ -28,6 +34,10 @@ type OpeningSortMode = 'popular' | 'best' | 'worst';
 export function PlayerInsightsPanel({
   games,
   phaseAccuracy = null,
+  externalRatingSeries,
+  hasMoreGames,
+  isLoadingMore,
+  onLoadMoreGames,
   onSelectGame,
   onSelectOpening,
   onSelectTimeClass,
@@ -38,6 +48,20 @@ export function PlayerInsightsPanel({
   const [openingSort, setOpeningSort] = useState<OpeningSortMode>('popular');
 
   const insights = useMemo(() => computePlayerInsights(games), [games]);
+
+  const mergedRatingSeries = useMemo(() => {
+    if (!externalRatingSeries || Object.keys(externalRatingSeries).length === 0) {
+      return insights.ratingSeriesByTimeClass;
+    }
+    return { ...insights.ratingSeriesByTimeClass, ...externalRatingSeries };
+  }, [externalRatingSeries, insights.ratingSeriesByTimeClass]);
+
+  const defaultRatingTc = useMemo(() => {
+    if (insights.defaultRatingTimeClass && mergedRatingSeries[insights.defaultRatingTimeClass]) {
+      return insights.defaultRatingTimeClass;
+    }
+    return (Object.keys(mergedRatingSeries)[0] as TimeClass | undefined) ?? null;
+  }, [insights.defaultRatingTimeClass, mergedRatingSeries]);
 
   const displayedOpenings = useMemo(() => {
     const source =
@@ -89,7 +113,9 @@ export function PlayerInsightsPanel({
         </div>
         <div className="lm-insights-fav-name">{item.name}</div>
         <div className="lm-insights-fav-sub lm-mono">
-          <span className="text-[var(--success)]">{item.winRate}% W</span>
+          <span className="text-[var(--success)]">
+            {t('{pct}% W', { pct: item.winRate })}
+          </span>
           <span> · </span>
           <span>{t('{count} games', { count: item.games })}</span>
           {item.avgAccuracy !== null && (
@@ -116,7 +142,7 @@ export function PlayerInsightsPanel({
           <BarChart3 className="h-4 w-4 text-[var(--success)]" />
           <span>{t('Player insights')}</span>
           <span className="lm-rating normal-case">
-            {insights.winRate}% W
+            {t('{pct}% W', { pct: insights.winRate })}
             {insights.overallAccuracy !== null ? ` · ${insights.overallAccuracy.toFixed(1)}%` : ''}
           </span>
         </span>
@@ -134,6 +160,22 @@ export function PlayerInsightsPanel({
       >
         <div className="lm-profile-accounts-collapse-inner">
           <div className="lm-panel lm-insights-body">
+            {hasMoreGames && onLoadMoreGames && (
+              <div className="lm-insights-load-bar">
+                <span className="text-xs text-[var(--text-muted)]">
+                  {t('Based on {count} loaded games', { count: games.length })}
+                </span>
+                <button
+                  type="button"
+                  onClick={onLoadMoreGames}
+                  disabled={isLoadingMore}
+                  className="lm-btn lm-btn-sm"
+                >
+                  {isLoadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  <span>{t('Load +200 games')}</span>
+                </button>
+              </div>
+            )}
             <div className="lm-insights-kpis">
               <div className="lm-insights-kpi">
                 <div className="lm-insights-kpi-label">
@@ -142,7 +184,11 @@ export function PlayerInsightsPanel({
                 </div>
                 <div className="lm-insights-kpi-val lm-mono">{insights.winRate}%</div>
                 <div className="lm-insights-kpi-sub lm-mono">
-                  {insights.wins}W · {insights.draws}D · {insights.losses}L
+                  {t('{wins}W · {draws}D · {losses}L', {
+                    wins: insights.wins,
+                    draws: insights.draws,
+                    losses: insights.losses,
+                  })}
                 </div>
               </div>
 
@@ -171,7 +217,9 @@ export function PlayerInsightsPanel({
                 </div>
                 <div className="lm-insights-kpi-sub lm-mono">
                   {insights.openingsAll[0]
-                    ? `${insights.openingsAll[0].winRate}% W · ${insights.openingsAll[0].games}`
+                    ? `${t('{pct}% W', { pct: insights.openingsAll[0].winRate })} · ${
+                        insights.openingsAll[0].games
+                      }`
                     : t('No opening data')}
                 </div>
               </div>
@@ -181,7 +229,9 @@ export function PlayerInsightsPanel({
                   <Flame className="h-3.5 w-3.5 text-[var(--amber)]" />
                   <span>{t('Best streak')}</span>
                 </div>
-                <div className="lm-insights-kpi-val lm-mono">{insights.longestWinStreak}W</div>
+                <div className="lm-insights-kpi-val lm-mono">
+                  {t('{wins}W', { wins: insights.longestWinStreak })}
+                </div>
                 <div className="lm-insights-kpi-sub">
                   {insights.avgMoves > 0
                     ? t('Avg {count} moves', { count: insights.avgMoves })
@@ -201,13 +251,20 @@ export function PlayerInsightsPanel({
                         : item.outcome === 'loss'
                           ? 'is-loss'
                           : 'is-draw';
-                    const letter = item.outcome === 'win' ? 'W' : item.outcome === 'loss' ? 'L' : 'D';
+                    const letter =
+                      item.outcome === 'win'
+                        ? t('W')
+                        : item.outcome === 'loss'
+                          ? t('L')
+                          : t('D');
                     return (
                       <button
                         key={item.uid}
                         type="button"
                         onClick={() => onSelectGame?.(item.uid)}
-                        title={`vs ${item.opponent}${item.opening ? ` · ${item.opening}` : ''}`}
+                        title={`${t('vs {name}', { name: item.opponent })}${
+                          item.opening ? ` · ${item.opening}` : ''
+                        }`}
                         className={`lm-insights-form-pill ${cls}`}
                       >
                         {letter}
@@ -218,10 +275,10 @@ export function PlayerInsightsPanel({
               </div>
             )}
 
-            {insights.defaultRatingTimeClass && (
+            {defaultRatingTc && (
               <RatingTrendChart
-                seriesMap={insights.ratingSeriesByTimeClass}
-                defaultTimeClass={insights.defaultRatingTimeClass}
+                seriesMap={mergedRatingSeries}
+                defaultTimeClass={defaultRatingTc}
                 onSelectGame={onSelectGame}
               />
             )}
@@ -250,7 +307,8 @@ export function PlayerInsightsPanel({
                         </span>
                         <WdlStackedBar wins={tc.wins} draws={tc.draws} losses={tc.losses} compact />
                         <span className="lm-insights-len-val lm-mono">
-                          {tc.winRate}% W<small> ({tc.games})</small>
+                          {t('{pct}% W', { pct: tc.winRate })}
+                          <small> ({tc.games})</small>
                         </span>
                       </button>
                     ))}
@@ -314,16 +372,17 @@ export function PlayerInsightsPanel({
                         </button>
                       ))}
                     </div>
-                    <select
+                    <SelectPicker
                       value={openingSort}
-                      onChange={(e) => setOpeningSort(e.target.value as OpeningSortMode)}
-                      className="lm-select !mt-0 !h-7 !w-auto !text-xs"
-                      aria-label={t('Sort openings')}
-                    >
-                      <option value="popular">{t('Most played')}</option>
-                      <option value="best">{t('Best winrate')}</option>
-                      <option value="worst">{t('Needs work')}</option>
-                    </select>
+                      options={[
+                        { value: 'popular', label: t('Most played') },
+                        { value: 'best', label: t('Best winrate') },
+                        { value: 'worst', label: t('Needs work') },
+                      ]}
+                      onChange={(v) => setOpeningSort(v as OpeningSortMode)}
+                      ariaLabel={t('Sort openings')}
+                      className="!mt-0 !h-7 !w-auto !text-xs"
+                    />
                   </div>
                 </div>
 
@@ -389,7 +448,7 @@ export function PlayerInsightsPanel({
                       <div className="lm-insights-opening-bar">
                         <WdlStackedBar wins={op.wins} draws={op.draws} losses={op.losses} compact />
                         <span className="lm-mono text-[11px] font-semibold text-[var(--text)]">
-                          {op.winRate}% W
+                          {t('{pct}% W', { pct: op.winRate })}
                         </span>
                       </div>
                     </button>

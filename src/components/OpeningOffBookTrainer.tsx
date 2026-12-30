@@ -20,19 +20,20 @@ import type { GameSettings } from '../hooks/useGameSettings';
 import type { useStockfish } from '../hooks/useStockfish';
 import {
   BOARD_THEMES,
-  BOT_PRESETS,
   type BestMove,
   type BoardShape,
   type EvalInfo,
   type HintState,
   type MoveClassification,
 } from '../types/chess';
+import { INTERNAL_SPARRING_BOT as SPARRING_BOT } from '../types/bots';
 import type { OpeningCourse, OpeningSide } from '../types/openings';
 import { getPrincipleTip } from '../utils/offBookPrinciples';
 import { evaluateMove } from '../utils/moveEvaluation';
 import { buildOpeningTree, normalizeFenKey, type OpeningTree } from '../utils/openingTree';
 import { playChessMoveSound, playSanMoveSound, playSound } from '../utils/sound';
 import { safeChess } from '../utils/safeChess';
+import { BoardTopBar } from './BoardTopBar';
 import { ChessBoardPanel } from './ChessBoardPanel';
 import { EvalBar } from './EvalBar';
 import { useI18n } from '../i18n/locales';
@@ -66,12 +67,12 @@ interface OpeningOffBookTrainerProps {
   onExit: () => void;
   onPlayVsBot?: (
     moves: Array<{ from: string; to: string; promotion?: string }>,
-    side: OpeningSide
+    side: OpeningSide,
+    startFen?: string
   ) => void;
 }
 
 const TARGET_SURVIVAL_MOVES = 6;
-const SPARRING_BOT = BOT_PRESETS.find((b) => b.id === 'elena') ?? BOT_PRESETS[5];
 const PIECE_VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
 function parseUci(uci: string): { from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' } {
@@ -780,7 +781,7 @@ export function OpeningOffBookTrainer({
       .slice(1, viewIndex + 1)
       .filter((s): s is OffBookSnapshot & { from: string; to: string } => Boolean(s.from && s.to))
       .map((s) => ({ from: s.from, to: s.to, promotion: s.promotion }));
-    onPlayVsBot(moves, course.side);
+    onPlayVsBot(moves, course.side, snapshots[0]?.fen);
   }, [course.side, onPlayVsBot, snapshots, viewIndex]);
 
   useEffect(() => {
@@ -887,9 +888,44 @@ export function OpeningOffBookTrainer({
     phase === 'playing' && coachHint && coachHint.fen === displayedFen ? coachHint : null;
 
   return (
-    <div className={`lm-game lm-game--opening ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
+    <div className={`lm-game lm-game--opening lm-game--sheet ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}>
       <div className="lm-game-main">
-        <div className="lm-player">
+        <BoardTopBar
+          className="lm-mobile-only"
+          title={t(course.title)}
+          subtitle={
+            leftTheory
+              ? t('Opponent deviated with {move} · {current}/{target} moves', { move: deviationMoveSan ?? '', current: Math.min(survivalMoves, TARGET_SURVIVAL_MOVES), target: TARGET_SURVIVAL_MOVES })
+              : t('Waiting for opponent deviation…')
+          }
+          badge={<span className="lm-rating">{t('Off-book')}</span>}
+          onBack={onExit}
+          right={
+            <>
+              <button
+                type="button"
+                onClick={() => setShowEval((prev) => !prev)}
+                className={`lm-icon-btn ${showEval ? 'lm-icon-btn--active' : ''}`}
+                title={t('Toggle eval bar')}
+                aria-label={t('Toggle eval bar')}
+              >
+                <Cpu className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setBoardOrientation((prev) => (prev === 'white' ? 'black' : 'white'))
+                }
+                className="lm-icon-btn"
+                title={t('Flip board')}
+                aria-label={t('Flip board')}
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+              </button>
+            </>
+          }
+        />
+        <div className="lm-player lm-desktop-only">
           <div className="lm-player-left">
             <div className="lm-player-avatar">
               <ShieldAlert className="h-4 w-4 text-[var(--amber)]" />
@@ -931,7 +967,7 @@ export function OpeningOffBookTrainer({
             <button
               type="button"
               onClick={onExit}
-              className="lm-btn lm-btn-sm lm-opening-mobile-hide"
+              className="lm-btn lm-btn-sm"
               title={t('Back to course')}
             >
               <ArrowLeft className="h-3.5 w-3.5" />

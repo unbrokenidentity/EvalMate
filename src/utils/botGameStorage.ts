@@ -1,3 +1,4 @@
+import { BOT_PRESETS } from '../types/bots';
 import type { BotLevelId, ColorChoice, PositionSnapshot } from '../types/chess';
 import { isGameVariant, type GameVariant } from '../types/gameVariants';
 import type { PersistedClockState } from '../types/timeControl';
@@ -16,6 +17,7 @@ export interface PersistedBotGame {
   moves: PersistedBotMove[];
   snapshots: PositionSnapshot[];
   botId: BotLevelId;
+  maiaElo?: number;
   playerColor: 'w' | 'b';
   boardOrientation: 'white' | 'black';
   colorChoice: ColorChoice;
@@ -31,6 +33,12 @@ function isSnapshot(value: unknown): value is PositionSnapshot {
   if (!value || typeof value !== 'object') return false;
   const snap = value as Partial<PositionSnapshot>;
   return typeof snap.fen === 'string';
+}
+
+function isKnownBotId(value: unknown): value is BotLevelId {
+  if (typeof value !== 'string' || !value) return false;
+  if (value === 'maia' || value === 'titan') return true;
+  return BOT_PRESETS.some((b) => b.id === value);
 }
 
 export function loadPersistedBotGame(): PersistedBotGame | null {
@@ -54,20 +62,11 @@ export function loadPersistedBotGame(): PersistedBotGame | null {
     const lastSnapshot = parsed.snapshots[parsed.snapshots.length - 1];
     if (lastSnapshot.fen !== chess.fen()) return null;
 
-    const validBotIds: BotLevelId[] = [
-      'leo',
-      'maya',
-      'oliver',
-      'chloe',
-      'marcus',
-      'elena',
-      'viktor',
-      'aria',
-      'titan',
-    ];
-    const botId = validBotIds.includes(parsed.botId as BotLevelId)
-      ? (parsed.botId as BotLevelId)
-      : 'oliver';
+    const botId: BotLevelId = isKnownBotId(parsed.botId) ? parsed.botId : 'tal';
+    const maiaElo =
+      typeof parsed.maiaElo === 'number' && Number.isFinite(parsed.maiaElo)
+        ? Math.max(600, Math.min(2600, Math.round(parsed.maiaElo)))
+        : undefined;
     const colorChoice: ColorChoice =
       parsed.colorChoice === 'w' || parsed.colorChoice === 'b' || parsed.colorChoice === 'random'
         ? parsed.colorChoice
@@ -81,6 +80,7 @@ export function loadPersistedBotGame(): PersistedBotGame | null {
       moves: parsed.moves as PersistedBotMove[],
       snapshots: parsed.snapshots,
       botId,
+      maiaElo,
       playerColor: parsed.playerColor,
       boardOrientation,
       colorChoice,

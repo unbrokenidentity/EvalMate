@@ -171,10 +171,13 @@ export function App() {
   }, [settings.pieceSetId]);
 
   useEffect(() => {
-    if (activeView === 'bots' || activeView === 'game') {
+    if (
+      (activeView === 'bots' && route.botsMode === 'maia') ||
+      (activeView === 'game' && game.currentBot.engineType === 'maia')
+    ) {
       maia.preload();
     }
-  }, [activeView, maia.preload]);
+  }, [activeView, game.currentBot.engineType, maia.preload, route.botsMode]);
 
   // Drop a consumed analysis seed when leaving the Analysis tab so re-entering
   // it later doesn't reopen the previously imported game.
@@ -191,6 +194,18 @@ export function App() {
     void prefetchStudiesCatalog();
   }, [engine.isEngineReady]);
 
+  const didPreloadMaiaRef = useRef(false);
+  useEffect(() => {
+    if (showSplash || !engine.isEngineReady || didPreloadMaiaRef.current) return;
+    didPreloadMaiaRef.current = true;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return;
+    const timer = window.setTimeout(() => {
+      maia.preload();
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [engine.isEngineReady, maia.preload, showSplash]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [route.rawPath]);
@@ -203,6 +218,25 @@ export function App() {
     [game, timeControlId, variant]
   );
 
+  const handlePlayMaia = useCallback(
+    (elo: number) => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      game.setMaiaElo(elo);
+      game.startNewGame('maia', game.colorChoice, {
+        timeControlId,
+        variant: 'standard',
+        maiaElo: elo,
+      });
+    },
+    [game, timeControlId]
+  );
+
+  const primaryProfileAccount =
+    profile.accounts.find((a) => Boolean(a.avatarUrl)) ??
+    profile.accounts.find((a) => a.platform === 'chesscom') ??
+    profile.accounts[0] ??
+    null;
+
   return (
     <div className="lm-app">
       <TopNav
@@ -213,7 +247,9 @@ export function App() {
         isEngineReady={engine.isEngineReady}
         currentBotName={game.currentBot.name}
         hideBottomNav={isBoardLayout}
+        hideMobileHeader={isBoardLayout}
         onBack={handleMobileBack}
+        profileAccount={primaryProfileAccount}
       />
 
       <main
@@ -224,11 +260,11 @@ export function App() {
               ? ''
               : 'lm-main--lobby'
         } ${
-          (activeView === 'archive' || activeView === 'profile' || activeView === 'players' || activeView === 'analysis' || activeView === 'editor') && isBoardLayout
+          activeView === 'editor' && isBoardLayout
             ? 'lm-main--scroll-board'
             : ''
         }`.trim()}>
-        <div key={activeView} className={`lm-view ${isBoardLayout ? '' : `lm-view--${navDir}`}`.trim()}>
+        <div key={activeView} className={`lm-view lm-view--${navDir}`}>
           {activeView === 'home' ? (
             <HomePage
               hasActiveGame={game.hasActiveGame}
@@ -264,10 +300,8 @@ export function App() {
               onOpenArchive={() => navigateTo('archive')}
               onOpenPlayers={() => navigateTo('players')}
               onOpenProfile={() => navigateTo('profile')}
-              onOpenBots={() => navigateTo('bots')}
+              onOpenStudio={() => navigateTo('studio')}
               onOpenPassAndPlay={openPassAndPlay}
-              hasActiveLocalGame={localGame.hasActiveGame}
-              onResumeLocalGame={() => navigateTo('local')}
               accounts={profile.accounts}
               theme={theme}
               onSetTheme={setTheme}
@@ -331,8 +365,8 @@ export function App() {
               }}
               onGoBack={goBack}
               onTrainerActiveChange={setIsOpeningTrainerOpen}
-              onPlayVsBot={(moves, side) => {
-                game.startGameFromMoves(moves, side);
+              onPlayVsBot={(moves, side, startFen) => {
+                game.startGameFromMoves(moves, side, undefined, startFen);
               }}
             />
           ) : activeView === 'studio' ? (
@@ -369,8 +403,8 @@ export function App() {
               }}
               onGoBack={goBack}
               onGameActiveChange={setIsArchiveGameOpen}
-              onPlayVsBot={(moves, side) => {
-                game.startGameFromMoves(moves, side);
+              onPlayVsBot={(moves, side, startFen) => {
+                game.startGameFromMoves(moves, side, undefined, startFen);
               }}
               onOpenInAnalysis={(pgn) => openInAnalysis({ pgn })}
             />
@@ -391,8 +425,8 @@ export function App() {
               }}
               onGoBack={goBack}
               onPlayerActiveChange={setIsPlayersOpen}
-              onPlayVsBot={(moves, side) => {
-                game.startGameFromMoves(moves, side);
+              onPlayVsBot={(moves, side, startFen) => {
+                game.startGameFromMoves(moves, side, undefined, startFen);
               }}
               onOpenInAnalysis={(pgn) => openInAnalysis({ pgn })}
             />
@@ -410,8 +444,8 @@ export function App() {
               }}
               onGoBack={goBack}
               onGameActiveChange={setIsProfileGameOpen}
-              onPlayVsBot={(moves, side) => {
-                game.startGameFromMoves(moves, side);
+              onPlayVsBot={(moves, side, startFen) => {
+                game.startGameFromMoves(moves, side, undefined, startFen);
               }}
               onOpenInAnalysis={(pgn) => openInAnalysis({ pgn })}
             />
@@ -421,6 +455,7 @@ export function App() {
               engine={engine}
               isEngineReady={engine.isEngineReady}
               onGameLoadedChange={setIsImportGameLoaded}
+              onBack={() => goBack('more')}
             />
           ) : activeView === 'analysis' ? (
             <AnalysisWorkspace
@@ -432,6 +467,7 @@ export function App() {
                 profile.accounts.find((a) => a.platform === 'lichess')?.username ?? ''
               }
               onOpenEditor={(fen) => openEditor(fen)}
+              onBack={() => goBack('more')}
             />
           ) : activeView === 'editor' ? (
             <BoardEditorWorkspace
@@ -441,12 +477,16 @@ export function App() {
               onPlayVsBotFromFen={(fen, side, botId) => {
                 game.startGameFromFen(fen, side, botId);
               }}
+              onBack={() => goBack('analysis')}
             />
           ) : activeView === 'bots' ? (
             <BotLobby
               colorChoice={game.colorChoice}
               onChangeColorChoice={game.setColorChoice}
               onPlayBot={handlePlayBot}
+              onPlayMaia={handlePlayMaia}
+              maiaElo={game.maiaElo}
+              onChangeMaiaElo={game.setMaiaElo}
               isEngineReady={engine.isEngineReady}
               maiaStatus={maia.status}
               maiaProgress={maia.progress}
@@ -454,7 +494,10 @@ export function App() {
               onChangeTimeControlId={setTimeControlId}
               variant={variant}
               onChangeVariant={setVariant}
-              initialMode={route.botsMode ?? 'bot'}
+              initialMode={route.botsMode ?? 'masters'}
+              onModeChange={(nextMode) => {
+                navigateToPath(nextMode === 'masters' ? 'bots' : `bots/${nextMode}`);
+              }}
               hasActiveLocalGame={localGame.hasActiveGame}
               onStartPassAndPlay={openPassAndPlay}
               onResumePassAndPlay={() => navigateTo('local')}
@@ -465,6 +508,8 @@ export function App() {
               settings={settings}
               engine={engine}
               isEngineReady={engine.isEngineReady}
+              onUpdateSetting={updateSetting}
+              onOpenInAnalysis={(fen) => openInAnalysis({ fen })}
               onBackToLobby={() => navigateToPath('bots/pass')}
             />
           ) : (
@@ -472,7 +517,11 @@ export function App() {
               game={game}
               settings={settings}
               isEngineReady={engine.isEngineReady}
+              profileAccount={primaryProfileAccount}
+              onUpdateSetting={updateSetting}
+              onOpenInAnalysis={(fen) => openInAnalysis({ fen })}
               onPickAnotherBot={() => navigateTo('bots')}
+              onBack={() => goBack('bots')}
             />
           )}
         </div>

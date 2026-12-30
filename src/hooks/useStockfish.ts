@@ -16,6 +16,7 @@ import { safeVariantChess } from '../utils/chess960';
 import { EvalCache, getTerminalEval, type CachedEval } from '../engine/evalCache';
 import { buildGameReviewReport, type PartialMoveUpdate, type ReviewFenEvalOptions } from '../engine/gameReviewer';
 import { getCachedCloudEval, lookupCloudEval } from '../engine/cloudEval';
+import { tr } from '../i18n/locales';
 import { ReviewWorkerPool } from '../engine/reviewPool';
 import {
   createUciWorker,
@@ -337,7 +338,7 @@ export function useStockfish(reviewDepth: ReviewDepth = 14) {
               signedAfter > -220 &&
               !(after.evalInfo.type === 'mate' && signedAfter < 0);
             if (notBlunder) {
-              resolvedOpening = openingAfter ?? 'Opening theory';
+              resolvedOpening = openingAfter ?? tr('Opening theory');
             }
           }
         }

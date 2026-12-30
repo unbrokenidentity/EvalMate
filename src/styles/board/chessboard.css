@@ -1,5 +1,3 @@
-/* Chessboard (chessground), eval bar and promotion picker */
-
 .lm-board-row {
   display: flex;
   align-items: stretch;
@@ -256,56 +254,27 @@
 
 @media (max-width: 640px) {
   .lm-board-row {
-    flex-direction: column;
     gap: 6px;
   }
 
-  .lm-board-holder {
-    flex: none;
-    width: 100%;
+  .lm-board-frame {
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
   }
 
   .lm-eval {
-    flex-direction: row;
-    width: 100%;
-    height: 20px;
-    gap: 8px;
+    width: 8px;
+    gap: 0;
   }
 
   .lm-eval-label {
-    width: 44px;
-    margin-left: 0;
-    flex-shrink: 0;
+    display: none;
   }
 
   .lm-eval-track {
-    flex-direction: row;
-    flex: 1;
-    width: auto;
-    height: 8px;
-  }
-
-  .lm-eval[data-orientation='white'] .lm-eval-track {
-    justify-content: flex-start;
-  }
-
-  .lm-eval[data-orientation='black'] .lm-eval-track {
-    justify-content: flex-end;
-  }
-
-  .lm-eval-white {
-    width: var(--eval-pct);
-    height: 100%;
-    transition: width 240ms ease-out;
-  }
-
-  .lm-eval-mid {
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    right: auto;
-    width: 1px;
-    height: auto;
+    width: 8px;
+    border-radius: 999px;
   }
 }
 

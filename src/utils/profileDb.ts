@@ -6,6 +6,7 @@ import type {
 } from '../types/profile';
 import type { GameReviewReport, PositionSnapshot, SidePhaseBreakdown } from '../types/chess';
 import type { PhaseAccuracySummary } from './playerInsights';
+import { tr } from '../i18n/locales';
 
 const DB_NAME = 'evalmate-profile-db';
 const DB_VERSION = 1;
@@ -17,7 +18,7 @@ let dbPromise: Promise<IDBDatabase> | null = null;
 
 function openProfileDb(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {
-    return Promise.reject(new Error('IndexedDB is not available'));
+    return Promise.reject(new Error(tr('IndexedDB is not available')));
   }
   if (dbPromise) return dbPromise;
 
@@ -45,7 +46,7 @@ function openProfileDb(): Promise<IDBDatabase> {
 
     req.onerror = () => {
       dbPromise = null;
-      reject(req.error ?? new Error('Failed to open profile IndexedDB'));
+      reject(req.error ?? new Error(tr('Failed to open profile IndexedDB')));
     };
   });
 

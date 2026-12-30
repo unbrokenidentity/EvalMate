@@ -1,4 +1,4 @@
-import { createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Api } from '@lichess-org/chessground/api';
 import type { Color, Role } from '@lichess-org/chessground/types';
 import {
@@ -27,14 +27,17 @@ import {
   type CastlingFlags,
   type EditorPositionState,
 } from '../utils/fenEditor';
+import { BoardTopBar } from './BoardTopBar';
 import { BoardEditorBoard, type EditorTool } from './BoardEditorBoard';
 import { Modal } from './Modal';
+import { SelectPicker } from './SelectPicker';
 
 interface BoardEditorWorkspaceProps {
   settings: GameSettings;
   initialFen?: string | null;
   onAnalyzePosition: (fen: string) => void;
   onPlayVsBotFromFen: (fen: string, side: 'w' | 'b', botId: BotLevelId) => void;
+  onBack?: () => void;
 }
 
 const ROLES: Role[] = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'];
@@ -57,6 +60,7 @@ export function BoardEditorWorkspace({
   initialFen = null,
   onAnalyzePosition,
   onPlayVsBotFromFen,
+  onBack,
 }: BoardEditorWorkspaceProps) {
   const { t } = useI18n();
   const [posState, setPosState] = useState<EditorPositionState>(() =>
@@ -69,7 +73,7 @@ export function BoardEditorWorkspace({
 
   const [isPlayModalOpen, setIsPlayModalOpen] = useState(false);
   const [chosenSide, setChosenSide] = useState<'w' | 'b'>('w');
-  const [chosenBotId, setChosenBotId] = useState<BotLevelId>('oliver');
+  const [chosenBotId, setChosenBotId] = useState<BotLevelId>('tal');
 
   const cgApiRef = useRef<Api | null>(null);
 
@@ -157,11 +161,19 @@ export function BoardEditorWorkspace({
             onPointerDown={(e) => startPaletteDrag(color, role, e)}
             onClick={() => setTool({ kind: 'piece', color, role })}
             className={`lm-ed-piece-btn ${active ? 'active' : ''}`}
-            aria-label={`${color} ${role}`}
-            title={`${color} ${role}`}
+            aria-label={`${t(color === 'white' ? 'White' : 'Black')} ${t(
+              role.charAt(0).toUpperCase() + role.slice(1)
+            )}`}
+            title={`${t(color === 'white' ? 'White' : 'Black')} ${t(
+              role.charAt(0).toUpperCase() + role.slice(1)
+            )}`}
           >
             <span className="cg-wrap lm-ed-piece-cg">
-              {createElement('piece', { className: `${role} ${color}` })}
+              <span
+                dangerouslySetInnerHTML={{
+                  __html: `<piece class="${role} ${color}"></piece>`,
+                }}
+              />
             </span>
           </button>
         );
@@ -183,6 +195,26 @@ export function BoardEditorWorkspace({
     <>
       <div className="lm-game lm-game--no-eval lm-game--archive">
         <div className="lm-game-main">
+          <BoardTopBar
+            className="lm-mobile-only"
+            title={t('Board editor')}
+            badge={
+              <span className="lm-rating">
+                {validation.ok ? t('Valid') : t('Invalid')}
+              </span>
+            }
+            onBack={() => onBack?.()}
+            right={
+              <button
+                type="button"
+                disabled={!validation.ok}
+                onClick={() => onAnalyzePosition(validation.fen)}
+                className="lm-btn lm-btn-primary lm-btn-sm"
+              >
+                {t('Analyze')}
+              </button>
+            }
+          />
           <div className="lm-panel lm-ed-bar">
             {renderPaletteRow(topColor)}
             <div className="lm-ed-tools">
@@ -319,21 +351,17 @@ export function BoardEditorWorkspace({
               </div>
 
               <div>
-                <label className="lm-field-label" htmlFor="ed-ep-select">
-                  {t('En passant')}
-                </label>
-                <select
-                  id="ed-ep-select"
+                <span className="lm-field-label">{t('En passant')}</span>
+                <SelectPicker
                   value={epOptions.includes(posState.epSquare) ? posState.epSquare : '-'}
-                  onChange={(e) => setPosState((p) => ({ ...p, epSquare: e.target.value }))}
-                  className="lm-select !mt-1.5"
-                >
-                  {epOptions.map((sq) => (
-                    <option key={sq} value={sq}>
-                      {sq === '-' ? t('None') : sq}
-                    </option>
-                  ))}
-                </select>
+                  options={epOptions.map((sq) => ({
+                    value: sq,
+                    label: sq === '-' ? t('None') : sq,
+                  }))}
+                  onChange={(value) => setPosState((p) => ({ ...p, epSquare: value }))}
+                  ariaLabel={t('En passant')}
+                  className="w-full !mt-1.5"
+                />
               </div>
 
               <div>
@@ -432,21 +460,17 @@ export function BoardEditorWorkspace({
           </div>
 
           <div className="lm-profile-connect-field">
-            <label className="lm-field-label" htmlFor="ed-bot-select">
-              {t('Opponent')}
-            </label>
-            <select
-              id="ed-bot-select"
+            <span className="lm-field-label">{t('Opponent')}</span>
+            <SelectPicker
               value={chosenBotId}
-              onChange={(e) => setChosenBotId(e.target.value as BotLevelId)}
-              className="lm-select !mt-0"
-            >
-              {BOT_PRESETS.map((bot) => (
-                <option key={bot.id} value={bot.id}>
-                  {bot.name} ({bot.eloLabel})
-                </option>
-              ))}
-            </select>
+              options={BOT_PRESETS.map((bot) => ({
+                value: bot.id,
+                label: `${bot.name} (${bot.eloLabel})`,
+              }))}
+              onChange={(value) => setChosenBotId(value as BotLevelId)}
+              ariaLabel={t('Opponent')}
+              className="w-full !mt-0"
+            />
           </div>
 
           <div className="lm-profile-connect-actions">

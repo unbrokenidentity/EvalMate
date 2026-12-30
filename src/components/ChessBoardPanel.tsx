@@ -1,5 +1,4 @@
 import {
-  createElement,
   memo,
   useCallback,
   useEffect,
@@ -23,6 +22,7 @@ import { applyPremovesToFen, toPremoveDests, type PendingPremove } from '../util
 import { playSound } from '../utils/sound';
 import { useI18n } from '../i18n/locales';
 import { getVariantPositionInfo, isVariantPromotionMove } from '../utils/chess960';
+import { safeChess } from '../utils/safeChess';
 
 interface ChessBoardPanelProps {
   fen: string;
@@ -67,6 +67,32 @@ const PROMOTION_PIECES: Array<{
 
 const EMPTY_SHAPES: BoardShape[] = [];
 const EMPTY_PREMOVES: PendingPremove[] = [];
+const SQUARE_RE = /^[a-h][1-8]$/;
+
+function sanitizeAutoShapes(
+  boardShapes: BoardShape[],
+  hint: HintState | null,
+  displayFen: string
+): DrawShape[] {
+  const shapes: DrawShape[] = [];
+  for (const shape of boardShapes) {
+    if (!SQUARE_RE.test(shape.orig)) continue;
+    const validDest = shape.dest && SQUARE_RE.test(shape.dest) ? shape.dest : undefined;
+    shapes.push({
+      orig: shape.orig as Key,
+      dest: validDest && validDest !== shape.orig ? (validDest as Key) : undefined,
+      brush: shape.brush,
+    });
+  }
+  if (hint && hint.fen === displayFen && SQUARE_RE.test(hint.from)) {
+    const validTo =
+      hint.stage !== 1 && SQUARE_RE.test(hint.to) && hint.to !== hint.from
+        ? (hint.to as Key)
+        : undefined;
+    shapes.push({ orig: hint.from as Key, dest: validTo, brush: 'blue' });
+  }
+  return shapes;
+}
 
 function getSquareOverlayPosition(square: string, orientation: 'white' | 'black'): CSSProperties {
   const fileIdx = 'abcdefgh'.indexOf(square[0]);
@@ -157,7 +183,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     isGameOver = info?.isGameOver ?? false;
     boardDests = (info?.dests ?? new Map()) as Dests;
   } else {
-    chess = new Chess(fen);
+    chess = safeChess(fen);
     turn = chess.turn();
     inCheck = chess.inCheck();
     isGameOver = chess.isGameOver();
@@ -182,6 +208,20 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     [fen, variant, pendingPremoves, playerColor]
   );
   const displayChess = variant === 'chess960' ? null : chess;
+
+  const syncShapes = useCallback(() => {
+    const cg = cgRef.current;
+    const el = containerRef.current;
+    if (!cg || !el) return;
+    if (el.clientWidth === 0 || el.clientHeight === 0) {
+      cg.setAutoShapes([]);
+      return;
+    }
+    cg.state.dom.bounds.clear();
+    cg.setAutoShapes(sanitizeAutoShapes(boardShapes, hint, displayFen));
+  }, [boardShapes, hint, displayFen]);
+  const syncShapesRef = useRef(syncShapes);
+  syncShapesRef.current = syncShapes;
 
   const activePromotion =
     pendingPromotion && pendingPromotion.fen === displayFen ? pendingPromotion : null;
@@ -311,6 +351,8 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
     });
 
     cgRef.current = cg;
+    cg.setAutoShapes([]);
+    syncShapesRef.current();
 
     return () => {
       cg.destroy();
@@ -339,6 +381,7 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       customHighlights.set(pm.to as Key, 'premove-sq');
     }
 
+    cg.setAutoShapes([]);
     cg.set({
       fen: displayFen,
       orientation: boardOrientation,
@@ -362,13 +405,14 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
       premovable: {
         enabled: canInteract && effectivePremoves && !analysisMode && !isPlayerTurn,
         customDests:
-          canInteract && effectivePremoves && !analysisMode && !isPlayerTurn && displayChess
-            ? toPremoveDests(displayChess, playerColor)
+          canInteract && effectivePremoves && !analysisMode && !isPlayerTurn
+            ? toPremoveDests(safeChess(displayFen), playerColor)
             : new Map(),
       },
     });
 
     cg.state.dom.bounds.clear();
+    syncShapesRef.current();
   }, [
     fen,
     chess,
@@ -405,24 +449,18 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
   }, [clearBoardBounds]);
 
   useEffect(() => {
-    const cg = cgRef.current;
-    if (!cg) return;
+    syncShapes();
+  }, [syncShapes]);
 
-    const shapes: DrawShape[] = boardShapes.map((shape) => ({
-      orig: shape.orig as Key,
-      dest: shape.dest as Key | undefined,
-      brush: shape.brush,
-    }));
-
-    if (hint && hint.fen === displayFen) {
-      if (hint.stage === 1) {
-        shapes.push({ orig: hint.from as Key, brush: 'blue' });
-      } else {
-        shapes.push({ orig: hint.from as Key, dest: hint.to as Key, brush: 'blue' });
-      }
-    }
-    cg.setAutoShapes(shapes);
-  }, [boardShapes, hint, displayFen]);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      syncShapesRef.current();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const choosePromotion = (type: 'q' | 'r' | 'b' | 'n') => {
     const promotion = activePromotion;
@@ -490,9 +528,13 @@ export const ChessBoardPanel = memo(function ChessBoardPanel({
                   className="lm-promo-piece"
                 >
                   <span className="cg-wrap lm-promo-cg">
-                    {createElement('piece', {
-                      className: `${item.role} ${movableColor === 'w' ? 'white' : 'black'}`,
-                    })}
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: `<piece class="${item.role} ${
+                          movableColor === 'w' ? 'white' : 'black'
+                        }"></piece>`,
+                      }}
+                    />
                   </span>
                 </button>
               ))}

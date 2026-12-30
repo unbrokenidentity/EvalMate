@@ -1,4 +1,5 @@
 import { Chess, castlingSide, normalizeMove } from 'chessops/chess';
+import { tr } from '../i18n/locales';
 import { makeFen, parseFen } from 'chessops/fen';
 import { makeSanAndPlay } from 'chessops/san';
 import { isNormal, type CastlingSide, type Move, type Role, type Square } from 'chessops/types';
@@ -236,12 +237,12 @@ export class VariantChess {
     const fromSq = parseSquare(input.from);
     const toSq = parseSquare(input.to);
     if (fromSq === undefined || toSq === undefined) {
-      throw new Error('Illegal move');
+      throw new Error(tr('Illegal move'));
     }
 
     const piece = this.pos.board.get(fromSq);
     if (!piece || piece.color !== this.pos.turn) {
-      throw new Error('Illegal move');
+      throw new Error(tr('Illegal move'));
     }
 
     const mover = this.pos.turn;
@@ -274,12 +275,12 @@ export class VariantChess {
 
     const picked = exactMatch ?? castleTargetMatch;
     if (!picked) {
-      throw new Error('Illegal move');
+      throw new Error(tr('Illegal move'));
     }
 
     const mv = picked.move;
     if (!isNormal(mv)) {
-      throw new Error('Illegal move');
+      throw new Error(tr('Illegal move'));
     }
 
     const capturedPiece = this.pos.board.get(mv.to);

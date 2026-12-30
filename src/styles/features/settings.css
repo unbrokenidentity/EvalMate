@@ -63,6 +63,12 @@
   .lm-settings-nav {
     flex-direction: row;
     overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px;
+  }
+
+  .lm-settings-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .lm-settings-tab {

@@ -30,10 +30,12 @@ import { useI18n } from '../../i18n/locales';
 import { BOARD_THEMES } from '../../types/chess';
 import { getLichessStudyUrl } from '../../utils/lichessApi';
 import { playSanMoveSound } from '../../utils/sound';
+import { BoardTopBar } from '../BoardTopBar';
 import { ChessBoardPanel } from '../ChessBoardPanel';
 import { EvalBar } from '../EvalBar';
 import { MarkdownComment } from '../MarkdownComment';
 import { PlayerBanner } from '../PlayerBanner';
+import { SelectPicker } from '../SelectPicker';
 import { StudyMoveTree } from '../StudyMoveTree';
 import { StudioViewerModals } from './StudioViewerModals';
 
@@ -164,12 +166,48 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
   return (
     <>
       <div
-        className={`lm-game lm-game--studio ${
+        className={`lm-game lm-game--studio lm-game--sheet ${
           hasPlayers ? 'lm-game--studio-players' : ''
         } ${showEval && settings.showEvalBar ? '' : 'lm-game--no-eval'}`.trim()}
       >
         <div className="lm-game-main">
-          <div className="lm-player">
+          <BoardTopBar
+            className="lm-mobile-only"
+            title={currentChapter.name}
+            subtitle={matchPlayersSubtitle}
+            badge={
+              <span className="lm-rating">
+                {chapterIndex + 1}/{studio.chapters.length}
+              </span>
+            }
+            onBack={exitCurrentStudy}
+            backLabel={t('All studies')}
+            right={
+              !currentChapter.isTextOnly ? (
+                <div className="lm-seg lm-studio-mode-seg">
+                  <button
+                    type="button"
+                    onClick={() => switchMode('study')}
+                    className={mode === 'study' ? 'active' : ''}
+                    title={t('Study')}
+                    aria-label={t('Study')}
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => switchMode('interactive')}
+                    className={mode === 'interactive' ? 'active' : ''}
+                    title={t('Interactive')}
+                    aria-label={t('Interactive')}
+                  >
+                    <GraduationCap className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ) : undefined
+            }
+          />
+          <div className="lm-player lm-desktop-only">
             <div className="lm-player-left">
               <div className="lm-player-avatar">
                 {mode === 'interactive' ? (
@@ -217,110 +255,6 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span className="lm-desktop-only">{t('Studies')}</span>
-              </button>
-            </div>
-          </div>
-
-          <div
-            className={`lm-panel lm-learn-mobile-prompt lm-studio-mobile-comment ${
-              interactiveFeedback === 'wrong' || wrongBannerText
-                ? 'lm-learn-mobile-prompt--error'
-                : interactiveCompleted || awaitingNextReply || interactiveFeedback === 'correct'
-                  ? 'lm-learn-mobile-prompt--success'
-                  : ''
-            }`.trim()}
-          >
-            <div className="lm-learn-mobile-prompt-text">
-              {wrongBannerText && !altBranchPrompt && (
-                <div className="lm-studio-mobile-error">
-                  <X className="h-3.5 w-3.5 shrink-0" />
-                  <span>{wrongBannerText}</span>
-                </div>
-              )}
-
-              {awaitingNextReply ? (
-                courseCommentText ? (
-                  <MarkdownComment text={displayedCommentText} />
-                ) : (
-                  t('Good move! Tap Next to continue.')
-                )
-              ) : courseCommentText ? (
-                <MarkdownComment text={displayedCommentText} />
-              ) : mode === 'interactive' ? (
-                interactiveCompleted ? (
-                  t('Chapter line completed!')
-                ) : !wrongBannerText ? (
-                  t('Find the study move for {side}', {
-                    side: interactiveColor === 'w' ? t('White') : t('Black'),
-                  })
-                ) : null
-              ) : (
-                <span className="lm-muted">
-                  {currentChapter.opening || t('Step through the moves or explore on the board.')}
-                </span>
-              )}
-            </div>
-
-            <div className="lm-learn-mobile-prompt-actions">
-              {awaitingNextReply && (
-                <button
-                  type="button"
-                  onClick={handleAdvanceInteractiveReply}
-                  className="lm-mobile-live-btn"
-                >
-                  {t('Next')}
-                </button>
-              )}
-              {courseCommentText.length > 160 && (
-                <button
-                  type="button"
-                  onClick={() => setIsNoteModalOpen(true)}
-                  className="lm-mobile-live-btn"
-                >
-                  {t('Read')}
-                </button>
-              )}
-              {lang !== 'en' && Boolean(trimmedComment) && (
-                <button
-                  type="button"
-                  onClick={handleToggleTranslateComment}
-                  className={`lm-icon-btn ${showTranslatedComment ? 'lm-icon-btn--active' : ''}`}
-                  title={showTranslatedComment ? t('Show original') : t('Translate note')}
-                  aria-label={showTranslatedComment ? t('Show original') : t('Translate note')}
-                >
-                  {isTranslatingComment ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Languages className="h-3.5 w-3.5" />
-                  )}
-                </button>
-              )}
-              {altBranchPrompt && (
-                <button
-                  type="button"
-                  onClick={handleDismissAltBranch}
-                  className="lm-mobile-live-btn"
-                >
-                  {t('Try again')}
-                </button>
-              )}
-              {adhocBaseId !== null && (
-                <button
-                  type="button"
-                  onClick={() => selectNode(adhocBaseId)}
-                  className="lm-mobile-live-btn"
-                >
-                  {t('Mainline')}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setShowEval((p) => !p)}
-                className={`lm-icon-btn ${showEval ? 'lm-icon-btn--active' : ''}`}
-                title={t('Toggle Stockfish eval')}
-                aria-label={t('Toggle Stockfish eval')}
-              >
-                <Cpu className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -443,21 +377,23 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
             )}
 
           {hasPlayers && (
-            <PlayerBanner
-              side={topSide}
-              isBot={false}
-              fen={displayedFen}
-              isTurn={liveTurn === topSide}
-              isThinking={false}
-              isGameOver={isGameOver}
-              showSideDot
-              playerName={topSide === 'w' ? currentChapter.white! : currentChapter.black!}
-              playerElo={
-                topSide === 'w'
-                  ? currentChapter.whiteElo || undefined
-                  : currentChapter.blackElo || undefined
-              }
-            />
+            <div className="lm-desktop-only">
+              <PlayerBanner
+                side={topSide}
+                isBot={false}
+                fen={displayedFen}
+                isTurn={liveTurn === topSide}
+                isThinking={false}
+                isGameOver={isGameOver}
+                showSideDot
+                playerName={topSide === 'w' ? currentChapter.white! : currentChapter.black!}
+                playerElo={
+                  topSide === 'w'
+                    ? currentChapter.whiteElo || undefined
+                    : currentChapter.blackElo || undefined
+                }
+              />
+            </div>
           )}
 
           <div className="lm-board-row">
@@ -489,22 +425,24 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
           </div>
 
           {hasPlayers && (
-            <PlayerBanner
-              side={bottomSide}
-              isBot={false}
-              fen={displayedFen}
-              isTurn={liveTurn === bottomSide}
-              isThinking={false}
-              isGameOver={isGameOver}
-              compact
-              showSideDot
-              playerName={bottomSide === 'w' ? currentChapter.white! : currentChapter.black!}
-              playerElo={
-                bottomSide === 'w'
-                  ? currentChapter.whiteElo || undefined
-                  : currentChapter.blackElo || undefined
-              }
-            />
+            <div className="lm-desktop-only">
+              <PlayerBanner
+                side={bottomSide}
+                isBot={false}
+                fen={displayedFen}
+                isTurn={liveTurn === bottomSide}
+                isThinking={false}
+                isGameOver={isGameOver}
+                compact
+                showSideDot
+                playerName={bottomSide === 'w' ? currentChapter.white! : currentChapter.black!}
+                playerElo={
+                  bottomSide === 'w'
+                    ? currentChapter.whiteElo || undefined
+                    : currentChapter.blackElo || undefined
+                }
+              />
+            </div>
           )}
 
           <div className="lm-panel lm-toolbar">
@@ -636,7 +574,8 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
             <div className="lm-panel-header">
               <span className="truncate">{studio.title}</span>
               <div className="lm-panel-header-actions">
-                <span className="lm-rating normal-case tracking-normal">
+                <span className="lm-rating normal-case tracking-normal flex items-center gap-1">
+                  <Check className="h-3 w-3" />
                   {completedCount}/{studio.chapters.length}
                 </span>
                 <button
@@ -691,63 +630,6 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
             </div>
 
             <div className="lm-panel-body lm-learn-card-body">
-              <div className="lm-studio-chapter-bar">
-                <button
-                  type="button"
-                  disabled={!hasPrevChapter}
-                  onClick={() => selectChapter(chapterIndex - 1)}
-                  className="lm-icon-btn"
-                  title={t('Previous chapter')}
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-
-                <select
-                  value={chapterIndex}
-                  onChange={(e) => selectChapter(Number(e.target.value))}
-                  className="lm-select !mt-0 !h-8 flex-1"
-                  aria-label={t('Select chapter')}
-                >
-                  {studio.chapters.map((ch, idx) => (
-                    <option key={ch.id} value={idx}>
-                      {idx + 1}. {ch.name}
-                    </option>
-                  ))}
-                </select>
-
-                <button
-                  type="button"
-                  disabled={!hasNextChapter}
-                  onClick={() => selectChapter(chapterIndex + 1)}
-                  className="lm-icon-btn"
-                  title={t('Next chapter')}
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-
-              {mode === 'interactive' && !currentChapter.isTextOnly && (
-                <div className="lm-studio-side-switch">
-                  <span className="lm-field-label">{t('Practice side')}</span>
-                  <div className="lm-seg">
-                    <button
-                      type="button"
-                      onClick={() => resetChapterState(currentChapter, 'interactive', studio, 'w')}
-                      className={interactiveColor === 'w' ? 'active' : ''}
-                    >
-                      {t('White')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => resetChapterState(currentChapter, 'interactive', studio, 'b')}
-                      className={interactiveColor === 'b' ? 'active' : ''}
-                    >
-                      {t('Black')}
-                    </button>
-                  </div>
-                </div>
-              )}
-
               {mode === 'interactive' && interactiveCompleted && (
                 <div className="lm-learn-coach-actions">
                   <div className="lm-puzzle-banner lm-puzzle-banner--success">
@@ -755,16 +637,6 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
                     <span>{t('Chapter completed!')}</span>
                   </div>
                   <div className="lm-win-row">
-                    {hasNextChapter && (
-                      <button
-                        type="button"
-                        onClick={() => selectChapter(chapterIndex + 1)}
-                        className="lm-btn lm-btn-primary lm-btn-sm"
-                      >
-                        <ArrowRight className="h-3.5 w-3.5" />
-                        <span>{t('Next chapter')}</span>
-                      </button>
-                    )}
                     <button
                       type="button"
                       onClick={() => switchMode('study')}
@@ -772,14 +644,6 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       <span>{t('Analyze')}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => resetChapterState(currentChapter, 'interactive', studio)}
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>{t('Play again')}</span>
                     </button>
                   </div>
                 </div>
@@ -913,37 +777,6 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
                   </div>
                 )}
 
-              {mode === 'interactive' &&
-                !currentChapter.isTextOnly &&
-                !interactiveCompleted &&
-                !awaitingNextReply &&
-                !altBranchPrompt && (
-                  <div className="lm-win-row">
-                    <button
-                      type="button"
-                      onClick={handleInteractiveHint}
-                      disabled={activeNode.children.length === 0}
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <Lightbulb className="h-3.5 w-3.5" />
-                      <span>{hintState?.stage === 1 ? t('Show arrow') : t('Get a hint')}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleViewSolutionStep}
-                      disabled={
-                        isAutoReplying ||
-                        wrongPreviewSnap !== null ||
-                        activeNode.children.length === 0
-                      }
-                      className="lm-btn lm-btn-sm"
-                    >
-                      <Eye className="h-3.5 w-3.5" />
-                      <span>{t('View solution')}</span>
-                    </button>
-                  </div>
-                )}
-
               {adhocBaseId !== null && (
                 <button
                   type="button"
@@ -954,6 +787,61 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
                   <span>{t('Return to study line')}</span>
                 </button>
               )}
+
+              {mode === 'interactive' && !currentChapter.isTextOnly && (
+                <div className="lm-studio-side-switch">
+                  <span className="lm-field-label">{t('Practice side')}</span>
+                  <div className="lm-seg">
+                    <button
+                      type="button"
+                      onClick={() => resetChapterState(currentChapter, 'interactive', studio, 'w')}
+                      className={interactiveColor === 'w' ? 'active' : ''}
+                    >
+                      {t('White')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => resetChapterState(currentChapter, 'interactive', studio, 'b')}
+                      className={interactiveColor === 'b' ? 'active' : ''}
+                    >
+                      {t('Black')}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="lm-studio-chapter-bar">
+                <button
+                  type="button"
+                  disabled={!hasPrevChapter}
+                  onClick={() => selectChapter(chapterIndex - 1)}
+                  className="lm-icon-btn"
+                  title={t('Previous chapter')}
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <SelectPicker
+                  value={String(chapterIndex)}
+                  options={studio.chapters.map((ch, idx) => ({
+                    value: String(idx),
+                    label: `${idx + 1}. ${ch.name}`,
+                  }))}
+                  onChange={(val) => selectChapter(Number(val))}
+                  ariaLabel={t('Select chapter')}
+                  className="flex-1 !h-8"
+                />
+
+                <button
+                  type="button"
+                  disabled={!hasNextChapter}
+                  onClick={() => selectChapter(chapterIndex + 1)}
+                  className="lm-icon-btn"
+                  title={t('Next chapter')}
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
 
               <button
                 type="button"
@@ -978,7 +866,7 @@ export function StudioViewer({ session, settings }: StudioViewerProps) {
           </section>
 
           {!currentChapter.isTextOnly && (mode === 'study' || interactiveCompleted) && (
-            <section className="lm-panel lm-move-panel" aria-label={t('Study move tree')}>
+            <section className="lm-panel lm-move-panel lm-desktop-only" aria-label={t('Study move tree')}>
               <div className="lm-panel-header">
                 <span>{t('Moves')}</span>
                 <div className="lm-move-nav">

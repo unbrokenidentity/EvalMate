@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Download, Loader2, RotateCcw, Search, Trash2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Download,
+  Loader2,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { useI18n } from '../../i18n/locales';
 import type {
   ArchiveGameEntry,
@@ -9,6 +18,9 @@ import type {
 } from '../../types/archive';
 import type { BoardTheme, PieceSetId } from '../../types/chess';
 import { GameListCard } from '../GameListCard';
+import { Modal } from '../Modal';
+import { SelectPicker } from '../SelectPicker';
+import { SkeletonList } from '../SkeletonList';
 import { ArchivePlayerAvatar } from './ArchivePlayersLobby';
 
 export interface ArchiveGamesFilterState {
@@ -69,6 +81,8 @@ export function ArchivePlayerGames({
 }: ArchivePlayerGamesProps) {
   const { lang, t } = useI18n();
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const [draftFilters, setDraftFilters] = useState<ArchiveGamesFilterState>(filters);
 
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
@@ -170,11 +184,17 @@ export function ArchivePlayerGames({
                   <span className="lm-player-wdl-l" style={{ width: `${wdlL}%` }} />
                 </div>
                 <div className="lm-archive-wdl-legend lm-mono">
-                  <span className="text-[var(--success)]">{wdlW}% W</span>
+                  <span className="text-[var(--success)]">
+                    {t('{pct}% W', { pct: wdlW })}
+                  </span>
                   <span className="text-[var(--text-muted)]"> · </span>
-                  <span className="text-[var(--text-muted)]">{wdlD}% D</span>
+                  <span className="text-[var(--text-muted)]">
+                    {t('{pct}% D', { pct: wdlD })}
+                  </span>
                   <span className="text-[var(--text-muted)]"> · </span>
-                  <span className="text-[var(--red)]">{wdlL}% L</span>
+                  <span className="text-[var(--red)]">
+                    {t('{pct}% L', { pct: wdlL })}
+                  </span>
                 </div>
               </div>
             )}
@@ -199,7 +219,19 @@ export function ArchivePlayerGames({
             />
           </div>
 
-          <div className="lm-archive-filter-controls">
+          <button
+            type="button"
+            onClick={() => {
+              setDraftFilters(filters);
+              setIsFiltersOpen(true);
+            }}
+            className={`lm-filter-chip-btn lm-mobile-only ${hasActiveFilter ? 'active' : ''}`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>{t('Filters')}</span>
+          </button>
+
+          <div className="lm-archive-filter-controls lm-desktop-only">
             <div className="lm-seg lm-archive-seg">
               {(['all', 'w', 'b'] as const).map((side) => (
                 <button
@@ -216,57 +248,59 @@ export function ArchivePlayerGames({
               ))}
             </div>
 
-            <select
+            <SelectPicker
               value={filters.outcome}
-              onChange={(e) => {
+              options={[
+                { value: 'all', label: t('All results') },
+                { value: 'win', label: t('Wins') },
+                { value: 'draw', label: t('Draws') },
+                { value: 'loss', label: t('Losses') },
+              ]}
+              onChange={(v) => {
                 setVisibleLimit(PAGE_SIZE);
                 onChangeFilters({
                   ...filters,
-                  outcome: e.target.value as 'all' | ArchiveOutcome,
+                  outcome: v as 'all' | ArchiveOutcome,
                 });
               }}
-              className="lm-select !mt-0 !h-8 !w-auto"
-              aria-label={t('Result filter')}
-            >
-              <option value="all">{t('All results')}</option>
-              <option value="win">{t('Wins')}</option>
-              <option value="draw">{t('Draws')}</option>
-              <option value="loss">{t('Losses')}</option>
-            </select>
+              ariaLabel={t('Result filter')}
+              className="!mt-0 !h-8 !w-auto"
+            />
 
-            <select
+            <SelectPicker
               value={filters.opening}
-              onChange={(e) => {
+              options={[
+                { value: 'all', label: t('All openings') },
+                ...topOpenings.map(([name, count]) => ({
+                  value: name,
+                  label: `${name} (${count})`,
+                })),
+              ]}
+              onChange={(v) => {
                 setVisibleLimit(PAGE_SIZE);
-                onChangeFilters({ ...filters, opening: e.target.value });
+                onChangeFilters({ ...filters, opening: v });
               }}
-              className="lm-select !mt-0 !h-8 !w-auto lm-archive-opening-select"
-              aria-label={t('Opening filter')}
-            >
-              <option value="all">{t('All openings')}</option>
-              {topOpenings.map(([name, count]) => (
-                <option key={name} value={name}>
-                  {name} ({count})
-                </option>
-              ))}
-            </select>
+              ariaLabel={t('Opening filter')}
+              className="!mt-0 !h-8 !w-auto lm-archive-opening-select"
+            />
 
-            <select
+            <SelectPicker
               value={filters.sort}
-              onChange={(e) => {
+              options={[
+                { value: 'newest', label: t('Newest') },
+                { value: 'oldest', label: t('Oldest') },
+                { value: 'longest', label: t('Most moves') },
+              ]}
+              onChange={(v) => {
                 setVisibleLimit(PAGE_SIZE);
                 onChangeFilters({
                   ...filters,
-                  sort: e.target.value as 'newest' | 'oldest' | 'longest',
+                  sort: v as 'newest' | 'oldest' | 'longest',
                 });
               }}
-              className="lm-select !mt-0 !h-8 !w-auto"
-              aria-label={t('Sort games')}
-            >
-              <option value="newest">{t('Newest')}</option>
-              <option value="oldest">{t('Oldest')}</option>
-              <option value="longest">{t('Most moves')}</option>
-            </select>
+              ariaLabel={t('Sort games')}
+              className="!mt-0 !h-8 !w-auto"
+            />
 
             {hasActiveFilter && (
               <button
@@ -309,10 +343,7 @@ export function ArchivePlayerGames({
         )}
 
         {isLoading ? (
-          <div className="lm-empty gap-2">
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <span>{t('Loading player games…')}</span>
-          </div>
+          <SkeletonList rows={6} />
         ) : error ? (
           <div className="lm-empty flex-col gap-3 py-8">
             <span>{error}</span>
@@ -382,6 +413,130 @@ export function ArchivePlayerGames({
           </>
         )}
       </section>
+
+      <Modal
+        open={isFiltersOpen}
+        onClose={() => setIsFiltersOpen(false)}
+        label={t('Filters')}
+        variant="sheet"
+      >
+        <div className="lm-dialog-header">
+          <h2 className="lm-dialog-title">{t('Filters')}</h2>
+          <button
+            type="button"
+            onClick={() => setIsFiltersOpen(false)}
+            className="lm-icon-btn"
+            aria-label={t('Close')}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="lm-dialog-body lm-puzzle-filters">
+          <div className="lm-lobby-side">
+            <span className="lm-field-label">{t('Playing as')}</span>
+            <div className="lm-seg lm-seg--wrap">
+              {(['all', 'w', 'b'] as const).map((side) => (
+                <button
+                  key={side}
+                  type="button"
+                  onClick={() => setDraftFilters((prev) => ({ ...prev, side }))}
+                  className={draftFilters.side === side ? 'active' : ''}
+                >
+                  {side === 'all' ? t('All') : side === 'w' ? t('White') : t('Black')}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <span className="lm-field-label">{t('Result')}</span>
+            <SelectPicker
+              value={draftFilters.outcome}
+              options={[
+                { value: 'all', label: t('All results') },
+                { value: 'win', label: t('Wins') },
+                { value: 'draw', label: t('Draws') },
+                { value: 'loss', label: t('Losses') },
+              ]}
+              onChange={(v) =>
+                setDraftFilters((prev) => ({
+                  ...prev,
+                  outcome: v as 'all' | ArchiveOutcome,
+                }))
+              }
+              ariaLabel={t('Result filter')}
+              className="lm-select"
+            />
+          </div>
+
+          <div>
+            <span className="lm-field-label">{t('Opening')}</span>
+            <SelectPicker
+              value={draftFilters.opening}
+              options={[
+                { value: 'all', label: t('All openings') },
+                ...topOpenings.map(([name, count]) => ({
+                  value: name,
+                  label: `${name} (${count})`,
+                })),
+              ]}
+              onChange={(v) => setDraftFilters((prev) => ({ ...prev, opening: v }))}
+              ariaLabel={t('Opening filter')}
+              className="lm-select"
+            />
+          </div>
+
+          <div>
+            <span className="lm-field-label">{t('Sort games')}</span>
+            <SelectPicker
+              value={draftFilters.sort}
+              options={[
+                { value: 'newest', label: t('Newest') },
+                { value: 'oldest', label: t('Oldest') },
+                { value: 'longest', label: t('Most moves') },
+              ]}
+              onChange={(v) =>
+                setDraftFilters((prev) => ({
+                  ...prev,
+                  sort: v as 'newest' | 'oldest' | 'longest',
+                }))
+              }
+              ariaLabel={t('Sort games')}
+              className="lm-select"
+            />
+          </div>
+        </div>
+
+        <div className="lm-dialog-footer">
+          <button
+            type="button"
+            onClick={() =>
+              setDraftFilters({
+                search: '',
+                side: 'all',
+                outcome: 'all',
+                opening: 'all',
+                sort: draftFilters.sort,
+              })
+            }
+            className="lm-btn"
+          >
+            {t('Reset')}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setVisibleLimit(PAGE_SIZE);
+              onChangeFilters(draftFilters);
+              setIsFiltersOpen(false);
+            }}
+            className="lm-btn lm-btn-primary"
+          >
+            {t('Apply')}
+          </button>
+        </div>
+      </Modal>
     </div>
   );
 }
